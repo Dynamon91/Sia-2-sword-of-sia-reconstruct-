@@ -1,0 +1,43 @@
+{
+  "description": "Second-pass floating-island evidence (reference/w1l1_next exposures) measured into gameplay constants. Measurements are re-run by tools/audit_island_next.py --check.",
+  "sources": {
+    "reference/w1l1_next/175.png": "e60a0e79e8045638fd19163fb6242446597dd6ab95e5e907f7592bebfce71167",
+    "reference/w1l1_next/178.png": "efda28f3a8dbce88bf2190035134469e0d0157521aa7f22bc096ef09c65e952d"
+  },
+  "gem_gap_island": {
+    "area": 11,
+    "id": 5,
+    "sprite": "assets/ambient_gems.bin frame 0, drawn with the shared room palette",
+    "source": "reference/w1l1_next/175.png",
+    "sprite_origin": [89, 90],
+    "opaque_bbox": [92, 93, 104, 104],
+    "template_mae_rgb": 21.5311,
+    "runner_up_mae_rgb": 57.3773,
+    "collection_evidence": "the 175 s frame shows the actor jumping between the two gap islands with the collectible uncollected at this spot; a held-LEFT jump from the right island gathers it while descending and lands on the lower-left island",
+    "counter_note": "the recording's pickup counter shows 9 at 173 s; this build integrates 6 recorded positions, the remaining recorded counts have no recoverable position evidence yet"
+  },
+  "guard_platform_area12": {
+    "sprite": "assets/guard2_sprite.bin",
+    "source": "reference/w1l1_next/178.png",
+    "recorded_bbox": [50, 82, 18, 64],
+    "best_template_origin": [52, 13],
+    "template_mae_rgb": 62.2822,
+    "runner_up_mae_rgb": 68.0718,
+    "position_variable_ex": 58,
+    "patrol_left_before": 65,
+    "patrol_left_after": 52,
+    "note": "the recorded opaque width (33 px) exceeds the repaired sprite footprint (20 px): pose or shield variant, so the match error is high but the location is unambiguous; the 182 s lever-room exposure is also consistent with the widened patrol",
+    "high_match_error_accepted": "template colors differ from the repaired sprite; the patrol bound follows the recorded location, not the pixel colors"
+  },
+  "evidence_not_integrated": [
+    "green quadruped creature resting on the lever-room ledge in the 180 s exposure: single exposure, no behavior recoverable, stays pending",
+    "small island critter on the 174 s exposure of area 10: removed from scenery already, behavior pending",
+    "ledge drip animation rows in the 178 s exposure: animated decoration pending",
+    "pickup counter values 7..9 seen in the recording: no recoverable positions yet"
+  ],
+  "limits": [
+    "measurements locate recorded pixels; the original collision map and enemy script remain unrecovered",
+    "counts beyond five draw the native font doubled inside the recorded 16x16 pickup cell until recorded glyphs for 6..9 are recovered",
+    "the patrol remains provisional in both directions; only the recorded standing spots are evidence"
+  ]
+}
