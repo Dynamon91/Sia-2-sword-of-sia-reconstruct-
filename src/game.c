@@ -97,7 +97,7 @@ int __attribute__((section(".romtext"),noinline)) game_extension_floor(int area,
   }
   return floor;
 }
-const Gem level_gems[GEM_COUNT]={{0,109,62,0},{1,133,74,1},{3,151,47,2},{4,126,40,3},{8,106,56,4}};
+const Gem level_gems[GEM_COUNT]={{0,109,62,0},{1,133,74,1},{3,151,47,2},{4,126,40,3},{8,106,56,4},{11,89,90,5}};
 /* Animation and damage share the same attack clock: wind-up, contact, recovery. */
 unsigned game_attack_frame(const Game *g){return g->attack>8?0:g->attack>=4?1:2;}
 unsigned game_walk_frame(const Game *g){return g->walk_ticks/(6u*320u);}
@@ -226,7 +226,7 @@ static void __attribute__((section(".romtext"),noinline)) guard_step(Game *g){
   if(!*hp)return;
   if(*flash>0)--*flash;
   *position+=*direction*(kind==5?192:64);
-  int left=kind==5?84:kind==4?38:kind==3?65:kind==2?85:second?188:140,right=kind==5?109:kind==4?70:kind==3?100:kind==2?145:second?218:210;
+  int left=kind==5?84:kind==4?38:kind==3?52:kind==2?85:second?188:140,right=kind==5?109:kind==4?70:kind==3?100:kind==2?145:second?218:210;
   if(*position<left*FP){*position=left*FP;*direction=1;}
   if(*position>right*FP){*position=right*FP;*direction=-1;}
   int ex=*position/FP+(g->area==18?116:g->area==13?44:0)-(g->area==20?12:g->area==7?168:g->area==5?188:0);
@@ -439,4 +439,3 @@ void game_step(Game *g,unsigned input){
   else if(g->y>210*FP){g->falls++;lose_life(g);return;}
   guard_step(g);
 }
-

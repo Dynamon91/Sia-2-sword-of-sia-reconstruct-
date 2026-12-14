@@ -44,6 +44,8 @@ test: | build
 	./build/test_lever_route
 	gcc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined,address -g src/game.c src/level_progress.c src/ladder.c tests/test_island_gap.c -o build/test_island_gap
 	./build/test_island_gap
+	gcc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined,address -g src/game.c src/level_progress.c src/ladder.c tests/test_island_next.c -o build/test_island_next
+	./build/test_island_next
 	gcc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined,address -g src/game.c src/level_progress.c src/ladder.c tests/test_ramp_route.c -o build/test_ramp_route
 	./build/test_ramp_route
 	gcc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined,address -g src/game.c src/level_progress.c src/ladder.c tests/test_upper_route.c -o build/test_upper_route

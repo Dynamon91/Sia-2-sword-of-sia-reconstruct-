@@ -41,12 +41,12 @@ int main(void){
   assert(abs(camera.x-cx)<=6*FP&&abs(camera.y-cy)<=6*FP);
  }
  assert(g.area==16&&g.x>=55*FP&&g.grounded&&g.y==15*FP);
- assert(g.progress.defeated==5&&g.gems==5&&g.progress.barrier_open&&g.lives==3);
+ assert(g.progress.defeated==5&&g.gems==GEM_COUNT&&g.progress.barrier_open&&g.lives==3);
  for(int i=0;i<180&&g.area!=18;i++)game_step(&g,LEFT);
  assert(g.area==18&&!g.enemy5_hp&&g.progress.defeated==5);
  g.progress.health=1;g.hurt_timer=0;assert(game_damage(&g,1));
  assert(g.lives==2&&g.area==18&&g.x==198*FP&&g.y==72*FP&&g.grounded);
- assert(!g.enemy5_hp&&g.gems==5&&g.progress.defeated==5&&g.progress.barrier_open);
+ assert(!g.enemy5_hp&&g.gems==GEM_COUNT&&g.progress.defeated==5&&g.progress.barrier_open);
  game_step(&g,RESET);assert(g.area==0&&g.enemy5_hp==2&&!g.progress.defeated&&!g.progress.barrier_open);
  corridor(&g);int enemy=g.enemy5_x;for(int i=0;i<5;i++)game_step(&g,0);
  assert(g.enemy5_x==enemy);

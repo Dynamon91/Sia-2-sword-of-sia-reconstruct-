@@ -19,7 +19,8 @@ int main(void){
   game_step(&g,LEFT);
  }
  assert(airborne>30&&g.grounded&&g.x<84*FP&&g.y==104*FP);
- assert(g.lives==3&&!g.falls&&g.gems==1&&g.collected==16);
+ /* The recorded 175 s collectible hangs on this jump path and is gathered too. */
+ assert(g.lives==3&&!g.falls&&g.gems==2&&g.collected==48);
  /* The observed upper-left ledge can be reached with the existing high jump. */
  game_step(&g,0);game_step(&g,UP|JUMP);
  for(int i=0;i<30;i++)game_step(&g,LEFT);

@@ -1119,8 +1119,8 @@ int main(int argc,char **argv){
  sequence_dir=NULL;assert(c->loadState(c,lower_before));free(lower_before);
  sequence_dir=lower_previous_sequence;sequence_frame=lower_previous_frame;
  puts("PASS lower landing integration: input-only registered drop, world-pixel checks, walk, pause, pit and local respawn; lever/gems/defeats persist; thorn mechanics remain unfinished");
- tap(c,8);state(c,8);unsigned edge_tick=value(c,16);run(c,20);assert(value(c,16)==edge_tick);
- tap(c,1);state(c,7);
+ tap(c,8);state(c,8);unsigned lower_tick=value(c,16);run(c,20);assert(value(c,16)==lower_tick);
+ capture(c,"build/lower_landing_pause.ppm");tap(c,1);state(c,7);
  /* Walking left during the fall must miss the lower rock instead of entering it. */
  move_to(c,16,90);c->setKeys(c,32);run(c,14);c->setKeys(c,0);
  assert(value(c,17)==14&&(int)value(c,8)<74*FP);
@@ -1156,15 +1156,17 @@ int main(int argc,char **argv){
  puts("PASS lever route integration: two new registered views, input-only fourth guard combat, persistent defeat and gems across return/revisit, pause and no life loss; isolated branch restored before existing regression");
  move_to(c,16,65);c->setKeys(c,0);run(c,100);
  assert(value(c,14)&&(int)value(c,9)==104*FP);
+ /* The recorded 175 s collectible hangs on this scripted jump path and is
+    gathered mid-air, exactly as in the reference exposure. */
  c->setKeys(c,17);
  for(int i=0;i<120&&value(c,17)==11;i++)run(c,1);
  c->setKeys(c,0);run(c,4);
  assert(value(c,17)==10&&value(c,14)&&value(c,31)==upper_lives&&value(c,18)==upper_falls);
- assert(value(c,10)==5&&value(c,26)==3);capture(c,"build/island_gap_return.ppm");
+ assert(value(c,10)==6&&value(c,26)==3);capture(c,"build/island_gap_return.ppm");
  FILE *gap_count=fopen("build/island_gap_sequence/frame_count.txt","w");assert(gap_count);
  fprintf(gap_count,"%u\n",sequence_frame);fclose(gap_count);
  sequence_dir=before_gap_sequence;sequence_frame=before_gap_frame;
- puts("PASS island gap integration: twelfth view, registered portal, gap jumps both ways, high ledge and return using controller input; five gems, three defeats and lives preserved");
+ puts("PASS island gap integration: twelfth view, registered portal, gap jumps both ways, high ledge and return using controller input; six gems including the recorded gap collectible, three defeats and lives preserved");
  tap(c,8);state(c,8);unsigned ramp_tick=value(c,16);run(c,30);assert(value(c,16)==ramp_tick);
  capture(c,"build/ramp_pause.ppm");tap(c,1);state(c,7);
  /* Isolated fall branch restores a complete emulator state before the return. */
@@ -1173,7 +1175,7 @@ int main(int argc,char **argv){
  c->setKeys(c,32);for(int i=0;i<220&&value(c,18)==upper_falls;i++)run(c,1);
  c->setKeys(c,0);run(c,4);
  assert(value(c,17)==11&&value(c,18)==upper_falls+1&&value(c,31)==upper_lives-1);
- assert(value(c,10)==5&&value(c,26)==3&&value(c,22)==3&&value(c,14));
+ assert(value(c,10)==6&&value(c,26)==3&&value(c,22)==3&&value(c,14));
  capture(c,"build/ramp_upper_respawn.ppm");
  assert(c->loadState(c,ramp_state));free(ramp_state);sequence_dir=ramp_sequence;
  c->setKeys(c,16);
@@ -1184,11 +1186,11 @@ int main(int argc,char **argv){
  c->setKeys(c,0);run(c,4);assert(value(c,17)==8&&value(c,14));capture(c,"build/ramp_return.ppm");
  move_to(c,16,58);c->setKeys(c,17);run(c,40);c->setKeys(c,0);
  for(int i=0;i<160&&(value(c,17)!=7||!value(c,14));i++)run(c,1);
- assert(value(c,17)==7&&value(c,14)&&value(c,31)==upper_lives&&value(c,18)==upper_falls&&value(c,10)==5&&value(c,26)==3);
+ assert(value(c,17)==7&&value(c,14)&&value(c,31)==upper_lives&&value(c,18)==upper_falls&&value(c,10)==6&&value(c,26)==3);
  sequence_dir=NULL;FILE *ramp_count=fopen("build/ramp_sequence/frame_count.txt","w");assert(ramp_count);
  fprintf(ramp_count,"%u\n",sequence_frame);fclose(ramp_count);
  sequence_dir=NULL;sequence_frame=previous_frame;
- puts("PASS ramp route integration: eleven connected views, two measured portals each way, upper island landing, pause, input-only pit respawn and persistent five gems/three defeats; return to lower route without life loss");
+ puts("PASS ramp route integration: eleven connected views, two measured portals each way, upper island landing, pause, input-only pit respawn and persistent six gems/three defeats; return to lower route without life loss");
  c->setKeys(c,32);
  for(int i=0;i<100&&value(c,17)==7;i++){
   int bx=(int)value(c,8),by=(int)value(c,9);run(c,1);
@@ -1202,7 +1204,7 @@ int main(int argc,char **argv){
   int bx=(int)value(c,8),by=(int)value(c,9);run(c,1);
   if(value(c,17)==5){assert((int)value(c,8)-170*FP-bx==-320);assert((int)value(c,9)+9*FP==by);}
  }
- c->setKeys(c,0);run(c,4);assert(value(c,17)==5&&value(c,26)==3&&value(c,10)==5);
+ c->setKeys(c,0);run(c,4);assert(value(c,17)==5&&value(c,26)==3&&value(c,10)==6);
  sequence_dir=NULL;
  FILE *bridge_count=fopen("build/bridge_run_sequence/frame_count.txt","w");assert(bridge_count);
  fprintf(bridge_count,"%u\n",sequence_frame);fclose(bridge_count);
@@ -1211,16 +1213,16 @@ int main(int argc,char **argv){
  puts("PASS bridge run integration: nine linked viewports, third guard defeated through input, two registered portals in both directions, native riser pixels, solid wall and pause; gems and defeats persist");
 
  c->setKeys(c,32);for(int i=0;i<100&&value(c,17)==5;i++)run(c,1);
- c->setKeys(c,0);run(c,4);assert(value(c,17)==4&&value(c,10)==5&&value(c,26)==3);
+ c->setKeys(c,0);run(c,4);assert(value(c,17)==4&&value(c,10)==6&&value(c,26)==3);
  puts("PASS continuation integration: input-driven sixth viewport, registered portal, slope, native background pixels, bridge jump both directions, pause and persistent round trip");
  unsigned falls_before=value(c,18),lives_before=value(c,31);
  c->setKeys(c,32);for(int i=0;i<240&&value(c,18)==falls_before;i++)run(c,1);
  c->setKeys(c,0);run(c,4);
- assert(value(c,18)==falls_before+1&&value(c,31)==lives_before-1&&value(c,22)==3&&value(c,10)==5&&value(c,17)==4);
+ assert(value(c,18)==falls_before+1&&value(c,31)==lives_before-1&&value(c,22)==3&&value(c,10)==6&&value(c,17)==4);
  capture(c,"build/gap_respawn.ppm");
  c->setKeys(c,32);for(int i=0;i<100&&value(c,17)==4;i++)run(c,1);
- c->setKeys(c,0);run(c,4);assert(value(c,17)==3&&value(c,10)==5&&value(c,26)==3);
- puts("PASS motion/gap integration: three recorded walk frames, three attack phases, registered fifth viewport, gap jump and fall, five persistent gems, OBJ digits 3/4/5, second guard defeat, return persistence");
+ c->setKeys(c,0);run(c,4);assert(value(c,17)==3&&value(c,10)==6&&value(c,26)==3);
+ puts("PASS motion/gap integration: three recorded walk frames, three attack phases, registered fifth viewport, gap jump and fall, six persistent gems, OBJ digits 3/4/5, second guard defeat, return persistence");
  /* Check wall animation in the compiled ROM, after a fresh run. */
  tap(c,256); /* R is the development run reset. */
  c->setKeys(c,32);run(c,160);c->setKeys(c,0);run(c,4);
@@ -1273,5 +1275,3 @@ int main(int argc,char **argv){
  puts("PASS continuous camera integration: bounded six-pixel camera steps across areas 1-14, world-aligned background checks, live controls and pause; no portal-driven camera reset");
  c->deinit(c);free(pixels);
 }
-
-
