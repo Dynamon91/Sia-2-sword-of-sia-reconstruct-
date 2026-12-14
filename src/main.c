@@ -94,6 +94,25 @@ static void __attribute__((section(".romtext"),noinline)) number(int x,int y,uns
  for(unsigned i=0;i<n/2;i++){char t=b[i];b[i]=b[n-i-1];b[n-i-1]=t;}
  b[n]=0;text(x,y,b,color);
 }
+/* Counts beyond the five recorded digit tiles draw the native font doubled
+   inside the same 16x16 pickup cell. Identified approximation: recorded
+   glyphs for 6..9 have not been recovered from the supplied video yet. */
+static void __attribute__((section(".romtext"),noinline)) big_digit(int x,int y,unsigned value,unsigned color){
+ char b[3];unsigned n=0;
+ do{b[n++]=(char)('0'+value%10);value/=10;}while(value&&n<2);
+ for(int pass=0;pass<2;pass++){
+  int cx=x+(n==1?2:0)+(pass?0:1),cy=y+(pass?0:1);
+  for(unsigned i=n;i>0;i--){
+   unsigned c=(unsigned char)b[i-1]-32;
+   const unsigned char *glyph=asset_font+c*8;
+   for(int row=0;row<8;row++)for(int col=0;col<6;col++)
+    if(glyph[row]&(1u<<col))
+     for(int sy=0;sy<2;sy++)for(int sx=0;sx<2;sx++)
+      pixel(cx+col*2+sx,cy+row*2+sy,pass?color:244);
+   cx+=12;
+  }
+ }
+}
 static void image(const unsigned char *p){
  pending_palette=(const u16*)p;
  REG32(0x040000D4)=(unsigned)(p+512);REG32(0x040000D8)=(unsigned)page;
@@ -426,7 +445,10 @@ static void __attribute__((noinline)) draw_level(void){
  (*(volatile unsigned*)0x0203F0CC)=(u16)(REG16(0x0400010C)-profile_start);
  if(game.pickup_timer>0){
   ui_object(0,95,11,2,UI_GEM_TILE);
-  ui_object(1,129,29,1,game.gems==5?720:game.gems==4?712:game.gems==3?704:game.gems==2?UI_DIGIT2_TILE:game.gems?UI_DIGIT1_TILE:UI_DIGIT0_TILE);
+  if(game.gems<6)
+   ui_object(1,129,29,1,game.gems==5?720:game.gems==4?712:game.gems==3?704:game.gems==2?UI_DIGIT2_TILE:game.gems?UI_DIGIT1_TILE:UI_DIGIT0_TILE);
+  else
+   big_digit(129,29,(unsigned)game.gems,241);
  }
 }
 static void draw_arrival(void){
@@ -616,4 +638,3 @@ int main(void){
   if(dirty)render();else wait_frame();
  }
 }
-
