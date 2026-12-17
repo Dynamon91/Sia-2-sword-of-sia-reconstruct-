@@ -2,12 +2,13 @@
 #define VIEW_CAMERA_H
 #include "game.h"
 #include "ladder.h"
-#define VIEW_COUNT 22
+#define VIEW_COUNT 28
 /* Screen translations compose into a shared world; early cliff offsets provisional. */
 static const int view_origin[VIEW_COUNT][2]={{0,0},{-152,60},{-358,14},{-574,29},
  {-732,47},{-920,72},{-1090,81},{-1258,88},{-1223,169},{-1165,154},
  {-1057,247},{-981,291},{-863,294},{-819,380},{-963,372},{-873,267},{-790,204},
- {-698,204},{-582,261},{-612,321},{-624,352},{-709,360}};
+ {-698,204},{-582,261},{-612,321},{-624,352},{-709,360},
+ {-760,360},{-820,360},{-880,360},{-940,360},{-1000,360},{-1060,360}};
 typedef struct { int x,y; } ViewCamera;
 static inline void view_camera_reset(ViewCamera *v,const Game *g){
  v->x=view_origin[g->area][0]*FP;v->y=(view_origin[g->area][1]-g->camera_y)*FP;
@@ -35,7 +36,7 @@ static inline void view_camera_step(ViewCamera *v,const Game *g){
   int along=view_limit(825-wx,0,76);
   dy=(204+along*57/76)*FP-v->y;
  }
- if(g->climbing==CLIMB_LADDER){
+ if(g->climbing==CLIMB_LADDER&&g->area>=18&&g->area<=20){
   int along=view_limit(112-game_ladder_base_feet(g)/FP,0,92);
   int tx,ty;
   if(along<=12){tx=-582-along;ty=261+along*2;}

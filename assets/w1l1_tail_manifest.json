@@ -1,0 +1,169 @@
+{
+  "reference_video": "W1L1",
+  "integrated_in_rom": true,
+  "views": [
+    {
+      "name": "tail_cave",
+      "source_seconds": 214,
+      "source_frame": "reference/w1l1_reference.zip:w1l1/frames/032.png",
+      "source_frame_sha256": "58ba24fb75fd86cecd274b43f0da78122595ce2bf2f71ea78a6f995629b12706",
+      "source_video_sha256": "7773b43f66bb03375dc18d33e9d6bcbb57a9e7869f5afe7cc1824228ddf06d51",
+      "source_archive_sha256": "c125415c4b21ecac6e7ce14620bbab8b33b816b927f9059b63dc8ab6db59191e",
+      "size": [
+        240,
+        160
+      ],
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "geometry": "provisional",
+      "removed": [
+        "recording banner/logo",
+        "captured HUD where present",
+        "recorded Sia",
+        "recorded cave guard"
+      ],
+      "changed_pixels": 8439,
+      "observed_pixels_preserved": 29961,
+      "repair_iterations": 1864,
+      "limits": [
+        "actor overlap with the cave floor is inpainted",
+        "the unseen cave exit is estimated"
+      ]
+    },
+    {
+      "name": "tail_bridge",
+      "source_seconds": 224,
+      "source_frame": "reference/w1l1_reference.zip:w1l1/frames/034.png",
+      "source_frame_sha256": "7ce2df9095670673b0ac1631f1ee71aa23bf5ffcb0e575011bbf9a5962c1f852",
+      "source_video_sha256": "7773b43f66bb03375dc18d33e9d6bcbb57a9e7869f5afe7cc1824228ddf06d51",
+      "source_archive_sha256": "c125415c4b21ecac6e7ce14620bbab8b33b816b927f9059b63dc8ab6db59191e",
+      "size": [
+        240,
+        160
+      ],
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "geometry": "provisional",
+      "removed": [
+        "recording banner/logo",
+        "captured HUD where present",
+        "recorded Sia"
+      ],
+      "changed_pixels": 6837,
+      "observed_pixels_preserved": 31563,
+      "repair_iterations": 1580,
+      "limits": [
+        "Sia is removed from the timber bridge",
+        "the ladder under Sia is restored from the second recorded ladder"
+      ]
+    },
+    {
+      "name": "tail_ledge",
+      "source_seconds": 294,
+      "source_frame": "reference/w1l1_reference.zip:w1l1/frames/048.png",
+      "source_frame_sha256": "1f610cb73d90bc11969d95f1e713b1ba3b95ad8f9b255110ef889c018e1f8c26",
+      "source_video_sha256": "7773b43f66bb03375dc18d33e9d6bcbb57a9e7869f5afe7cc1824228ddf06d51",
+      "source_archive_sha256": "c125415c4b21ecac6e7ce14620bbab8b33b816b927f9059b63dc8ab6db59191e",
+      "size": [
+        240,
+        160
+      ],
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "geometry": "provisional",
+      "removed": [
+        "recording banner/logo",
+        "captured HUD where present",
+        "recorded Sia"
+      ],
+      "changed_pixels": 7131,
+      "observed_pixels_preserved": 31269,
+      "repair_iterations": 1532,
+      "limits": [
+        "camera transition from the bridge is estimated",
+        "the gem is removed from the ladder and its rung repair is interpolated",
+        "collision bounds follow the visible island tops"
+      ]
+    },
+    {
+      "name": "tail_float",
+      "source_seconds": 314,
+      "source_frame": "reference/w1l1_reference.zip:w1l1/frames/052.png",
+      "source_frame_sha256": "e5a4ccac3bec49d6fb4a213f9c430d5f988e6a0b9ca280d4a44ea13b0c67f716",
+      "source_video_sha256": "7773b43f66bb03375dc18d33e9d6bcbb57a9e7869f5afe7cc1824228ddf06d51",
+      "source_archive_sha256": "c125415c4b21ecac6e7ce14620bbab8b33b816b927f9059b63dc8ab6db59191e",
+      "size": [
+        240,
+        160
+      ],
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "geometry": "provisional",
+      "removed": [
+        "recording banner/logo",
+        "captured HUD where present",
+        "recorded Sia"
+      ],
+      "changed_pixels": 8672,
+      "observed_pixels_preserved": 29728,
+      "repair_iterations": 1753,
+      "limits": [
+        "camera transition from the ledge is estimated",
+        "both floating platform foot anchors are estimated from the captured tops"
+      ]
+    },
+    {
+      "name": "tail_sacks",
+      "source_seconds": 339,
+      "source_frame": "reference/w1l1_reference.zip:w1l1/frames/057.png",
+      "source_frame_sha256": "4494ffcfe92d486ce3848c3b0dae471c367aeb74f08cabe47d9b790467eb94a6",
+      "source_video_sha256": "7773b43f66bb03375dc18d33e9d6bcbb57a9e7869f5afe7cc1824228ddf06d51",
+      "source_archive_sha256": "c125415c4b21ecac6e7ce14620bbab8b33b816b927f9059b63dc8ab6db59191e",
+      "size": [
+        240,
+        160
+      ],
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "geometry": "provisional",
+      "removed": [
+        "recording banner/logo",
+        "captured HUD where present",
+        "recorded Sia"
+      ],
+      "changed_pixels": 9649,
+      "observed_pixels_preserved": 28751,
+      "repair_iterations": 2351,
+      "limits": [
+        "camera transition from the floating ledge is estimated",
+        "hanging sacks remain captured scenery; hit boxes use the visible lower bags"
+      ]
+    },
+    {
+      "name": "tail_portal",
+      "source_seconds": 364,
+      "source_frame": "reference/w1l1_reference.zip:w1l1/frames/062.png",
+      "source_frame_sha256": "bdb6512d44772d9de424c309f3b4b9612ff27c8e85c64f649e1bb1851e93c8d0",
+      "source_video_sha256": "7773b43f66bb03375dc18d33e9d6bcbb57a9e7869f5afe7cc1824228ddf06d51",
+      "source_archive_sha256": "c125415c4b21ecac6e7ce14620bbab8b33b816b927f9059b63dc8ab6db59191e",
+      "size": [
+        240,
+        160
+      ],
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "geometry": "provisional",
+      "removed": [
+        "recording banner/logo",
+        "captured HUD where present",
+        "recorded Sia",
+        "recorded flying enemy"
+      ],
+      "changed_pixels": 11213,
+      "observed_pixels_preserved": 27187,
+      "repair_iterations": 2332,
+      "limits": [
+        "the gate is reconstructed from the visible bright pixels behind Sia",
+        "the final fight platform and portal collision are estimates",
+        "the captured flying enemy is removed"
+      ]
+    }
+  ],
+  "limits": [
+    "all intermediate camera cuts between sampled frames are estimated"
+  ]
+}

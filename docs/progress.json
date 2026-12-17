@@ -4,14 +4,14 @@
     {
       "name": "Motore e sistemi di gioco",
       "weight": 15,
-      "earned": 10,
-      "evidence": "Controlli, sette guardie prototipo, vite/game over, camera continua, strisciamento, scala e checkpoint locale verificati. Il cuore cura un punto salute se manca. 7.131 aggiornamenti su 7.131 fotogrammi attivi di scorrimento in ventidue viste. IA, collisioni e tempi restano provvisori."
+      "earned": 10.5,
+      "evidence": "Controlli, nove guardie prototipo, vite/game over, camera continua, strisciamento, due tratti di scala, danni dei sacchi e completamento locale verificati. Il cuore cura un punto salute se manca. 8.227 aggiornamenti in 8.227 fotogrammi attivi mGBA nelle aree 1–27. IA, collisioni, salute degli avversari e tempi restano provvisori."
     },
     {
       "name": "Mondo 1 e boss",
       "weight": 20,
-      "earned": 7,
-      "evidence": "Ventidue viste parziali collegate: si raggiunge la scala superiore e, dopo un salto stimato tra i riferimenti a 194 e 199 secondi, l’isola del checkpoint. Il varco tra le due piattaforme è attraversabile; la settima guardia, il cuore, il respawn e il ritorno sono verificati. Sei gemme persistono nella partita. Il resto del Mondo 1, gli altri livelli e il boss restano incompleti."
+      "earned": 10,
+      "evidence": "Ventotto viste parziali collegate fino al portale: le aree 22–27 ricostruiscono grotta, ponte, scala, piattaforme sospese, sacchi e fine livello dai riferimenti a 214–364 secondi. Otto gemme persistono e i due nuovi salti sono attraversabili; danno, guardia e completamento sono verificati nei test. Raccordi, terreni e nemici restano stime; parti non campionate del W1L1 e il boss autentico sono incompleti."
     },
     {
       "name": "Mondo 2 e boss",
@@ -34,14 +34,14 @@
     {
       "name": "Fedeltà visiva, interfaccia, animazioni e audio",
       "weight": 15,
-      "earned": 0.5,
-      "evidence": "Menu e tutti i 588 fotogrammi dell’intro verificati nella ROM. Aggiunte quattro pose di scala, tre fasi di spada, una guardia estratta dal video e lo sfondo dell’isola del fotogramma a 199 secondi. Attori e sovrapposizioni di registrazione sono rimossi dal fondale; cielo dietro agli attori, piccola riparazione sotto la guardia, superfici di collisione e raccordo 194–199 s restano stime dichiarate. Altre animazioni, interfaccia e audio incompleti."
+      "earned": 1,
+      "evidence": "Menu e tutti i 588 fotogrammi dell’intro verificati nella ROM. Aggiunte quattro pose di scala, tre fasi di spada, una guardia estratta dal video e sette fondali delle isole finali del W1L1. Attori, gemme registrate, banner e HUD sono separati dal fondale; cielo coperto, riparazioni della scala e del ponte, gate, superfici di collisione e raccordi 194–364 s restano stime dichiarate. Sacchi senza animazione; altre animazioni, interfaccia e audio incompleti."
     },
     {
       "name": "Riferimenti, validazione e consegna finale",
       "weight": 5,
-      "earned": 1,
-      "evidence": "Riferimenti ricevuti fino al finale e test del prototipo; collaudo completo e hardware mancanti."
+      "earned": 1.5,
+      "evidence": "Riferimenti fino al finale archiviati; test sanitizzati C, 22 test Python, build ARM7TDMI e percorso frontend mGBA con schermate di fine livello verificati localmente. Nessun risultato CI o test su hardware dichiarato."
     }
   ]
 }

@@ -251,3 +251,27 @@ checkpoint_island_background:
 .global checkpoint_heart
 checkpoint_heart:
 .incbin "assets/checkpoint_heart.bin"
+.balign 4
+.global tail_cave_background
+tail_cave_background:
+.incbin "assets/tail_cave_background.bin"
+.balign 4
+.global tail_bridge_background
+tail_bridge_background:
+.incbin "assets/tail_bridge_background.bin"
+.balign 4
+.global tail_ledge_background
+tail_ledge_background:
+.incbin "assets/tail_ledge_background.bin"
+.balign 4
+.global tail_float_background
+tail_float_background:
+.incbin "assets/tail_float_background.bin"
+.balign 4
+.global tail_sacks_background
+tail_sacks_background:
+.incbin "assets/tail_sacks_background.bin"
+.balign 4
+.global tail_portal_background
+tail_portal_background:
+.incbin "assets/tail_portal_background.bin"

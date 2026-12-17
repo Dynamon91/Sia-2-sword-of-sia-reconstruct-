@@ -9,7 +9,7 @@
 #define CRAWL_FLOOR_BIAS 7
 #define WORLD_W 240
 #define PLATFORM_COUNT 2
-#define GEM_COUNT 6
+#define GEM_COUNT 8
 enum { LEDGE_NONE, LEDGE_HANG, LEDGE_PULL, CLIMB_LADDER };
 enum { AIR_RISE, AIR_APEX, AIR_FALL, AIR_NONE };
 #define LEDGE_PULL_TICKS 12
@@ -21,7 +21,9 @@ typedef struct { int x,y,vx,vy,grounded,facing,attack,camera,previous;
     int climbing,gems,collected,sign_open,camera_y,area,falls,pickup_timer; int hurt_timer,game_over,enemy_x,enemy_dir,enemy_hp,enemy_flash; int enemy2_x,enemy2_dir,enemy2_hp,enemy2_flash; unsigned enemy2_last_swing,walk_ticks; unsigned swing_id,enemy_last_swing; unsigned ticks,lives; int ledge_y; unsigned ledge_ticks,ledge_cooldown; int enemy3_x,enemy3_dir,enemy3_hp,enemy3_flash; unsigned enemy3_last_swing; LevelProgress progress; int enemy4_x,enemy4_dir,enemy4_hp,enemy4_flash; unsigned enemy4_last_swing; int crawling; unsigned crawl_ticks;
     int enemy5_x,enemy5_dir,enemy5_hp,enemy5_flash; unsigned enemy5_last_swing;
     int enemy6_x,enemy6_dir,enemy6_hp,enemy6_flash; unsigned enemy6_last_swing,ladder_ticks;
-    int enemy7_x,enemy7_dir,enemy7_hp,enemy7_flash,heart_collected; unsigned enemy7_last_swing; } Game;
+    int enemy7_x,enemy7_dir,enemy7_hp,enemy7_flash,heart_collected; unsigned enemy7_last_swing;
+    int enemy8_x,enemy8_dir,enemy8_hp,enemy8_flash; unsigned enemy8_last_swing;
+    int enemy9_x,enemy9_dir,enemy9_hp,enemy9_flash; unsigned enemy9_last_swing; } Game;
 extern const Platform platforms[PLATFORM_COUNT];
 int game_floor(int x);
 /* Provisional sixth-view walk plane, using character overlap at the edges. */

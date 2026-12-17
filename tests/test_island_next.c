@@ -44,15 +44,15 @@ int main(void){
  game_step(&g,0);game_step(&g,ATTACK);step(&g,ATTACK,4);
  assert(!g.enemy4_hp&&g.progress.defeated==1);
  step(&g,0,30);assert(g.progress.defeated==1&&g.progress.health==3);
- /* The pickup counter capacity behind the recorded popup now reaches six. */
+ /* The pickup counter follows the two new late-level crystals through eight. */
  game_reset(&g);
- const Gem expected[GEM_COUNT]={{0,109,62,0},{1,133,74,1},{3,151,47,2},{4,126,40,3},{8,106,56,4},{11,89,90,5}};
+ const Gem expected[GEM_COUNT]={{0,109,62,0},{1,133,74,1},{3,151,47,2},{4,126,40,3},{8,106,56,4},{11,89,90,5},{24,129,37,6},{25,112,39,7}};
  for(unsigned i=0;i<GEM_COUNT;i++){
   assert(level_gems[i].area==expected[i].area&&level_gems[i].x==expected[i].x&&
          level_gems[i].y==expected[i].y&&level_gems[i].id==expected[i].id);
   assert(level_collect_gem(&g.progress,level_gems[i].id));
  }
- assert(g.progress.gems==6);
+ assert(g.progress.gems==8);
  assert(!level_collect_gem(&g.progress,5));
- puts("PASS island next: recorded gap collectible, persistent pickup and respawn, widened guard patrol from the second exposure, two-swing defeat, six-gem counter capacity");
+ puts("PASS island next: recorded gap collectible, persistent pickup and respawn, widened guard patrol, two-swing defeat, eight-gem counter capacity");
 }

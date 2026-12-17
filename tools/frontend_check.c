@@ -57,12 +57,13 @@ static void run(struct mCore *c,unsigned count){
   int camera_x=(int)c->busRead32(c,0x0203F13C),camera_y=(int)c->busRead32(c,0x0203F140);
   if(display_state==7&&area>=1&&scroll_ready&&tick>=scroll_last_tick&&tick-scroll_last_tick<=1&&lives==scroll_last_lives){
    int estimated_island_join=scroll_last_area==20&&area==21;
-   if(!estimated_island_join){
+   int recorded_scene_cut=scroll_last_area>=21&&area>=21&&scroll_last_area!=area;
+   if(!estimated_island_join&&!recorded_scene_cut){
     if(abs(camera_x-scroll_last_x)>6*FP||abs(camera_y-scroll_last_y)>6*FP)
      fprintf(stderr,"Camera discontinuity: tick %u->%u area %u->%u camera (%d,%d)->(%d,%d) lives %u\n",scroll_last_tick,tick,scroll_last_area,area,scroll_last_x,scroll_last_y,camera_x,camera_y,lives);
     assert(abs(camera_x-scroll_last_x)<=6*FP&&abs(camera_y-scroll_last_y)<=6*FP);
    }
-   if(!estimated_island_join&&tick==scroll_last_tick+1&&c->busRead32(c,0x0203F000)==7){
+   if(!estimated_island_join&&!recorded_scene_cut&&tick==scroll_last_tick+1&&c->busRead32(c,0x0203F000)==7){
     int shown_x=(int)c->busRead32(c,0x0203F104),world_x=shown_x-(camera_x/FP)*FP;
     int movement=world_x-camera_last_world_x,center=shown_x+PLAYER_W*FP/2;
     if(movement==320&&abs(center-80*FP)<=FP)camera_right_frames++;
@@ -370,6 +371,7 @@ static unsigned check_ladder_pose(struct mCore *c){
  return 1u<<(frame+(attacking?(flip?7:4):0));
 }
 static void check_checkpoint_island_branch(struct mCore *c);
+static void check_w1l1_tail_branch(struct mCore *c);
 static void check_ladder_branch(struct mCore *c){
  void *saved=malloc(c->stateSize(c));assert(saved&&c->saveState(c,saved));
  const char *prior=sequence_dir;unsigned prior_frame=sequence_frame;
@@ -409,6 +411,7 @@ static void check_ladder_branch(struct mCore *c){
  move_to(c,16,143);assert(value(c,17)==20&&value(c,14)&&!ladder_value(c,0));
  check_world_background(c);capture(c,"build/ladder_upper_exit.ppm");
  check_checkpoint_island_branch(c);
+ check_w1l1_tail_branch(c);
  move_to(c,32,123);assert(value(c,17)==19&&value(c,14));
  c->setKeys(c,128);
  for(unsigned i=0;i<110&&(i==0||value(c,11)==CLIMB_LADDER);i++){
@@ -443,6 +446,78 @@ static void check_checkpoint_island_branch(struct mCore *c){
  check_world_background(c);capture(c,"build/checkpoint_island_guard.ppm");
  assert(c->loadState(c,saved));free(saved);scroll_ready=0;
  puts("PASS checkpoint island integration: upper-wall jump to the 199-second view, captured island background, input-driven gap crossing and recorded guard; provisional collision and 194-to-199 join");
+}
+static void check_tail_background(struct mCore *c,const char *asset,int area,const char *shot){
+ unsigned char expected[240*160];FILE *f=fopen(asset,"rb");assert(f);
+ assert(!fseek(f,512,SEEK_SET)&&fread(expected,1,sizeof(expected),f)==sizeof(expected));fclose(f);
+ assert(value(c,17)==(unsigned)area&&shown(c,0)==7);
+ unsigned base=(c->busRead16(c,0x04000000)&16)?0x0600A000:0x06000000;
+ int px=(int)shown(c,1)/FP,py=(int)shown(c,2)/FP;
+ int gem_x[GEM_COUNT],gem_y[GEM_COUNT];
+ for(unsigned i=0;i<GEM_COUNT;i++){
+  gem_x[i]=-100;gem_y[i]=-100;
+  const Gem *gem=&level_gems[i];
+  if(!(value(c,12)&(1u<<gem->id))){
+   gem_x[i]=gem->x+view_origin[area][0]-view_origin[gem->area][0];
+   gem_y[i]=gem->y+view_origin[area][1]-view_origin[gem->area][1];
+  }
+ }
+ capture(c,shot);
+ for(int y=0;y<160;y++)for(int x=0;x<240;x++){
+  if(x>=px-48&&x<px+80&&y>=py-68&&y<py+72)continue;
+  if(y<42&&value(c,19))continue;
+  int on_gem=0;for(unsigned i=0;i<GEM_COUNT;i++)if(x>=gem_x[i]-2&&x<gem_x[i]+20&&y>=gem_y[i]-2&&y<gem_y[i]+20){on_gem=1;break;}
+  if(on_gem)continue;
+  if((area==22&&x>=140&&x<195&&y>=45&&y<110)||(area==27&&x>=8&&x<62&&y>=88))continue;
+  unsigned char actual=c->busRead8(c,base+(unsigned)y*240+(unsigned)x);
+  if(actual!=expected[y*240+x]){fprintf(stderr,"tail background pixel mismatch: area %d at %d,%d = %u expected %u player %d,%d\n",area,x,y,actual,expected[y*240+x],px,py);abort();}
+ }
+}
+static void check_w1l1_tail_branch(struct mCore *c){
+ void *saved=malloc(c->stateSize(c));assert(saved&&c->saveState(c,saved));
+ assert(value(c,17)==20&&shown(c,0)==7);
+ c->setKeys(c,17);for(int i=0;i<24&&value(c,17)==20;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==21);
+ c->setKeys(c,0);run(c,65);assert(value(c,17)==21&&value(c,14));
+ move_to(c,16,112);c->setKeys(c,17);run(c,1);c->setKeys(c,16);
+ for(int i=0;i<100&&value(c,17)==21;i++)run(c,1);
+ c->setKeys(c,0);run(c,4);
+ if(value(c,17)!=22)fprintf(stderr,"W1L1 tail did not leave island: area %u x %d y %d grounded %u lives %u falls %u\n",value(c,17),(int)value(c,8)/FP,(int)value(c,9)/FP,value(c,14),value(c,31),value(c,18));
+ assert(value(c,17)==22);check_tail_background(c,"assets/tail_cave_background.bin",22,"build/w1l1_tail_cave.ppm");
+ c->setKeys(c,32);for(int i=0;i<90&&value(c,17)==22;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==23);check_tail_background(c,"assets/tail_bridge_background.bin",23,"build/w1l1_tail_bridge.ppm");
+ c->setKeys(c,16);for(int i=0;i<150&&value(c,17)==23;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==24);check_tail_background(c,"assets/tail_ledge_background.bin",24,"build/w1l1_tail_ledge.ppm");
+ c->setKeys(c,16);for(int i=0;i<52&&value(c,17)==24;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==24);
+ c->setKeys(c,64);for(int i=0;i<72&&value(c,17)==24;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ if(value(c,17)!=24||value(c,21)<7)fprintf(stderr,"W1L1 ladder gem: area %u x %d y %d grounded %u climbing %u gems %u collected %u\n",value(c,17),(int)value(c,8)/FP,(int)value(c,9)/FP,value(c,14),value(c,11),value(c,21),value(c,12));
+ assert(value(c,17)==24&&value(c,21)>=7);
+ c->setKeys(c,17);run(c,1);c->setKeys(c,16);
+ for(int i=0;i<90&&value(c,17)==24;i++){run(c,1);}
+ c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==25);check_tail_background(c,"assets/tail_float_background.bin",25,"build/w1l1_tail_float.ppm");
+ c->setKeys(c,16);for(int i=0;i<16&&value(c,17)==25;i++)run(c,1);c->setKeys(c,17);run(c,1);c->setKeys(c,16);
+ for(int i=0;i<90&&value(c,17)==25;i++){run(c,1);}
+ c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==25);
+ c->setKeys(c,16);for(int i=0;i<50&&value(c,17)==25;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==26);check_tail_background(c,"assets/tail_sacks_background.bin",26,"build/w1l1_tail_sacks.ppm");
+ c->setKeys(c,16);for(int i=0;i<65&&value(c,17)==26;i++)run(c,1);
+ c->setKeys(c,17);run(c,1);c->setKeys(c,16);for(int i=0;i<59&&value(c,17)==26;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==26);
+ c->setKeys(c,17);run(c,1);c->setKeys(c,16);for(int i=0;i<90&&value(c,17)==26;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ if(value(c,17)!=27)fprintf(stderr,"W1L1 sacks exit: area %u x %d y %d grounded %u lives %u falls %u health %u\n",value(c,17),(int)value(c,8)/FP,(int)value(c,9)/FP,value(c,14),value(c,31),value(c,18),value(c,22));
+ assert(value(c,17)==27);check_tail_background(c,"assets/tail_portal_background.bin",27,"build/w1l1_tail_portal.ppm");
+ unsigned defeated_before=value(c,26);
+ c->setKeys(c,33);for(int i=0;i<47&&value(c,17)==27;i++)run(c,1);c->setKeys(c,0);run(c,32);
+ assert(value(c,17)==27&&value(c,14)&&(int)value(c,8)/FP==49);
+ c->setKeys(c,2);run(c,5);c->setKeys(c,0);run(c,8);c->setKeys(c,2);run(c,5);c->setKeys(c,0);run(c,4);
+ assert(value(c,26)==defeated_before+1);
+ c->setKeys(c,81);run(c,1);c->setKeys(c,16);for(int i=0;i<130&&value(c,0)==7;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,0)==12&&value(c,17)==27&&value(c,26)==defeated_before+1);capture(c,"build/w1l1_level_clear.ppm");
+ assert(c->loadState(c,saved));free(saved);scroll_ready=0;
+ puts("PASS W1L1 tail integration: input-driven cave, bridge, gem platforms, hanging sacks, final guard/portal, six exact ROM backgrounds and estimated scene cuts");
 }
 static void catch_first_ledge(struct mCore *c){
  move_to(c,16,107);c->setKeys(c,1);run(c,4);c->setKeys(c,0);

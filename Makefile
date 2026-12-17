@@ -72,6 +72,8 @@ test: | build
 	./build/test_level_progress
 	gcc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined,address -g src/game.c src/level_progress.c src/ladder.c tests/test_checkpoint_island.c -o build/test_checkpoint_island
 	./build/test_checkpoint_island
+	gcc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined,address -g src/game.c src/level_progress.c src/ladder.c tests/test_w1l1_tail.c -o build/test_w1l1_tail
+	./build/test_w1l1_tail
 clean:
 	rm -rf build
 .PHONY: all test clean
@@ -91,3 +93,4 @@ build/assets.o: assets/crawl_passage_roof_patch.bin
 build/assets.o: assets/ladder_cycle.bin assets/ladder_attack_cycle.bin assets/ladder_upper_guard.bin
 build/assets.o: assets/ladder_attack_bounds.bin
 build/assets.o: assets/checkpoint_heart.bin
+build/assets.o: assets/tail_cave_background.bin assets/tail_bridge_background.bin assets/tail_ledge_background.bin assets/tail_float_background.bin assets/tail_sacks_background.bin assets/tail_portal_background.bin

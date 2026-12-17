@@ -21,6 +21,7 @@ extern const unsigned char cliff_background[],guard_background[],guard_sprite[];
 extern const unsigned char ambient_gems[],ledge_cycle[],jump_cycle[],cloud_strip[];
 extern const unsigned char ladder_cycle[],ladder_attack_cycle[],ladder_attack_bounds[],ladder_upper_guard[];
 extern const unsigned char checkpoint_island_background[],checkpoint_heart[];
+extern const unsigned char tail_cave_background[],tail_bridge_background[],tail_ledge_background[],tail_float_background[],tail_sacks_background[],tail_portal_background[];
 extern const unsigned char gap_background[],guard2_sprite[],walk_cycle[],attack_cycle[],ui_more_tiles[];
 extern const unsigned char bridge_background[],bridge_sky[],bridge_run[];
 extern const unsigned char room_backdrop[],room_spans[],bridge_backdrop[],bridge_spans[];
@@ -28,7 +29,7 @@ typedef unsigned short u16;
 #define REG16(a) (*(volatile u16 *)(a))
 #define REG32(a) (*(volatile unsigned *)(a))
 #define RGB(r,g,b) ((r)|((g)<<5)|((b)<<10))
-enum { TITLE,MENU,INTRO,STORY,OPTIONS,CREDITS,ARRIVAL,LAB,PAUSE,TUTORIAL,GAME_OVER,LOADING };
+enum { TITLE,MENU,INTRO,STORY,OPTIONS,CREDITS,ARRIVAL,LAB,PAUSE,TUTORIAL,GAME_OVER,LOADING,GAME_CLEAR };
 static volatile u16 *page;
 static const u16 *pending_palette;
 static unsigned front,state,selection,story_index,option_index,dirty;
@@ -369,6 +370,12 @@ static void __attribute__((section(".romtext"),noinline)) draw_crawl_passage_pat
 static void draw_world(void){
  if(!game.area&&!view_camera.x&&!view_camera.y&&!game.camera_y){draw_initial_background();return;}
  if(game.area==21){image(checkpoint_island_background);return;}
+ if(game.area==22){image(tail_cave_background);return;}
+ if(game.area==23){image(tail_bridge_background);return;}
+ if(game.area==24){image(tail_ledge_background);return;}
+ if(game.area==25){image(tail_float_background);return;}
+ if(game.area==26){image(tail_sacks_background);return;}
+ if(game.area==27){image(tail_portal_background);return;}
  int sx=-view_camera.x/FP,sy=380-view_camera.y/FP;unsigned shift=(unsigned)sx&3;
  pending_palette=(const u16*)room_background;
  const unsigned char *world=game.progress.barrier_open?scroll_world_open:scroll_world;
@@ -395,7 +402,7 @@ static void entity_origin(unsigned area){sprite_dx=view_camera.x/FP-view_origin[
 static void __attribute__((noinline)) draw_level(void){
  unsigned profile_start=REG16(0x0400010C);
  draw_world();
- if(game.progress.lever_activated){entity_origin(13);sprite(64,104,40,44,lever_lowered,0);}
+ if(game.progress.lever_activated&&game.area<21){entity_origin(13);sprite(64,104,40,44,lever_lowered,0);}
  (*(volatile unsigned*)0x0203F0C8)=(u16)(REG16(0x0400010C)-profile_start);
  for(unsigned i=0;i<GEM_COUNT;i++){
   const Gem *gem=&level_gems[i];
@@ -423,6 +430,16 @@ static void __attribute__((noinline)) draw_level(void){
   if(game.enemy7_hp&&(!game.enemy7_flash||(game.enemy7_flash&2)))
    sprite(game.enemy7_x/FP+9-15,game_extension_floor(21,game.enemy7_x/FP+2)-51,34,55,guard2_sprite,game.enemy7_dir>0);
   if(!game.heart_collected)sprite(212,136,28,24,checkpoint_heart,0);
+ }
+ if(game.area==22){
+  entity_origin(22);
+  if(game.enemy9_hp&&(!game.enemy9_flash||(game.enemy9_flash&2)))
+   sprite(game.enemy9_x/FP+9-15,game_extension_floor(22,game.enemy9_x/FP+2)-51,34,55,guard2_sprite,game.enemy9_dir>0);
+ }
+ if(game.area==27){
+  entity_origin(27);
+  if(game.enemy8_hp&&(!game.enemy8_flash||(game.enemy8_flash&2)))
+   sprite(game.enemy8_x/FP+9-15,game_extension_floor(27,game.enemy8_x/FP+2)-51,34,55,guard2_sprite,game.enemy8_dir>0);
  }
  entity_origin((unsigned)game.area);sprite_dy+=game.camera_y;
  unsigned air=game_air_frame(&game);
@@ -499,6 +516,11 @@ static void render(void){
   draw_level();rect(24,43,192,86,244);text(66,53,"GAME OVER",242);
   text(40,77,"A / START: RETRY",241);text(40,96,"B: MAIN MENU",241);
   text(40,115,"RETRY RESETS THE RUN",243);break;
+ case GAME_CLEAR:
+  clear();text(72,20,"LEVEL CLEAR",242);
+  text(48,50,"GEMS",241);number(126,50,game.progress.gems,241);
+  text(48,68,"GUARDS",241);number(126,68,game.progress.defeated,241);
+  text(42,112,"A RETRY   B MENU",243);break;
  case PAUSE:
   draw_level();rect(35,42,170,84,244);text(52,51,"PAUSED",242);
   text(48,69,"HP",241);number(66,69,game.progress.health,241);
@@ -603,9 +625,14 @@ int main(void){
     else view_camera_step(&view_camera,&game);
     dirty=1;
     if(game.game_over){paused=1;audio_stop();enter(GAME_OVER);}
+    else if(game.progress.completed){paused=1;audio_stop();enter(GAME_CLEAR);}
     else if(game.sign_open){paused=1;audio_stop();enter(TUTORIAL);}
    }break;
   case GAME_OVER:
+   if(pressed&9)start_level();
+   else if(pressed&6)return_menu();
+   break;
+  case GAME_CLEAR:
    if(pressed&9)start_level();
    else if(pressed&6)return_menu();
    break;
