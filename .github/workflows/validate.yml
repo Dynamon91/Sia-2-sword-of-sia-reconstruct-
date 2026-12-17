@@ -59,6 +59,8 @@ jobs:
           python3 tools/convert_crawl_passage.py --check
           python3 -m unittest discover -s tests -p test_crawl_roof.py
           python3 tools/restore_crawl_roof.py --check
+      - name: Verify checkpoint island from the 199-second reference
+        run: python3 tools/convert_checkpoint_island.py --check
       - name: Verify shared-world scrolling banks
         run: |
           python3 tools/convert_ladder_approach.py --check

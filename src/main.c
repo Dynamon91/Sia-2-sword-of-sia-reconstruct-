@@ -20,6 +20,7 @@ extern const unsigned char ramp_lower_background[],ramp_upper_background[];
 extern const unsigned char cliff_background[],guard_background[],guard_sprite[];
 extern const unsigned char ambient_gems[],ledge_cycle[],jump_cycle[],cloud_strip[];
 extern const unsigned char ladder_cycle[],ladder_attack_cycle[],ladder_attack_bounds[],ladder_upper_guard[];
+extern const unsigned char checkpoint_island_background[],checkpoint_heart[];
 extern const unsigned char gap_background[],guard2_sprite[],walk_cycle[],attack_cycle[],ui_more_tiles[];
 extern const unsigned char bridge_background[],bridge_sky[],bridge_run[];
 extern const unsigned char room_backdrop[],room_spans[],bridge_backdrop[],bridge_spans[];
@@ -65,7 +66,7 @@ static void rect(int x,int y,int w,int h,unsigned color){
   if(px<x2)*p=(u16)((*p&65280)|color);
  }
 }
-static void text(int x,int y,const char *s,unsigned color){
+static void __attribute__((section(".romtext"),noinline)) text(int x,int y,const char *s,unsigned color){
  int origin=x;
  for(;*s;s++){
   if(*s=='\n'){x=origin;y+=10;continue;}
@@ -367,6 +368,7 @@ static void __attribute__((section(".romtext"),noinline)) draw_crawl_passage_pat
 }
 static void draw_world(void){
  if(!game.area&&!view_camera.x&&!view_camera.y&&!game.camera_y){draw_initial_background();return;}
+ if(game.area==21){image(checkpoint_island_background);return;}
  int sx=-view_camera.x/FP,sy=380-view_camera.y/FP;unsigned shift=(unsigned)sx&3;
  pending_palette=(const u16*)room_background;
  const unsigned char *world=game.progress.barrier_open?scroll_world_open:scroll_world;
@@ -415,6 +417,12 @@ static void __attribute__((noinline)) draw_level(void){
  if(game.enemy6_hp&&(!game.enemy6_flash||(game.enemy6_flash&2))){
   int flip=game.enemy6_dir<0;
   sprite(aligned_sprite_x(game.enemy6_x/FP+9,48,24,flip),game_extension_floor(19,game.enemy6_x/FP+2)-58,48,64,ladder_upper_guard,flip);
+ }
+ if(game.area==21){
+  entity_origin(21);
+  if(game.enemy7_hp&&(!game.enemy7_flash||(game.enemy7_flash&2)))
+   sprite(game.enemy7_x/FP+9-15,game_extension_floor(21,game.enemy7_x/FP+2)-51,34,55,guard2_sprite,game.enemy7_dir>0);
+  if(!game.heart_collected)sprite(212,136,28,24,checkpoint_heart,0);
  }
  entity_origin((unsigned)game.area);sprite_dy+=game.camera_y;
  unsigned air=game_air_frame(&game);
@@ -589,9 +597,9 @@ int main(void){
     if(keys&64)input|=UP;
     if(keys&128)input|=DOWN;
     if(pressed&256)input|=RESET;
-    unsigned old_lives=game.lives;
+    unsigned old_lives=game.lives,old_area=(unsigned)game.area;
     game_step(&game,input);
-    if((input&RESET)||game.lives!=old_lives)view_camera_reset(&view_camera,&game);
+    if((input&RESET)||game.lives!=old_lives||((unsigned)game.area!=old_area&&((unsigned)game.area>=21||old_area>=21)))view_camera_reset(&view_camera,&game);
     else view_camera_step(&view_camera,&game);
     dirty=1;
     if(game.game_over){paused=1;audio_stop();enter(GAME_OVER);}
@@ -632,6 +640,7 @@ int main(void){
   debug[40]=(unsigned)game.enemy4_hp;debug[41]=(unsigned)game.enemy4_x;
   debug[42]=game.progress.lever_activated;debug[43]=game.progress.barrier_open;debug[44]=(unsigned)game.crawling;debug[45]=game_crawl_frame(&game);debug[46]=(unsigned)game_body_top(&game);
   debug[47]=(unsigned)game.enemy5_hp;debug[48]=(unsigned)game.enemy5_x;
+  debug[49]=(unsigned)game.enemy7_hp;debug[50]=(unsigned)game.enemy7_x;debug[51]=(unsigned)game.heart_collected;
   volatile unsigned *ldebug=(volatile unsigned*)0x0203F200;
   ldebug[0]=(unsigned)game.enemy6_hp;ldebug[1]=(unsigned)game.enemy6_x;ldebug[2]=game.ladder_ticks;
   ldebug[3]=(unsigned)game.climbing;ldebug[4]=(unsigned)game_ladder_base_feet(&game);ldebug[5]=(unsigned)game.attack;

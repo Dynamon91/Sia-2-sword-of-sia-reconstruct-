@@ -2,12 +2,12 @@
 #define VIEW_CAMERA_H
 #include "game.h"
 #include "ladder.h"
-#define VIEW_COUNT 21
+#define VIEW_COUNT 22
 /* Screen translations compose into a shared world; early cliff offsets provisional. */
 static const int view_origin[VIEW_COUNT][2]={{0,0},{-152,60},{-358,14},{-574,29},
  {-732,47},{-920,72},{-1090,81},{-1258,88},{-1223,169},{-1165,154},
  {-1057,247},{-981,291},{-863,294},{-819,380},{-963,372},{-873,267},{-790,204},
- {-698,204},{-582,261},{-612,321},{-624,352}};
+ {-698,204},{-582,261},{-612,321},{-624,352},{-709,360}};
 typedef struct { int x,y; } ViewCamera;
 static inline void view_camera_reset(ViewCamera *v,const Game *g){
  v->x=view_origin[g->area][0]*FP;v->y=(view_origin[g->area][1]-g->camera_y)*FP;
@@ -44,6 +44,9 @@ static inline void view_camera_step(ViewCamera *v,const Game *g){
   else if(along<=51){tx=-624;ty=345+along-44;}
   else{tx=-624;ty=352;}
   dx=tx*FP-v->x;dy=ty*FP-v->y;
+ }else if(g->area>=21){
+  dx=view_origin[g->area][0]*FP-v->x;
+  dy=view_origin[g->area][1]*FP-v->y;
  }else if(g->area>=19){
   /* Stay inside the two registered upper views until the next route is authored.
      Clamp the target, never the current camera: portals cannot create a jump. */

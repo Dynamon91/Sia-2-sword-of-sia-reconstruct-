@@ -23,7 +23,7 @@ build/story.o: src/story.c src/story.h assets/assets.h | build
 build/assets.o: src/assets.s assets/jump_cycle.bin assets/ledge_cycle.bin assets/ambient_gems.bin assets/gap.bin assets/guard2_sprite.bin assets/walk_cycle.bin assets/attack_cycle.bin assets/ui_more_tiles.bin assets/guard_room.bin assets/guard_sprite.bin assets/cliff.bin assets/frontend.bin assets/audio_title.pcm assets/audio_intro.pcm assets/intro_video.bin assets/audio_level.pcm assets/font.bin assets/room.bin assets/room_sprites.bin assets/room_sky.bin assets/bridge.bin assets/bridge_sky.bin assets/bridge_run.bin assets/ui_palette.bin assets/ui_tiles.bin assets/ui_dialogs.bin assets/room_backdrop.bin assets/room_spans.bin assets/bridge_backdrop.bin assets/bridge_spans.bin | build
 	$(CC) -mcpu=arm7tdmi -marm -c $< -o $@
 build/assets.o: assets/upper_background.bin assets/ui_digit5_tiles.bin assets/cloud_strip.bin assets/continuation_background.bin assets/bridge_run_background.bin assets/riser_background.bin
-build/assets.o: assets/ramp_lower_background.bin assets/ramp_upper_background.bin assets/island_gap_background.bin assets/lever_entry_background.bin assets/lever_room_background.bin assets/scroll_world.bin assets/scroll_world_sky.bin assets/scroll_cloud.bin
+build/assets.o: assets/ramp_lower_background.bin assets/ramp_upper_background.bin assets/island_gap_background.bin assets/lever_entry_background.bin assets/lever_room_background.bin assets/checkpoint_island_background.bin assets/checkpoint_heart.bin assets/scroll_world.bin assets/scroll_world_sky.bin assets/scroll_cloud.bin
 build/sia2_lab.elf: build/start.o build/game.o build/main.o build/story.o build/level_progress.o build/ladder.o build/assets.o link.ld
 	$(CC) -mcpu=arm7tdmi -mthumb-interwork -nostdlib -T link.ld -Wl,-Map,build/sia2_lab.map build/start.o build/game.o build/main.o build/story.o build/level_progress.o build/ladder.o build/assets.o -lgcc -o $@
 build/sia2_lab.gba: build/sia2_lab.elf tools/fix_header.py
@@ -70,6 +70,8 @@ test: | build
 	./build/test_settings
 	gcc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined,address -g src/level_progress.c tests/test_level_progress.c -o build/test_level_progress
 	./build/test_level_progress
+	gcc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined,address -g src/game.c src/level_progress.c src/ladder.c tests/test_checkpoint_island.c -o build/test_checkpoint_island
+	./build/test_checkpoint_island
 clean:
 	rm -rf build
 .PHONY: all test clean
@@ -88,3 +90,4 @@ build/assets.o: assets/scroll_world_open.bin
 build/assets.o: assets/crawl_passage_roof_patch.bin
 build/assets.o: assets/ladder_cycle.bin assets/ladder_attack_cycle.bin assets/ladder_upper_guard.bin
 build/assets.o: assets/ladder_attack_bounds.bin
+build/assets.o: assets/checkpoint_heart.bin

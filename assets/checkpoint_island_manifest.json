@@ -1,0 +1,43 @@
+{
+  "source_video_sha256": "7773b43f66bb03375dc18d33e9d6bcbb57a9e7869f5afe7cc1824228ddf06d51",
+  "source_archive_sha256": "c125415c4b21ecac6e7ce14620bbab8b33b816b927f9059b63dc8ab6db59191e",
+  "source_seconds": 199,
+  "source_frame": "reference/w1l1_reference.zip:w1l1/frames/029.png",
+  "source_frame_sha256": "e4cd04985fb1dbce12edfe021ec57e503b53f5343ac99147bc6bc816a6f1eb74",
+  "viewport_origin": [
+    -864,
+    360
+  ],
+  "playable_view_origin": [
+    -709,
+    360
+  ],
+  "geometry": "provisional",
+  "changed_pixels": 11430,
+  "observed_pixels_preserved": 26970,
+  "sky_fill_iterations": 2321,
+  "estimated_region": [
+    182,
+    139,
+    214,
+    160
+  ],
+  "donor_region": [
+    30,
+    144,
+    64,
+    160
+  ],
+  "estimated_donor_pixels": 672,
+  "removed": [
+    "recording banner/logo",
+    "captured HUD",
+    "Sia and sword",
+    "recorded guard"
+  ],
+  "limits": [
+    "194-to-199 transition is inferred",
+    "collision surfaces and camera origin are provisional",
+    "the small platform behind the recorded guard uses resized visible island texture"
+  ]
+}

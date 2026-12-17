@@ -6,7 +6,7 @@ from PIL import Image
 from scipy.ndimage import binary_dilation,binary_fill_holes,gaussian_filter
 from repair_sprite_edges import indexed
 ROOT=Path(__file__).resolve().parents[1]
-NAMES=['room','bridge','cliff','guard_room','gap','continuation_background','bridge_run_background','riser_background','upper_background','ramp_lower_background','ramp_upper_background','island_gap_background','lever_entry_background','lever_room_background','post_lever_background','lower_landing_background','crawl_passage_background','ladder_hall_background','ladder_foot_background','ladder_upper_background','ladder_upper_exit_background']
+NAMES=['room','bridge','cliff','guard_room','gap','continuation_background','bridge_run_background','riser_background','upper_background','ramp_lower_background','ramp_upper_background','island_gap_background','lever_entry_background','lever_room_background','post_lever_background','lower_landing_background','crawl_passage_background','ladder_hall_background','ladder_foot_background','ladder_upper_background','ladder_upper_exit_background','checkpoint_island_background']
 def main():
  p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');args=p.parse_args()
  text=(ROOT/'src/view_camera.h').read_text();block=text.split('view_origin[VIEW_COUNT][2]=',1)[1].split(';',1)[0]
@@ -133,13 +133,13 @@ def main():
   'open_view_priority':{'areas':[16,17,18,19,20],'rectangles':[[-origins[a][0],380-origins[a][1],240,160] for a in [16,17,18,19,20]],'sky_repaired_pixels':int(np.count_nonzero(opened!=before_open)),'foreground_preserved':True},
   'foreground_pixels_preserved':bool(np.array_equal(atlas[foreground],before[foreground])),
   'method':'Fixed priority between observed viewport pixels; visible source replaces covered headers; upper wall edge fills unrecorded corners; foreground source pixels preserved; four aligned atlas/cloud banks; animated sky spans.',
-  'limits':['Sky at recorded viewport borders is feathered as an approximation; terrain pixels remain unchanged','Unrecorded upper-wall corners extend captured edge colors; hidden detail is not recovered','Other unrecorded atlas corners extend a fixed observed sky profile','Early cliff registrations and collision geometry remain provisional','Video-derived overlap seams remain subject to visual refinement','Post-lever bank uses the later recorded pose; intermediate scene movement is not recovered']}
+  'limits':['Sky at recorded viewport borders is feathered as an approximation; terrain pixels remain unchanged','Unrecorded upper-wall corners extend captured edge colors; hidden detail is not recovered','Other unrecorded atlas corners extend a fixed observed sky profile','Early cliff registrations and collision geometry remain provisional','Video-derived overlap seams remain subject to visual refinement','Post-lever bank uses the later recorded pose; intermediate scene movement is not recovered','Checkpoint island and its approach are connected provisionally from the 199-second exposure']}
  outputs={'scroll_world_open.bin':open_banks,'scroll_world.bin':banks,'scroll_world_sky.bin':bytes(table+runs),'scroll_sky.bin':bytes(local_table+local_runs),
   'scroll_cloud.bin':bytes(cloud_banks),'scroll_manifest.json':(json.dumps(manifest,indent=2)+'\n').encode()}
  for name,data in outputs.items():
   path=ROOT/'assets'/name
   if args.check:assert path.read_bytes()==data,name
   else:path.write_bytes(data)
- print('PASS world atlas: twenty-one shared palettes, deterministic registrations, lossless aligned source rows and animated sky spans')
+ print('PASS world atlas: twenty-two shared palettes, deterministic registrations, lossless aligned source rows and animated sky spans')
 if __name__=='__main__':main()
 

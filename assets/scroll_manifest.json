@@ -20,7 +20,8 @@
     "ladder_hall_background",
     "ladder_foot_background",
     "ladder_upper_background",
-    "ladder_upper_exit_background"
+    "ladder_upper_exit_background",
+    "checkpoint_island_background"
   ],
   "origins": [
     [
@@ -106,6 +107,10 @@
     [
       -624,
       352
+    ],
+    [
+      -709,
+      360
     ]
   ],
   "width": 1500,
@@ -132,7 +137,8 @@
     "ladder_hall_background": "a57215eb018f7c4ff224f35f0d55d097259f9025a473a687c15225494774efa7",
     "ladder_foot_background": "205751042aaf90721fb2a56e69dcc8d26e2f7802e4c0e5892dc800e534959228",
     "ladder_upper_background": "4441d571bf83422eb4a9e8e13bfca3fa511c8b90c251392c94d4d5307292c1af",
-    "ladder_upper_exit_background": "62de68cbaf1c27a8b7b9df74225495e376adfe04d9c1f1021d3db0323af1ebe9"
+    "ladder_upper_exit_background": "62de68cbaf1c27a8b7b9df74225495e376adfe04d9c1f1021d3db0323af1ebe9",
+    "checkpoint_island_background": "dd00ca8ec8ae4f9cac027946cad6d9ea6ec8c7e1869614f705801ce43e843518"
   },
   "header_pixels_replaced_by_visible_source": 6524,
   "upper_wall_edge_extension": {
@@ -142,7 +148,7 @@
     "observed_pixels_changed": 0,
     "method": "Clamp the registered upper-view edge into unrecorded atlas corners; estimated detail"
   },
-  "sky_repaired_pixels": 154905,
+  "sky_repaired_pixels": 155220,
   "open_view_priority": {
     "areas": [
       16,
@@ -183,7 +189,7 @@
         160
       ]
     ],
-    "sky_repaired_pixels": 16413,
+    "sky_repaired_pixels": 16421,
     "foreground_preserved": true
   },
   "foreground_pixels_preserved": true,
@@ -194,6 +200,7 @@
     "Other unrecorded atlas corners extend a fixed observed sky profile",
     "Early cliff registrations and collision geometry remain provisional",
     "Video-derived overlap seams remain subject to visual refinement",
-    "Post-lever bank uses the later recorded pose; intermediate scene movement is not recovered"
+    "Post-lever bank uses the later recorded pose; intermediate scene movement is not recovered",
+    "Checkpoint island and its approach are connected provisionally from the 199-second exposure"
   ]
 }

@@ -15,7 +15,7 @@ int main(void){
  g.vx=0;int held=v.x;
  for(int i=0;i<60;i++){g.facing=-g.facing;view_camera_step(&v,&g);assert(v.x==held);}
  /* All registered late-route portals preserve the projected player at a fixed camera. */
- const int pairs[][4]={{0,1,-152,60},{1,2,-206,-46},{2,3,-216,15},{3,4,-158,18},{4,5,-188,25},{5,6,-170,9},{6,7,-168,7},{7,8,35,81},{8,9,58,-15},{9,10,108,93},{10,11,76,44},{11,12,118,3},{12,13,44,86},{13,14,-144,-8},{14,15,90,-105},{15,16,83,-63}};
+ const int pairs[][4]={{0,1,-152,60},{1,2,-206,-46},{2,3,-216,15},{3,4,-158,18},{4,5,-188,25},{5,6,-170,9},{6,7,-168,7},{7,8,35,81},{8,9,58,-15},{9,10,108,93},{10,11,76,44},{11,12,118,3},{12,13,44,86},{13,14,-144,-8},{14,15,90,-105},{15,16,83,-63},{20,21,-85,8}};
  for(unsigned i=0;i<sizeof(pairs)/sizeof(pairs[0]);i++){
   int a=pairs[i][0],b=pairs[i][1],dx=pairs[i][2],dy=pairs[i][3];
   assert(view_origin[b][0]-view_origin[a][0]==dx);
@@ -43,5 +43,7 @@ int main(void){
  assert(v.x==-790*FP&&v.y==204*FP);
  ViewCamera guide=v;g.area=16;g.x+=83*FP;g.y-=63*FP;view_camera_step(&v,&g);
  assert(v.x==guide.x&&v.y==guide.y);
+ game_reset(&g);g.area=21;g.x=65*FP;g.y=76*FP;view_camera_reset(&v,&g);
+ for(int i=0;i<80;i++){g.x+=320;view_camera_step(&v,&g);assert(v.x==-709*FP&&v.y==360*FP);}
  puts("PASS world camera: bounded follow, sixteen portal transforms (early cliff geometry provisional), area-independent projection and no portal camera reset");
 }

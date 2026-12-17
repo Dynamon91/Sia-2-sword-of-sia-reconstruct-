@@ -53,6 +53,11 @@ static int lever_edge_floor(int player_x){
 int __attribute__((section(".romtext"),noinline)) game_extension_floor(int area,int player_x){
   if(area==5)return game_continuation_floor(player_x);
   int center=player_x+PLAYER_W/2,floor=4096;
+  if(area==21){
+   if(player_x+PLAYER_W>12&&player_x<128)return 116;
+   if(player_x+PLAYER_W>182&&player_x<214)return 139;
+   return 4096;
+  }
   if(area==20){int h=game_extension_floor(19,player_x+12);return h==4096?4096:h+31;}
   if(area==19){
    static const int top[][2]={{0,69},{20,71},{40,73},{80,76},{100,76},{118,80},{148,80},{175,85}};
@@ -137,6 +142,7 @@ void __attribute__((section(".romtext"),noinline)) game_reset(Game *g){
   g->enemy4_x=80*FP;g->enemy4_dir=-1;g->enemy4_hp=2;g->enemy4_flash=0;g->enemy4_last_swing=0;
   g->enemy5_x=55*FP;g->enemy5_dir=1;g->enemy5_hp=2;g->enemy5_flash=0;g->enemy5_last_swing=0;
   g->enemy6_x=94*FP;g->enemy6_dir=-1;g->enemy6_hp=2;g->enemy6_flash=0;g->enemy6_last_swing=0;g->ladder_ticks=0;
+  g->enemy7_x=194*FP;g->enemy7_dir=-1;g->enemy7_hp=2;g->enemy7_flash=0;g->enemy7_last_swing=0;g->heart_collected=0;
   g->enemy3_x=118*FP;g->enemy3_dir=-1;g->enemy3_hp=2;g->enemy3_flash=0;g->enemy3_last_swing=0;
   g->crawling=0;g->crawl_ticks=0;
   g->hurt_timer=0;g->game_over=0;g->walk_ticks=0;g->lives=3;
@@ -173,7 +179,8 @@ static void __attribute__((section(".romtext"),noinline)) respawn_area(Game *g){
   if(g->area==16){g->x=55*FP;g->y=15*FP;}
   if(g->area==17){g->x=120*FP;g->y=15*FP;}
   if(g->area==18){g->x=198*FP;g->y=72*FP;}
-  if(g->area>=19){g->x=(g->area==20?128:140)*FP;g->y=(game_extension_floor(g->area,g->x/FP)-PLAYER_H)*FP;}
+  if(g->area==19||g->area==20){g->x=(g->area==20?128:140)*FP;g->y=(game_extension_floor(g->area,g->x/FP)-PLAYER_H)*FP;}
+  if(g->area==21){g->x=55*FP;g->y=(game_extension_floor(21,55)-PLAYER_H)*FP;}
   g->ladder_ticks=0;
   g->crawling=0;g->crawl_ticks=0;
   g->vx=0;g->vy=0;g->grounded=1;g->climbing=0;g->sign_open=0;
@@ -215,22 +222,22 @@ int game_damage(Game *g,unsigned amount){
   return 1;
 }
 static void __attribute__((section(".romtext"),noinline)) guard_step(Game *g){
-  if((g->area<3||g->area>7)&&g->area!=12&&g->area!=13&&g->area!=17&&g->area!=18&&g->area!=19&&g->area!=20)return;
-  int kind=g->area>=19?5:g->area>=17?4:g->area>=12?3:g->area>=6?2:g->area>=4?1:0;
+  if((g->area<3||g->area>7)&&g->area!=12&&g->area!=13&&g->area!=17&&g->area!=18&&g->area!=19&&g->area!=20&&g->area!=21)return;
+  int kind=g->area==21?6:g->area>=19?5:g->area>=17?4:g->area>=12?3:g->area>=6?2:g->area>=4?1:0;
   int second=kind==1;
-  int *hp=kind==5?&g->enemy6_hp:kind==4?&g->enemy5_hp:kind==3?&g->enemy4_hp:kind==2?&g->enemy3_hp:second?&g->enemy2_hp:&g->enemy_hp;
-  int *position=kind==5?&g->enemy6_x:kind==4?&g->enemy5_x:kind==3?&g->enemy4_x:kind==2?&g->enemy3_x:second?&g->enemy2_x:&g->enemy_x;
-  int *direction=kind==5?&g->enemy6_dir:kind==4?&g->enemy5_dir:kind==3?&g->enemy4_dir:kind==2?&g->enemy3_dir:second?&g->enemy2_dir:&g->enemy_dir;
-  int *flash=kind==5?&g->enemy6_flash:kind==4?&g->enemy5_flash:kind==3?&g->enemy4_flash:kind==2?&g->enemy3_flash:second?&g->enemy2_flash:&g->enemy_flash;
-  unsigned *last=kind==5?&g->enemy6_last_swing:kind==4?&g->enemy5_last_swing:kind==3?&g->enemy4_last_swing:kind==2?&g->enemy3_last_swing:second?&g->enemy2_last_swing:&g->enemy_last_swing;
+  int *hp=kind==6?&g->enemy7_hp:kind==5?&g->enemy6_hp:kind==4?&g->enemy5_hp:kind==3?&g->enemy4_hp:kind==2?&g->enemy3_hp:second?&g->enemy2_hp:&g->enemy_hp;
+  int *position=kind==6?&g->enemy7_x:kind==5?&g->enemy6_x:kind==4?&g->enemy5_x:kind==3?&g->enemy4_x:kind==2?&g->enemy3_x:second?&g->enemy2_x:&g->enemy_x;
+  int *direction=kind==6?&g->enemy7_dir:kind==5?&g->enemy6_dir:kind==4?&g->enemy5_dir:kind==3?&g->enemy4_dir:kind==2?&g->enemy3_dir:second?&g->enemy2_dir:&g->enemy_dir;
+  int *flash=kind==6?&g->enemy7_flash:kind==5?&g->enemy6_flash:kind==4?&g->enemy5_flash:kind==3?&g->enemy4_flash:kind==2?&g->enemy3_flash:second?&g->enemy2_flash:&g->enemy_flash;
+  unsigned *last=kind==6?&g->enemy7_last_swing:kind==5?&g->enemy6_last_swing:kind==4?&g->enemy5_last_swing:kind==3?&g->enemy4_last_swing:kind==2?&g->enemy3_last_swing:second?&g->enemy2_last_swing:&g->enemy_last_swing;
   if(!*hp)return;
   if(*flash>0)--*flash;
   *position+=*direction*(kind==5?192:64);
-  int left=kind==5?84:kind==4?38:kind==3?52:kind==2?85:second?188:140,right=kind==5?109:kind==4?70:kind==3?100:kind==2?145:second?218:210;
+  int left=kind==6?184:kind==5?84:kind==4?38:kind==3?52:kind==2?85:second?188:140,right=kind==6?208:kind==5?109:kind==4?70:kind==3?100:kind==2?145:second?218:210;
   if(*position<left*FP){*position=left*FP;*direction=1;}
   if(*position>right*FP){*position=right*FP;*direction=-1;}
   int ex=*position/FP+(g->area==18?116:g->area==13?44:0)-(g->area==20?12:g->area==7?168:g->area==5?188:0);
-  int ey=(kind==5?game_extension_floor(19,*position/FP+2)+(g->area==20?31:0):kind==4?55+(g->area==18?57:0):kind==3?63+(g->area==13?86:0):kind==2?104+(g->area==7?7:0):second?98+(g->area==5?25:0):guard_floor(ex+7))-40;
+  int ey=(kind==6?game_extension_floor(21,*position/FP+2):kind==5?game_extension_floor(19,*position/FP+2)+(g->area==20?31:0):kind==4?55+(g->area==18?57:0):kind==3?63+(g->area==13?86:0):kind==2?104+(g->area==7?7:0):second?98+(g->area==5?25:0):guard_floor(ex+7))-40;
   int px=g->x/FP,py=g->y/FP;
   int vertical=py+PLAYER_H>ey&&py<ey+40;
   int sword_vertical=py+PLAYER_H>ey&&py-(g->climbing==CLIMB_LADDER?32:0)<ey+40;
@@ -298,8 +305,8 @@ void game_step(Game *g,unsigned input){
   int old_x=g->x;
   g->x+=g->vx;
   /* Solid rock volumes: resolve crossed faces without snapping onto the top. */
-  const Platform *solids=g->area>=19?&ladder_upper_walls[g->area-19]:g->area==18?&ladder_foot_wall:g->area==16?&crawl_passage_roof:g->area==15?&lower_landing_roof:g->area==14?&post_lever_roof:g->area==13?&lever_wall:g->area==8?upper_solids:g->area==7?riser_solids:g->area==6?bridge_run_solids:g->area==5?continuation_solids:g->area==2?&cliff_rock:gap_platforms;
-  int solid_count=(g->area==2||g->area==13||g->area==14||g->area==15||g->area==16||g->area>=18)?1:g->area>=9?0:g->area>=4?2:0;
+  const Platform *solids=(g->area==19||g->area==20)?&ladder_upper_walls[g->area-19]:g->area==18?&ladder_foot_wall:g->area==16?&crawl_passage_roof:g->area==15?&lower_landing_roof:g->area==14?&post_lever_roof:g->area==13?&lever_wall:g->area==8?upper_solids:g->area==7?riser_solids:g->area==6?bridge_run_solids:g->area==5?continuation_solids:g->area==2?&cliff_rock:gap_platforms;
+  int solid_count=(g->area==2||g->area==13||g->area==14||g->area==15||g->area==16||g->area==18||g->area==19||g->area==20)?1:g->area>=21||g->area>=9?0:g->area>=4?2:0;
   for(int i=0;i<solid_count;i++){
    const Platform *p=&solids[i];
    if(g->y+PLAYER_H*FP<=p->y*FP||game_body_top(g)>=(p->y+p->h)*FP)continue;
@@ -353,6 +360,10 @@ void game_step(Game *g,unsigned input){
    }
   }
   g->y=next;g->camera=0;collect(g);camera(g);
+  if(g->area==21&&!g->heart_collected&&g->progress.health<g->progress.max_health&&
+     g->x+PLAYER_W*FP>215*FP&&g->x<239*FP&&g->y+PLAYER_H*FP>137*FP&&g->y<160*FP){
+   g->heart_collected=1;g->progress.health++;
+  }
   if(g->grounded&&moved_x&&!g->attack)
    g->walk_ticks=(g->walk_ticks+(unsigned)(moved_x<0?-moved_x:moved_x))%(18u*320u);
   else g->walk_ticks=0;
@@ -426,7 +437,16 @@ void game_step(Game *g,unsigned input){
    g->area=20;g->progress.area=20;g->x-=12*FP;g->y+=31*FP;camera(g);
   }else if(g->area==20&&g->grounded&&((input&(LEFT|RIGHT))==LEFT)&&g->x<=125*FP){
    g->area=19;g->progress.area=19;g->x+=12*FP;g->y-=31*FP;camera(g);
-  }else if(g->area>=19&&!g->grounded&&g->vy>0&&game_ladder_base_feet(g)>=80*FP&&
+  }else if(g->area==20&&!g->grounded&&g->vy<0&&((input&(LEFT|RIGHT))==RIGHT)&&g->x>=150*FP){
+   /* The 199-second exposure is the next recorded landing after this wall.
+      This camera jump and the unsampled space between the views are estimates. */
+   g->area=21;g->progress.area=21;g->x-=85*FP;g->y+=8*FP;
+   level_set_checkpoint(&g->progress,21,55*FP,(116-PLAYER_H)*FP);
+   camera(g);
+  }else if(g->area==21&&g->grounded&&((input&(LEFT|RIGHT))==LEFT)&&g->x<=20*FP){
+   g->area=20;g->progress.area=20;g->x=150*FP;
+   g->y=(game_extension_floor(20,150)-PLAYER_H)*FP;g->vy=0;camera(g);
+  }else if(g->area>=19&&g->area<=20&&!g->grounded&&g->vy>0&&game_ladder_base_feet(g)>=80*FP&&
            g->x+(g->area==20?42:30)*FP>=132*FP&&g->x+(g->area==20?42:30)*FP<240*FP){
    int from=g->area;g->area=18;g->progress.area=18;g->x+=(from==20?42:30)*FP;g->y-=(from==20?91:60)*FP;camera(g);
   }else if(g->area==7&&g->x<90*FP&&g->y<=-8*FP&&g->vy<0){

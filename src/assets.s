@@ -243,3 +243,11 @@ ladder_attack_bounds:
 .global ladder_upper_guard
 ladder_upper_guard:
 .incbin "assets/ladder_upper_guard.bin"
+.balign 4
+.global checkpoint_island_background
+checkpoint_island_background:
+.incbin "assets/checkpoint_island_background.bin"
+.balign 4
+.global checkpoint_heart
+checkpoint_heart:
+.incbin "assets/checkpoint_heart.bin"

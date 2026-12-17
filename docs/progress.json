@@ -1,17 +1,17 @@
 {
-  "updated": "2026-11-22",
+  "updated": "2026-12-17",
   "areas": [
     {
       "name": "Motore e sistemi di gioco",
       "weight": 15,
       "earned": 10,
-      "evidence": "Controlli, sei guardie prototipo, vite/game over, camera continua, strisciamento e salita/discesa della scala verificati. Attacchi dalla scala in entrambe le direzioni; quattro pose di salita e tre fasi di spada controllate nella VRAM. 6940 aggiornamenti su 6940 fotogrammi attivi di scorrimento, incluse le due nuove viste. IA, collisioni e tempi ancora provvisori."
+      "evidence": "Controlli, sette guardie prototipo, vite/game over, camera continua, strisciamento, scala e checkpoint locale verificati. Il cuore cura un punto salute se manca. 7.131 aggiornamenti su 7.131 fotogrammi attivi di scorrimento in ventidue viste. IA, collisioni e tempi restano provvisori."
     },
     {
       "name": "Mondo 1 e boss",
       "weight": 20,
-      "earned": 6.5,
-      "evidence": "Ventuno inquadrature parziali collegate: dal tunnel si raggiunge e si risale la scala, si affronta la sesta guardia e si ritorna al piano inferiore. Cinque gemme e sconfitte persistono nella partita. Percorso delle isole successive, livelli e boss incompleti."
+      "earned": 7,
+      "evidence": "Ventidue viste parziali collegate: si raggiunge la scala superiore e, dopo un salto stimato tra i riferimenti a 194 e 199 secondi, l’isola del checkpoint. Il varco tra le due piattaforme è attraversabile; la settima guardia, il cuore, il respawn e il ritorno sono verificati. Sei gemme persistono nella partita. Il resto del Mondo 1, gli altri livelli e il boss restano incompleti."
     },
     {
       "name": "Mondo 2 e boss",
@@ -35,7 +35,7 @@
       "name": "Fedeltà visiva, interfaccia, animazioni e audio",
       "weight": 15,
       "earned": 0.5,
-      "evidence": "Menu e tutti i 588 fotogrammi dell’intro verificati nella ROM. Aggiunte quattro pose di scala, tre attacchi dedicati, guardia estratta dal video e due viste superiori: tredici registrazioni su coppie di zone statiche. Donatori mascherati escludono gli attori; cielo coperto, piccoli frammenti di scala e raccordi restano stime dichiarate. Altre animazioni, interfaccia e audio incompleti. Residui verdi dell’effetto di colpo rimossi dai fondali della scala e coperti da un controllo dedicato."
+      "evidence": "Menu e tutti i 588 fotogrammi dell’intro verificati nella ROM. Aggiunte quattro pose di scala, tre fasi di spada, una guardia estratta dal video e lo sfondo dell’isola del fotogramma a 199 secondi. Attori e sovrapposizioni di registrazione sono rimossi dal fondale; cielo dietro agli attori, piccola riparazione sotto la guardia, superfici di collisione e raccordo 194–199 s restano stime dichiarate. Altre animazioni, interfaccia e audio incompleti."
     },
     {
       "name": "Riferimenti, validazione e consegna finale",
