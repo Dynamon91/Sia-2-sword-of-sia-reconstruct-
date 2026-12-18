@@ -1,0 +1,89 @@
+{
+  "reference_video": "W1L2",
+  "integrated_in_rom": true,
+  "views": [
+    {
+      "name": "forest",
+      "source_seconds": [
+        20,
+        30
+      ],
+      "source_frames": [
+        "reference/w1l2/frames/002.png",
+        "reference/w1l2/frames/003.png"
+      ],
+      "source_video_sha256": "38d3b030e7e25a923558bba7095551fc310a9db13d543aa7026f3547daa667fa",
+      "archive_sha256": "24e4c9f44b9670f303163f4bef105825ec37ef3a06e68f4745cb103ceb0b2b43",
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "size": [
+        240,
+        160
+      ],
+      "geometry": "provisional",
+      "removed": [
+        "recording banner and portrait HUD",
+        "captured Sia",
+        "captured ground creature",
+        "flying creatures and emerald"
+      ],
+      "repaired_pixels": 18052,
+      "shared_frame_repair_iterations": 2331,
+      "limits": [
+        "residual actor overlap is harmonically filled",
+        "forest route and enemy placement are estimates"
+      ]
+    },
+    {
+      "name": "platform",
+      "source_seconds": 50,
+      "source_frame": "reference/w1l2/frames/005.png",
+      "source_video_sha256": "38d3b030e7e25a923558bba7095551fc310a9db13d543aa7026f3547daa667fa",
+      "archive_sha256": "24e4c9f44b9670f303163f4bef105825ec37ef3a06e68f4745cb103ceb0b2b43",
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "size": [
+        240,
+        160
+      ],
+      "geometry": "provisional",
+      "removed": [
+        "recording banner and portrait HUD",
+        "captured Sia",
+        "emerald",
+        "tree creature"
+      ],
+      "repaired_pixels": 7810,
+      "repair_iterations": 1343,
+      "limits": [
+        "platform and enemy collision volumes are provisional",
+        "hidden tree pixels behind Sia and creature are filled"
+      ]
+    },
+    {
+      "name": "rope",
+      "source_seconds": 60,
+      "source_frame": "reference/w1l2/frames/006.png",
+      "source_video_sha256": "38d3b030e7e25a923558bba7095551fc310a9db13d543aa7026f3547daa667fa",
+      "archive_sha256": "24e4c9f44b9670f303163f4bef105825ec37ef3a06e68f4745cb103ceb0b2b43",
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "size": [
+        240,
+        160
+      ],
+      "geometry": "provisional",
+      "removed": [
+        "recording banner and portrait HUD",
+        "captured Sia",
+        "gem counter"
+      ],
+      "repaired_pixels": 10217,
+      "repair_iterations": 1384,
+      "limits": [
+        "the timber walk plane is extended left from captured plank pixels for stage entry"
+      ]
+    }
+  ],
+  "limits": [
+    "only the sampled 20\u201360s opening is playable",
+    "camera joins between these captures are estimates"
+  ]
+}

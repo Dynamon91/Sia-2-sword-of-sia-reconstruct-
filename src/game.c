@@ -54,6 +54,13 @@ static int lever_edge_floor(int player_x){
 int __attribute__((section(".romtext"),noinline)) game_extension_floor(int area,int player_x){
   if(area==5)return game_continuation_floor(player_x);
   int center=player_x+PLAYER_W/2,floor=4096;
+  if(area==28)return player_x+PLAYER_W>0&&player_x<240?145:4096;
+  if(area==29){
+   if(player_x+PLAYER_W>50&&player_x<125)return 105;
+   if(player_x+PLAYER_W>182&&player_x<240)return 95;
+   return 4096;
+  }
+  if(area==30)return player_x+PLAYER_W>0&&player_x<240?110:4096;
   if(area==21){
    if(player_x+PLAYER_W>12&&player_x<128)return 116;
    if(player_x+PLAYER_W>182&&player_x<214)return 139;
@@ -122,7 +129,8 @@ int __attribute__((section(".romtext"),noinline)) game_extension_floor(int area,
   }
   return floor;
 }
-const Gem level_gems[GEM_COUNT]={{0,109,62,0},{1,133,74,1},{3,151,47,2},{4,126,40,3},{8,106,56,4},{11,89,90,5},{24,129,37,6},{25,112,39,7}};
+const Gem level_gems[GEM_COUNT]={{0,109,62,0},{1,133,74,1},{3,151,47,2},{4,126,40,3},{8,106,56,4},{11,89,90,5},{24,129,37,6},{25,112,39,7},
+ {28,208,94,8},{29,188,65,9}};
 /* Animation and damage share the same attack clock: wind-up, contact, recovery. */
 unsigned game_attack_frame(const Game *g){return g->attack>8?0:g->attack>=4?1:2;}
 unsigned game_walk_frame(const Game *g){return g->walk_ticks/(6u*320u);}
@@ -177,6 +185,18 @@ void __attribute__((section(".romtext"),noinline)) game_reset(Game *g){
   g->ledge_y=0;g->ledge_ticks=0;g->ledge_cooldown=0;
   g->area=0;g->falls=0;g->pickup_timer=0;g->ticks=0;
 }
+void __attribute__((section(".romtext"),noinline)) game_begin_w1l2(Game *g){
+  game_reset(g);
+  /* The sampled W1L2 views are a separate route; hide W1L1 guards whose
+     shared-world projections would otherwise cross these camera origins. */
+  g->enemy_hp=0;g->enemy2_hp=0;g->enemy3_hp=0;g->enemy4_hp=0;
+  g->enemy5_hp=0;g->enemy6_hp=0;g->enemy7_hp=0;g->enemy8_hp=0;
+  g->area=28;g->progress.area=28;
+  g->x=28*FP;g->y=(game_extension_floor(28,28)-PLAYER_H)*FP;
+  g->grounded=1;g->facing=1;
+  g->enemy9_x=96*FP;g->enemy9_dir=-1;
+  level_set_checkpoint(&g->progress,28,g->x,g->y);
+}
 static void camera(Game *g);
 static void transition_area(Game *g,int area){
   int delta=area-g->area;
@@ -209,6 +229,9 @@ static void __attribute__((section(".romtext"),noinline)) respawn_area(Game *g){
   if(g->area==25){g->x=18*FP;g->y=(game_extension_floor(25,18)-PLAYER_H)*FP;}
   if(g->area==26){g->x=20*FP;g->y=(game_extension_floor(26,20)-PLAYER_H)*FP;}
   if(g->area==27){g->x=108*FP;g->y=(game_extension_floor(27,108)-PLAYER_H)*FP;}
+  if(g->area==28){g->x=28*FP;g->y=(game_extension_floor(28,28)-PLAYER_H)*FP;}
+  if(g->area==29){g->x=58*FP;g->y=(game_extension_floor(29,58)-PLAYER_H)*FP;}
+  if(g->area==30){g->x=20*FP;g->y=(game_extension_floor(30,20)-PLAYER_H)*FP;}
   g->ladder_ticks=0;
   g->crawling=0;g->crawl_ticks=0;
   g->vx=0;g->vy=0;g->grounded=1;g->climbing=0;g->sign_open=0;
@@ -244,7 +267,7 @@ static void __attribute__((section(".romtext"),noinline)) collect(Game *g){
    }
   }
 }
-int game_damage(Game *g,unsigned amount){
+int __attribute__((section(".romtext"),noinline)) game_damage(Game *g,unsigned amount){
   if(g->game_over||g->hurt_timer||!amount)return 0;
   if(!level_take_damage(&g->progress,amount))return 0;
   g->climbing=0;g->ledge_ticks=0;g->ledge_cooldown=18;g->attack=0;g->hurt_timer=60;g->ladder_ticks=0;
@@ -252,8 +275,8 @@ int game_damage(Game *g,unsigned amount){
   return 1;
 }
 static void __attribute__((section(".romtext"),noinline)) guard_step(Game *g){
-  if((g->area<3||g->area>7)&&g->area!=12&&g->area!=13&&g->area!=17&&g->area!=18&&g->area!=19&&g->area!=20&&g->area!=21&&g->area!=22&&g->area!=27)return;
-  int kind=g->area==22?8:g->area==27?7:g->area==21?6:g->area>=19?5:g->area>=17?4:g->area>=12?3:g->area>=6?2:g->area>=4?1:0;
+  if((g->area<3||g->area>7)&&g->area!=12&&g->area!=13&&g->area!=17&&g->area!=18&&g->area!=19&&g->area!=20&&g->area!=21&&g->area!=22&&g->area!=27&&g->area!=28)return;
+  int kind=(g->area==22||g->area==28)?8:g->area==27?7:g->area==21?6:g->area>=19?5:g->area>=17?4:g->area>=12?3:g->area>=6?2:g->area>=4?1:0;
   int second=kind==1;
   int *hp=kind==8?&g->enemy9_hp:kind==7?&g->enemy8_hp:kind==6?&g->enemy7_hp:kind==5?&g->enemy6_hp:kind==4?&g->enemy5_hp:kind==3?&g->enemy4_hp:kind==2?&g->enemy3_hp:second?&g->enemy2_hp:&g->enemy_hp;
   int *position=kind==8?&g->enemy9_x:kind==7?&g->enemy8_x:kind==6?&g->enemy7_x:kind==5?&g->enemy6_x:kind==4?&g->enemy5_x:kind==3?&g->enemy4_x:kind==2?&g->enemy3_x:second?&g->enemy2_x:&g->enemy_x;
@@ -263,11 +286,11 @@ static void __attribute__((section(".romtext"),noinline)) guard_step(Game *g){
   if(!*hp)return;
   if(*flash>0)--*flash;
   *position+=*direction*(kind==5?192:64);
-  int left=kind==8?145:kind==7?18:kind==6?184:kind==5?84:kind==4?38:kind==3?52:kind==2?85:second?188:140,right=kind==8?178:kind==7?34:kind==6?208:kind==5?109:kind==4?70:kind==3?100:kind==2?145:second?218:210;
+  int left=kind==8?(g->area==28?78:145):kind==7?18:kind==6?184:kind==5?84:kind==4?38:kind==3?52:kind==2?85:second?188:140,right=kind==8?(g->area==28?120:178):kind==7?34:kind==6?208:kind==5?109:kind==4?70:kind==3?100:kind==2?145:second?218:210;
   if(*position<left*FP){*position=left*FP;*direction=1;}
   if(*position>right*FP){*position=right*FP;*direction=-1;}
   int ex=*position/FP+(g->area==18?116:g->area==13?44:0)-(g->area==20?12:g->area==7?168:g->area==5?188:0);
-  int ey=(kind==8?game_extension_floor(22,*position/FP+2):kind==7?game_extension_floor(27,*position/FP+2):kind==6?game_extension_floor(21,*position/FP+2):kind==5?game_extension_floor(19,*position/FP+2)+(g->area==20?31:0):kind==4?55+(g->area==18?57:0):kind==3?63+(g->area==13?86:0):kind==2?104+(g->area==7?7:0):second?98+(g->area==5?25:0):guard_floor(ex+7))-40;
+  int ey=(kind==8?game_extension_floor(g->area==28?28:22,*position/FP+2):kind==7?game_extension_floor(27,*position/FP+2):kind==6?game_extension_floor(21,*position/FP+2):kind==5?game_extension_floor(19,*position/FP+2)+(g->area==20?31:0):kind==4?55+(g->area==18?57:0):kind==3?63+(g->area==13?86:0):kind==2?104+(g->area==7?7:0):second?98+(g->area==5?25:0):guard_floor(ex+7))-40;
   int px=g->x/FP,py=g->y/FP;
   int vertical=py+PLAYER_H>ey&&py<ey+40;
   int sword_vertical=py+PLAYER_H>ey&&py-(g->climbing==CLIMB_LADDER?32:0)<ey+40;
@@ -292,7 +315,7 @@ static int lever_step(Game *g,unsigned pressed){
 }
 void game_step(Game *g,unsigned input){
   if(input&RESET){
-   game_reset(g);
+   if(g->area>=28)game_begin_w1l2(g);else game_reset(g);
    /* A held action belongs to the old run. Require release before retriggering. */
    g->previous=(int)(input&~RESET);return;
   }
@@ -516,6 +539,18 @@ void game_step(Game *g,unsigned input){
    g->y=(game_extension_floor(26,0)-PLAYER_H)*FP;camera(g);
   }else if(g->area==27&&g->enemy8_hp==0&&g->grounded&&((input&(LEFT|RIGHT))==RIGHT)&&g->x>=194*FP){
    level_finish(&g->progress);
+  }else if(g->area==28&&g->grounded&&((input&(LEFT|RIGHT))==RIGHT)&&g->x>=225*FP){
+   g->area=29;g->progress.area=29;g->x=58*FP;
+   g->y=(game_extension_floor(29,58)-PLAYER_H)*FP;camera(g);
+  }else if(g->area==29&&g->grounded&&((input&(LEFT|RIGHT))==LEFT)&&g->x<=36*FP){
+   g->area=28;g->progress.area=28;g->x=207*FP;
+   g->y=(game_extension_floor(28,207)-PLAYER_H)*FP;camera(g);
+  }else if(g->area==29&&g->grounded&&((input&(LEFT|RIGHT))==RIGHT)&&g->x>=225*FP){
+   g->area=30;g->progress.area=30;g->x=20*FP;
+   g->y=(game_extension_floor(30,20)-PLAYER_H)*FP;camera(g);
+  }else if(g->area==30&&g->grounded&&((input&(LEFT|RIGHT))==LEFT)&&g->x<=8*FP){
+   g->area=29;g->progress.area=29;g->x=210*FP;
+   g->y=(game_extension_floor(29,210)-PLAYER_H)*FP;camera(g);
   }else if(g->area>=19&&g->area<=20&&!g->grounded&&g->vy>0&&game_ladder_base_feet(g)>=80*FP&&
            g->x+(g->area==20?42:30)*FP>=132*FP&&g->x+(g->area==20?42:30)*FP<240*FP){
    int from=g->area;g->area=18;g->progress.area=18;g->x+=(from==20?42:30)*FP;g->y-=(from==20?91:60)*FP;camera(g);

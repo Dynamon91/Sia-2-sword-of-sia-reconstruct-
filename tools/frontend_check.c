@@ -473,6 +473,24 @@ static void check_tail_background(struct mCore *c,const char *asset,int area,con
   if(actual!=expected[y*240+x]){fprintf(stderr,"tail background pixel mismatch: area %d at %d,%d = %u expected %u player %d,%d\n",area,x,y,actual,expected[y*240+x],px,py);abort();}
  }
 }
+static void check_w1l2_background(struct mCore *c,const char *asset,int area,const char *shot){
+ unsigned char expected[38912];FILE *f=fopen(asset,"rb");assert(f);
+ assert(fread(expected,1,sizeof(expected),f)==sizeof(expected));fclose(f);
+ assert(value(c,17)==(unsigned)area&&shown(c,0)==7);
+ unsigned base=(c->busRead16(c,0x04000000)&16)?0x0600A000:0x06000000;
+ int px=(int)shown(c,1)/FP,py=(int)shown(c,2)/FP-(int)shown(c,3);
+ capture(c,shot);
+ for(int y=0;y<160;y++)for(int x=0;x<240;x++){
+  if(x>=px-48&&x<px+80&&y>=py-68&&y<py+76)continue;
+  if(area==28&&x>=72&&x<158&&y>=80&&y<158)continue;
+  for(unsigned i=0;i<GEM_COUNT;i++)if(level_gems[i].area==area&&!(value(c,12)&(1u<<level_gems[i].id))&&
+      x>=level_gems[i].x-2&&x<level_gems[i].x+20&&y>=level_gems[i].y-2&&y<level_gems[i].y+20)goto dynamic_pixel;
+  if(value(c,19)&&y<42)continue;
+  {unsigned char actual=c->busRead8(c,base+(unsigned)y*240+(unsigned)x);
+   if(actual!=expected[512+y*240+x]){fprintf(stderr,"W1L2 background mismatch: area %d at %d,%d = %u expected %u\n",area,x,y,actual,expected[512+y*240+x]);abort();}}
+  dynamic_pixel:;
+ }
+}
 static void check_w1l1_tail_branch(struct mCore *c){
  void *saved=malloc(c->stateSize(c));assert(saved&&c->saveState(c,saved));
  assert(value(c,17)==20&&shown(c,0)==7);
@@ -516,6 +534,23 @@ static void check_w1l1_tail_branch(struct mCore *c){
  assert(value(c,26)==defeated_before+1);
  c->setKeys(c,81);run(c,1);c->setKeys(c,16);for(int i=0;i<130&&value(c,0)==7;i++)run(c,1);c->setKeys(c,0);run(c,4);
  assert(value(c,0)==12&&value(c,17)==27&&value(c,26)==defeated_before+1);capture(c,"build/w1l1_level_clear.ppm");
+ tap(c,1);assert(value(c,0)==7&&value(c,17)==28&&value(c,21)==0);
+ check_w1l2_background(c,"assets/w1l2_forest_background.bin",28,"build/w1l2_forest_entry.ppm");
+ move_to(c,16,55);
+ for(unsigned swing=0;swing<2;swing++){
+  c->setKeys(c,2);run(c,8);c->setKeys(c,0);run(c,8);
+ }
+ assert(value(c,26)==1&&value(c,22)==3);
+ c->setKeys(c,16);for(int i=0;i<200&&value(c,17)==28;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==29&&value(c,21)>=1);
+ check_w1l2_background(c,"assets/w1l2_platform_background.bin",29,"build/w1l2_platform_entry.ppm");
+ move_to(c,16,113);c->setKeys(c,17);run(c,61);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==29&&value(c,14)&&(int)value(c,8)/FP>=182&&value(c,21)>=2);
+ check_w1l2_background(c,"assets/w1l2_platform_background.bin",29,"build/w1l2_platform_jump.ppm");
+ c->setKeys(c,16);for(int i=0;i<50&&value(c,17)==29;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==30&&value(c,14));
+ check_w1l2_background(c,"assets/w1l2_rope_background.bin",30,"build/w1l2_rope_entry.ppm");
+ puts("PASS W1L2 ROM integration: W1L1 clear advances to forest combat, gem, captured platform jump and rope-side plank; all three ROM backgrounds match their converted assets outside live actors");
  assert(c->loadState(c,saved));free(saved);scroll_ready=0;
  puts("PASS W1L1 tail integration: input-driven cave, bridge, gem platforms, hanging sacks, final guard/portal, six exact ROM backgrounds and estimated scene cuts");
 }

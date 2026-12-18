@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "areas": [
     {
       "name": "Motore e sistemi di gioco",
       "weight": 15,
-      "earned": 10.5,
-      "evidence": "Controlli, nove guardie prototipo, vite/game over, camera continua, strisciamento, due tratti di scala, danni dei sacchi e completamento locale verificati. Il cuore cura un punto salute se manca. 8.227 aggiornamenti in 8.227 fotogrammi attivi mGBA nelle aree 1–27. IA, collisioni, salute degli avversari e tempi restano provvisori."
+      "earned": 10.6,
+      "evidence": "Controlli, nove guardie del W1L1, una guardia provvisoria nel bosco W1L2, vite/game over, camera continua, strisciamento, scala, danni dei sacchi e completamento locale verificati. L'apertura W1L2 usa un nuovo nemico e due gemme di livello, con statistiche azzerate all'ingresso. Il cuore cura un punto salute se manca. IA, collisioni, salute degli avversari e tempi restano provvisori."
     },
     {
       "name": "Mondo 1 e boss",
       "weight": 20,
-      "earned": 10,
-      "evidence": "Ventotto viste parziali collegate fino al portale: le aree 22–27 ricostruiscono grotta, ponte, scala, piattaforme sospese, sacchi e fine livello dai riferimenti a 214–364 secondi. Otto gemme persistono e i due nuovi salti sono attraversabili; danno, guardia e completamento sono verificati nei test. Raccordi, terreni e nemici restano stime; parti non campionate del W1L1 e il boss autentico sono incompleti."
+      "earned": 10.4,
+      "evidence": "Le 28 viste parziali del W1L1 arrivano al portale; tre schermate campionate aprono ora il W1L2 dopo il completamento locale. L'apertura W1L2 integra il bosco a 20–30 s, le piattaforme a 50 s e il tratto di corda a 60 s, con guardia, due gemme e salto fra piattaforme. Raccordi, terreni e nemici restano stime; il resto del W1L2, parti non campionate del W1L1 e il boss autentico sono incompleti."
     },
     {
       "name": "Mondo 2 e boss",
@@ -34,8 +34,8 @@
     {
       "name": "Fedeltà visiva, interfaccia, animazioni e audio",
       "weight": 15,
-      "earned": 1,
-      "evidence": "Menu e tutti i 588 fotogrammi dell’intro verificati nella ROM. Aggiunte quattro pose di scala, tre fasi di spada, una guardia estratta dal video e sette fondali delle isole finali del W1L1. Attori, gemme registrate, banner e HUD sono separati dal fondale; cielo coperto, riparazioni della scala e del ponte, gate, superfici di collisione e raccordi 194–364 s restano stime dichiarate. Sacchi senza animazione; altre animazioni, interfaccia e audio incompleti."
+      "earned": 1.3,
+      "evidence": "Menu e tutti i 588 fotogrammi dell'intro verificati nella ROM. Aggiunte quattro pose di scala, tre fasi di spada, una guardia estratta dal video, sette fondali finali W1L1 e tre fondali ricavati dalle scene W1L2 a 20–60 s. Gli attori e le gemme sono separati; le riparazioni armoniche, il tratto di plank esteso, collisioni e raccordi sono stime dichiarate. Sacchi senza animazione; altre animazioni, interfaccia e audio incompleti."
     },
     {
       "name": "Riferimenti, validazione e consegna finale",

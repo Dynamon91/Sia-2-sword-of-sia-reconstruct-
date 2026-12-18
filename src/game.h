@@ -9,7 +9,7 @@
 #define CRAWL_FLOOR_BIAS 7
 #define WORLD_W 240
 #define PLATFORM_COUNT 2
-#define GEM_COUNT 8
+#define GEM_COUNT 10
 enum { LEDGE_NONE, LEDGE_HANG, LEDGE_PULL, CLIMB_LADDER };
 enum { AIR_RISE, AIR_APEX, AIR_FALL, AIR_NONE };
 #define LEDGE_PULL_TICKS 12
@@ -30,6 +30,8 @@ int game_floor(int x);
 int game_continuation_floor(int player_x);
 int game_extension_floor(int area,int player_x);
 void game_reset(Game *g);
+/* Start the sampled W1L2 opening as a separate level run. */
+void game_begin_w1l2(Game *g);
 void game_step(Game *g, unsigned input);
 int game_damage(Game *g,unsigned amount);
 unsigned game_attack_frame(const Game *g);

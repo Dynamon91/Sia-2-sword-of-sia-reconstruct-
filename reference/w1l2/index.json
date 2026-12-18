@@ -2,7 +2,9 @@
   "source": "Lady Sia 2  Sword Of Sia (GBA) Longplay Walkthrough WORLD 1 LEVEL 2 (Unreleased).mp4",
   "duration_seconds": 136.602993,
   "source_sha256": "38d3b030e7e25a923558bba7095551fc310a9db13d543aa7026f3547daa667fa",
-  "status": "video_reference_not_integrated",
+  "status": "partial_opening_integrated",
+  "integrated_video_seconds": [20, 30, 50, 60],
+  "playable_limit": "sampled opening ends at 60 seconds; later W1L2 scenes remain reference-only",
   "frames": [
     {
       "file": "frames/000.png",

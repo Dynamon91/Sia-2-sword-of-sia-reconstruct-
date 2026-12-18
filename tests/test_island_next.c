@@ -46,13 +46,14 @@ int main(void){
  step(&g,0,30);assert(g.progress.defeated==1&&g.progress.health==3);
  /* The pickup counter follows the two new late-level crystals through eight. */
  game_reset(&g);
- const Gem expected[GEM_COUNT]={{0,109,62,0},{1,133,74,1},{3,151,47,2},{4,126,40,3},{8,106,56,4},{11,89,90,5},{24,129,37,6},{25,112,39,7}};
+ const Gem expected[GEM_COUNT]={{0,109,62,0},{1,133,74,1},{3,151,47,2},{4,126,40,3},{8,106,56,4},{11,89,90,5},{24,129,37,6},{25,112,39,7},
+  {28,208,94,8},{29,188,65,9}};
  for(unsigned i=0;i<GEM_COUNT;i++){
   assert(level_gems[i].area==expected[i].area&&level_gems[i].x==expected[i].x&&
          level_gems[i].y==expected[i].y&&level_gems[i].id==expected[i].id);
   assert(level_collect_gem(&g.progress,level_gems[i].id));
  }
- assert(g.progress.gems==8);
+ assert(g.progress.gems==10);
  assert(!level_collect_gem(&g.progress,5));
- puts("PASS island next: recorded gap collectible, persistent pickup and respawn, widened guard patrol, two-swing defeat, eight-gem counter capacity");
+ puts("PASS island next: recorded gap collectible, persistent pickup and respawn, widened guard patrol, two-swing defeat, ten-gem counter capacity");
 }

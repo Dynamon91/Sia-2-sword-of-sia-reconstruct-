@@ -275,3 +275,15 @@ tail_sacks_background:
 .global tail_portal_background
 tail_portal_background:
 .incbin "assets/tail_portal_background.bin"
+.balign 4
+.global w1l2_forest_background
+w1l2_forest_background:
+.incbin "assets/w1l2_forest_background.bin"
+.balign 4
+.global w1l2_platform_background
+w1l2_platform_background:
+.incbin "assets/w1l2_platform_background.bin"
+.balign 4
+.global w1l2_rope_background
+w1l2_rope_background:
+.incbin "assets/w1l2_rope_background.bin"
