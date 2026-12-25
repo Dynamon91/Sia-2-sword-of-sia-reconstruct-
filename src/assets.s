@@ -20,6 +20,10 @@ intro_video:
 audio_level:
 .incbin "assets/audio_level.pcm"
 .balign 4
+.global audio_w1l2
+audio_w1l2:
+.incbin "assets/w1l2_audio.pcm"
+.balign 4
 .global asset_font
 asset_font:
 .incbin "assets/font.bin"
@@ -287,3 +291,31 @@ w1l2_platform_background:
 .global w1l2_rope_background
 w1l2_rope_background:
 .incbin "assets/w1l2_rope_background.bin"
+.balign 4
+.global w1l2_swamp_background
+w1l2_swamp_background:
+.incbin "assets/w1l2_swamp_background.bin"
+.balign 4
+.global w1l2_islands_background
+w1l2_islands_background:
+.incbin "assets/w1l2_islands_background.bin"
+.balign 4
+.global w1l2_hut_background
+w1l2_hut_background:
+.incbin "assets/w1l2_hut_background.bin"
+.balign 4
+.global w1l2_pads_background
+w1l2_pads_background:
+.incbin "assets/w1l2_pads_background.bin"
+.balign 4
+.global w1l2_boss_background
+w1l2_boss_background:
+.incbin "assets/w1l2_boss_background.bin"
+.balign 4
+.global w1l2_swamp_sprite
+w1l2_swamp_sprite:
+.incbin "assets/w1l2_swamp_sprite.bin"
+.balign 4
+.global w1l2_hut_guard
+w1l2_hut_guard:
+.incbin "assets/w1l2_hut_guard.bin"

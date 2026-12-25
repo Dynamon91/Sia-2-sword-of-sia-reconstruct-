@@ -3,9 +3,9 @@
 Ricostruzione nativa per Game Boy Advance basata sui video di riferimento del gioco non pubblicato, registrati da Papacube. **Progetto in sviluppo.**
 
 <!-- PROJECT_PROGRESS -->
-![Avanzamento complessivo stimato: 23.8%](docs/progress.svg)
+![Avanzamento complessivo stimato: 25.4%](docs/progress.svg)
 
-**Progetto completo: circa 23.8%** — stima ponderata, non misura del tempo rimanente. [Criteri e stato delle singole parti](docs/PROGRESS.md).
+**Progetto completo: circa 25.4%** — stima ponderata, non misura del tempo rimanente. [Criteri e stato delle singole parti](docs/PROGRESS.md).
 <!-- /PROJECT_PROGRESS -->
 
 ## Base del progetto: menu e intro verificati
@@ -26,13 +26,13 @@ La priorità è confrontare la grafica con i riferimenti e con catture reali del
 
 ## Stato del percorso giocabile
 
-Sono collegate **28 inquadrature parziali del W1L1** e, dopo il suo completamento locale, **tre scene campionate dell'apertura W1L2**. W1L1 ha otto gemme e nove guardie prototipo. W1L2 aggiunge il tratto di bosco, due gemme, una guardia provvisoria e il salto fra piattaforme sospese. Le statistiche si azzerano quando si entra nel W1L2. Il livello prosegue solo fino alla scena della corda a 60 secondi; il resto resta da ricostruire.
+Sono collegate **28 inquadrature parziali del W1L1** e, dopo il suo completamento locale, una tratta giocabile del W1L2 che arriva alla schermata di completamento. W1L2 include viste campionate a 20–30, 50, 60, 90, 100, 110, 120 e 130 secondi, più il termine a 134 secondi; i raccordi, le superfici e gli incontri sono provvisori. Le statistiche si azzerano entrando nel W1L2, che aggiunge tre gemme e tre nemici. Alcuni tempi del video e viste intermedie restano da integrare.
 
 La leva si attiva con A a terra nelle vicinanze e conserva lo stato durante il respawn. Dopo la discesa sul piano inferiore, Giù+sinistra permette di strisciare nel passaggio basso; Giù+destra torna indietro. Sotto il soffitto Sia resta bassa e si rialza dove c’è spazio. La camera segue il personaggio nello spazio comune alle viste. All’uscita del tunnel si può continuare a sinistra, affrontare la quinta guardia con B e raggiungere il piede della scala. Il ritorno conserva gemme, guardie sconfitte e leva durante la partita. Su permette di salire la scala; Giù permette di scendere anche dal piano superiore. Durante la salita Sia può fermarsi, orientarsi e attaccare con B. A lascia la scala con un salto e Giù+A lascia cadere. Il piano superiore ospita la sesta guardia e una seconda vista raggiungibile a destra; il ritorno conserva lo stato della partita.
 
-Il seguito del W1L1 è ora collegato fino al portale: grotta, ponte, scala con gemma, salti tra due piattaforme sospese, pericoli dei sacchi, guardia e schermata di completamento. Le sei nuove viste derivano dai fotogrammi a 214, 224, 294, 314, 339 e 364 secondi. I raccordi e le collisioni sono stimati; i sacchi sono pericoli statici. La gemma della scala si raccoglie salendo con Su e A salta via. Boss autentico, tratti non campionati, altri livelli e mondi, movimento delle spine e diverse animazioni restano da ricostruire. Le musiche usano ancora la registrazione mista disponibile.
+Il seguito del W1L1 è ora collegato fino al portale: grotta, ponte, scala con gemma, salti tra due piattaforme sospese, pericoli dei sacchi, guardia e schermata di completamento. Le sei nuove viste derivano dai fotogrammi a 214, 224, 294, 314, 339 e 364 secondi. I raccordi e le collisioni sono stimati; i sacchi sono pericoli statici. La gemma della scala si raccoglie salendo con Su e A salta via. Boss autentico, tratti non campionati, altri livelli e mondi, movimento delle spine e diverse animazioni restano da ricostruire. Il W1L1 usa ancora la registrazione mista disponibile; il W1L2 usa la stima di sottofondo ricavata dal video e non associa ancora gli effetti singoli alle azioni.
 
-Da **W1L1 CLEAR**, premi A per entrare nel W1L2. L'apertura integra i fotogrammi a 20–30, 50 e 60 secondi; gli attori registrati vengono sostituiti da sprite giocabili e i raccordi fra schermate sono stimati. [Percorso, fonti e limiti del W1L2](docs/W1L2_OPENING.md).
+Da **W1L1 CLEAR**, premi A per entrare nel W1L2. Il percorso passa dal bosco alle piattaforme sospese, alla corda, alla palude, alle isole, alla capanna e ai trampolini sull'acqua; dopo il terzo incontro si può raggiungere il boss finale provvisorio e completare il tratto. Gli attori registrati vengono sostituiti da sprite controllabili, mentre geometria, raccordi e attacchi sono stime dichiarate. W1L2 usa anche il sottofondo ricavato dal video fornito; i singoli effetti non sono ancora associati alle azioni. [Percorso, fonti e limiti del W1L2](docs/W1L2_OPENING.md).
 
 - [Seguito giocabile del W1L1: sorgenti, percorso e limiti](docs/W1L1_TAIL.md)
 - [Apertura giocabile del W1L2: sorgenti, percorso e limiti](docs/W1L2_OPENING.md)

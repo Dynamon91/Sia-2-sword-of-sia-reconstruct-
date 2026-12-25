@@ -20,7 +20,7 @@ build/ladder.o: src/ladder.c src/ladder.h src/game.h | build
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 build/story.o: src/story.c src/story.h assets/assets.h | build
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
-build/assets.o: src/assets.s assets/jump_cycle.bin assets/ledge_cycle.bin assets/ambient_gems.bin assets/gap.bin assets/guard2_sprite.bin assets/walk_cycle.bin assets/attack_cycle.bin assets/ui_more_tiles.bin assets/guard_room.bin assets/guard_sprite.bin assets/cliff.bin assets/frontend.bin assets/audio_title.pcm assets/audio_intro.pcm assets/intro_video.bin assets/audio_level.pcm assets/font.bin assets/room.bin assets/room_sprites.bin assets/room_sky.bin assets/bridge.bin assets/bridge_sky.bin assets/bridge_run.bin assets/ui_palette.bin assets/ui_tiles.bin assets/ui_dialogs.bin assets/room_backdrop.bin assets/room_spans.bin assets/bridge_backdrop.bin assets/bridge_spans.bin | build
+build/assets.o: src/assets.s assets/jump_cycle.bin assets/ledge_cycle.bin assets/ambient_gems.bin assets/gap.bin assets/guard2_sprite.bin assets/walk_cycle.bin assets/attack_cycle.bin assets/ui_more_tiles.bin assets/guard_room.bin assets/guard_sprite.bin assets/cliff.bin assets/frontend.bin assets/audio_title.pcm assets/audio_intro.pcm assets/intro_video.bin assets/audio_level.pcm assets/w1l2_audio.pcm assets/font.bin assets/room.bin assets/room_sprites.bin assets/room_sky.bin assets/bridge.bin assets/bridge_sky.bin assets/bridge_run.bin assets/ui_palette.bin assets/ui_tiles.bin assets/ui_dialogs.bin assets/room_backdrop.bin assets/room_spans.bin assets/bridge_backdrop.bin assets/bridge_spans.bin | build
 	$(CC) -mcpu=arm7tdmi -marm -c $< -o $@
 build/assets.o: assets/upper_background.bin assets/ui_digit5_tiles.bin assets/cloud_strip.bin assets/continuation_background.bin assets/bridge_run_background.bin assets/riser_background.bin
 build/assets.o: assets/ramp_lower_background.bin assets/ramp_upper_background.bin assets/island_gap_background.bin assets/lever_entry_background.bin assets/lever_room_background.bin assets/checkpoint_island_background.bin assets/checkpoint_heart.bin assets/scroll_world.bin assets/scroll_world_sky.bin assets/scroll_cloud.bin
@@ -76,6 +76,8 @@ test: | build
 	./build/test_w1l1_tail
 	gcc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined,address -g src/game.c src/level_progress.c src/ladder.c tests/test_w1l2_opening.c -o build/test_w1l2_opening
 	./build/test_w1l2_opening
+	gcc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined,address -g src/game.c src/level_progress.c src/ladder.c tests/test_w1l2_continuation.c -o build/test_w1l2_continuation
+	./build/test_w1l2_continuation
 clean:
 	rm -rf build
 .PHONY: all test clean
@@ -97,3 +99,5 @@ build/assets.o: assets/ladder_attack_bounds.bin
 build/assets.o: assets/checkpoint_heart.bin
 build/assets.o: assets/tail_cave_background.bin assets/tail_bridge_background.bin assets/tail_ledge_background.bin assets/tail_float_background.bin assets/tail_sacks_background.bin assets/tail_portal_background.bin
 build/assets.o: assets/w1l2_forest_background.bin assets/w1l2_platform_background.bin assets/w1l2_rope_background.bin
+build/assets.o: assets/w1l2_swamp_background.bin assets/w1l2_islands_background.bin assets/w1l2_hut_background.bin
+build/assets.o: assets/w1l2_pads_background.bin assets/w1l2_boss_background.bin assets/w1l2_swamp_sprite.bin assets/w1l2_hut_guard.bin

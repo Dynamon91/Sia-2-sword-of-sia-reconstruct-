@@ -32,7 +32,8 @@ static const char *sequence_dir;
 static unsigned sequence_frame;
 static void capture(struct mCore *c,const char *name);
 static void tap(struct mCore *c,unsigned key);
-static unsigned scroll_portals,scroll_frames,scroll_updates,scroll_last_tick,scroll_last_area,scroll_last_lives;
+static uint64_t scroll_portals;
+static unsigned scroll_frames,scroll_updates,scroll_last_tick,scroll_last_area,scroll_last_lives;
 static unsigned area_frames[VIEW_COUNT],area_updates[VIEW_COUNT];
 static int scroll_last_x,scroll_last_y,scroll_ready,camera_last_world_x;
 static unsigned camera_right_frames,camera_left_frames,camera_idle_frames;
@@ -73,7 +74,7 @@ static void run(struct mCore *c,unsigned count){
     }
    }
    if(c->busRead32(c,0x0203F000)==7){scroll_frames++;area_frames[area]++;if(tick!=scroll_last_tick){scroll_updates++;area_updates[area]++;}}
-   if(area!=scroll_last_area)scroll_portals|=(1u<<area)|(1u<<scroll_last_area);
+   if(area!=scroll_last_area)scroll_portals|=(UINT64_C(1)<<area)|(UINT64_C(1)<<scroll_last_area);
   }
   camera_last_world_x=(int)c->busRead32(c,0x0203F104)-(camera_x/FP)*FP;
   scroll_ready=display_state==7&&area>=1;scroll_last_tick=tick;scroll_last_area=area;scroll_last_lives=lives;scroll_last_x=camera_x;scroll_last_y=camera_y;
@@ -483,6 +484,9 @@ static void check_w1l2_background(struct mCore *c,const char *asset,int area,con
  for(int y=0;y<160;y++)for(int x=0;x<240;x++){
   if(x>=px-48&&x<px+80&&y>=py-68&&y<py+76)continue;
   if(area==28&&x>=72&&x<158&&y>=80&&y<158)continue;
+  if(area==31&&x>=116&&x<224&&y>=72&&y<158)continue;
+  if(area==33&&x>=184&&x<240&&y>=69&&y<158)continue;
+  if(area==35&&x>=42&&x<166&&y>=72&&y<158)continue;
   for(unsigned i=0;i<GEM_COUNT;i++)if(level_gems[i].area==area&&!(value(c,12)&(1u<<level_gems[i].id))&&
       x>=level_gems[i].x-2&&x<level_gems[i].x+20&&y>=level_gems[i].y-2&&y<level_gems[i].y+20)goto dynamic_pixel;
   if(value(c,19)&&y<42)continue;
@@ -535,6 +539,9 @@ static void check_w1l1_tail_branch(struct mCore *c){
  c->setKeys(c,81);run(c,1);c->setKeys(c,16);for(int i=0;i<130&&value(c,0)==7;i++)run(c,1);c->setKeys(c,0);run(c,4);
  assert(value(c,0)==12&&value(c,17)==27&&value(c,26)==defeated_before+1);capture(c,"build/w1l1_level_clear.ppm");
  tap(c,1);assert(value(c,0)==7&&value(c,17)==28&&value(c,21)==0);
+ if(value(c,3))assert(value(c,7)==1);
+ tap(c,8);state(c,8);assert(value(c,7)==0);
+ tap(c,8);state(c,7);if(value(c,3))assert(value(c,7)==1);
  check_w1l2_background(c,"assets/w1l2_forest_background.bin",28,"build/w1l2_forest_entry.ppm");
  move_to(c,16,55);
  for(unsigned swing=0;swing<2;swing++){
@@ -550,7 +557,37 @@ static void check_w1l1_tail_branch(struct mCore *c){
  c->setKeys(c,16);for(int i=0;i<50&&value(c,17)==29;i++)run(c,1);c->setKeys(c,0);run(c,4);
  assert(value(c,17)==30&&value(c,14));
  check_w1l2_background(c,"assets/w1l2_rope_background.bin",30,"build/w1l2_rope_entry.ppm");
- puts("PASS W1L2 ROM integration: W1L1 clear advances to forest combat, gem, captured platform jump and rope-side plank; all three ROM backgrounds match their converted assets outside live actors");
+ c->setKeys(c,16);for(int i=0;i<190&&value(c,17)==30;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==31&&value(c,52)==3);check_w1l2_background(c,"assets/w1l2_swamp_background.bin",31,"build/w1l2_swamp_entry.ppm");
+ move_to(c,16,130);
+ for(int i=0;i<6&&value(c,52);i++){c->setKeys(c,2);run(c,8);c->setKeys(c,0);run(c,10);}
+ assert(value(c,52)==0&&value(c,26)==2);
+ c->setKeys(c,16);for(int i=0;i<190&&value(c,17)==31;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==32&&value(c,21)>=2);check_w1l2_background(c,"assets/w1l2_islands_background.bin",32,"build/w1l2_islands_entry.ppm");
+ move_to(c,16,43);c->setKeys(c,17);run(c,48);c->setKeys(c,0);run(c,10);
+ assert(value(c,17)==32&&value(c,14));
+ move_to(c,16,140);c->setKeys(c,17);run(c,52);c->setKeys(c,0);run(c,12);
+ assert(value(c,17)==32&&value(c,14)&&value(c,21)>=3);
+ c->setKeys(c,16);for(int i=0;i<100&&value(c,17)==32;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==33&&value(c,54)==2);check_w1l2_background(c,"assets/w1l2_hut_background.bin",33,"build/w1l2_hut_entry.ppm");
+ move_to(c,16,155);
+ for(int i=0;i<5&&value(c,54);i++){c->setKeys(c,2);run(c,8);c->setKeys(c,0);run(c,10);}
+ assert(value(c,54)==0&&value(c,26)==3);
+ move_to(c,16,140);run(c,4);assert(value(c,21)>=4);
+ c->setKeys(c,16);for(int i=0;i<100&&value(c,17)==33;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==34);check_w1l2_background(c,"assets/w1l2_pads_background.bin",34,"build/w1l2_pads_entry.ppm");
+ move_to(c,16,58);c->setKeys(c,17);run(c,45);c->setKeys(c,0);run(c,16);
+ assert(value(c,17)==34&&value(c,14));
+ move_to(c,16,140);c->setKeys(c,17);run(c,50);c->setKeys(c,0);run(c,8);
+ assert(value(c,17)==34&&value(c,14));
+ c->setKeys(c,16);for(int i=0;i<120&&value(c,17)==34;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,17)==35&&value(c,56)==2);check_w1l2_background(c,"assets/w1l2_boss_background.bin",35,"build/w1l2_boss_entry.ppm");
+ move_to(c,16,82);
+ for(int i=0;i<5&&value(c,56);i++){c->setKeys(c,2);run(c,8);c->setKeys(c,0);run(c,10);}
+ assert(value(c,56)==0&&value(c,26)==4);
+ c->setKeys(c,16);for(int i=0;i<120&&value(c,0)==7;i++)run(c,1);c->setKeys(c,0);run(c,4);
+ assert(value(c,0)==12&&value(c,17)==35&&value(c,26)==4);capture(c,"build/w1l2_level_clear.ppm");
+ puts("PASS W1L2 ROM integration: sampled route to clear, three enemy defeats, gems, island/water jumps, late backgrounds and W1L2 audio pause/resume");
  assert(c->loadState(c,saved));free(saved);scroll_ready=0;
  puts("PASS W1L1 tail integration: input-driven cave, bridge, gem platforms, hanging sacks, final guard/portal, six exact ROM backgrounds and estimated scene cuts");
 }
@@ -625,8 +662,8 @@ static void check_air_sprite(struct mCore *c,const char *path,unsigned frame,int
   unsigned p=pixels[y*width+(flip?width-1-x:x)];
   unsigned expected=p?p:background[py*240+px];
   unsigned actual=c->busRead8(c,base+(unsigned)py*240+(unsigned)px);
-  if(actual!=expected)fprintf(stderr,"Actor pixel mismatch %s frame %u at (%d,%d): %u != %u (tick %u)\n",path,frame,px,py,actual,expected,shown(c,9));
-  assert(actual==expected);if(p)opaque++;
+  assert(actual==expected);
+  if(p)opaque++;
  }
  assert(opaque>400);
 }

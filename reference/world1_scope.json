@@ -11,7 +11,7 @@
     {
       "id": "w1l2",
       "reference_available": true,
-      "playable_status": "partial_opening_playable",
+      "playable_status": "sampled_route_playable_through_clear",
       "next_stage": "w1l3",
       "route_order": "user_requested_scope_not_implemented_progression"
     },

@@ -23,6 +23,8 @@ extern const unsigned char ladder_cycle[],ladder_attack_cycle[],ladder_attack_bo
 extern const unsigned char checkpoint_island_background[],checkpoint_heart[];
 extern const unsigned char tail_cave_background[],tail_bridge_background[],tail_ledge_background[],tail_float_background[],tail_sacks_background[],tail_portal_background[];
 extern const unsigned char w1l2_forest_background[],w1l2_platform_background[],w1l2_rope_background[];
+extern const unsigned char w1l2_swamp_background[],w1l2_islands_background[],w1l2_hut_background[],w1l2_pads_background[],w1l2_boss_background[];
+extern const unsigned char w1l2_swamp_sprite[],w1l2_hut_guard[];
 extern const unsigned char gap_background[],guard2_sprite[],walk_cycle[],attack_cycle[],ui_more_tiles[];
 extern const unsigned char bridge_background[],bridge_sky[],bridge_run[];
 extern const unsigned char room_backdrop[],room_spans[],bridge_backdrop[],bridge_spans[];
@@ -243,12 +245,13 @@ static void start_level(void){
 }
 static void __attribute__((section(".romtext"),noinline)) start_w1l2(void){
  paused=0;game_begin_w1l2(&game);view_camera_reset(&view_camera,&game);game.previous=JUMP|ATTACK;
- clock_start();audio_play(audio_level,AUDIO_LEVEL_LEN);enter(LAB);
+ clock_start();audio_play(audio_w1l2,AUDIO_W1L2_LEN);enter(LAB);
 }
 static void resume_level(void){
  paused=0;game.previous|=JUMP|ATTACK;
  unsigned offset=clock_ticks&~3u;
- if(offset<AUDIO_LEVEL_LEN)audio_play(audio_level+offset,AUDIO_LEVEL_LEN-offset);
+ if(game.area>=28){if(offset<AUDIO_W1L2_LEN)audio_play(audio_w1l2+offset,AUDIO_W1L2_LEN-offset);}
+ else if(offset<AUDIO_LEVEL_LEN)audio_play(audio_level+offset,AUDIO_LEVEL_LEN-offset);
  enter(LAB);
 }
 static void footer(const char *s){rect(0,149,240,11,240);text(4,151,s,241);}
@@ -384,6 +387,11 @@ static void draw_world(void){
  if(game.area==28){image(w1l2_forest_background);return;}
  if(game.area==29){image(w1l2_platform_background);return;}
  if(game.area==30){image(w1l2_rope_background);return;}
+ if(game.area==31){image(w1l2_swamp_background);return;}
+ if(game.area==32){image(w1l2_islands_background);return;}
+ if(game.area==33){image(w1l2_hut_background);return;}
+ if(game.area==34){image(w1l2_pads_background);return;}
+ if(game.area==35){image(w1l2_boss_background);return;}
  int sx=-view_camera.x/FP,sy=380-view_camera.y/FP;unsigned shift=(unsigned)sx&3;
  pending_palette=(const u16*)room_background;
  const unsigned char *world=game.progress.barrier_open?scroll_world_open:scroll_world;
@@ -454,6 +462,21 @@ static void __attribute__((noinline)) draw_level(void){
   entity_origin(28);
   if(game.enemy9_hp&&(!game.enemy9_flash||(game.enemy9_flash&2)))
    sprite(game.enemy9_x/FP+9-15,game_extension_floor(28,game.enemy9_x/FP+2)-51,34,55,guard2_sprite,game.enemy9_dir>0);
+ }
+ if(game.area==31){
+  entity_origin(31);
+  if(game.enemy10_hp&&(!game.enemy10_flash||(game.enemy10_flash&2)))
+   sprite(game.enemy10_x/FP,game_extension_floor(31,game.enemy10_x/FP+38)-56,76,56,w1l2_swamp_sprite,game.enemy10_dir>0);
+ }
+ if(game.area==33){
+  entity_origin(33);
+  if(game.enemy11_hp&&(!game.enemy11_flash||(game.enemy11_flash&2)))
+   sprite(game.enemy11_x/FP,game_extension_floor(33,game.enemy11_x/FP+24)-64,48,64,w1l2_hut_guard,game.enemy11_dir>0);
+ }
+ if(game.area==35){
+  entity_origin(35);
+  if(game.enemy12_hp&&(!game.enemy12_flash||(game.enemy12_flash&2)))
+   sprite(game.enemy12_x/FP,game_extension_floor(35,game.enemy12_x/FP+38)-56,76,56,w1l2_swamp_sprite,game.enemy12_dir>0);
  }
  entity_origin((unsigned)game.area);sprite_dy+=game.camera_y;
  unsigned air=game_air_frame(&game);
@@ -531,10 +554,10 @@ static void render(void){
   text(40,77,"A / START: RETRY",241);text(40,96,"B: MAIN MENU",241);
   text(40,115,"RETRY RESETS THE RUN",243);break;
  case GAME_CLEAR:
-  clear();text(72,20,"W1L1 CLEAR",242);
+  clear();text(72,20,game.area>=28?"W1L2 CLEAR":"W1L1 CLEAR",242);
   text(48,50,"GEMS",241);number(126,50,game.progress.gems,241);
   text(48,68,"GUARDS",241);number(126,68,game.progress.defeated,241);
-  text(42,112,"A NEXT W1L2  B MENU",243);break;
+  text(42,112,game.area>=28?"A REPLAY   B MENU":"A NEXT W1L2  B MENU",243);break;
  case PAUSE:
   draw_level();rect(35,42,170,84,244);text(52,51,"PAUSED",242);
   text(48,69,"HP",241);number(66,69,game.progress.health,241);
@@ -682,6 +705,9 @@ int main(void){
   debug[42]=game.progress.lever_activated;debug[43]=game.progress.barrier_open;debug[44]=(unsigned)game.crawling;debug[45]=game_crawl_frame(&game);debug[46]=(unsigned)game_body_top(&game);
   debug[47]=(unsigned)game.enemy5_hp;debug[48]=(unsigned)game.enemy5_x;
   debug[49]=(unsigned)game.enemy7_hp;debug[50]=(unsigned)game.enemy7_x;debug[51]=(unsigned)game.heart_collected;
+  debug[52]=(unsigned)game.enemy10_hp;debug[53]=(unsigned)game.enemy10_x;
+  debug[54]=(unsigned)game.enemy11_hp;debug[55]=(unsigned)game.enemy11_x;
+  debug[56]=(unsigned)game.enemy12_hp;debug[57]=(unsigned)game.enemy12_x;
   volatile unsigned *ldebug=(volatile unsigned*)0x0203F200;
   ldebug[0]=(unsigned)game.enemy6_hp;ldebug[1]=(unsigned)game.enemy6_x;ldebug[2]=game.ladder_ticks;
   ldebug[3]=(unsigned)game.climbing;ldebug[4]=(unsigned)game_ladder_base_feet(&game);ldebug[5]=(unsigned)game.attack;

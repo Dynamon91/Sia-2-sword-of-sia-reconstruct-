@@ -18,5 +18,6 @@
 #define AUDIO_TITLE_LEN 131072u
 #define AUDIO_INTRO_LEN 1605632u
 #define AUDIO_LEVEL_LEN 4112384u
-extern const unsigned char assets_visuals[],intro_video[],audio_title[],audio_intro[],audio_level[],asset_font[];
+#define AUDIO_W1L2_LEN 1910424u
+extern const unsigned char assets_visuals[],intro_video[],audio_title[],audio_intro[],audio_level[],audio_w1l2[],asset_font[];
 #endif

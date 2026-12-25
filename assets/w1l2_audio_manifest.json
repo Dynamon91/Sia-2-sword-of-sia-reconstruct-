@@ -1,0 +1,18 @@
+{
+  "source": "music/w1l2_separation/music_background_trial.flac",
+  "source_sha256": "f40a8d505e79965992b352a5c9fe2cf3171d2b3693baacb2b42aba556b292026",
+  "source_start_seconds": 20.0,
+  "source_end_seconds": 136.60302734375,
+  "sample_rate": 16384,
+  "channels": 1,
+  "encoding": "unsigned 8-bit PCM for GBA Direct Sound FIFO",
+  "samples": 1910424,
+  "duration_seconds": 116.60302734375,
+  "method": "ffmpeg decodes the provided mono 16 kHz FLAC and converts the gameplay portion to unsigned 8-bit PCM",
+  "integrated_in_rom": true,
+  "limits": [
+    "the source is a recurring-background separation estimate, not a clean isolated music stem",
+    "audio is the 20\u2013136.603 s portion of the W1L2 reference video",
+    "isolated event residuals are not yet identified or mapped to gameplay actions"
+  ]
+}

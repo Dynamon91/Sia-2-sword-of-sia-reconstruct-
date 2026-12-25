@@ -1,0 +1,166 @@
+{
+  "reference_video": "W1L2",
+  "integrated_in_rom": true,
+  "views": [
+    {
+      "name": "swamp",
+      "source_seconds": 90,
+      "source_frame": "reference/w1l2/frames/009.png",
+      "source_video_sha256": "38d3b030e7e25a923558bba7095551fc310a9db13d543aa7026f3547daa667fa",
+      "archive_sha256": "24e4c9f44b9670f303163f4bef105825ec37ef3a06e68f4745cb103ceb0b2b43",
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "size": [
+        240,
+        160
+      ],
+      "geometry": "provisional",
+      "removed": [
+        "recording banner and portrait",
+        "captured Sia",
+        "emerald counter",
+        "swamp creature and heart HUD"
+      ],
+      "repaired_pixels": 12663,
+      "repair_iterations": 1365,
+      "limits": [
+        "path pixels behind the creature are extended from the adjacent recorded cobbles",
+        "enemy patrol and walk plane are estimates"
+      ]
+    },
+    {
+      "name": "islands",
+      "source_seconds": 100,
+      "source_frame": "reference/w1l2/frames/010.png",
+      "source_video_sha256": "38d3b030e7e25a923558bba7095551fc310a9db13d543aa7026f3547daa667fa",
+      "archive_sha256": "24e4c9f44b9670f303163f4bef105825ec37ef3a06e68f4745cb103ceb0b2b43",
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "size": [
+        240,
+        160
+      ],
+      "geometry": "provisional",
+      "removed": [
+        "recording banner and portrait",
+        "captured Sia",
+        "emerald and heart HUD",
+        "flying creature"
+      ],
+      "repaired_pixels": 11504,
+      "repair_iterations": 1982,
+      "limits": [
+        "island walk surfaces are estimated from the visible rocks"
+      ]
+    },
+    {
+      "name": "hut",
+      "source_seconds": 110,
+      "source_frame": "reference/w1l2/frames/011.png",
+      "source_video_sha256": "38d3b030e7e25a923558bba7095551fc310a9db13d543aa7026f3547daa667fa",
+      "archive_sha256": "24e4c9f44b9670f303163f4bef105825ec37ef3a06e68f4745cb103ceb0b2b43",
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "size": [
+        240,
+        160
+      ],
+      "geometry": "provisional",
+      "removed": [
+        "recording banner and portrait",
+        "captured Sia",
+        "hut-side character and gem",
+        "health emblem and flying creature"
+      ],
+      "repaired_pixels": 13741,
+      "repair_iterations": 1747,
+      "limits": [
+        "hut guard is a hand-masked single pose; its patrol and collision are provisional"
+      ]
+    },
+    {
+      "name": "pads",
+      "source_seconds": 120,
+      "source_frame": "reference/w1l2/frames/012.png",
+      "source_video_sha256": "38d3b030e7e25a923558bba7095551fc310a9db13d543aa7026f3547daa667fa",
+      "archive_sha256": "24e4c9f44b9670f303163f4bef105825ec37ef3a06e68f4745cb103ceb0b2b43",
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "size": [
+        240,
+        160
+      ],
+      "geometry": "provisional",
+      "removed": [
+        "recording banner and portrait",
+        "captured Sia",
+        "gem counter",
+        "flying creature"
+      ],
+      "repaired_pixels": 9934,
+      "repair_iterations": 1949,
+      "limits": [
+        "the safe areas on the water surface are estimated"
+      ]
+    },
+    {
+      "name": "boss",
+      "source_seconds": 130,
+      "source_frame": "reference/w1l2/frames/013.png",
+      "source_video_sha256": "38d3b030e7e25a923558bba7095551fc310a9db13d543aa7026f3547daa667fa",
+      "archive_sha256": "24e4c9f44b9670f303163f4bef105825ec37ef3a06e68f4745cb103ceb0b2b43",
+      "palette_sha256": "0f145cfe1ec41897e09f333e75cf9a86eef904a9fe9f2f701ee810eea47693a9",
+      "size": [
+        240,
+        160
+      ],
+      "geometry": "provisional",
+      "removed": [
+        "recording banner and portrait",
+        "captured boss and hit flash",
+        "health emblem"
+      ],
+      "repaired_pixels": 11239,
+      "repair_iterations": 1786,
+      "limits": [
+        "the cage and hit timing are not interactive"
+      ]
+    },
+    {
+      "name": "swamp creature",
+      "source_seconds": 70,
+      "source_frame": "reference/w1l2/frames/007.png",
+      "size": [
+        80,
+        56
+      ],
+      "anchor": [
+        40,
+        56
+      ],
+      "method": "hand-masked frame extraction",
+      "geometry": "provisional",
+      "limits": [
+        "single extracted pose; animation is not recovered"
+      ]
+    },
+    {
+      "name": "hut guard",
+      "source_seconds": 110,
+      "source_frame": "reference/w1l2/frames/011.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "method": "hand-masked frame extraction",
+      "geometry": "provisional",
+      "limits": [
+        "single extracted pose; animation is not recovered"
+      ]
+    }
+  ],
+  "limits": [
+    "selected sampled scenes from 90\u2013134s are integrated; the 70s frame supplies a single enemy pose",
+    "transitions, walk surfaces and enemy timing are estimates"
+  ]
+}

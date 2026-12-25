@@ -9,7 +9,7 @@
 #define CRAWL_FLOOR_BIAS 7
 #define WORLD_W 240
 #define PLATFORM_COUNT 2
-#define GEM_COUNT 10
+#define GEM_COUNT 13
 enum { LEDGE_NONE, LEDGE_HANG, LEDGE_PULL, CLIMB_LADDER };
 enum { AIR_RISE, AIR_APEX, AIR_FALL, AIR_NONE };
 #define LEDGE_PULL_TICKS 12
@@ -23,7 +23,10 @@ typedef struct { int x,y,vx,vy,grounded,facing,attack,camera,previous;
     int enemy6_x,enemy6_dir,enemy6_hp,enemy6_flash; unsigned enemy6_last_swing,ladder_ticks;
     int enemy7_x,enemy7_dir,enemy7_hp,enemy7_flash,heart_collected; unsigned enemy7_last_swing;
     int enemy8_x,enemy8_dir,enemy8_hp,enemy8_flash; unsigned enemy8_last_swing;
-    int enemy9_x,enemy9_dir,enemy9_hp,enemy9_flash; unsigned enemy9_last_swing; } Game;
+    int enemy9_x,enemy9_dir,enemy9_hp,enemy9_flash; unsigned enemy9_last_swing;
+    int enemy10_x,enemy10_dir,enemy10_hp,enemy10_flash; unsigned enemy10_last_swing;
+    int enemy11_x,enemy11_dir,enemy11_hp,enemy11_flash; unsigned enemy11_last_swing;
+    int enemy12_x,enemy12_dir,enemy12_hp,enemy12_flash; unsigned enemy12_last_swing; } Game;
 extern const Platform platforms[PLATFORM_COUNT];
 int game_floor(int x);
 /* Provisional sixth-view walk plane, using character overlap at the edges. */
