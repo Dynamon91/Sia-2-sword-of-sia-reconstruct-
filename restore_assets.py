@@ -31,11 +31,27 @@ assert len(v34parts)==12
 v34delta=b''.join(p.read_bytes() for p in v34parts)
 assert len(v34delta)==5782749
 assert hashlib.sha256(v34delta).hexdigest()=='435533ba30112a373188ff3a088cf9156c70accaf963c6285e0288a6d8861b88'
-for data in (packed,fixtures,delta,v31delta,v32delta,v33delta,v34delta):
+v35parts=sorted((base/'checkpoint').glob('v0.35-delta.part-*'))
+assert len(v35parts)==5
+v35delta=b''.join(p.read_bytes() for p in v35parts)
+assert len(v35delta)==2572938
+assert hashlib.sha256(v35delta).hexdigest()=='5f7357fa496eb4fe51c5a330a32883dbc26d8cbdfebf32514794437a4c299219'
+for data in (packed,fixtures,delta,v31delta,v32delta,v33delta,v34delta,v35delta):
     with zipfile.ZipFile(BytesIO(data)) as z:
         assert z.testzip() is None
         for member in z.infolist():
             dest=(base/member.filename).resolve()
             assert dest.is_relative_to(base), member.filename
         z.extractall(base)
-print('Verified and restored v0.29 base, v0.30 storage, v0.31 bridge, v0.32 lily/raft, v0.33 damage/lifecycle, v0.34 grass island/third lily and QA.')
+# v0.35 archive intentionally stores only the 70 new camera phases.
+# The chronological earlier archives have recreated the v0.34 prefix.
+camera=base/'level2_data/scroll_camera_cache.bin'
+old=camera.read_bytes()
+assert hashlib.sha256(old).hexdigest()=='9a4fe91be5cb1eb91b68d38c27c600eebd76f9df020648c9b623e9aa17801a8c'
+append=(base/'level2_data/v35-camera-append.bin').read_bytes()
+assert len(append)==2688000
+assert hashlib.sha256(append).hexdigest()=='4c1883a676fec9792a1f2d4f34bebb6ec085b6c2ed74c2267b43abc2182bcedf'
+new=old+append
+assert hashlib.sha256(new).hexdigest()=='cbb64ae4c6c962ff9013ceda85899819fc4973fd05684d2fe1a61aeb130c6501'
+camera.write_bytes(new)
+print('Verified and restored v0.29–v0.35 source assets and QA; appended 70 exact camera phases.')

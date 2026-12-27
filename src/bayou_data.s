@@ -136,3 +136,39 @@ bayou_green_guard_offs: .incbin "level2_data/green_guard_offs.bin"
 .balign 4
 .global bayou_lily_three
 bayou_lily_three: .incbin "level2_data/lily_three.bin"
+
+.balign 4
+.global bayou_bat_v35
+bayou_bat_v35: .incbin "level2_data/bat_v35.bin"
+
+.balign 4
+.global bayou_bat_v35_runs
+bayou_bat_v35_runs: .incbin "level2_data/bat_v35_runs.bin"
+
+.balign 4
+.global bayou_bat_v35_offs
+bayou_bat_v35_offs: .incbin "level2_data/bat_v35_offs.bin"
+
+.balign 4
+.global bayou_blue_v35
+bayou_blue_v35: .incbin "level2_data/blue_v35.bin"
+
+.balign 4
+.global bayou_blue_v35_runs
+bayou_blue_v35_runs: .incbin "level2_data/blue_v35_runs.bin"
+
+.balign 4
+.global bayou_blue_v35_offs
+bayou_blue_v35_offs: .incbin "level2_data/blue_v35_offs.bin"
+
+.balign 4
+.global bayou_lily_v35
+bayou_lily_v35: .incbin "level2_data/lily_v35.bin"
+
+.balign 4
+.global bayou_lily_v35_runs
+bayou_lily_v35_runs: .incbin "level2_data/lily_v35_runs.bin"
+
+.balign 4
+.global bayou_lily_v35_offs
+bayou_lily_v35_offs: .incbin "level2_data/lily_v35_offs.bin"

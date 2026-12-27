@@ -1,14 +1,14 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.34 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.35 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. The goal is to restore each source-supported level with the original-feeling visual style, animation, collision, interactive gameplay, source audio and progression. This is not a recovered original ROM or engine.
 
-## Current WIP milestone: grass island and seventh gem
-- Level 1 source-supported route complete; true 22- and 21-gem clears retained. Level 2 is now **7/24 gems**, through the next lily (about 27.5 seconds of the supplied footage).
-- Source-registered grass island, foreground trunks/roots, actual ground guard seven source cels plus mirrored orientations, two sword hits and visible collapse, second stone thrower and actual next-lily animation. Guard damage uses the previous source-correct heart and recoil logic. The corpse stays at its defeated coordinate after cold restart.
-- Real mGBA gameplay using ordinary controller input: genuine previous 5-gem saved raft, two further pickups, guard wound (HP3→1), defeat, forward/reverse jumps, third-lily save, cold reopen, water fall and one-life retry preserving seven gems. 382 grounded contact checks on this route, 759 on prior route; no reported VBlank, plan-late or OBJ allocation errors. Previous Game Over/Continue and direction/near miss verified again, alternate Level1 clear/legacy save retained.
-- Source is incomplete and some obscured background pixels and exact internal combat timing remain inferred. Source music remains the user-supplied mixed excerpt, not clean soundtrack stems. No private original recordings in GitHub. [Actual mGBA screenshots](proof/v0.34).
-- ROM 28,432,632 unpadded bytes, 5,121,800 bytes cartridge headroom. SHA-256 `fe5fa767b85664976c24b4db7ddf2cd6100db8041e671bd866de0e4fcce5f85b`; 235 independent camera pages, first 156 byte-identical to v0.33. Physical hardware untested.
-- Next: eighth gem, next wooden rafts, guards, ladder/upper platforms and source energy/companion behavior. Continued map, audio, results and Level 1 lifecycle consistency work in progress.
+## Current WIP milestone: eighth gem, bridge enemies and energy
+- Level 1 source-supported route complete; true 22- and 21-gem clears retained. Level 2 **8/24 gems**, through the next wooden bridge (approximately 30.8 seconds of the supplied footage).
+- New source-registered wood, foliage, rope, mist and independently animated flying enemy and two patrol guards. Source-grounded stone thrower projectile. Actual blue source pickup and bright energy gauge, stored after collection; exact spell behavior/amount and individual audio stems still pending.
+- Real mGBA gameplay using ordinary controller input: deliberately missed the eighth gem, crossed the bridge, returned and collected it once; actual HUD and cold Game Over show eight. Two guards and winged enemy defeated, blue orb collected, HP1 fatal projectile plus two falls, Game Over/Continue and cold restart preserve all progress and the original Level 1/other slot bytes. 381 grounded contacts, no reported VBlank, plan-late or OBJ allocation errors. v0.34 route, damage, direction, lifecycle, alternate Level1 clear/legacy migration and 3-file tests again pass.
+- 305 independent camera pages, first 235 byte-identical to v0.34, palette unchanged. New source lily-edge matte and source mist refinement. Some hidden pixels and source internal mechanics remain inferred; source music is the user-supplied mixed excerpt, not clean soundtrack stems. No private original recordings in GitHub. [Actual mGBA screenshots](proof/v0.35).
+- ROM 29,035,884 unpadded bytes, 4,518,548 bytes cartridge headroom. SHA-256 `f1c5226ab8cce4746a885f642f7380ac994c7292e3ff7eb5cc9633a04272ca1b`. Physical hardware untested.
+- Next: complete bridge/ground thrower, source ladder and upper platforms; map, audio/magic, results and Level1 lifecycle consistency remain work in progress.
 
 ## Restore and build
 ```sh
@@ -17,6 +17,14 @@ ARM_TOOLCHAIN=/usr/bin sh build.sh
 sha256sum lady-sia-2-pilot.gba
 ```
 Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binutils 2.44); adjust ARM_TOOLCHAIN to their executable directory. Base and incremental verified archives include generated runtime assets and QA. Original reference recordings remain private. QA scripts require NumPy, Pillow and an MGBA_LIBRETRO path.
+
+## v0.34 historical milestone: grass island and seventh gem
+- Level 1 source-supported route complete; true 22- and 21-gem clears retained. Level 2 is now **7/24 gems**, through the next lily (about 27.5 seconds of the supplied footage).
+- Source-registered grass island, foreground trunks/roots, actual ground guard seven source cels plus mirrored orientations, two sword hits and visible collapse, second stone thrower and actual next-lily animation. Guard damage uses the previous source-correct heart and recoil logic. The corpse stays at its defeated coordinate after cold restart.
+- Real mGBA gameplay using ordinary controller input: genuine previous 5-gem saved raft, two further pickups, guard wound (HP3→1), defeat, forward/reverse jumps, third-lily save, cold reopen, water fall and one-life retry preserving seven gems. 382 grounded contact checks on this route, 759 on prior route; no reported VBlank, plan-late or OBJ allocation errors. Previous Game Over/Continue and direction/near miss verified again, alternate Level1 clear/legacy save retained.
+- Source is incomplete and some obscured background pixels and exact internal combat timing remain inferred. Source music remains the user-supplied mixed excerpt, not clean soundtrack stems. No private original recordings in GitHub. [Actual mGBA screenshots](proof/v0.34).
+- ROM 28,432,632 unpadded bytes, 5,121,800 bytes cartridge headroom. SHA-256 `fe5fa767b85664976c24b4db7ddf2cd6100db8041e671bd866de0e4fcce5f85b`; 235 independent camera pages, first 156 byte-identical to v0.33. Physical hardware untested.
+- Next: eighth gem, next wooden rafts, guards, ladder/upper platforms and source energy/companion behavior. Continued map, audio, results and Level 1 lifecycle consistency work in progress.
 
 ## v0.33 historical milestone: accurate damage and a complete Level 2 life cycle
 - Level 1 source-supported route complete; true 22- and 21-gem clears retained. Level 2 remains **5/24 gems** with the verified lily, raft and stone thrower.
