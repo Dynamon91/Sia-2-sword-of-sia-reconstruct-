@@ -155,25 +155,54 @@ extern const u16 bayou_vertical_near_runs_v39[],bayou_vertical_near_offs_v39[];
 __attribute__((section(".iwram"),noinline,long_call))
 static void by_vertical_scene_v39(int cx,int cy,volatile u16*dst){
  volatile u16*tm=(volatile u16*)0x04000104;volatile u32*q=(volatile u32*)0x02000480;u16 ts=tm[0];
- int fy=(cy*2)/3+104,fx=cx/2-740;
+ int fy=(cy*2)/3+104,fx=cx/2-972;
  // Do not decode/draw far rows covered by the fully opaque near-water
- // plane. Source far atlas is 316 pixels wide, aligned to words.
+ // plane. Only reachable v39 columns are stored; stride aligned to words.
  int height=clamp(105-cy,0,160);
  for(int y=0;y<height;y++){
-  const u8*src=bayou_vertical_far_v39+(fy+y)*640+fx;
+  const u8*src=bayou_vertical_far_v39+(fy+y)*408+fx;
   if(fx&2)by_dma16(src,dst+y*120,120);
   else by_dma32(src,(volatile u32*)(dst+y*120),60);
  }
  // Render actual transparent foreground over independently registered
  // distant forest. This is a local world atlas, not video playback.
  q[108]=(u16)(tm[0]-ts);ts=tm[0];
- int row0=cy+152,sx=cx-1480;
+ int row0=cy+152,sx=cx-1944;
  for(int y=0;y<160;y++){
-  int row=row0+y;const u8*src=bayou_vertical_near_v39+row*1040;
+  int row=row0+y;const u8*src=bayou_vertical_near_v39+row*576;
   volatile u16*out=dst+y*120;
   if(row>=257){by_dma32(src+sx,(volatile u32*)out,60);continue;}
   for(unsigned k=bayou_vertical_near_offs_v39[row];k<bayou_vertical_near_offs_v39[row+1];k++){
    int l=clamp(bayou_vertical_near_runs_v39[k*2],sx,sx+240),r=clamp(bayou_vertical_near_runs_v39[k*2+1],sx,sx+240);
+   by_vertical_span(out,src,sx,l,r);
+  }
+ }
+ q[109]=(u16)(tm[0]-ts);
+}
+extern const u8 bayou_vertical_far_v40[],bayou_vertical_near_v40[];
+extern const u16 bayou_vertical_near_runs_v40[],bayou_vertical_near_offs_v40[];
+__attribute__((section(".iwram"),noinline,long_call))
+static void by_vertical_scene_v40(int cx,int cy,volatile u16*dst){
+ volatile u16*tm=(volatile u16*)0x04000104;volatile u32*q=(volatile u32*)0x02000480;u16 ts=tm[0];
+ int fy=(cy*2)/3+104,fx=cx/2-1112;
+ // Do not decode/draw far rows covered by the fully opaque near-water
+ // plane. Only reachable v39 columns are stored; stride aligned to words.
+ int height=clamp(105-cy,0,160);
+ for(int y=0;y<height;y++){
+  const u8*src=bayou_vertical_far_v40+(fy+y)*400+fx;
+  if(fx&2)by_dma16(src,dst+y*120,120);
+  else by_dma32(src,(volatile u32*)(dst+y*120),60);
+ }
+ // Render actual transparent foreground over independently registered
+ // distant forest. This is a local world atlas, not video playback.
+ q[108]=(u16)(tm[0]-ts);ts=tm[0];
+ int row0=cy+152,sx=cx-2224;
+ for(int y=0;y<160;y++){
+  int row=row0+y;const u8*src=bayou_vertical_near_v40+row*544;
+  volatile u16*out=dst+y*120;
+  if(row>=257){by_dma32(src+sx,(volatile u32*)out,60);continue;}
+  for(unsigned k=bayou_vertical_near_offs_v40[row];k<bayou_vertical_near_offs_v40[row+1];k++){
+   int l=clamp(bayou_vertical_near_runs_v40[k*2],sx,sx+240),r=clamp(bayou_vertical_near_runs_v40[k*2+1],sx,sx+240);
    by_vertical_span(out,src,sx,l,r);
   }
  }
@@ -185,7 +214,8 @@ static void bayou_draw(int cx,int cy,int front,unsigned t,int tent_pose,int crea
  // Camera-indexed scenery, not timeline footage. Exact 8-row x 4-pixel
  // block dictionary restores the same source palette indices directly
  // into the hidden page. The independent camera phases remain unchanged.
- if(cx>1940)by_vertical_scene_v39(cx,cy,dst);
+ if(cx>2220)by_vertical_scene_v40(cx,cy,dst);
+ else if(cx>1940)by_vertical_scene_v39(cx,cy,dst);
  else if(cx>1628||cy<-96)by_vertical_scene_v38(cx,cy,dst);
  else if(cy<0&&cx>=1480)by_vertical_scene(cx,cy,dst);
  else if(cx<=1216)bayou_decode(bayou_indices+(cx/4)*1200,bayou_dict,dst);

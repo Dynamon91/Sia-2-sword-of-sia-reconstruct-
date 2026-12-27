@@ -1,3 +1,13 @@
+## v0.40 checkpoint — WIP
+
+- [x] Actual source sparkle, stone statue and flash, fitted consistent safe retry with persistence/no repeat.
+- [x] Source descending and reverse slope grounded contact, new source whip guard and lower skull, real damage, defeat, cold reload.
+- [x] Gems 13–14, original lower perch and ground board; actual green guard contact/combat, backtrack from ground to perch.
+- [x] Lossless v39 bank trim, exact indexed camera hash and native before/after screenshots; additional source scenery with foreground/far independent.
+- [ ] Next source ground walkway, enemy aftermath, obstacles, source pickups and 15–24 gems.
+- [ ] Complete source Level2 results, additional animation and sound cue refinement, final lifecycle and save QA; expanded save journal for new persistent actors.
+- [ ] Level 3 footage only after source-supported Level 2 completion.
+
 ## v0.39 checkpoint — WIP
 
 - [x] Source flying creature own flight, retreat and contact damage; preserve retreat state.

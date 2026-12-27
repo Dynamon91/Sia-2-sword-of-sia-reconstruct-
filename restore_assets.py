@@ -128,3 +128,19 @@ with zipfile.ZipFile(BytesIO(v39delta)) as z:
     z.extractall(base)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.39 charged magic, source second rope, and native QA.')
+
+# v0.40 losslessly crops unreachable prior v39 atlas prefixes and
+# extends the actual source scene with slope, statue and ground route.
+v40parts=sorted((base/'checkpoint').glob('v0.40-delta.part-*'))
+assert len(v40parts)==1
+v40delta=b''.join(p.read_bytes() for p in v40parts)
+assert len(v40delta)==280674
+assert hashlib.sha256(v40delta).hexdigest()=='da07df965b859011dd4bb916f6272ed71a14e77432f865bf7b46872cca6097e9'
+with zipfile.ZipFile(BytesIO(v40delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
+print('Verified and restored v0.40 source statue, slope, lower perch and ground.')
