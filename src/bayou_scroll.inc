@@ -13,6 +13,8 @@ extern const u8 bayou_whip_guard[],bayou_whip_guard_runs[],bayou_flying_creature
 extern const u16 bayou_whip_guard_offs[],bayou_flying_creature_offs[];
 extern const u8 bayou_ogre[],bayou_ogre_runs[],bayou_rock[],bayou_rock_runs[],bayou_skull_ui[],bayou_skull_ui_runs[],bayou_lily_two[];
 extern const u16 bayou_ogre_offs[],bayou_rock_offs[],bayou_skull_ui_offs[];
+extern const u8 bayou_life_labels[],bayou_life_labels_runs[];
+extern const u16 bayou_life_labels_offs[];
 static inline void by_dma16(const void*src,volatile u16*dst,unsigned halfwords){
  if(halfwords){DMA3SAD=(u32)src;DMA3DAD=(u32)dst;DMA3CNT=0x80000000u|halfwords;}
 }
@@ -65,7 +67,7 @@ __attribute__((section(".iwram"),noinline,long_call)) static void by_sparse(vola
  }
 }
 __attribute__((section(".iwram"),long_call,noinline))
-static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int heart,int energy,int guard_pose,int fly_pose,int fly_x,int fly_y,int ogre_pose,int rock_x,int rock_y,int skull_age){
+static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int energy,int guard_pose,int fly_pose,int fly_x,int fly_y,int ogre_pose,int rock_x,int rock_y,int skull_age,int lives_label){
  volatile u16*dst=VRAM+(front?0x5000:0);
  // Camera-indexed scenery, not timeline footage. Exact 8-row x 4-pixel
  // block dictionary restores the same source palette indices directly
@@ -91,6 +93,6 @@ static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_po
  if(ogre_pose>=0)by_sparse(dst,bayou_ogre,bayou_ogre_runs,bayou_ogre_offs,72,70,ogre_pose,686-36-cx,44-60);
  if(rock_x>=0)by_sparse(dst,bayou_rock,bayou_rock_runs,bayou_rock_offs,13,13,0,rock_x-6-cx,rock_y-6);
  if(skull_age)by_sparse(dst,bayou_skull_ui,bayou_skull_ui_runs,bayou_skull_ui_offs,37,32,0,196,13);
- if(heart)by_sparse(dst,bayou_heart_hud,bayou_heart_runs,bayou_heart_offs,29,23,0,207,137);
+ if(lives_label>=0)by_sparse(dst,bayou_life_labels,bayou_life_labels_runs,bayou_life_labels_offs,47,11,clamp(lives_label,0,3),4,5);
  if(energy)by_sparse(dst,bayou_energy_hud,bayou_energy_runs,bayou_energy_offs,44,27,0,2,130);
 }

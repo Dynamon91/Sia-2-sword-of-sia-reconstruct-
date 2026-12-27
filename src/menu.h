@@ -11,3 +11,5 @@ typedef struct {u32 seconds,gems,skull_pickups,skull_points,health,energy,rating
 LevelResult level_result(const SaveRecord*r);
 void results_draw(const SaveRecord*r);
 void results_audio_update(int enabled,int*running,int*started);
+
+void bayou_gameover_draw(int pick,int gems);

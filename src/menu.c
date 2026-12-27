@@ -183,3 +183,19 @@ void results_audio_update(int enabled,int*running,int*started){
  TM2CNT=0;TM3CNT=0;TM2D=0;TM3D=0;TM3CNT=0x0084;TM2CNT=0x0081;
  TM0D=0xFC00;TM0CNT=0x80;*running=1;
 }
+
+/* The supplied source does not show Game Over. This new interactive screen
+ * uses the established source-derived menu backdrop and existing font. */
+void bayou_gameover_draw(int pick,int gems){
+ copy_words(submenu_pixels,BUF,19200);
+ title(65,"GAME OVER");
+ char count[]="GEMS 00";
+ count[5]='0'+(gems/10)%10;count[6]='0'+gems%10;
+ text(96,44,count,1,CREAM);
+ item(40,66,"CONTINUE",pick==0);
+ item(40,96,"QUIT TO FILES",pick==1);
+ text(54,125,"PROGRESS SAVED",1,GREEN);
+ footer("A SELECT    B QUIT");
+ wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
+ REG_DISPCNT=0x0403;*(volatile u16*)0x04000050=0;*(volatile u16*)0x04000054=0;copy_words(BUF,VRAM,19200);
+}

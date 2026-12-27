@@ -1,15 +1,15 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.32 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.33 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. The goal is to restore each source-supported level with the original-feeling visual style, animation, collision, interactive gameplay, source audio and progression. This is not a recovered original ROM or engine.
 
-## Current WIP milestone: second lily and raft
-- Level 1 source-supported route complete; true 22- and 21-gem clears retained.
-- Level 2: **5/24 gems**. Fourth and fifth source gems, actual second lily and raft, source near hut and forest, overhead stone-throwing creature, source stone projectile and visible skull counter are playable.
-- 156 controller-driven camera phases over the opening Bayou. All 101 previously verified scenery pages have exactly the same RGB555 values; newly recovered source visuals are registered and permanently hidden source pixels remain inferred. Native source stone thrower and perch use the same actor from later clear source exposures; timing/collision are fitted, not recovered engine constants.
-- mGBA 0.10.5: 726 grounded terrain-contact checks, all 156 camera phases, both new gems, two-way lily/raft crossing, fall/retry and cold reopen on the earned raft. An independent real v0.31 save test intentionally took a stone hit, confirmed saved HP and prior guard defeat. Both Level 1 clear paths and three-file reuse regression passed.
-- Native renderer paired aligned opaque runs in IWRAM; no plan-late/VBlank/allocation errors reported on complete main/variant routes. ROM 27,825,220 bytes unpadded / free 5,729,212; native ROM SHA-256 `c20620ae038796f28aa5827209f369ab3b81ca39d5274117e76d28d322d8a33c`.
-- Actual emulator proof: [v0.32 screenshots](proof/v0.32). Physical cartridge hardware untested.
-- The full Level 2 recording has been supplied and is being implemented. Next: island entrance, sixth gem, source green ground enemy and ladder, remaining source progression and results, map/menus, audio and effects. Level 3 footage will only be needed when the supplied Level 2 is complete.
+## Current WIP milestone: accurate damage and a complete Level 2 life cycle
+- Level 1 source-supported route complete; true 22- and 21-gem clears retained. Level 2 remains **5/24 gems** with the verified lily, raft and stone thrower.
+- Corrected the previous static heart indicator: five actual source fill heights and outlines (HP5 through HP1), bright original-color red OBJ palette, empty outline at zero. Damage now uses source Sia recoil cels, source-observed white silhouette flash, brief control lock, knockback away from hazard and invulnerability. The source visible meter appears temporarily, rather than a permanently full heart.
+- User-requested completion design where footage does not establish exact behavior: three lives, fall or zero HP costs one life; visible recoil/sink and fade, saved safe-platform respawn with items and defeated enemies intact; zero lives opens an interactive Game Over screen using existing source-styled menus. Continue restores lives/health at saved safe platform; Quit preserves the Game Over state, including cold reopen. Added life label during entry/retry, not represented as a verified original feature.
+- Backward-compatible 32-byte CRC two-bank Bayou journal migrates the genuine earlier 28-byte save records, keeps existing slot and parent Level 1 sequence. Persist lifecount, pending death, gameover and fall/death counts; no double debit after hard reset during death.
+- mGBA 0.10.5: actual 5-hit test of every source heart depth and invulnerability; fatal stone hit, pending-death reset, two water falls, Game Over, Quit/cold reopen, Continue/cold restart with items/defeats and other slots untouched. Genuine 5-gem v0.32 raft migration and complete 5-gem route, 759 grounded contacts, all 156 phases. Both genuine Level1 clears and three-file reuse regression passed. Same source stone impact tested facing both directions: it pushes left in both, changes HP once and plays the source hit cue once; matched near miss causes no damage. Holding A across Game Over cannot skip the menu. Five-gem raft fall/retry and cold reopen keep five gems. No renderer errors reported in tested routes.
+- Native ROM 27,843,188 bytes unpadded / free 5,711,244; SHA-256 `5f8c302af26679b1b185bb4a111280996bb0fd072c285f2b6186f03b3846593f`. [Actual mGBA screenshots](proof/v0.33). Physical cartridge hardware untested.
+- Full Level 2 footage is available and being implemented. Next: island entrance, sixth gem, source green ground enemy and ladder, remaining source progression and results, map, audio and effects. Apply consistent lifecycle polish to older Level 1 gameplay before calling reconstruction final; the original footage does not establish its exact death menu.
 
 ## Restore and build
 ```sh
@@ -17,7 +17,10 @@ python3 restore_assets.py
 ARM_TOOLCHAIN=/usr/bin sh build.sh
 sha256sum lady-sia-2-pilot.gba
 ```
-Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binutils 2.44); adjust ARM_TOOLCHAIN to their executable directory. Base and incremental verified archives include the generated runtime assets and QA. Original reference recordings remain private. QA scripts require NumPy, Pillow and an MGBA_LIBRETRO path.
+Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binutils 2.44); adjust ARM_TOOLCHAIN to their executable directory. Base and incremental verified archives include generated runtime assets and QA. Original reference recordings remain private. QA scripts require NumPy, Pillow and an MGBA_LIBRETRO path.
+
+## v0.32 — second lily and raft (historical)
+Five source gems, actual source stone thrower/projectile, 156 camera phases, 726 contact observations, and cold saved raft verified. Pinned prior GitHub commit 5c5be79ee9e26c830c679f83169db5dc0f2d1b9e.
 
 ## v0.31 — source bridge milestone (historical)
 Far bridge source route, animated whip guard and flying creature, second sword hit, corpse and persistent health. 3/24 gems then; 639 contact checks and 101 camera phases, 27,408,592 bytes unpadded. Pinned prior GitHub commit: a58a3b4afb7d13d1df58b9ad2536c730eacc4f9f.

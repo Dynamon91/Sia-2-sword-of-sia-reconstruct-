@@ -111,3 +111,12 @@ bayou_skull_ui_offs: .incbin "level2_data/skull_ui_offs.bin"
 .balign 4
 .global bayou_lily_two
 bayou_lily_two: .incbin "level2_data/lily_two.bin"
+.balign 4
+.global bayou_life_labels
+bayou_life_labels: .incbin "level2_data/life_labels.bin"
+.balign 4
+.global bayou_life_labels_runs
+bayou_life_labels_runs: .incbin "level2_data/life_labels_runs.bin"
+.balign 4
+.global bayou_life_labels_offs
+bayou_life_labels_offs: .incbin "level2_data/life_labels_offs.bin"
