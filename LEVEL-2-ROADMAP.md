@@ -1,4 +1,4 @@
-# World 1 Level 2: The Bayou — source coverage and next work (v0.28)
+# World 1 Level 2: The Bayou — source coverage and next work (v0.30)
 
 ## Source
 User-supplied Level 2 clip, 720×480, 30 fps, 4,096 frames, 136.533 s video; AAC stereo 44.1 kHz.
@@ -38,8 +38,15 @@ Full 240×160 source frame index in `level2_data/frame-index.csv`. The top ~14 n
 - ROM 29,069,464 bytes unpadded, headroom 4,484,968 bytes. A true two-atlas row DMA attempt exceeded VBlank once; now camera-indexed scenery cache plus sparse per-cel overlays passes mGBA. Need compact storage or more efficient layer renderer before growing the full level; do not remove verified Level 1 to fit.
 - Source actual footage coverage now through first tentacle/creature area ~18–19s; remaining Level 2 still largely unimplemented. Source 15-second mixed soundtrack from v28 remains provisional; separate clean Level 2 event audio not recovered.
 
+## v0.30 verified storage milestone — work in progress
+- All 66 independent controller-camera phase pages now use a lossless palette-indexed 8-row × 4-column block dictionary. 11,078 unique blocks, 354,496 bytes dictionary + 158,400 bytes indices = 512,896 bytes, down from 2,534,400 bytes (79.76% reduction). ARM assembly draws aligned words to hidden Mode 4 page; no time-indexed source playback.
+- All packed pages decode byte-for-byte in Python. Native mGBA ordinary controller route across all 66 phases produced identical 597-frame digest for v0.29 and v0.30. Worst draw 2,130 Timer1 ticks at /64 (136,320 cycles; ~8.13ms), max gap 4,699 counts; no plan-late, VBlank, or sprite allocation failure reported. Previous Level 1 clear, alternate clear, legacy save and three slot regression passed.
+- Native build 27,048,220 bytes unpadded / 6,506,212 bytes free; this is 2,021,244 extra cartridge bytes over v0.29. Native ROM SHA-256 f844da8ab6b1ae3358f34b564eec86927ebd8250b809f9fc3bf9fd1a94d4f27b.
+- Source extension reviewed with fixed gem4 world x642, bridge end x~624 and second lily source region x~665–721; farther forest and dynamic guard/mosquito extraction require further refinement. Draft source atlas has unacceptable upper artifacts and was intentionally not integrated.
+- Level 2 actual playable progress remains 3/24 gems, both first enemies. Next source-supported bridge and fourth gem, no claim of completion.
+
 ## Next milestone / quality gates
-1. Extend atlas/cartridge efficiently to the next bridge swath. Optimize camera cache compression/tile streaming while retaining native framerate and original textures; remove camera cap only when next scene is clean. Source footage ~18.5–35s: actual flying mosquito, armed human guard, heart, green ground enemy and ladder; capture their source cels/behaviors, source skull/heart/energy effects and verify collision.
+1. Extend atlas/cartridge efficiently to the next bridge swath. Lossless dictionary verified in v0.30; use separate region banks before exceeding u16 block count and maintain renderer timing; remove camera cap only when next scene is clean. Source footage ~18.5–35s: actual flying mosquito, armed human guard, heart, green ground enemy and ladder; capture their source cels/behaviors, source skull/heart/energy effects and verify collision.
 2. Add interactive world/level map from source and exact map-to-loading zoom/fade, preserve save-file flow. Confirm source energy HUD timing and implement actual Level 2 magic/companion behavior, not a fake collectible.
 3. Continue remaining chronological route in short, tested native stages, with individual ladder/ramp/rope contact measurements, environmental animation, companion behavior, save/restore and clean original artwork. No placeholders in releases.
 4. Extract/confirm source event audio, keep actual user-provided source audio only, avoid untriggered mixed cues; don't claim clean stems if not available.

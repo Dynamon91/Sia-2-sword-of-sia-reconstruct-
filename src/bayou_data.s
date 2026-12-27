@@ -34,8 +34,11 @@ bayou_energy_hud: .incbin "level2_data/energy.bin"
 .global bayou_heart_hud
 bayou_heart_hud: .incbin "level2_data/heart.bin"
 .balign 4
-.global bayou_camera_cache
-bayou_camera_cache: .incbin "level2_data/scroll_camera_cache.bin"
+.global bayou_dict
+bayou_dict: .incbin "level2_data/scroll_dict.bin"
+.balign 4
+.global bayou_indices
+bayou_indices: .incbin "level2_data/scroll_indices.bin"
 .balign 4
 .global bayou_tentacle_runs
 bayou_tentacle_runs: .incbin "level2_data/tentacle_runs.bin"

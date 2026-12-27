@@ -1,28 +1,23 @@
-# Lady Sia 2: Sword of Sia — reconstruction v0.29
+# Lady Sia 2: Sword of Sia — native GBA v0.30 (work in progress)
 
-Independent native Game Boy Advance reconstruction of the unreleased game from supplied reference footage. The goal is to restore the playable game as faithfully as the surviving footage allows, with source-derived graphics, animations, terrain collision, sound, and persistent progression.
+Independent native Game Boy Advance reconstruction of the unreleased game from user-provided footage. The goal is to restore each source-supported level with faithful art and animation, real gameplay and collision, persistent progress and game audio. It is not a recovered original ROM or original engine.
 
-## Current milestone
-- Level 1 source-supported route complete (22 gems, 4 skulls, 20 defeats) and alternate clear verified.
-- Level 2: The Bayou, opening through the first tentacle/creature, 3 of 24 gems. Source-derived parallax, boats, lily pad, bridge, combat and backtracking.
-- Original engine and privately supplied source recordings are not part of this repository. Permanently hidden pixels and gameplay timing are inferred; the mixed source soundtrack is provisional.
-- Next: cartridge storage optimization, remaining bridge/ladder route, map, animations, game mechanics and source-supported audio through Level 2 results.
-- mGBA tested; original cartridge hardware not yet tested.
-
-## Restore and build
-This checkpoint includes every packed runtime asset required to rebuild the native game, source and extraction scripts, and QA save/log fixtures. It does not contain unmodified original reference videos or unrelated recordings. The archived assets are split into numbered parts for reliable upload.
-
+## Build the current checkpoint
 ```sh
 python3 restore_assets.py
 ARM_TOOLCHAIN=/usr/bin sh build.sh
 sha256sum lady-sia-2-pilot.gba
 ```
+Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binutils 2.44); adjust ARM_TOOLCHAIN to their executable directory. The assets are split into verified base chunks and a small incremental v0.30 delta; user-supplied original recordings remain private. Current ROM SHA-256 `f844da8ab6b1ae3358f34b564eec86927ebd8250b809f9fc3bf9fd1a94d4f27b`. Native screenshots in [proof/v0.30](proof/v0.30). See LEVEL-2-ROADMAP.md for work remaining. The mGBA tests use the MGBA_LIBRETRO environment variable and require NumPy/Pillow. Source extraction requires authorized source footage.
 
-Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binutils 2.44). Adjust ARM_TOOLCHAIN to the folder containing arm-none-eabi-gcc and arm-none-eabi-objcopy. The verified v0.29 ROM SHA-256 is `8b12fe416f907808bec426547c0fca7884a31899993d23d644810b5db0fb91b8` (32 MiB). Build outputs are regenerated locally; previous versions remain in Git history.
-
-See LEVEL-2-ROADMAP.md, LEVEL-1-FINAL-AUDIT.md and the QA scripts. To use the test harness, set MGBA_LIBRETRO to the mGBA libretro core path and install NumPy and Pillow. Extraction from reference footage requires the privately retained user-supplied source.
-
-## Earlier milestone notes
+## v0.30 — lossless scenery storage and native timing verification
+- All 66 actual controller-camera phases reproduced byte-for-byte; raw 2,534,400 bytes replaced by exact 8-by-4 block dictionary and 16-bit phase indices (512,896 bytes).
+- Cartridge unpadded 27,048,220 bytes, free 6,506,212 bytes; gain of 2,021,244 bytes against v0.29.
+- Real mGBA captures: identical digest across 597 gameplay frames including all 66 camera positions, forward/reverse jumps, tentacle and creature, water retry and cold resume.
+- Actual renderer worst measured 2,130 Timer1 counts (64 cycles each, 136,320 cycles, about 8.13 ms) including scenery and actor overlays; no reported VBlank/plan-late/allocation errors; native max frame-gap 4,699 counts. Exact original graphics unaltered.
+- Level 2 remains 3/24 gems. The next bridge, flying enemy, guard, next lily and gem4 still require source-scenery cleanup and integration. Draft extension is not shipped in the playable build; no abstract/placeholder graphics.
+- Both genuine Level 1 clears and three-file reuse regression passed, previous ROM/save compatibility maintained.
+- Work in progress, not the original engine. Physical hardware untested.
 
 
 Independent native reconstruction from the supplied source recording,

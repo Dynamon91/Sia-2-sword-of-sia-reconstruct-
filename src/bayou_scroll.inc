@@ -3,7 +3,9 @@
  * The missing recording-header region is inferred from adjacent source pixels.
  */
 extern const u16 bayou_scroll_palette[],bayou_scroll_runs[],bayou_scroll_offsets[];
-extern const u32 bayou_camera_cache[];
+extern const u32 bayou_dict[];
+extern const u16 bayou_indices[];
+extern void bayou_decode(const u16*,const u32*,volatile u16*) __attribute__((long_call));
 extern const u8 bayou_tentacle_runs[],bayou_creature_runs[],bayou_heart_runs[],bayou_energy_runs[];
 extern const u16 bayou_tentacle_offs[],bayou_creature_offs[],bayou_heart_offs[],bayou_energy_offs[];
 extern const u8 bayou_far[],bayou_near[],bayou_tentacle[],bayou_creature[],bayou_water[],bayou_energy_hud[],bayou_heart_hud[];
@@ -44,10 +46,10 @@ static inline void by_sparse(volatile u16*dst,const u8*src,const u8*runs,const u
 __attribute__((section(".iwram"),long_call,noinline))
 static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int heart,int energy){
  volatile u16*dst=VRAM+(front?0x5000:0);
- // The cache is indexed only by controller-driven world camera. Its
- // two independently registered source atlas layers are composed offline
- // for every 4px camera coordinate to meet the 59.7 Hz native DMA budget.
- copy_words(bayou_camera_cache+(cx/4)*9600,dst,9600);
+ // Camera-indexed scenery, not timeline footage. Exact 8-row x 4-pixel
+ // block dictionary restores the same source palette indices directly
+ // into the hidden page. The independent camera phases remain unchanged.
+ bayou_decode(bayou_indices+(cx/4)*1200,bayou_dict,dst);
  // Source water changes independently of camera and controller. Draw only
  // inside the observed empty-water gap, never over a platform.
  const u8*water=bayou_water+((t/8)&3)*27*36;

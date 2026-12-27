@@ -54,10 +54,14 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
  unsigned attack_hits=0;
  GameAudio audio={0};audio.level=2;
  volatile u32*const q=(volatile u32*)0x02000480;
+ // Timer1 is free (audio uses 0,2,3). Count 64-cycle ticks for renderer audit.
+ volatile u16*const timer=(volatile u16*)0x04000104;
+ timer[1]=0;timer[0]=0;timer[1]=0x0081;
+ u32 draw_max=0,gap_max=0;u16 last_timer=timer[0];
  for(unsigned t=0;;t++){
   while(REG_VCOUNT>=160){}
   unsigned k=(~REG_KEYINPUT)&1023,pressed=k&~held;held=k;
-  if(pressed&KSTART){saved.dialogue=(saved.dialogue&7)|((health+1)<<4);bayou_save(slot,&saved);game_audio_stop(&audio);return;}
+  if(pressed&KSTART){saved.dialogue=(saved.dialogue&7)|((health+1)<<4);bayou_save(slot,&saved);game_audio_stop(&audio);timer[1]=0;return;}
   game_audio_update(&audio,audio_enabled);
   int dir=((k&KRIGHT)!=0)-((k&KLEFT)!=0);if(dir)face=dir;
   int ox=x>>8,oy=y>>8,was_ground=ground;
@@ -101,7 +105,10 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   owl_x=approach(owl_x,clamp((x>>8)-32,19,455),3);owl_y=approach(owl_y,clamp((y>>8)-82,37,77),2);
   cx=approach(cx,clamp((x>>8)-75,0,260)&~3,8);cx&=~3;
   obj_begin();front^=1;
+  u16 draw_begin=timer[0], draw_line=REG_VCOUNT;
   bayou_draw(cx,front,t,tentpose,creature_defeated?-1:(int)((t/6)%4),enemy_x-455,health<5||hit_age,energy>0);
+  u16 draw_end=timer[0],end_line=REG_VCOUNT;u32 dt=(u16)(draw_end-draw_begin);
+  if(dt>draw_max)draw_max=dt;
   px=x>>8;int py=y>>8;
   if(attack>17)obj_quad(0,70,split_swordwind,px,py,face<0,cx,0);
   else if(attack>0)obj_quad(0,70,split_attack,px,py,face<0,cx,0);
@@ -118,5 +125,7 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   obj_end(0,front,0,0,0);game_audio_flush(&audio);game_audio_debug(&audio);
   debug->magic=0x53494132;debug->screen=14;debug->tick=t;debug->x=px;debug->y=py;debug->grounded=ground;debug->gem=num;debug->face=face;debug->attack=attack;
   q[0]=0x42594F32u;q[1]=platform;q[2]=saved.platform;q[3]=saved.gems;q[4]=falls;q[5]=saved.seq;q[6]=ground?bayou_feet[platform]:999;q[7]=saved.dialogue;q[8]=ox;q[9]=cx;q[10]=cx/2;q[11]=health;q[12]=tentpose;q[13]=enemy_x;q[14]=hits;q[15]=attack_hits;q[16]=tent_defeated;q[17]=creature_defeated;q[18]=(t/8)&3;
+  u16 now=timer[0];u32 gap=(u16)(now-last_timer);last_timer=now;if(t&&gap>gap_max)gap_max=gap;
+  q[19]=dt;q[20]=draw_max;q[21]=draw_line;q[22]=end_line;q[23]=gap_max;
  }
 }
