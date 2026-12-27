@@ -1,3 +1,14 @@
+## v0.39 checkpoint — WIP
+
+- [x] Source flying creature own flight, retreat and contact damage; preserve retreat state.
+- [x] Actual supplied charge orb small/medium/full phases and central bead visual; real charged release, weak alternative and spent bead persist.
+- [x] Second overhead rope traversable in both directions, genuine source descend-catch and upward release back to first branch.
+- [x] Gems 11 and 12 (12/24), new long board landing and cold reload.
+- [x] Native damage, life debit, retry, Level1 21-gem/three-slot and previous ladder/rope regressions; v4 journal with earlier save migration.
+- [ ] Source checkpoint flash, sloping long bridge and next guard, additional gem positions.
+- [ ] Final 24-gem results and complete source Level2 route, more animation, audio cues, source-obscured background refinement. Preserve source evidence and cartridge headroom.
+- [ ] Level 3 footage only after source-supported Level 2 completion.
+
 ## v0.38 checkpoint — WIP
 
 - [x] First overhead rope traversable both ways; normal jump + Up catch, stationary grip, release to next board.

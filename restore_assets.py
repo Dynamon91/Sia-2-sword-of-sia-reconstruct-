@@ -112,3 +112,19 @@ with zipfile.ZipFile(BytesIO(v38delta)) as z:
     z.extractall(base)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.38 source rope, branch, and native QA.')
+
+# v0.39 adds source charge cels, independent second rope extension and
+# v4 save migration fixtures. Older horizontal pages remain unchanged.
+v39parts=sorted((base/'checkpoint').glob('v0.39-delta.part-*'))
+assert len(v39parts)==1
+v39delta=b''.join(p.read_bytes() for p in v39parts)
+assert len(v39delta)==206353
+assert hashlib.sha256(v39delta).hexdigest()=='a73d83ebc1de608db96a10646b15c6d2826dbd5c35307d0f4858d03216492250'
+with zipfile.ZipFile(BytesIO(v39delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
+print('Verified and restored v0.39 charged magic, source second rope, and native QA.')

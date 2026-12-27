@@ -1,14 +1,15 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.38 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.39 (work in progress)
 
-Independent reconstruction of the unreleased original for native Game Boy Advance. The goal is to restore each source-supported level with the original-feeling visual style, animation, collision, interactive gameplay, source audio and progression. This is not a recovered original ROM or engine.
+Independent reconstruction of the unreleased original for native Game Boy Advance. The goal is to restore each source-supported level with original-feeling art, animation, collision, interactive gameplay, supplied audio and progression. This is not a recovered original ROM or engine.
 
-## Current WIP milestone: overhead rope and the next branch
-- Level 1 source-supported route retained. Level 2 **10/24 gems**: two-way overhead rope, actual ninth and tenth gems, source skull creature and next wooden branch. Next source gem is visible but not yet reachable.
-- Jump+Up catches the rope, D-pad traverses and reverses, Down or A releases. Two source hanging poses are hardware OBJ sprites, not video playback. Actual skull contact causes damage; sword defeat shows source-colored two-phase hit feedback and source skull count 2; no respawning after a saved defeat. Source audio remains the previously supplied mixed gameplay material; no new soundtrack introduced.
-- Actual mGBA input-only route checks grab/pause/reverse, collection, release/branch landing, defeat, cold reopen, full reverse path and true fall/retry with health/lives and both gems preserved. See [actual emulator proof](proof/v0.38).
-- Previous 408 horizontal camera pages and old vertical atlas remain unchanged. The added near/far region uses registered source footage, with some source-obscured sections inferred from nearby source pixels. The two recovered hanging cels and upper scenery still need refinement against additional exposures. Physical hardware untested.
-- ROM 30,659,620 unpadded bytes, 2,894,812 bytes cartridge headroom. SHA-256 `e95ab3eb1beee4450f14a237d364b5d27a77bcfeff70cbf770eb18934e394ce9`.
-- Next: source flying creature, charged magic sequence, second rope, gems 11–12 and next long board; later source route and 24-gem results; ongoing visual/animation, HUD, collision, audio and lifecycle QA.
+## Current WIP milestone: magic encounter and second overhead rope
+- Level 1 source-supported route retained. Level 2 **12/24 gems**: source flying humanoid after the skull creature, actual source growing charge cels and spent central bead, then second overhead rope and the next long wooden board. The source flight creature's exact identity, damage AI, spell thresholds and resource rules are inferred, not asserted as recovered code.
+- Hold B to charge on the upper branch and long board once energy is collected and the source skull creature defeated; aim with D-pad and release to shoot. Small/medium/large source orb cels are native OBJ sprites. Strong shot uses the central bead; weaker shots remain available. Native sword/charge impact can drive the flying creature away, and contacting it causes real damage and recoil. The source shows it flying out of the viewport, so this is a retreat, not an asserted death.
+- Jump+Up toward the second rope catches on descent; D-pad traverses and reverses, Down drops to the next board, A allows upward release to the higher first branch. Gems 11 and 12 use native pickup/counter and persist with both encounters, the magic state, HP/lives and earlier content. The v4 slot journal retains the same byte layout and migrates older v2/v3 saves, using reserved high bits (not gem count bits) for new source state.
+- Actual mGBA tests verify charge stages, normal release, independent weak/strong shots, flyer retreat/contact, central bead spend and cold reload, second rope catch/pause/reverse, collection, real landing, return, fall and one-life debit, safe retry. Source-registered extended near and distant scenery are independent; source-obscured top forest and hidden pixels remain inferred from neighboring supplied source pixels. [Native mGBA proof](proof/v0.39).
+- Previous 408 horizontal camera pages and earlier source atlases preserved. Source audio uses the exact user-provided mixed material; charge uses previously recovered source-level event sounds, not a newly invented score or fetched music. Physical GBA untested.
+- ROM 31,180,772 unpadded bytes, 2,373,660 bytes cartridge headroom. SHA-256 `1c5e34d475f5e8d56688e19781967fd34d62791c1a807d789b72d28dc21bbda4`.
+- Next: source checkpoint/white flash, long sloping bridge and next guard, gems 13–24 and results; further animation, layer, collision, health and sound refinement. Cartridge space optimization is increasingly important.
 
 ## Restore and build
 ```sh
@@ -622,4 +623,13 @@ Use the existing Level 1 results -> A/Start. A jumps, D-pad moves, B swings; Sta
 - 408 existing horizontal camera pages preserved. Local tall source raw atlases and sparse near foreground avoid full X×Y page cache; source upper background, branches, rope and tree dwelling reconstructed from actual supplied footage, hidden source details and exact mechanics remain inferred. Source audio mixed excerpt is not clean stems, no private original recordings in GitHub. [Actual mGBA screenshots](proof/v0.37).
 - ROM 30,255,020 unpadded bytes, 3,299,412 bytes cartridge headroom. SHA-256 `fd94423a0f9663fd0a026039fe7c06c2d6ab5733307c0cbbc8796fe9cd41aaa2`. Physical hardware untested.
 - Next: actual rope traversal and ninth gem, additional source paths, map, magic/audio/results and Level1 lifecycle consistency.
+
+
+## v0.38 historical WIP milestone: overhead rope and the next branch
+- Level 1 source-supported route retained. Level 2 **10/24 gems**: two-way overhead rope, actual ninth and tenth gems, source skull creature and next wooden branch. Next source gem is visible but not yet reachable.
+- Jump+Up catches the rope, D-pad traverses and reverses, Down or A releases. Two source hanging poses are hardware OBJ sprites, not video playback. Actual skull contact causes damage; sword defeat shows source-colored two-phase hit feedback and source skull count 2; no respawning after a saved defeat. Source audio remains the previously supplied mixed gameplay material; no new soundtrack introduced.
+- Actual mGBA input-only route checks grab/pause/reverse, collection, release/branch landing, defeat, cold reopen, full reverse path and true fall/retry with health/lives and both gems preserved. See [actual emulator proof](proof/v0.38).
+- Previous 408 horizontal camera pages and old vertical atlas remain unchanged. The added near/far region uses registered source footage, with some source-obscured sections inferred from nearby source pixels. The two recovered hanging cels and upper scenery still need refinement against additional exposures. Physical hardware untested.
+- ROM 30,659,620 unpadded bytes, 2,894,812 bytes cartridge headroom. SHA-256 `e95ab3eb1beee4450f14a237d364b5d27a77bcfeff70cbf770eb18934e394ce9`.
+- Next: source flying creature, charged magic sequence, second rope, gems 11–12 and next long board; later source route and 24-gem results; ongoing visual/animation, HUD, collision, audio and lifecycle QA.
 
