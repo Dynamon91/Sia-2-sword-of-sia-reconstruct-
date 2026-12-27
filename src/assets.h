@@ -1,0 +1,22 @@
+#pragma once
+typedef unsigned short u16;
+typedef struct {const u16 *p; int w,h,ax,ay;} Sprite;
+extern const u16 title_pixels[38400];
+extern const u16 menu_pixels[38400];
+extern const u16 level_pixels[38400];
+extern const u16 idle_pixels[1824];
+extern const Sprite idle_sprite;
+extern const u16 jump_pixels[1960];
+extern const Sprite jump_sprite;
+extern const u16 attack_pixels[3200];
+extern const Sprite attack_sprite;
+extern const u16 climb_pixels[2142];
+extern const Sprite climb_sprite;
+extern const u16 walk_pixels[1410];
+extern const Sprite walk_sprite;
+extern const u16 gem_pixels[304];
+extern const Sprite gem_sprite;
+extern const u16 hudgem_pixels[690];
+extern const Sprite hudgem_sprite;
+extern const u16 hudone_pixels[180];
+extern const Sprite hudone_sprite;

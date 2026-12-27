@@ -1,0 +1,122 @@
+/* Level 2 scrolling opening and first source swamp plank encounters.
+ * Independent slot journal retains the completed Level 1 result unchanged.
+ * The first source screen is genuine footage-derived scenery, not a movie.
+ * First three gems, source swamp terrain and two animated encounters.
+ */
+#include "bayou_scroll.inc"
+extern const u16 bayou_palette[],bayou_dialogue[],bayou_loading[];
+extern const u32 bayou_screen[];
+#define BAYOU_SRAM ((volatile u8*)0x0E000400)
+typedef struct {u32 magic,source_seq,seq,platform,gems,dialogue,crc;} BayouSave;
+static u32 bayou_crc(const BayouSave*r){const u8*p=(const u8*)r;u32 h=2166136261u;for(unsigned i=0;i<sizeof(*r)-4;i++)h=(h^(u32)p[i])*16777619u;return h;}
+static int bayou_read_bank(int slot,int bank,u32 parent,BayouSave*r){
+ volatile const u8*p=BAYOU_SRAM+slot*64+bank*32;u8*q=(u8*)r;for(unsigned i=0;i<sizeof(*r);i++)q[i]=p[i];
+ return r->magic==0x42594F32u&&r->source_seq==parent&&r->platform<=4&&r->gems<=7&&r->dialogue<128&&r->crc==bayou_crc(r);
+}
+static int bayou_load(int slot,u32 parent,BayouSave*r){
+ BayouSave a,b;int va=bayou_read_bank(slot,0,parent,&a),vb=bayou_read_bank(slot,1,parent,&b);
+ if(!va&&!vb){*r=(BayouSave){0x42594F32u,parent,0,0,0,0,0};return -1;}
+ if(vb&&(!va||(int)(b.seq-a.seq)>0)){*r=b;return 1;}*r=a;return 0;
+}
+static void bayou_save(int slot,BayouSave*r){
+ BayouSave prev;int bank=bayou_load(slot,r->source_seq,&prev);int target=bank<0?0:bank^1;r->seq=bank<0?1:prev.seq+1;r->crc=bayou_crc(r);
+ volatile u8*p=BAYOU_SRAM+slot*64+target*32;const u8*q=(const u8*)r;
+ for(unsigned i=0;i<4;i++)p[i]=0;
+ for(unsigned i=4;i<sizeof(*r);i++)p[i]=q[i];
+ for(unsigned i=0;i<4;i++)p[i]=q[i];
+}
+static const int bayou_left[5]={2,81,186,288,370},bayou_right[5]={45,124,228,337,470},bayou_feet[5]={145,143,143,145,145},bayou_home[5]={19,102,207,312,383};
+static const int bgemx[3]={160,255,344},bgemy[3]={98,97,101};
+static const u8 tent_cycle[16]={0,0,1,2,3,3,4,5,4,1,0,0,0,1,2,3};
+static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
+ BayouSave saved;bayou_load(slot,parent->seq,&saved);
+ debug->screen=11;wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
+ REG_DISPCNT=0x0403;copy_words(bayou_loading,VRAM,19200);
+ for(int i=0;i<159;i++)wait_vblank();
+ debug->screen=13;debug->magic=0x53494132;
+ unsigned held=(~REG_KEYINPUT)&1023;
+ if(!(saved.dialogue&1)){
+  for(int page=0;page<4;page++){
+   wait_vblank();REG_DISPCNT=0x0403;copy_words(bayou_dialogue+page*38400,VRAM,19200);debug->mode=page;debug->screen=13;
+   for(;;){wait_vblank();unsigned k=(~REG_KEYINPUT)&1023,pressed=k&~held;held=k;if(pressed&(KA|KB|KSTART))break;}
+  }
+  saved.dialogue|=1;bayou_save(slot,&saved);
+ }
+ wait_vblank();REG_DISPCNT=0x1484;reset_objs();copy_words(bayou_scroll_palette,(volatile u16*)0x05000000,128);
+ bayou_draw(0,0,0,0,0,0,0,0);
+ int x=bayou_home[saved.platform]*256,y=bayou_feet[saved.platform]*256,vy=0,ground=1,platform=saved.platform,face=1,attack=0,front=0;
+ int owl_x=bayou_home[saved.platform]+8,owl_y=67,falls=0,land_age=0;
+ int cx=clamp((bayou_home[saved.platform]-75)&~3,0,260);
+ int health=(saved.dialogue>>4)?(int)(saved.dialogue>>4)-1:5;
+ health=clamp(health,1,5);
+ int invuln=0,hits=0,hit_age=0,energy=0,enemy_x=455,enemy_dir=-1;
+ int tent_defeated=(saved.dialogue&2)!=0,creature_defeated=(saved.dialogue&4)!=0;
+ unsigned attack_hits=0;
+ GameAudio audio={0};audio.level=2;
+ volatile u32*const q=(volatile u32*)0x02000480;
+ for(unsigned t=0;;t++){
+  while(REG_VCOUNT>=160){}
+  unsigned k=(~REG_KEYINPUT)&1023,pressed=k&~held;held=k;
+  if(pressed&KSTART){saved.dialogue=(saved.dialogue&7)|((health+1)<<4);bayou_save(slot,&saved);game_audio_stop(&audio);return;}
+  game_audio_update(&audio,audio_enabled);
+  int dir=((k&KRIGHT)!=0)-((k&KLEFT)!=0);if(dir)face=dir;
+  int ox=x>>8,oy=y>>8,was_ground=ground;
+  if((pressed&KA)&&ground){ground=0;vy=-1536;}
+  if(pressed&KB){attack=23;game_audio_effect(&audio,SFX_SWORD);}
+  if(pressed&KR)energy=80;
+  if(energy>0)energy--;
+  if(invuln)invuln--;
+  if(hit_age)hit_age--;
+  if(attack>0)attack--;
+  x=clamp(x+dir*640,2*256,470*256);int px=x>>8;
+  if(ground&&(px<bayou_left[platform]||px>bayou_right[platform])){ground=0;vy=0;}
+  if(!ground){
+   vy=clamp(vy+68,-1536,1664);y+=vy;
+   if(vy>=0)for(int j=0;j<5;j++)if(px>=bayou_left[j]&&px<=bayou_right[j]&&oy<=bayou_feet[j]&&(y>>8)>=bayou_feet[j]){
+     y=bayou_feet[j]*256;vy=0;ground=1;platform=j;saved.platform=j;bayou_save(slot,&saved);break;
+   }
+  }
+  if((y>>8)>177){falls++;x=bayou_home[saved.platform]*256;y=bayou_feet[saved.platform]*256;vy=0;ground=1;platform=saved.platform;}
+  for(int j=0;j<3;j++)if(!(saved.gems&(1u<<j))&&iabs((x>>8)-bgemx[j])<17&&(y>>8)>bgemy[j]-7&&(y>>8)-39<bgemy[j]+8){
+   saved.gems|=1u<<j;bayou_save(slot,&saved);game_audio_effect(&audio,SFX_GEM);
+  }
+  // Source tentacle rises, curls and retracts. Actual attack/hit timings
+  // are inferred from the source visible cels, not claimed original code.
+  if(!creature_defeated&&(t&1)==0){enemy_x+=enemy_dir;if(enemy_x<=443||enemy_x>=465)enemy_dir=-enemy_dir;}
+  int tentpose=tent_defeated?6:tent_cycle[(t/7)&15];
+  if(attack>0&&attack<=17&&(y>>8)>104){
+   if(!tent_defeated&&iabs((x>>8)+face*19-418)<30){tent_defeated=1;saved.dialogue|=2;tentpose=6;attack_hits++;bayou_save(slot,&saved);game_audio_effect(&audio,SFX_HIT);}
+   if(!creature_defeated&&iabs((x>>8)+face*19-enemy_x)<25){creature_defeated=1;saved.dialogue|=4;attack_hits++;bayou_save(slot,&saved);game_audio_effect(&audio,SFX_HIT);}
+  }
+  int tenthit=!tent_defeated&&tentpose>=1&&iabs((x>>8)-418)<18&&(y>>8)>101;
+  int creaturehit=!creature_defeated&&iabs((x>>8)-enemy_x)<17&&(y>>8)>126;
+  if(!invuln&&(tenthit||creaturehit)){
+   hits++;health--;hit_age=13;invuln=50;ground=0;vy=-900;
+   x=clamp(x-(face*12)*256,2*256,470*256);game_audio_effect(&audio,SFX_HIT);
+   if(health<=0){health=5;x=bayou_home[saved.platform]*256;y=bayou_feet[saved.platform]*256;vy=0;ground=1;platform=saved.platform;}
+   saved.dialogue=(saved.dialogue&7)|((health+1)<<4);bayou_save(slot,&saved);
+  }
+  if(ground&&!was_ground){land_age=5;game_audio_effect(&audio,SFX_LAND);}
+  if(land_age>0)land_age--;
+  owl_x=approach(owl_x,clamp((x>>8)-32,19,455),3);owl_y=approach(owl_y,clamp((y>>8)-82,37,77),2);
+  cx=approach(cx,clamp((x>>8)-75,0,260)&~3,8);cx&=~3;
+  obj_begin();front^=1;
+  bayou_draw(cx,front,t,tentpose,creature_defeated?-1:(int)((t/6)%4),enemy_x-455,health<5||hit_age,energy>0);
+  px=x>>8;int py=y>>8;
+  if(attack>17)obj_quad(0,70,split_swordwind,px,py,face<0,cx,0);
+  else if(attack>0)obj_quad(0,70,split_attack,px,py,face<0,cx,0);
+  else if(!ground)obj_quad(0,70,vy<0?split_jump:split_jumpb,px,py,face<0,cx,0);
+  else if(land_age)obj_quad(0,70,split_landpose,px,py,face<0,cx,0);
+  else {const ObjPose*s=dir?(t/5%3==0?&walka_obj:t/5%3==1?&walkb_obj:&walkc_obj):&idle_obj;obj_show(0,s,px,py,face<0,0,cx,0);obj_clear_parts(70);}
+  int num=0;
+  for(int j=0;j<3;j++){if(saved.gems&(1u<<j)){num++;obj_hide(4+j);}else obj_show(4+j,&gem_obj,bgemx[j],bgemy[j],0,0,cx,0);}
+  if(num){obj_show(2,&hudgem_obj,95,14,0,0,0,0);const ObjPose*d=num==1?&hudone_obj:num==2?&hudtwo_obj:&hudthree_obj;obj_show(3,d,129,27,0,0,0,0);}else{obj_hide(2);obj_hide(3);}
+  int pose=t/6%3;
+  if(pose==0){obj_show(47,&owluptop_obj,owl_x,owl_y,0,0,cx,0);obj_show(62,&owlupbottom_obj,owl_x,owl_y,0,0,cx,0);}
+  else if(pose==1){obj_show(47,&owlfold_obj,owl_x,owl_y,0,0,cx,0);obj_hide(62);}
+  else{obj_show(47,&owldowntop_obj,owl_x,owl_y,0,0,cx,0);obj_show(62,&owldownbottom_obj,owl_x,owl_y,0,0,cx,0);}
+  obj_end(0,front,0,0,0);game_audio_flush(&audio);game_audio_debug(&audio);
+  debug->magic=0x53494132;debug->screen=14;debug->tick=t;debug->x=px;debug->y=py;debug->grounded=ground;debug->gem=num;debug->face=face;debug->attack=attack;
+  q[0]=0x42594F32u;q[1]=platform;q[2]=saved.platform;q[3]=saved.gems;q[4]=falls;q[5]=saved.seq;q[6]=ground?bayou_feet[platform]:999;q[7]=saved.dialogue;q[8]=ox;q[9]=cx;q[10]=cx/2;q[11]=health;q[12]=tentpose;q[13]=enemy_x;q[14]=hits;q[15]=attack_hits;q[16]=tent_defeated;q[17]=creature_defeated;q[18]=(t/8)&3;
+ }
+}

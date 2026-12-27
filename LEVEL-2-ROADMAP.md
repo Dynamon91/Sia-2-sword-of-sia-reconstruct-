@@ -1,0 +1,46 @@
+# World 1 Level 2: The Bayou — source coverage and next work (v0.28)
+
+## Source
+User-supplied Level 2 clip, 720×480, 30 fps, 4,096 frames, 136.533 s video; AAC stereo 44.1 kHz.
+SHA-256 `26f6ee3e2defeaab25cec45178ff9e75f80a7772b44c9e6ccd9a38295bcb1990`.
+Full 240×160 source frame index in `level2_data/frame-index.csv`. The top ~14 native rows are permanently occluded by video title, and the upper-right avatar covers additional pixels. Do not copy these recording elements into game artwork. Recovered parts are source-registered; hidden pixels remain inferred, not certain.
+
+## Chronological index (source timestamps, approximate except measured loading)
+- 0–2.8: island selection, map wheel and arrow.
+- 3.8–6.5: island overview, Level 1 result summary, selection changes to The Bayou and zoom.
+- 6.833–9.466 (frames 205–284 inclusive): recorded “Please wait” (80 frames, 2.667 seconds); black fade before/after.
+- 9.63–11.6: swamp entry and four dialogue pages, Sia asks companion to eat mosquitoes.
+- 11.7–17.5: opening companion, first boats, lily pads, first three diamonds, magic energy indicator.
+- 17.5–35: wooden platforms, tentacle and small enemy, flying enemy, armed humanoids, hearts, green ground enemy and ladder.
+- 35–56: tree platform ascent, suspended rope platforms, more collectibles and enemies, ladder/branch transitions.
+- 56–81: returns to low swamp then climbs again, multiple weapons/enemies and companion action.
+- 81–125: traverses boards/boats/lily pads, swamp enemy encounters, skull and companion pickups, upward platform route.
+- 125–132.5: final bridge, guard(s) and victory animation.
+- 132.83–136.1: results. Visible values: timing 01:39, 24 gems, skull 20, heart 20, energy 25, rating 89. Internal formula not proven; preserve source values as reference.
+- ~136.3: black; no next level visible.
+
+## v0.28 implemented and tested
+- Existing v0.27 Level 1 retained. Start/A from its results enters Level 2; B returns to files.
+- Native loading artwork from Level 2 (masking recording banner and avatar); 159 refreshes matching source duration.
+- Four actual source dialogue pages with user A/B progression.
+- Fixed-camera opening test: source-derived forest, first lily and two boats; existing source-derived Sia jump/walk/sword sprites, independent animated companion hardware objects and first collectible. Fitted standing contact and water-fall retry are independently playable, not a video player.
+- Source-only 15 s mixed audio excerpt of Level 2 converted to native PCM as provisional music. It is not an isolated music stem; it contains recorded game cues and is not final. Prior verified source-derived common sword/gem/landing cues are separately triggered; verify their Level 2 matches next.
+- Independent two-bank Level 2 progress journal per cleared Level 1 slot; parent sequence prevents stale data from reused slots. Start saves and exits to files, results remains accessible. mGBA cold reopening preserves the gem and boat checkpoint, and all prior Level 1/settings bytes remain identical.
+- Verified by ordinary controller input: first/second boat landing, gem, reverse route, water retry; no OBJ allocation, late-plan, or VBlank overrun in Level 2 test. No physical console testing.
+- This is an opening test, not a Level 2 completion. Source camera begins following Sia while jumping, whereas this pilot deliberately keeps the source opening view fixed until a clean registered scrolling forest is ready.
+
+## v0.29 implemented and tested
+- Real reference-derived scrolling near forest and half-speed distant forest, using motion-consistent source registration, clean source medoid pixels and hand-checked trunk silhouettes; 66 camera positions, 4px increments, controller-driven parallax. Raw independent atlases and scripts retained. Some banner-obscured/hidden source pixels remain inferred from adjacent source art. Source map remains pending; loading and dialogue retained.
+- Source-native two boats, subsequent lily and first plank, first three of 24 gems, gem world centers refined to 160/255/344. Standing positions y145/143, camera follows the player; temporary cap cx260 at edge of supported scenery. Four forward jumps and three reverse jumps verified. No copied source actor pixels or recording UI intentionally embedded in scrolling scene.
+- Actual source-derived 4-frame animated water region, 7 tentacle cels and 4 small creature cels. Tentacle curls/rises/retracts, sword can cut it leaving source stump; small creature patrols and can be defeated. Damage, knockback, HP and persistence tested; actual combat timing/collision is fitted and not original engine code. Fallen creature effect/skull progression not yet confirmed. Source blue object confirmed as screen-space energy HUD, not pickup; HUD preview exists but full magic logic remains pending.
+- Persistent three-gem/two-enemy progress and HP in compatible Level 2 journal. mGBA 22-gem clear route and alternate genuine 21-gem/19-defeat clear both enter Level 2 without perfection requirement; old v0.28 save migrated. Level 1 bytes preserved, 3-file regression passed.
+- Native test passed 559+ gameplay frames including reverse path and water retry, maximum 9,600 OBJ bytes, no allocation failure/late plan/VBlank overrun. 21-gem damage path and cold reopen with HP3 verified. Actual 7.43-second gameplay capture, 444 native frames. Physical hardware not tested.
+- ROM 29,069,464 bytes unpadded, headroom 4,484,968 bytes. A true two-atlas row DMA attempt exceeded VBlank once; now camera-indexed scenery cache plus sparse per-cel overlays passes mGBA. Need compact storage or more efficient layer renderer before growing the full level; do not remove verified Level 1 to fit.
+- Source actual footage coverage now through first tentacle/creature area ~18–19s; remaining Level 2 still largely unimplemented. Source 15-second mixed soundtrack from v28 remains provisional; separate clean Level 2 event audio not recovered.
+
+## Next milestone / quality gates
+1. Extend atlas/cartridge efficiently to the next bridge swath. Optimize camera cache compression/tile streaming while retaining native framerate and original textures; remove camera cap only when next scene is clean. Source footage ~18.5–35s: actual flying mosquito, armed human guard, heart, green ground enemy and ladder; capture their source cels/behaviors, source skull/heart/energy effects and verify collision.
+2. Add interactive world/level map from source and exact map-to-loading zoom/fade, preserve save-file flow. Confirm source energy HUD timing and implement actual Level 2 magic/companion behavior, not a fake collectible.
+3. Continue remaining chronological route in short, tested native stages, with individual ladder/ramp/rope contact measurements, environmental animation, companion behavior, save/restore and clean original artwork. No placeholders in releases.
+4. Extract/confirm source event audio, keep actual user-provided source audio only, avoid untriggered mixed cues; don't claim clean stems if not available.
+5. Reconstruct final bridge, victory and results with alternate real-play test, verify three independent files, Level 1 regression, all observed gems/skulls/heart/energy scoring evidence and cartridge space. Request Level 3 footage only after complete source-supported Level 2.

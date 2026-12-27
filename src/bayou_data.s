@@ -1,0 +1,62 @@
+.syntax unified
+.section .rodata,"a",%progbits
+.balign 4
+.global bayou_palette
+bayou_palette: .incbin "level2_data/opening_palette.bin"
+.balign 4
+.global bayou_screen
+bayou_screen: .incbin "level2_data/opening_screen.bin"
+.balign 4
+.global bayou_dialogue
+bayou_dialogue: .incbin "level2_data/dialogue.bin"
+.balign 4
+.global source_bayou_bgm
+source_bayou_bgm: .incbin "level2_data/source_bayou_mixed.bin"
+.balign 4
+.global bayou_loading
+bayou_loading: .incbin "level2_data/loading.bin"
+.balign 4
+.global bayou_scroll_palette
+bayou_scroll_palette: .incbin "level2_data/scroll_palette.bin"
+.balign 4
+.global bayou_tentacle
+bayou_tentacle: .incbin "level2_data/tentacle.bin"
+.balign 4
+.global bayou_creature
+bayou_creature: .incbin "level2_data/creature.bin"
+.balign 4
+.global bayou_water
+bayou_water: .incbin "level2_data/water.bin"
+.balign 4
+.global bayou_energy_hud
+bayou_energy_hud: .incbin "level2_data/energy.bin"
+.balign 4
+.global bayou_heart_hud
+bayou_heart_hud: .incbin "level2_data/heart.bin"
+.balign 4
+.global bayou_camera_cache
+bayou_camera_cache: .incbin "level2_data/scroll_camera_cache.bin"
+.balign 4
+.global bayou_tentacle_runs
+bayou_tentacle_runs: .incbin "level2_data/tentacle_runs.bin"
+.balign 4
+.global bayou_tentacle_offs
+bayou_tentacle_offs: .incbin "level2_data/tentacle_offs.bin"
+.balign 4
+.global bayou_creature_runs
+bayou_creature_runs: .incbin "level2_data/creature_runs.bin"
+.balign 4
+.global bayou_creature_offs
+bayou_creature_offs: .incbin "level2_data/creature_offs.bin"
+.balign 4
+.global bayou_heart_runs
+bayou_heart_runs: .incbin "level2_data/heart_runs.bin"
+.balign 4
+.global bayou_heart_offs
+bayou_heart_offs: .incbin "level2_data/heart_offs.bin"
+.balign 4
+.global bayou_energy_runs
+bayou_energy_runs: .incbin "level2_data/energy_runs.bin"
+.balign 4
+.global bayou_energy_offs
+bayou_energy_offs: .incbin "level2_data/energy_offs.bin"

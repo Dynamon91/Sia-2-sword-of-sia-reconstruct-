@@ -1,0 +1,10 @@
+#pragma once
+#define BGM_SAMPLES 329552u
+#define ORB_SAMPLES 5896u
+#define GEM_SAMPLES 4260u
+#define SWORD_SAMPLES 3608u
+#define HIT_SAMPLES 5076u
+#define LAND_SAMPLES 3604u
+#define CHECKPOINT_SAMPLES 12452u
+
+#define WATER_SAMPLES 5652u

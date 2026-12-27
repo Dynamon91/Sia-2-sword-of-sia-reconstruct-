@@ -1,0 +1,62 @@
+/* Two true scrolling source-registered layers. Source matte is generated
+ * by near/full vs distant/half camera consistency and hand-checked contours.
+ * The missing recording-header region is inferred from adjacent source pixels.
+ */
+extern const u16 bayou_scroll_palette[],bayou_scroll_runs[],bayou_scroll_offsets[];
+extern const u32 bayou_camera_cache[];
+extern const u8 bayou_tentacle_runs[],bayou_creature_runs[],bayou_heart_runs[],bayou_energy_runs[];
+extern const u16 bayou_tentacle_offs[],bayou_creature_offs[],bayou_heart_offs[],bayou_energy_offs[];
+extern const u8 bayou_far[],bayou_near[],bayou_tentacle[],bayou_creature[],bayou_water[],bayou_energy_hud[],bayou_heart_hud[];
+static inline void by_dma16(const void*src,volatile u16*dst,unsigned halfwords){
+ if(halfwords){DMA3SAD=(u32)src;DMA3DAD=(u32)dst;DMA3CNT=0x80000000u|halfwords;}
+}
+static inline void by_pixel(volatile u16*row,int x,u8 p){const int j=x>>1;u16 v=row[j];row[j]=(x&1)?((v&255)|(p<<8)):((v&0xff00)|p);}
+static inline void by_dma32(const void*src,volatile u32*dst,unsigned words){if(words){DMA3SAD=(u32)src;DMA3DAD=(u32)dst;DMA3CNT=0x84000000u|words;}}
+static inline void by_span(volatile u16*row,const u8*src,int l,int r){
+ if(l>=r)return;
+ if(l&1){by_pixel(row,l,src[l]);l++;}
+ if(r&1){r--;by_pixel(row,r,src[r]);}
+ if(r<=l)return;
+ if(l&2){by_dma16(src+l,row+l/2,1);l+=2;}
+ if(r&2){r-=2;by_dma16(src+r,row+r/2,1);}
+ if(r>l)by_dma32(src+l,(volatile u32*)(row+l/2),(r-l)/4);
+}
+static void by_overlay(volatile u16*dst,const u8*src,int w,int h,int x,int y){
+ int l=clamp(-x,0,w),r=clamp(240-x,0,w),u=clamp(-y,0,h),b=clamp(160-y,0,h);
+ if(l>=r||u>=b)return;
+ for(int j=u;j<b;j++){
+  volatile u16*row=dst+(y+j)*120;const u8*in=src+j*w;
+  for(int i=l;i<r;i++){u8 p=in[i];if(p)by_pixel(row,x+i,p);}
+ }
+}
+static inline void by_sparse(volatile u16*dst,const u8*src,const u8*runs,const u16*offs,int w,int h,int pose,int x,int y){
+ int l=clamp(-x,0,w),r=clamp(240-x,0,w),u=clamp(-y,0,h),b=clamp(160-y,0,h);
+ if(l>=r||u>=b)return;
+ src+=pose*w*h;offs+=pose*(h+1);
+ for(int j=u;j<b;j++){
+  volatile u16*row=dst+(y+j)*120;const u8*in=src+j*w;
+  for(unsigned k=offs[j];k<offs[j+1];k++){
+   int a=clamp(runs[k*2],l,r),z=clamp(runs[k*2+1],l,r);
+   for(int i=a;i<z;i++)by_pixel(row,x+i,in[i]);
+  }
+ }
+}
+__attribute__((section(".iwram"),long_call,noinline))
+static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int heart,int energy){
+ volatile u16*dst=VRAM+(front?0x5000:0);
+ // The cache is indexed only by controller-driven world camera. Its
+ // two independently registered source atlas layers are composed offline
+ // for every 4px camera coordinate to meet the 59.7 Hz native DMA budget.
+ copy_words(bayou_camera_cache+(cx/4)*9600,dst,9600);
+ // Source water changes independently of camera and controller. Draw only
+ // inside the observed empty-water gap, never over a platform.
+ const u8*water=bayou_water+((t/8)&3)*27*36;
+ int wx=136-cx; // even source/destination alignment for actual water rectangle
+ if(wx>=0&&wx+36<=240){
+  for(int j=0;j<27;j++)by_dma32(water+j*36,(volatile u32*)(dst+(133+j)*120+wx/2),9);
+ }else by_overlay(dst,water,36,27,wx,133);
+ if(tent_pose>=0)by_sparse(dst,bayou_tentacle,bayou_tentacle_runs,bayou_tentacle_offs,65,80,tent_pose,376-cx,76);
+ if(creature_pose>=0)by_sparse(dst,bayou_creature,bayou_creature_runs,bayou_creature_offs,44,49,creature_pose,435+creature_dx-cx,110);
+ if(heart)by_sparse(dst,bayou_heart_hud,bayou_heart_runs,bayou_heart_offs,29,23,0,207,137);
+ if(energy)by_sparse(dst,bayou_energy_hud,bayou_energy_runs,bayou_energy_offs,44,27,0,2,130);
+}

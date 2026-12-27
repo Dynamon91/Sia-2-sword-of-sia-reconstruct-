@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Verify and restore the packed build inputs and native QA fixtures."""
+from pathlib import Path
+from io import BytesIO
+import hashlib, zipfile
+base=Path(__file__).resolve().parent
+parts=sorted((base/'checkpoint').glob('assets-v0.29.part-*'))
+assert len(parts)==42, f'Expected 42 parts, found {len(parts)}'
+packed=b''.join(p.read_bytes() for p in parts)
+assert len(packed)==21776402
+assert hashlib.sha256(packed).hexdigest()=='dff0e517efc520f96166e2e86da4849c62f92aa7dee528acb3ec9335039ff0b2'
+fixtures=(base/'checkpoint'/'qa-fixtures-v0.29.zip').read_bytes()
+assert hashlib.sha256(fixtures).hexdigest()=='90d3a7a3ef7bb39e702dd9fa2b36f2254d082c9555a5b6a86e519d87524a6cd7'
+for data in (packed,fixtures):
+    with zipfile.ZipFile(BytesIO(data)) as z:
+        assert z.testzip() is None
+        for member in z.infolist():
+            dest=(base/member.filename).resolve()
+            assert dest.is_relative_to(base), member.filename
+        z.extractall(base)
+print('Verified and restored v0.29 assets and QA fixtures.')

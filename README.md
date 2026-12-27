@@ -1,77 +1,575 @@
-# Lady Sia 2: Sword of Sia — GBA Reconstruction
+# Lady Sia 2: Sword of Sia — reconstruction v0.29
 
-Ricostruzione nativa per Game Boy Advance basata sui video di riferimento del gioco non pubblicato, registrati da Papacube. **Progetto in sviluppo.**
+Independent native Game Boy Advance reconstruction of the unreleased game from supplied reference footage. The goal is to restore the playable game as faithfully as the surviving footage allows, with source-derived graphics, animations, terrain collision, sound, and persistent progression.
 
-<!-- PROJECT_PROGRESS -->
-![Avanzamento complessivo stimato: 18%](docs/progress.svg)
+## Current milestone
+- Level 1 source-supported route complete (22 gems, 4 skulls, 20 defeats) and alternate clear verified.
+- Level 2: The Bayou, opening through the first tentacle/creature, 3 of 24 gems. Source-derived parallax, boats, lily pad, bridge, combat and backtracking.
+- Original engine and privately supplied source recordings are not part of this repository. Permanently hidden pixels and gameplay timing are inferred; the mixed source soundtrack is provisional.
+- Next: cartridge storage optimization, remaining bridge/ladder route, map, animations, game mechanics and source-supported audio through Level 2 results.
+- mGBA tested; original cartridge hardware not yet tested.
 
-**Progetto completo: circa 18%** — stima ponderata, non misura del tempo rimanente. [Criteri e stato delle singole parti](docs/PROGRESS.md).
-<!-- /PROJECT_PROGRESS -->
+## Restore and build
+This checkpoint includes every packed runtime asset required to rebuild the native game, source and extraction scripts, and QA save/log fixtures. It does not contain unmodified original reference videos or unrelated recordings. The archived assets are split into numbered parts for reliable upload.
 
-## Base del progetto: menu e intro verificati
+```sh
+python3 restore_assets.py
+ARM_TOOLCHAIN=/usr/bin sh build.sh
+sha256sum lady-sia-2-pilot.gba
+```
 
-**Il menu principale e l’intro ripulita costituiscono la base verificata da cui proseguire la ricostruzione.** Il ramo `main` raccoglie questa base insieme al percorso parziale del Mondo 1.
+Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binutils 2.44). Adjust ARM_TOOLCHAIN to the folder containing arm-none-eabi-gcc and arm-none-eabi-objcopy. The verified v0.29 ROM SHA-256 is `8b12fe416f907808bec426547c0fca7884a31899993d23d644810b5db0fb91b8` (32 MiB). Build outputs are regenerated locally; previous versions remain in Git history.
 
-- **Menu:** PLAY, OPTIONS e CREDITS, con cursore alle coordinate native misurate nel riferimento: x=16, y=44/68/92. Navigazione, ritorno circolare e priorità di B durante l’annullamento sono verificati nella ROM.
-- **Intro:** 588 fotogrammi a 240×160 e 6 fps, per 98 secondi, con audio. PLAY avvia il filmato; A mette in pausa/riprende; START passa al Please wait originale. Il termine naturale porta allo stesso caricamento.
-- **Preferenze:** SOUND e INTRO si salvano in SRAM e vengono ricaricate dopo la chiusura e riapertura dell’emulatore.
+See LEVEL-2-ROADMAP.md, LEVEL-1-FINAL-AUDIT.md and the QA scripts. To use the test harness, set MGBA_LIBRETRO to the mGBA libretro core path and install NumPy and Pillow. Extraction from reference footage requires the privately retained user-supplied source.
 
-![Menu principale: cattura reale della ROM verificata in mGBA](previews/menu_v06.png)
+## Earlier milestone notes
 
-![Intro ripulita: testo e scena notturna acquisiti dalla ROM in mGBA](previews/intro_cleanup_comparison.png)
 
-La barra e l’avatar della registrazione sono rimossi. I pixel osservati mantengono posizione e palette; le piccole zone coperte sono ricostruite dai bordi visibili e rimangono stime dichiarate. Le schermate OPTIONS, pausa e crediti sono ancora interfacce provvisorie.
+Independent native reconstruction from the supplied source recording,
+not a recovered original ROM. World 1 Level 1 is playable from the title
+and complete supplied intro through the final guard, victory and saved
+results. All subsequent areas require new source footage. Earlier
+releases, source checkpoints and saves remain preserved.
 
-La priorità è confrontare la grafica con i riferimenti e con catture reali della ROM, correggendo artefatti e posizioni errate senza alterare i pixel osservati. [Menu: misure e controlli](references/MENU_CURSOR_ALIGNMENT_STATUS.md) · [Intro: sorgenti, pulizia e limiti](references/INTRO_RESTORATION_STATUS.md).
+## v0.27 — source-supported Level 1 completion
+The supplied first video ends with World 1 Level 1 results. The playable
+native reconstruction now covers that entire sequence. See
+LEVEL-1-FINAL-AUDIT.md for concrete scene/action coverage, final test
+results, and the limitations of footage-based reconstruction. Level 2
+requires the next footage, rather than invented levels.
 
-## Stato del percorso giocabile
+- The final source audit recovered the lower-altitude original mountain/
+  volcano behind the opening bridge and ladder. Eight registered source
+  exposures, 3,598 opaque source pixels (609 from alternate views instead
+  of previously occluded foreground tree). Six source peak checks within
+  0–4 horizontal and 1–2 vertical native pixels. Independent estimated
+  parallax placement, no rectangular sky crop.
+- Actual opening tree and first bridge tree now sway from 10/7 source
+  cels. Original fixed ground/trunk retained; no fake foliage or duplicate
+  baked crown. 90-frame fixed-camera emulator capture verifies up to
+  749 changed foliage mask pixels.
+- Actual source grounded sword draw-back cel from 158.2s, six native
+  wind-up refreshes before green slash; gameplay hit window now follows
+  wind-up, and airborne/ladder attack duration unchanged. Original repeated
+  sword cue isolated from five distinct source exposures with sixth held
+  out (0.700 held-out band correlation); actual paired native cue residual
+  correlation 0.981810, one request/start. Sound extracted from supplied
+  recording coefficients, no synthesized original music or effect.
+- Ten native linked fresh-file routes passed: 22 gems, four skulls,
+  20 defeats, computed result and cold save; 21-gem/19-defeat alternate
+  route also passed. Full 3,226-frame intro, all 3 independent saves,
+  options/mute, 20 dialogue pages, source checkpoint cue, source music wrap,
+  busy Water and alternate upper guard passed. Final route 1,175 grounded
+  contact checks, no reported renderer overrun/late plan/VBlank errors.
+- Source-only limits: Air/Fire dialogue commands visible, but their effects
+  and exact behavior and companion Carry are unshown. Mixed source audio
+  cannot establish the complete clean soundtrack or individual unisolated
+  effects. Exact original engine code and hidden pixels remain unavailable.
+  Physical hardware untested; all actual validation native mGBA 0.10.5.
 
-Sono collegate **21 inquadrature parziali del primo livello del Mondo 1**, con movimento controllabile, salti, prese ai bordi, collisioni provvisorie, cinque gemme, sei guardie prototipo, danni, cadute, vite e Game Over.
+## v0.26 — source Water casting animation and actual source cue
+- Recovered two missing early source Water cels at 257.0667 and 257.1333
+  seconds (94 and 398 opaque original pixels). Fixed original effect anchor;
+  retimed source phase ages to 21, 25, 29, 35, 47, 53, 59, 65, 71, 77, 81.
+  Spell damage and targeting unchanged; actual offscreen impact remains
+  an approximation, not inferred original sprite data.
+- Isolated audible descending Water casting cue from the supplied mixed
+  recording at 257.005–257.35 s using time-frequency mask along observed
+  event peaks, retaining the actual source coefficients and phases. Source
+  effect stem not recovered; no synthesized tones or external soundtrack.
+  5,652 native 16,384 Hz signed 8-bit PCM samples with edge fade/padding.
+- Channel B plays the Water cue once at spell age 18 (matching the visible
+  dim-to-effect timing), over independently running supplied music A.
+  Paired v25/v26 native captures had identical precue PCM; source-to-native
+  cue residual correlation 0.981795. Cue active 22 ticks, one request/start.
+  Checkpoint cue, background loop and all earlier audio bytes unchanged.
+- Ten native linked fresh-file routes passed: all 22 gems, 4 skulls, 20
+  defeats and cold result. Full intro 3,226 source frames, zero late frames;
+  three slots, save/reopen, options/mute, 20 dialogue pages (121,752 opaque
+  pixels, zero deviations >12), busy Water and alternate upper guard passed.
+  Optional-gem variant used a safe Water command from beyond projectile
+  reach, bypassed dark boar, 21 gems / 19 defeats and cold results. The
+  old aggressive sword script legitimately died at one HP on both v25 and
+  v26; no source collision or health cheat used. Native BGM wrap and
+  checkpoint foley remained verified.
+- Next: final footage-to-gameplay feature and visual QA, prioritizing
+  identifiable source details not represented; review remaining actual SFX
+  evidence. Unknown effects, unsupplied clean stems, exact original physics
+  and physically obscured assets must be documented. Stop at Level 1
+  release gate before requesting Level 2 footage.
 
-La leva si attiva con A a terra nelle vicinanze e conserva lo stato durante il respawn. Dopo la discesa sul piano inferiore, Giù+sinistra permette di strisciare nel passaggio basso; Giù+destra torna indietro. Sotto il soffitto Sia resta bassa e si rialza dove c’è spazio. La camera segue il personaggio nello spazio comune alle viste. All’uscita del tunnel si può continuare a sinistra, affrontare la quinta guardia con B e raggiungere il piede della scala. Il ritorno conserva gemme, guardie sconfitte e leva durante la partita. Su permette di salire la scala; Giù permette di scendere anche dal piano superiore. Durante la salita Sia può fermarsi, orientarsi e attaccare con B. A lascia la scala con un salto e Giù+A lascia cadere. Il piano superiore ospita la sesta guardia e una seconda vista raggiungibile a destra; il ritorno conserva lo stato della partita.
+## v0.25 — source-registered sky and measured animation
+- Registered 85 clean source exposures from 355–366 seconds; aligned 86
+  further clean source frames elsewhere in Level 1. Replaced the previous
+  averaged sky's foreground ghosts with a 312×224 source-observed cloud
+  panorama. 55,529 of 69,888 cells contain direct or blended source samples;
+  14,359 obscured cells use source-based estimates. The periodic arrangement
+  and hidden rows are approximate, not original background data.
+- Fit source cloud displacement against camera X and recording time:
+  0.506 pixels per camera pixel and 29.886 pixels/second independent drift
+  (1.355 pixel RMSE); stationary source interval 29.790 pixels/second.
+  Native renderer now uses half camera motion and 30 pixels/second drift,
+  with original separate ridge silhouette retained. Measured stationary
+  mGBA phase motion 49–50 pixels over 99 native ticks, player/camera fixed.
+- Original terrain, sprite/HUD, palette, independent mountain silhouette,
+  gameplay collision and sound assets unchanged. The smaller sky period
+  saves 5,376,076 unpadded ROM bytes; headroom now 7,934,888 bytes.
+- All ten linked native routes, starting from a fresh file with seven gems
+  earned via regular controller input, passed to Level 1 results. 22 gems,
+  four skull pickups and 20 defeats, cold slot reopening. No reported
+  render overruns, late plans or VBlank overflows in these routes.
+- Regenerate packed sky using pack_sky_v25.py after base pack and v0.24
+  ridge pack; source re-registration scripts in qa/scenery-v25.
+- Next: source-observed early Water animation and identifiable Water cue,
+  remaining actor/terrain edge review, end-to-end release gate. Original
+  music/SFX not recoverable individually from mixed footage must remain
+  documented rather than invented. Level 2 footage is not yet requested.
 
-Il seguito con le isole sospese, il comportamento dell’oggetto blu, il livello completo, i boss, gli altri livelli e mondi, il movimento/danno delle spine e diverse animazioni restano da ricostruire. Geometria, dettagli coperti e alcune tarature della camera sono provvisori. Le musiche usano ancora la registrazione mista disponibile.
+## v0.24 — background and distant mountain polish
+- Source-sampled sky now uses a stable, panorama-anchored 4×4 palette dither.
+  The original 256-entry palette and all terrain/UI tables are unchanged.
+  Local 4×4 average RGB error against the existing source-sampled panorama
+  fell from 1.8184 to 0.8299 (54.36%); this measures the quantization pass,
+  not overall game fidelity or a recovered original background.
+- The 270.5s source mountain/cloud strip now contributes 3,668 opaque
+  silhouette pixels of 5,760 total, instead of drawing an opaque rectangle.
+  The separate slower ridge layer enters from below the viewport; its
+  cropped underside stays outside the camera, with no rectangular bottom seam.
+- Retained original character, environment, menu, collision and audio
+  assets; no new music or invented scenery. Source camera parallax and
+  obscured regions remain approximations.
+- All nine linked native routes passed in pinned mGBA 0.10.5, ending with
+  22 gems, four skulls, 20 defeated enemies and saved Level 1 results.
+  No reported renderer overruns, late plans or VBlank overflows on these
+  routes. 1,175 final-route grounded contact checks passed.
+- Rebuild: packed data is included. To regenerate background after
+  pack_bridge.py, run refine_sky_v24.py before build.sh.
+- Next: verify further visible cloud/terrain seams and source-resolved
+  character/environment frames, and isolate remaining event sounds only
+  where the supplied recording supports them. Additional gameplay after
+  the Level 1 results needs the next source video.
 
-- [Salita, discesa e attacchi dalla scala: riferimenti e verifiche](references/LADDER_CLIMB_STATUS.md)
-- [Percorso fino alla scala: riferimenti, controlli e verifiche](references/LADDER_APPROACH_STATUS.md)
-- [Leva e riscontro visivo](references/LEVER_VISUAL_STATUS.md)
-- [Passaggio basso, controlli e riferimenti](references/CRAWL_STATUS.md)
-- [Parete superiore e raccordi del fondale](references/UPPER_WALL_GRAPHICS_STATUS.md)
-- [Cielo del passaggio basso: riquadro e puntinatura corretti](references/CRAWL_SKY_GRAPHICS_STATUS.md)
-- [Bordo della roccia recuperato dai fotogrammi originali](references/CRAWL_ROOF_RESTORATION_STATUS.md)
-- [Camera e continuità delle viste](references/CONTINUOUS_CAMERA_STATUS.md)
-- [Persistenza e recupero delle preferenze](references/SAVE_RELOAD_STATUS.md)
+## v0.11 verified
+- Source floating island chain, 16th/17th/18th gems, upper wooden bridge, companion
+  ledge and ladder. Chronological registered source frames 264–310 seconds.
+  Actual source terrain masks, accurate proportions and matching color
+  references; occluded pixels and original collision code remain inferred.
+- Source blue winged energy object: frame registration at 265.5 and 268.0
+  proves same world x1997 despite camera movement. It is an animated pickup,
+  not a verified projectile. Restored source enemy idle, weapon windup,
+  extended weapon, stagger and fallen poses. Source weapon remains attached in
+  observed frames; no invented detached projectile. First enemy falls after
+  defeat (inferred from source hit and later empty island), upper corpse stays.
+- Source air sword swing and ground follow-through, white skull dissolve
+  particles, actual pink companion resting pose and three flight frames.
+  Original companion tutorial portrait/ellipsis and R+L Attack/Carry text.
+  Companion flies and responds to the shoulder command with an inferred
+  approach/attack behavior; original carrying physics are not shown/implemented.
+- Real near-miss from upper bridge falls naturally to original lower boar
+  terrace, then climbs back. The explicit local landing exception preserves
+  old checkpoint death behavior in other areas. Three held-out source contact
+  samples matched within 0–3 native pixels; source collision remains inferred.
+- Retained separate cloud scrolling, added actual source distant mountain/cloud
+  strip with independently slower pan. Source conifer trunk matched source
+  world coordinates within 2 px x / 1 px y; canopy sway, forward and reverse
+  native camera pans verified. Source curling vines, exposed right cliff and
+  prior tree animation retained; future environmental cycles remain pending.
+- Busy-frame issue found and resolved: wide water/caster, tree, and weapon
+  sprites now use independent pixel-exact hardware quadrants, transparent
+  borders trimmed and source pivots preserved. Tests exercise full visible
+  caster, actual live weapon animation, and blue energy pickup together, with
+  real emulator pixel-region checks, actor masks and no allocation failures.
+  Source projectile not fabricated as a workaround. Main route and three
+  prior regressions plus independent cast stress passed; no tile overflow.
+- Genuine v0.10 battery loaded, normal controller route to 18 gems, two skulls,
+  source blue energy refill, both weapon enemies defeated, companion active;
+  cold save independently reopened. Source intro/loading, previous saves and
+  supplied-source gameplay audio remain intact. Missing standalone source
+  effects (including companion, water/weapon sound) remain unisolated.
+- Native 32 MiB ROM is now near physical capacity because prepacked sky phases
+  and intro dominate space. Future stages require asset storage optimization
+  without losing source fidelity.
 
-## Verifica e build
+## Controls
+Title Start, A confirm, B back, D-pad menu. D-pad moves, A jumps, B sword; after
+energy tutorial hold B and aim, release for energy ball. Up/Down climbs, B
+attacks on ladder; Down+direction crawls; Up/Left/A pulls up from a ledge,
+L+direction tiptoes. Up touching lever operates it. After magic tutorial,
+Down, Right, Up, then A+B casts Water. After companion tutorial, R+L commands
+the companion's currently implemented approach/attack response. Start pauses,
+Save & Quit preserves progress. Air/fire effects and original carry behavior
+are still pending.
 
-La pipeline [Validate GBA reconstruction](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml) esegue controlli delle sorgenti e degli asset, test con sanitizzatori, compilazione ARM7TDMI, regressione mGBA e riapertura del file SRAM. Il pacchetto `Lady-Sia2-GBA-build` viene pubblicato negli artifact solo dopo il superamento dei controlli.
+## Build and verification
+Run ./build.sh (ARM7TDMI GCC 14.2 toolchain, ../tooling/gbafix, or override
+ARM_TOOLCHAIN). Source, packed art, supplied-audio extracts, native ROM, QA
+scripts and genuine tested save included; no re-extraction needed to build.
+For source re-extraction use supplied videoplayback.mp4 and prior version
+directories, extract_skyway_frames.py, register_skyway.py, register_high.py,
+make_skyway_route.py, extract_skyway_assets.py, extract_mountain_strip.py,
+pack_obj.py and pack_bridge.py. Test with mGBA; physical GBA hardware not verified.
+Next: from approximately 5:10, next tall ladder, source ledges, enemies and
+collectibles, then remaining hanging obstacles and level finale. Continue
+source-first collision, actor visibility, scenery animation and audio.
 
-La base di codice verificata nel checkpoint [99fe7d3](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/commit/99fe7d31fe1732919e91b709178c59e522a4f625) controlla **tutti i 588 fotogrammi presentati dell’intro**, le tre selezioni del menu e il percorso giocabile. [Esecuzione CI superata](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/43725681183).
+## v0.12 update (supersedes prior endpoint)
+Native playable route now reaches the first narrow cliff-wall lip in the
+supplied Level 1 recording (~5:27.5). Actual previous v0.11 SRAM advances
+from 18 to 20 gems. The lower ladder is an optional two-way route:
+descend, collect the third skull, leap to the small island (19th green gem,
+independently fleeing bird), then return and take the tall upper ladder.
+The wide plateau mace enemy is an independent actor with source-style
+attack, flash, fallen pose and persistent defeat. The 20th gem is collected
+in a genuine jump onto the first left cliff lip. Existing controls, title,
+source intro/audio, checkpoint rules and three-slot SRAM preserved.
+Alternative route can skip the optional branch and cast Water on the new
+upper guard (reused gameplay behavior, inferred from earlier tutorial).
 
-Il milestone della scala aggiunge salita, discesa, attacchi e accesso al piano superiore. Le verifiche locali e i relativi limiti sono riportati nel [documento del milestone](references/LADDER_CLIMB_STATUS.md); i risultati della revisione pubblicata si trovano nella pipeline collegata sopra.
+Terrain is registered from supplied footage; opaque actor imprints were
+removed from ladders and island, with repeated unoccupied source rungs.
+Four independent manual source contact estimates are 0–4 native pixels
+after local static-anchor correction (sparse sky registration drift noted in
+qa/source-contact-v12.json). Collision is reconstructed, not original code.
+No external soundtrack or reconstructed missing music was added. Source
+hanging obstacle movement, next wall enemy, other cliff ledges, gems 21–22,
+fourth skull, final guard and results are not yet completed.
 
-Il pacchetto comprende la ROM, screenshot reali, animazioni del gameplay, `TEST_REPORT.txt`, `BUILD_INFO.json` e checksum. I dati della build corrente si trovano nel suo artifact. **Hardware GBA reale non ancora verificato.**
+Build with sh build.sh using ARM GCC 14.2.1 / binutils 2.44; see PREP-v0.12.md
+for toolchain and mGBA setup. Source data generated from local reference video
+by extract_cliffhigh_frames.py, register_cliffhigh.py,
+make_cliffhigh_route.py, extract_cliffhigh_assets.py, pack_bridge.py and
+pack_obj.py. All previously generated assets are included so ordinary
+rebuild does not need the reference video. The sparse terrain packing and
+32 MiB guards remain. Run qa/test_cliffhigh.py and
+qa/test_cliffhigh_water.py; genuine previous battery fixture is included.
 
-![Salita della scala: cattura reale della ROM in mGBA](previews/ladder_climb_middle.png)
+The skull counter digit alpha masks were refined with manually traced source pixel spans; pale rectangular recording remnants removed while preserving cream digit interiors. Rebuild uses the included packed assets.
 
-![Piano superiore: cattura reale della ROM in mGBA](previews/ladder_upper_arrival.png)
+## v0.13 update (supersedes prior endpoint)
+Playable native route reaches ~5:51 of the supplied Level 1 source, from
+the genuine v0.12 checkpoint. The narrow wall ascent uses physical jumps
+to the right guard's ledge, higher left ledge and upper plateau; sources
+show a separate bright particle and actual guard poses, but shot trajectory
+and damage rules are inferred. Gem 21 is collected on the upper jump.
+The hanging weights retain four fixed source suspension locations and six
+actual source silhouettes, changing relative to each anchor (23 native
+pixels of observed bottom travel). Each weight moves independently;
+body contact, not cord contact, costs a heart. Timing windows allow forward
+and reverse travel without damage. The fourth skull, bridge, fleeing birds
+and rising slope are independently interactive. Earlier route and save
+slots retained. Five manually estimated source foot contacts are within
+2–5 native pixels after local world registration alignment.
 
-![Salita, attacchi, ritorno e discesa nella ROM](previews/ladder_climb_gameplay.gif)
+The crowded scene initially exposed OBJ allocation and VBlank overruns.
+Wide source poses (sacks, guard, Sia action frames) are split pixel-exactly
+and independently culled. Sprite culling and allocation now precede the
+blanking interval in crowded sections; only dirty tiles and shadow OAM
+are uploaded during VBlank. Retain the verified immediate path for dense
+earlier scenery. Both actual timed route and deliberate contact/backtrack
+test verify movement and save integrity. No copyrighted music was recreated;
+the source excerpt and source audio events are unchanged.
 
-## Controlli di base
+Next: remaining boars, slope/tree, 22nd gem, final guard and computed
+Level 1 results. The source results field with the skull-like icon and
+value 20 is not yet a verified mapping to either skull pickups or defeats.
+No full-game claim: this is a native GBA reconstruction from supplied
+footage, not the original game's recovered engine.
 
-| Contesto | Comando | Azione |
-| --- | --- | --- |
-| Menu | Su / Giù | Seleziona PLAY, OPTIONS o CREDITS |
-| Menu | A / START | Conferma |
-| Menu e opzioni | B | Torna indietro |
-| Intro | A | Pausa / ripresa |
-| Intro | START | Passa al caricamento |
-| Gioco | Frecce, A, B | Movimento, salto e attacco |
-| Scala | Su / Giù | Sali, scendi o entra dal piano superiore |
-| Scala | Sinistra / Destra + B | Orienta e attacca senza lasciare la presa |
-| Scala | A / Giù+A | Salta via / lascia cadere |
-| Gioco | START / SELECT | Pausa / menu |
-| Gioco | R | Ripristina la partita di test |
+## v0.14 — supplied World 1 Level 1 completed
+The native reconstruction now reaches the reference's actual Level 1
+results at approximately 6:06–6:08. Added the last two tan boars, distinct
+dark boar (optional enemy), source conifer poses, intermediate ledge,
+gem 22, lower exit corridor, skull sign, last floating island, source
+helmeted guard and the original fist-raised victory pose. Source gameplay
+art, animated objects, audio events and title/intro continue to use
+the supplied footage, with inferred collision and attack mechanics.
 
-Le capacità e i comandi provvisori specifici delle nuove sezioni sono descritti nei rispettivi documenti di stato.
+Results uses the supplied source screen's original black background,
+handwritten labels and icon art, with dynamic timing and digits. The
+source only establishes the visible example 03:35 / 22 / skull-like 20 /
+05 / 05 / rating 52. This reconstruction calculates time from actual
+game ticks, gem count, skull points (provisionally 5 per skull pickup),
+remaining health and energy, and additive rating. Enemy defeats are
+tracked separately. The original game's exact rating formula and the
+meaning of the skull-like result field are unconfirmed. Source digits
+0,2,3,5 are captured; missing value glyphs are authored to match the
+source lettering style. The 2.071-second results audio is the exact
+supplied source excerpt converted into native signed PCM, not recreated
+music or a new soundtrack.
+
+Actual tests on this exact native build:
+- Full original source intro: 3,226 frames, audio synchronized, zero late
+  frames, no duplicate loading screen, normal opening gameplay verified.
+- A linked New Game-to-results full campaign from clean File 1, using only
+  normal native pad input and the actual previous save produced at each
+  milestone (normal Save & Quit/cold reopening, no injected game progress).
+  The intro was skipped with Start in this quick campaign test; the full
+  intro was separately tested above. All nine route tests pass. It earned
+  22 gems, 4 distinct skull pickups, 20 defeated enemies, and clear at
+  03:14, health 1, energy 3, computed rating 46.
+- A genuine v0.13 continuation earned all 22 gems, four skulls, 19 enemy
+  defeats (dark boar bypassed like footage), 03:07, health 1, energy 5,
+  computed rating 48. A varied path skipped gem 22, computed lower result,
+  including cold cleared-slot reload. No fixed source totals.
+- Three actual file slots: new Files 2/3 created via menu, File 1 clear
+  unchanged, no duplicate clear reward or modifications to other slots
+  when reopened. Earlier route and busy renderer tests passed.
+- Final native source samples manually compared to reconstructed feet
+  (1–6 pixels estimated); exact per-frame gameplay collision checks.
+  Source tree anchor within 1px horizontal/2px vertical on 3 actual
+  independently animated source frames. Reconstruction remains approximate
+  where the video hides details; not claimed to be recovered engine code.
+
+### Play the supplied level
+Use the .gba file in a GBA emulator or compatible hardware. Emulator
+testing is native mGBA, actual hardware remains untested. The accompanying
+matching .srm is a genuine clean campaign cleared File 1. Continue
+shows saved results; New Game lets you play again, or leave File 1 and
+start File 2. Alternative tested saves are included under distinct names;
+copy the one you want beside the ROM using the emulator's expected save
+name (often .srm or .sav). A fresh ROM without battery save starts empty.
+The source recording ends at Level 1 results. No Level 2 content is invented.
+
+## v0.15 — Level 1 fidelity polish (no new level)
+This release preserves the completed v0.14 route and save layout.
+- Two final terrace boars now use the actual tan source character, two
+  left-facing gait poses at 351.400/351.533 and the fallen pose from 354.400.
+  Direction uses the patrol direction rather than flipping each frame.
+- Grounded damage uses the two source stagger/recoil poses at 348.600 and
+  349.800. The animation uses the existing invulnerability window, not
+  new collision rules. Recoil tests exercise a real hanging-sack hit.
+- Registered lower-terrace source boots overlap the visible top of the
+  rock by about 5–6 native pixels. The render pivot is lowered only on
+  surface 49 while grounded. Collision and save coordinates are unchanged.
+  The two held-out estimates improve from 6/5 to 1/0 pixels; all five
+  sampled anchor estimates now differ by at most two pixels. This is
+  source-image alignment, not recovered original physics.
+- Final island uses its own observed idle and white contact flash, and a
+  grounded fallen-guard composite from the two identically registered
+  source frames at 364.600 and 364.900; the player hides part of each
+  original frame. The corpse no longer sinks through the island.
+- Source victory preparation (open hand at 365.100) then raised fist,
+  with a 112-refresh clear sequence measured from 364.4 to 366.27,
+  including 42 refreshes recovery and 70 victory refreshes. The earned
+  timer is frozen throughout; remaining projectiles cannot hurt Sia
+  during victory. Rendered death and victory timing is approximate
+  where the video only establishes sampled frames.
+- Late enemy defeats now trigger the existing supplied-source contact
+  residual, just like earlier enemies. No musical material was invented
+  or fetched, and the original supplied intro audio bytes are unchanged.
+- Replay tests: normal 22-gem clear, optional 21-gem clear, actual
+  cold reopening, both recoil poses, backward sack traversal, crowded
+  sprites, and independent save slots. Native mGBA, not physical hardware.
+- Remaining refinement: exact enemy attack/landing/turn cycles and
+  source-only clean isolated event audio where evidence exists, and other
+  source scenes when additional footage is provided. Original rating
+  mapping and physical engine remain unknown.
+
+Final v0.15 verification re-ran all nine linked tests on the exact final
+ROM. Every earned checkpoint SRAM is byte-identical to v0.14, including
+the clear save. Full intro replay/PCM verification, source-like 22-gem
+and alternate 21-gem finish, all three slot checks, controlled recoil
+and reverse sack traversal, and busy rendering passed. See
+`qa/v15-release-summary.txt` and `qa/chain-evidence-v15`. The deferred
+source-only frame data remains unchanged; do not infer next level
+content or original scoring from this checkpoint.
+
+## v0.16 — source scenery and animation refinement
+- Re-register actual upper sack ceiling and its irregular stone edge;
+  recover the missing overhead stone near the tan boars (351.5–355.5),
+  original hanging roots below slope/terrace, and remove pale horizontal
+  joins in the purple/yellow cap. Only localized source atlas regions
+  changed. Source-visible rock is based on registered actual pixels;
+  permanently recorder-hidden upper rock has solid sampled stone only
+  in top-connected columns, not a recovered original shape. Eight
+  separate held-out source-mask estimates pass (98.15–99.95% coverage).
+- Authentic airborne sword wind-up (352.200) and full slash arc
+  (352.233), prior genuine follow-through, brief source landing cel
+  (358.700) and independent tan boar strike stars (352.433). Animation
+  uses existing attack and grounded state; combat collision and timing
+  of the hit trigger, terrain collision and save layout remain unchanged.
+- Complete linked exact-build route from fresh file to results rerun.
+  All nine SRAM checkpoint SHA-256 values match v0.15/v0.14 byte for
+  byte. Alternate clear, cold reopen, three independent slots, recoil
+  and reverse sacks, busy Water overlap, source intro and PCM alignment
+  pass. Actual mGBA captures, not a modern remake or static mockup;
+  original hardware not tested. No new level or unsupported music.
+- Remaining source fidelity tasks include more of the regular guards'
+  attack recovery/turn animation and earlier environment seams, if the
+  user wants additional polish. Continue new areas only from footage.
+
+
+## v0.17 — source sprite and HUD edge refinement
+- Audited 81 source artwork files; 78 changed. Removed 3,810 opaque
+  fringe pixels (including regenerated HUD glyph masks and text overlays).
+  Restored 230 opaque pixels in the counter/heart masks from supplied footage.
+  Source palette, dimensions/pivots, terrain, mechanics, and save schema
+  preserved. Exact source pixels retained on cleaned actor cels.
+- Conservatively refined boar ground streaks; ordinary, mace, drummer, reach
+  and wall guard edges; Sia casting, climbing, idle and victory silhouettes.
+  Preserved actual white hit flashes, particles and sword effects.
+- Rebuilt gem counter 1–22 using original source glyphs, rather than copying
+  different backgrounds into each number; cleaned gem icon, five-stone meter
+  outlines and genuine source heart shape. Removed selected colored
+  recording/terrain residue from tutorial text. Some captured glyphs still
+  need repair and dialogue layering remains imperfect (OBJ actors can
+  overlap text); no claim of pixel-perfect recovery.
+- Exact native GBA ROM: SHA256
+  10c07443eb05460e2af80775a2e0d02b4a36d331e9f6a14f1e655028a7b6e2ab.
+  Build reproducible; 30,744,796 bytes before padding, 2,809,636 headroom.
+  Full Level 1 linked nine-stage QA passed, 22 gems, 4 skull pickups,
+  20 enemy defeats, 03:14, health1 energy3, provisional rating46.
+  Changed tile dimensions alter one elapsed tick in summit and dependent saves;
+  all campaign fields and score remain as tested. Save compatibility unchanged.
+- Complete intro and actual audio alignment re-tested, three independent
+  save slots, optional missed gem, backtracking/contact, busy Water sprite
+  stress and both source victory poses all passed. Physical GBA untested.
+
+Next: clean remaining player/effect edge pixels and dialogue letter masks,
+correct dialogue foreground priority, then source ordinary guard strike/
+recovery animations. Keep Level 1 separate from unprovided Level 2 footage.
+
+
+## v0.18 — dialogue foreground and guard animation
+- Native hardware OBJ-window masks, packed as 4bpp tile alpha from the exact
+  original 20 stored dialogue overlays. Only intersecting actor rectangles
+  activate masks; the dialogue is now in front of world sprites while its
+  transparent areas are unchanged. No rectangular occlusion workaround.
+- Comparison audit on all 20 pages: 121,134 opaque pixels; v0.17 had 1,988
+  differences over tolerance 12/255, v0.18 has zero. Actual mGBA captures.
+  This establishes native rendering fidelity to the currently extracted UI,
+  not recovery of every original letter pixel hidden by source compression.
+- Skull HUD mask tightened, source font reused for four numbers. Prior
+  right-half mirror is still inferred from the recorder-hidden source.
+- Ordinary guards now show ready, windup, strike and recovery cycles from
+  existing timers. New original anticipation cel from 160.967s, actual
+  later same-helmet extension reused, pivots retained. No change to damage,
+  collision, or save schema. Independent native test verified all three
+  poses using normal controller input and read-only OBJ residency telemetry.
+- Exact ROM SHA256 a6c8ddc75f20b65eeb911c5bb19028512d3afccd34ff4a4c8bad7b1a7cac99aa.
+  Byte-identical rebuild; 30,897,316 unpadded / 2,657,116 bytes headroom.
+  Linked nine-stage run cleared 22 gems, 4 skulls, 20 defeats, 03:14,
+  health1 energy3, provisional rating46. All 20 dialogue pages, alternate
+  21-gem finish, three slots, intro/audio, busy Water and reverse contact
+  passed. The new rendering costs change elapsed tick checksums (no gameplay
+  regression observed). Physical GBA not tested.
+- Source audio material unchanged; actual native preview captures guard and
+  dialogue with user-supplied audio, no newly recreated music.
+
+Next: remaining source glyph shape repairs (especially tiptoe/companion),
+clipped/dirty silhouettes and source terrain/background details. Keep later
+stages pending until the next reference is provided.
+
+## v0.19 — source dialogue lettering restoration
+- All 20 source dialogue pages examined; 19 alpha masks refined. Restore 2,970
+  observed source pixels and remove 2,352 incorrectly included scene pixels,
+  using clear same-camera neighboring dialogue pages and verified source
+  black/white lettering. No text replacement or invented font. The actual
+  “Water.” period is restored from its four source rows.
+- Original portraits, buttons, dialogue offsets, actor motion and collisions
+  retained. Pixel audit in actual mGBA: 121,752 opaque UI pixels, zero deviations
+  above 12/255. Comparison sheet shows actual rendered before/after screenshots.
+- Linked nine-stage seven-gem to clear regression passed; earned save identical
+  to v0.18. Full intro and first gem, 3 independent SRAM files verified again.
+- Source audio, cinematic and gameplay C files unchanged; only UI masks,
+  packed UI bytes and generated OBJ-window masks changed. Native capture includes
+  actual audio playback from the previously supplied recording.
+- Remaining: residual actor/scenery edges, source-specific effect/audio trigger
+  fidelity and unseen later content. Physical hardware not tested.
+
+## v0.20 — original Water animation / actor edges
+- Nine isolated source effect cels from 257.2–258.0667 replace the previously
+  rough four-stage summoning; use actual darkened-camera source differences
+  and native caster anchors. New preparation and hand gesture cels from
+  256.8 and 257.0; original rising effect, exit trails, no premature or static
+  effect during the observed gaps. HUD hidden during the spell as in footage
+  then restored; no counter or damage rule changes.
+- Sia idle, wall guard and white guard hit effect: 167 captured background
+  pixels removed, 42 source pixels restored (the missing upper-right star).
+  Genuine white hit effect, original pivots and contact physics retained.
+- Source recording crops the distant target impact at its right edge. Its full
+  original sprite is not recoverable from this clip; existing source-spirit
+  target approximation retained and disclosed, not claimed exact.
+- Linked nine-stage seven-gem to clear regression passed with identical
+  gameplay totals (22 gems, 4 skulls, 20 defeats, 03:14, health 1, energy 3).
+  Actual native HUD, 20 dialogue pages, alternate Water target, simultaneous
+  weapon enemy + pickup + cast, intro and three battery saves verified.
+- Existing source-provided audio unchanged; target effect sound isolation and
+  remaining scenery and character nuances still need work. Physical GBA untested.
+
+## v0.21 — source exit-cliff and foliage refinement
+- Native Level 1 route unchanged; three actual foliage poses re-registered
+  at the common trunk world anchor (1780,-1315). Stationary pale rock
+  removed from the animated tree sprite; canopy and trunk source RGB retained.
+- Exit cliff roots and sky gaps at 362.5s, plus ceiling contour from 362s,
+  recovered from the user recording. No extra visible geometry invented.
+  4,219 terrain pixels changed; 991 exposed original pixels added;
+  320 incorrect opaque pixels removed. Alpha and original visible source
+  pixels checked against the neighboring 362s and 363s views.
+- Collision shapes, enemy logic, progression and supplied-source audio
+  unchanged. Nine linked mGBA tests passed through saved Level 1 results.
+  22 gems, four skulls, 20 defeated enemies; 1175 final grounded checks;
+  zero sprite overflow, VBlank errors or dialogue deviations.
+- Next: environmental/actor edge review across remaining Level 1 scenery;
+  refine source event audio and triggers. Later levels need next footage.
+
+## v0.22 — source audio event playback and independent loop
+- Fixed the native audio engine resetting both FIFO channels at the end of
+  the provisional background excerpt. Timer2's continuous clock now tracks
+  independent music and event deadlines. Source cue continues across BGM wrap.
+- Same-frame gem/impact/landing requests are prioritized; incidental contact
+  cannot immediately cancel collectible or attack residuals. Significant
+  sounds may preempt an incidental landing; one pending important cue is
+  retained while another finishes. Respawn is no longer treated as landing.
+- Actual mGBA 0.10.5 paired pickup/idle controls at two different loop phases.
+  Exactly one pickup and one landing cue on each route, zero on idle.
+  Playback residual matches across phases (correlation 0.9643);
+  previous build truncated the strong audible pickup tail at the wrap.
+  Source PCM samples are unchanged; their event separation is provisional.
+- Source audio audit matches the existing extraction exactly, including all
+  five residual files. The sword residual is entirely silent and is not
+  presented as a recovered standalone sword sound. Magic, checkpoint,
+  companion and additional effects still require clean source evidence.
+  No external or generated music added. Original mixed source music may
+  still contain embedded effects; this is not a verified clean soundtrack.
+- All nine linked gameplay tests completed. 22 gems, four skulls, 20
+  enemies, saved results, unchanged result totals. Exact save bytes may
+  differ by frame counter/checksum; same old saves remain compatible.
+
+### Archival credits
+The historical cancelled GBA sequel was developed by RFX Interactive
+(https://www.unseen64.net/2010/05/13/sword-of-sia-lady-sia-2-gba-cancelled/).
+The original ESRB listing for Sword of Sia: Lady Sia 2 lists TDK Mediactive,
+Inc. and Game Boy Advance (https://www.esrb.org/ratings/8712/sword-of-sia-lady-sia-2/).
+That is a historical record, not a rating for this reconstruction or proof
+of retail release. The native implementation uses the user's supplied 1.1
+recording; interactive menus, options, save files and code are reconstruction additions.
+
+## v0.23 — original checkpoint cue and flash
+- Source 206.033–206.066s displays the statue's activation; the distinctive
+  source sound starts about 206.18s. Repeat matching of the supplied audio
+  confirms music correlation near 1.0 immediately before activation and
+  below 0.15 across the distinctive source event against the best aligned
+  repeated music passages. The normal pulse pattern returns after the cue.
+- Direct source-only checkpoint event excerpt 206.18–206.94s, 12,452
+  16,384 Hz signed samples, anti-click edge fade. This is a captured event
+  excerpt, not a purported completely isolated original sound stem.
+- Native checkpoint sound starts seven frames after actual activation; it
+  temporarily silences the background channel without stopping its DMA
+  or clock, to avoid layering the source excerpt over unrelated music.
+  The original exact post-cue music phase is not established.
+- The flash now rises from low brightness, holds white and fades over 40
+  native ticks, using source luminance percentiles from the 30 fps recording.
+  Respawn retains its earlier distinct flash and never repeats activation.
+- Actual mGBA 0.10.5 capture: cue active 47 frames, source-to-output waveform
+  correlation 0.9641, single trigger, no repeat on fall/respawn, backtracking
+  or cold load. All nine linked gameplay routes and independent saves passed.
+- Sword and Water donor matches were insufficient for a verified standalone
+  effect; kept them pending. No new or external music. Remaining Level 1
+  source-only visual and audio fidelity pass before next footage.
+
+### v0.28: The Bayou opening (work in progress)
+From an earned Level 1 clear, press A/Start on its results to start Level 2. Press A/B through four source dialogue pages, D-pad to move, A to jump, B to swing, Start to save and return to Files. On Continue, select the cleared slot and press A on results again to resume the Level 2 opening. The first screen is temporarily fixed-camera; the next release must reconstruct the clean scrolling layers and complete the first three diamonds. The source is not an original game binary; geometry/hidden areas are inferred where necessary. See LEVEL-2-ROADMAP.md for exact current limits, chronology, and subsequent milestones.
+
+### v0.29: The Bayou first plank and encounters
+Use the existing Level 1 results -> A/Start. A jumps, D-pad moves, B swings; Start saves and exits. Three gems, both boats, lily, first plank, source animated tentacle and small creature are playable. Reverse travel and prior save compatibility verified. Camera follows up to the current source-supported cap; R previews the source energy HUD (full magic remains to implement). Source-derived scenery cache follows controller coordinates, not reference video timeline. Source source audio only, mixed track remains provisional. See LEVEL-2-ROADMAP.md for precise scope and limits.
