@@ -144,3 +144,18 @@ with zipfile.ZipFile(BytesIO(v40delta)) as z:
     z.extractall(base)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.40 source statue, slope, lower perch and ground.')
+
+# v0.41 compact source low-ground atlas, boat cels and v5 journals.
+v41parts=sorted((base/'checkpoint').glob('v0.41-delta.part-*'))
+assert len(v41parts)==1
+v41delta=b''.join(p.read_bytes() for p in v41parts)
+assert len(v41delta)==189156
+assert hashlib.sha256(v41delta).hexdigest()=='8d9a0c858936147ca11143b0a1425ce317247907e0c48db2553249a6661f3b49'
+with zipfile.ZipFile(BytesIO(v41delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
+print('Verified and restored v0.41 source ground, boat cels and v5 journal.')

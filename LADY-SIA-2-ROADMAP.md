@@ -1,3 +1,12 @@
+## v0.41 checkpoint — WIP
+
+- [x] Actual source ground walkway, stone thrower projectiles and independently animated tentacle; damage and defeat.
+- [x] Expanded v5 two-bank checksummed slot journal; legacy v4 retained and earlier v2/v3 migration verified; torn/corrupted bank fallback.
+- [x] Two source boats, overhead stone thrower, gem 15/16, native landing, backtrack, fall/one-life retry and cold save.
+- [ ] Next source lily/platform route, real heart visible ahead, gems 17–24.
+- [ ] Actual Level 2 results, remaining source actor/audio/graphics fidelity and final lifecycle/three-slot QA.
+- [ ] Level 3 footage only after source-supported Level 2 completion.
+
 ## v0.40 checkpoint — WIP
 
 - [x] Actual source sparkle, stone statue and flash, fitted consistent safe retry with persistence/no repeat.
