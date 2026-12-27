@@ -15,6 +15,8 @@ extern const u8 bayou_ogre[],bayou_ogre_runs[],bayou_rock[],bayou_rock_runs[],ba
 extern const u16 bayou_ogre_offs[],bayou_rock_offs[],bayou_skull_ui_offs[];
 extern const u8 bayou_life_labels[],bayou_life_labels_runs[];
 extern const u16 bayou_life_labels_offs[];
+extern const u8 bayou_green_guard[],bayou_green_guard_runs[],bayou_lily_three[];
+extern const u16 bayou_green_guard_offs[];
 static inline void by_dma16(const void*src,volatile u16*dst,unsigned halfwords){
  if(halfwords){DMA3SAD=(u32)src;DMA3DAD=(u32)dst;DMA3CNT=0x80000000u|halfwords;}
 }
@@ -67,7 +69,7 @@ __attribute__((section(".iwram"),noinline,long_call)) static void by_sparse(vola
  }
 }
 __attribute__((section(".iwram"),long_call,noinline))
-static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int energy,int guard_pose,int fly_pose,int fly_x,int fly_y,int ogre_pose,int rock_x,int rock_y,int skull_age,int lives_label){
+static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int energy,int guard_pose,int fly_pose,int fly_x,int fly_y,int ogre_pose,int rock_x,int rock_y,int skull_age,int lives_label,int green_pose,int green_x,int ogre2_pose,int rock2_x,int rock2_y){
  volatile u16*dst=VRAM+(front?0x5000:0);
  // Camera-indexed scenery, not timeline footage. Exact 8-row x 4-pixel
  // block dictionary restores the same source palette indices directly
@@ -86,12 +88,19 @@ static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_po
  int lx=664-cx;
  if(lx>=0&&lx+60<=240){for(int j=0;j<28;j++)by_dma32(lily+j*60,(volatile u32*)(dst+(132+j)*120+lx/2),15);}
  else if(lx<240&&lx+60>0)by_overlay(dst,lily,60,28,lx,132);
+ const u8*lily3=bayou_lily_three+((t/10)&3)*28*56;
+ int lx3=1076-cx;
+ if(lx3>=0&&lx3+56<=240){for(int j=0;j<28;j++)by_dma32(lily3+j*56,(volatile u32*)(dst+(132+j)*120+lx3/2),14);}
+ else if(lx3<240&&lx3+56>0)by_overlay(dst,lily3,56,28,lx3,132);
  if(tent_pose>=0)by_sparse(dst,bayou_tentacle,bayou_tentacle_runs,bayou_tentacle_offs,65,80,tent_pose,376-cx,76);
  if(creature_pose>=0)by_sparse(dst,bayou_creature,bayou_creature_runs,bayou_creature_offs,44,49,creature_pose,435+creature_dx-cx,110);
  if(guard_pose>=0)by_sparse(dst,bayou_whip_guard,bayou_whip_guard_runs,bayou_whip_guard_offs,84,80,guard_pose,560-52-cx,149-69);
  if(fly_pose>=0)by_sparse(dst,bayou_flying_creature,bayou_flying_creature_runs,bayou_flying_creature_offs,72,72,fly_pose,fly_x-36-cx,fly_y-33);
  if(ogre_pose>=0)by_sparse(dst,bayou_ogre,bayou_ogre_runs,bayou_ogre_offs,72,70,ogre_pose,686-36-cx,44-60);
  if(rock_x>=0)by_sparse(dst,bayou_rock,bayou_rock_runs,bayou_rock_offs,13,13,0,rock_x-6-cx,rock_y-6);
+ if(green_pose>=0)by_sparse(dst,bayou_green_guard,bayou_green_guard_runs,bayou_green_guard_offs,88,64,green_pose,green_x-44-cx,150-59);
+ if(ogre2_pose>=0)by_sparse(dst,bayou_ogre,bayou_ogre_runs,bayou_ogre_offs,72,70,ogre2_pose,1050-36-cx,44-60);
+ if(rock2_x>=0)by_sparse(dst,bayou_rock,bayou_rock_runs,bayou_rock_offs,13,13,0,rock2_x-6-cx,rock2_y-6);
  if(skull_age)by_sparse(dst,bayou_skull_ui,bayou_skull_ui_runs,bayou_skull_ui_offs,37,32,0,196,13);
  if(lives_label>=0)by_sparse(dst,bayou_life_labels,bayou_life_labels_runs,bayou_life_labels_offs,47,11,clamp(lives_label,0,3),4,5);
  if(energy)by_sparse(dst,bayou_energy_hud,bayou_energy_runs,bayou_energy_offs,44,27,0,2,130);

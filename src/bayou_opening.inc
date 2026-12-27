@@ -17,11 +17,11 @@ static u32 bayou_hash(const void*addr,unsigned n){const u8*p=(const u8*)addr;u32
 static u32 bayou_crc(const BayouSave*r){return bayou_hash(r,sizeof(*r)-4);}
 static int bayou_read_bank(int slot,int bank,u32 parent,BayouSave*r){
  volatile const u8*p=BAYOU_SRAM+slot*64+bank*32;u8*q=(u8*)r;for(unsigned i=0;i<sizeof(*r);i++)q[i]=p[i];
- if(r->source_seq!=parent||r->platform>6||r->gems>31)return 0;
+ if(r->source_seq!=parent||r->platform>8||r->gems>127)return 0;
  // v0.28–0.32 records are 28 bytes, same bank stride. Old CRC lies in
  // the new lifecycle word. Check it before migrating to 3 lives.
  if(r->magic==BAYOU_SAVE_V2){
-  if(r->dialogue>=128||r->lifecycle!=bayou_hash(r,24))return 0;
+  if(r->platform>6||r->gems>31||r->dialogue>=128||r->lifecycle!=bayou_hash(r,24))return 0;
   r->magic=BAYOU_SAVE_V3;r->lifecycle=3;r->crc=bayou_crc(r);return 1;
  }
  return r->magic==BAYOU_SAVE_V3&&((r->dialogue>>4)&7)<=6&&(r->lifecycle&7)<=3&&r->crc==bayou_crc(r);
@@ -44,7 +44,7 @@ static void bayou_sync_life(BayouSave*r,int health,int lives,int pending,unsigne
   ((deaths>255?255:deaths)<<8)|((falls>255?255:falls)<<16);
 }
 static int bayou_gameover_select(unsigned gems){
- int num=0;for(int j=0;j<5;j++)num+=(gems>>j)&1;
+ int num=0;for(int j=0;j<7;j++)num+=(gems>>j)&1;
  int pick=0;unsigned held=(~REG_KEYINPUT)&1023;
  bayou_gameover_draw(pick,num);debug->screen=15;debug->mode=pick;debug->gem=num;
  for(;;){
@@ -54,8 +54,8 @@ static int bayou_gameover_select(unsigned gems){
   if(pressed&(KA|KSTART))return pick==0;
  }
 }
-static const int bayou_left[7]={2,81,186,288,370,670,780},bayou_right[7]={45,124,228,337,624,716,821},bayou_feet[7]={145,143,143,145,145,145,145},bayou_home[7]={19,102,207,312,383,694,800};
-static const int bgemx[5]={160,255,344,642,736},bgemy[5]={98,97,101,96,98};
+static const int bayou_left[9]={2,81,186,288,370,670,780,869,1081},bayou_right[9]={45,124,228,337,624,716,821,995,1122},bayou_feet[9]={145,143,143,145,145,145,145,150,146},bayou_home[9]={19,102,207,312,383,694,800,875,1101};
+static const int bgemx[7]={160,255,344,642,736,863,1044},bgemy[7]={98,97,101,96,98,102,101};
 static const u8 tent_cycle[16]={0,0,1,2,3,3,4,5,4,1,0,0,0,1,2,3};
 static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
  BayouSave saved;bayou_load(slot,parent->seq,&saved);
@@ -72,10 +72,10 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   saved.dialogue|=1;bayou_save(slot,&saved);
  }
  wait_vblank();REG_DISPCNT=0x1484;reset_objs();copy_words(bayou_scroll_palette,(volatile u16*)0x05000000,128);
- bayou_draw(0,0,0,0,0,0,0,-1,-1,0,0,-1,-1,0,0,-1);
+ bayou_draw(0,0,0,0,0,0,0,-1,-1,0,0,-1,-1,0,0,-1,-1,905,-1,-1,0);
  int x=bayou_home[saved.platform]*256,y=bayou_feet[saved.platform]*256,vy=0,ground=1,platform=saved.platform,face=1,attack=0,front=0;
  int owl_x=bayou_home[saved.platform]+8,owl_y=67,falls=(saved.lifecycle>>16)&255,land_age=0;
- int cx=clamp((bayou_home[saved.platform]-75)&~3,0,620);
+ int cx=clamp((bayou_home[saved.platform]-75)&~3,0,936);
  int hpcode=(saved.dialogue>>4)&7;
  int health=hpcode?hpcode-1:5;health=clamp(health,0,5);
  int lives=saved.lifecycle&7;unsigned deaths=(saved.lifecycle>>8)&255;
@@ -94,6 +94,9 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
  int fly_x=502,fly_y=56,fly_dir=-1,fly_retreat=guard_defeated?180:0,fly_active=guard_defeated;
  int fly_pose=-1,guard_pose=guard_defeated?9:0;
  int ogre_clock=0,ogre_pose=0,rock_active=0,rock_x=0,rock_y=0,rock_vy=0,rock_shots=0,rock_hits=0,skull_age=0;
+ int green_defeated=(saved.dialogue&128u)!=0,green_hp=green_defeated?0:2,green_x=green_defeated&&((saved.dialogue>>8)&127)?885+((saved.dialogue>>8)&127)-1:916,green_dir=-1,green_pose=green_defeated?6:0;
+ int green_clock=0,green_hurt=0,green_death=0,green_hits=0,green_wounds=0;
+ int ogre2_clock=0,ogre2_pose=0,rock2_active=0,rock2_x=0,rock2_y=0,rock2_vy=0,rock2_shots=0,rock2_hits=0;
  GameAudio audio={0};audio.level=2;
  volatile u32*const q=(volatile u32*)0x02000480;
  // Timer1 is free (audio uses 0,2,3). Count 64-cycle ticks for renderer audit.
@@ -117,8 +120,8 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
    if(!bayou_gameover_select(saved.gems))return;
    lives=3;health=5;life_phase=2;life_age=0;death_cause=0;
    x=bayou_home[saved.platform]*256;y=bayou_feet[saved.platform]*256;ground=1;platform=saved.platform;vy=0;attack=0;knock_vx=0;hit_age=0;invuln=50;
-   owl_x=(x>>8)-25;owl_y=67;rock_active=0;guard_clock=ogre_clock=0;if(!guard_defeated)guard_hp=2;
-   life_hud=130;heart_age=100;cx=clamp(((x>>8)-75)&~3,0,620);
+   owl_x=(x>>8)-25;owl_y=67;rock_active=rock2_active=0;guard_clock=ogre_clock=ogre2_clock=0;if(!guard_defeated)guard_hp=2;if(!green_defeated){green_hp=2;green_x=916;green_clock=green_hurt=0;}
+   life_hud=130;heart_age=100;cx=clamp(((x>>8)-75)&~3,0,936);
    bayou_sync_life(&saved,health,lives,0,deaths,falls);bayou_save(slot,&saved);
    wait_vblank();REG_DISPCNT=0x1484;reset_objs();copy_words(bayou_scroll_palette,(volatile u16*)0x05000000,128);
    front=0;timer[0]=0;timer[1]=0x0081;last_timer=timer[0];held=(~REG_KEYINPUT)&1023;
@@ -129,15 +132,15 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
    // Hit death uses actual source hurt poses. Water death sinks below
    // the visible screen, then a short fade and life debit are visible.
    life_age++;fade=clamp(life_age-7,0,16);dir=0;
-   if(death_cause==1){x=clamp(x+knock_vx,2*256,816*256);knock_vx=approach(knock_vx,0,44);vy=clamp(vy+68,-1536,1664);y+=vy;if((y>>8)>177)y=177*256;}
+   if(death_cause==1){x=clamp(x+knock_vx,2*256,1118*256);knock_vx=approach(knock_vx,0,44);vy=clamp(vy+68,-1536,1664);y+=vy;if((y>>8)>177)y=177*256;}
    else y=181*256;
    if(life_age>=25){
     if(lives==0){life_phase=3;life_age=0;fade=16;}
     else{
      health=5;life_phase=2;life_age=0;fade=16;hit_age=0;attack=0;knock_vx=0;invuln=50;
      x=bayou_home[saved.platform]*256;y=bayou_feet[saved.platform]*256;ground=1;platform=saved.platform;vy=0;owl_x=(x>>8)-25;owl_y=67;
-     rock_active=0;guard_clock=ogre_clock=0;if(!guard_defeated)guard_hp=2;
-     heart_age=100;life_hud=130;cx=clamp(((x>>8)-75)&~3,0,620);
+     rock_active=rock2_active=0;guard_clock=ogre_clock=ogre2_clock=0;if(!guard_defeated)guard_hp=2;if(!green_defeated){green_hp=2;green_x=916;green_clock=green_hurt=0;}
+     heart_age=100;life_hud=130;cx=clamp(((x>>8)-75)&~3,0,936);
      bayou_sync_life(&saved,health,lives,0,deaths,falls);bayou_save(slot,&saved);
     }
    }
@@ -161,11 +164,11 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   if(hit_age)hit_age--;
   if(skull_age)skull_age--;
   if(attack>0)attack--;
-  x=clamp(x+dir*640+knock_vx,2*256,816*256);knock_vx=approach(knock_vx,0,44);px=x>>8;
+  x=clamp(x+dir*640+knock_vx,2*256,1118*256);knock_vx=approach(knock_vx,0,44);px=x>>8;
   if(ground&&(px<bayou_left[platform]||px>bayou_right[platform])){ground=0;vy=0;}
   if(!ground){
    vy=clamp(vy+68,-1536,1664);y+=vy;
-   if(vy>=0)for(int j=0;j<7;j++)if(px>=bayou_left[j]&&px<=bayou_right[j]&&oy<=bayou_feet[j]&&(y>>8)>=bayou_feet[j]){
+   if(vy>=0)for(int j=0;j<9;j++)if(px>=bayou_left[j]&&px<=bayou_right[j]&&oy<=bayou_feet[j]&&(y>>8)>=bayou_feet[j]){
      y=bayou_feet[j]*256;vy=0;ground=1;platform=j;saved.platform=j;bayou_save(slot,&saved);break;
    }
   }
@@ -174,7 +177,7 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
    bayou_sync_life(&saved,health,lives,1,deaths,falls);bayou_save(slot,&saved);game_audio_effect(&audio,SFX_HIT);
    goto render_bayou;
   }
-  for(int j=0;j<5;j++)if(!(saved.gems&(1u<<j))&&iabs((x>>8)-bgemx[j])<17&&(y>>8)>bgemy[j]-7&&(y>>8)-39<bgemy[j]+8){
+  for(int j=0;j<7;j++)if(!(saved.gems&(1u<<j))&&iabs((x>>8)-bgemx[j])<17&&(y>>8)>bgemy[j]-(j==6?11:7)&&(y>>8)-39<bgemy[j]+8){
    saved.gems|=1u<<j;bayou_save(slot,&saved);game_audio_effect(&audio,SFX_GEM);
   }
   // Source tentacle rises, curls and retracts. Actual attack/hit timings
@@ -234,19 +237,49 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   ogre_pose=ogre_clock>=35&&ogre_clock<45?2:((ogre_clock/12)&1);
   if(ogre_clock==35&&!rock_active){rock_active=1;rock_x=672*256;rock_y=16*256;rock_vy=80;rock_shots++;}
   if(rock_active){rock_x-=600;rock_y+=rock_vy;rock_vy+=42;if((rock_y>>8)>155||(rock_x>>8)<500)rock_active=0;}
+  // Source grass-island guard: actual walking, raised arm, falling and
+  // settled corpse cels. Guard chases only within the observed island;
+  // timings and HP fitted to source, not claimed unreleased code.
+  if(green_hurt)green_hurt--;
+  if(!green_defeated){
+   int dist=iabs(px-green_x);
+   if(dist<95&&px>830&&px<1040){
+    green_clock=(green_clock+1)%54;
+    if(!green_hurt&&dist>26&&green_clock<33&&(t&1)==0){green_dir=px<green_x?-1:1;green_x=clamp(green_x+green_dir,885,970);}
+   }else green_clock=0;
+   if(green_clock<30)green_pose=green_dir<0?((t/8)&1?0:3):1+(t/8&1);
+   else green_pose=green_dir<0?8:4;
+   if(green_hurt)green_pose=green_dir<0?3:7;
+   if(!green_hurt&&attack>0&&attack<=17&&(y>>8)>110&&iabs(px+face*19-green_x)<29){
+    green_hp--;green_hurt=24;green_hits++;attack_hits++;game_audio_effect(&audio,SFX_HIT);
+    if(green_hp<=0){green_defeated=1;green_death=22;saved.dialogue=(saved.dialogue&~0x7f00u)|128u|((unsigned)(green_x-885+1)<<8);bayou_save(slot,&saved);}
+   }
+  }else if(green_death){green_pose=green_death>10?5:6;green_death--;}
+  else green_pose=6;
+  // Second observed stone thrower, on the tree directly above gem 7.
+  if(px>=875&&px<1115)ogre2_clock=(ogre2_clock+1)%92;
+  else if(!rock2_active)ogre2_clock=0;
+  ogre2_pose=ogre2_clock>=35&&ogre2_clock<45?2:((ogre2_clock/12)&1);
+  if(ogre2_clock==35&&!rock2_active){rock2_active=1;rock2_x=1036*256;rock2_y=16*256;rock2_vy=80;rock2_shots++;}
+  if(rock2_active){rock2_x-=600;rock2_y+=rock2_vy;rock2_vy+=42;if((rock2_y>>8)>155||(rock2_x>>8)<870)rock2_active=0;}
+  int rock2hit=rock2_active&&iabs(px-(rock2_x>>8))<15&&(rock2_y>>8)>=(y>>8)-40&&(rock2_y>>8)<=(y>>8)+4;
+  int greenbody=!green_defeated&&!green_hurt&&iabs(px-green_x)<13&&(y>>8)>125;
+  int greenhit=!green_defeated&&!green_hurt&&green_clock>=35&&green_clock<44&&iabs(px-green_x)<31&&(y>>8)>113&&(px-green_x)*green_dir>=0;
   int rockhit=rock_active&&iabs(px-(rock_x>>8))<15&&(rock_y>>8)>=(y>>8)-40&&(rock_y>>8)<=(y>>8)+4;
   int whiphit=!guard_defeated&&!guard_hurt&&guard_clock>=36&&guard_clock<42&&px<560&&px>514&&(y>>8)>111;
   int guardbody=!guard_defeated&&!guard_hurt&&iabs(px-560)<13&&(y>>8)>127;
   int tenthit=!tent_defeated&&tentpose>=1&&iabs((x>>8)-418)<18&&(y>>8)>101;
   int creaturehit=!creature_defeated&&iabs((x>>8)-enemy_x)<17&&(y>>8)>126;
-  if(!invuln&&(tenthit||creaturehit||whiphit||guardbody||rockhit)){
+  if(!invuln&&(tenthit||creaturehit||whiphit||guardbody||rockhit||greenbody||greenhit||rock2hit)){
    if(whiphit||guardbody)guard_wounds++;
    if(rockhit){rock_hits++;rock_active=0;}
-   int hazard=rockhit?(rock_x>>8):(whiphit||guardbody)?560:tenthit?418:enemy_x;
+   if(rock2hit){rock2_hits++;rock2_active=0;}
+   if(greenbody||greenhit)green_wounds++;
+   int hazard=rock2hit?(rock2_x>>8):(greenbody||greenhit)?green_x:rockhit?(rock_x>>8):(whiphit||guardbody)?560:tenthit?418:enemy_x;
    hits++;health=clamp(health-1,0,5);hit_age=24;heart_age=160;invuln=56;ground=0;vy=-600;attack=0;
    // Moving stone transfers its leftward motion, independent of facing.
    // Stationary contacts push away from the actual enemy/root.
-   knock_vx=(rockhit?-1:(px<hazard?-1:1))*396;game_audio_effect(&audio,SFX_HIT);
+   knock_vx=((rockhit||rock2hit)?-1:(px<hazard?-1:1))*396;game_audio_effect(&audio,SFX_HIT);
    if(health<=0){
     deaths++;if(lives>0)lives--;life_phase=1;life_age=0;death_cause=1;life_hud=130;
     bayou_sync_life(&saved,health,lives,1,deaths,falls);bayou_save(slot,&saved);goto render_bayou;
@@ -256,11 +289,11 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   if(ground&&!was_ground){land_age=5;game_audio_effect(&audio,SFX_LAND);}
 render_bayou:
   if(land_age>0)land_age--;
-  owl_x=approach(owl_x,clamp((x>>8)-32,19,801),3);owl_y=approach(owl_y,clamp((y>>8)-82,37,77),2);
-  cx=approach(cx,clamp((x>>8)-75,0,620)&~3,8);cx&=~3;
+  owl_x=approach(owl_x,clamp((x>>8)-32,19,1103),3);owl_y=approach(owl_y,clamp((y>>8)-82,37,77),2);
+  cx=approach(cx,clamp((x>>8)-75,0,936)&~3,8);cx&=~3;
   obj_begin();front^=1;
   u16 draw_begin=timer[0], draw_line=REG_VCOUNT;
-  bayou_draw(cx,front,t,tentpose,creature_defeated?-1:(int)((t/6)%4),enemy_x-455,energy>0,guard_pose,fly_pose,fly_x,fly_y,ogre_pose,rock_active?rock_x>>8:-1,rock_y>>8,skull_age,life_hud?lives:-1);
+  bayou_draw(cx,front,t,tentpose,creature_defeated?-1:(int)((t/6)%4),enemy_x-455,energy>0,guard_pose,fly_pose,fly_x,fly_y,ogre_pose,rock_active?rock_x>>8:-1,rock_y>>8,skull_age,life_hud?lives:-1,green_pose,green_x,ogre2_pose,rock2_active?rock2_x>>8:-1,rock2_y>>8);
   u16 draw_end=timer[0],end_line=REG_VCOUNT;u32 dt=(u16)(draw_end-draw_begin);
   if(dt>draw_max)draw_max=dt;
   px=x>>8;int py=y>>8;
@@ -282,8 +315,8 @@ render_bayou:
   // Source heart uses the actual bright red OBJ palette, not the forest palette.
   if(heart_age||life_phase)obj_show(1,bayou_heart_poses[clamp(health,0,5)],212,137,0,0,0,0);else obj_hide(1);
   int num=0;
-  for(int j=0;j<5;j++){if(saved.gems&(1u<<j)){num++;obj_hide(4+j);}else obj_show(4+j,&gem_obj,bgemx[j],bgemy[j],0,0,cx,0);}
-  if(num){obj_show(2,&hudgem_obj,95,14,0,0,0,0);const ObjPose*d=num==1?&hudone_obj:num==2?&hudtwo_obj:num==3?&hudthree_obj:num==4?&hudfour_obj:&hudfive_obj;obj_show(3,d,129,27,0,0,0,0);}else{obj_hide(2);obj_hide(3);}
+  for(int j=0;j<7;j++){if(saved.gems&(1u<<j)){num++;obj_hide(4+j);}else obj_show(4+j,&gem_obj,bgemx[j],bgemy[j],0,0,cx,0);}
+  if(num){obj_show(2,&hudgem_obj,95,14,0,0,0,0);const ObjPose*d=num==1?&hudone_obj:num==2?&hudtwo_obj:num==3?&hudthree_obj:num==4?&hudfour_obj:num==5?&hudfive_obj:num==6?&hudsix_obj:&hudseven_obj;obj_show(3,d,129,27,0,0,0,0);}else{obj_hide(2);obj_hide(3);}
   int pose=t/6%3;
   if(pose==0){obj_show(47,&owluptop_obj,owl_x,owl_y,0,0,cx,0);obj_show(62,&owlupbottom_obj,owl_x,owl_y,0,0,cx,0);}
   else if(pose==1){obj_show(47,&owlfold_obj,owl_x,owl_y,0,0,cx,0);obj_hide(62);}
@@ -296,5 +329,6 @@ render_bayou:
   q[24]=guard_defeated;q[25]=guard_hp;q[26]=guard_pose;q[27]=guard_hits;q[28]=guard_wounds;q[29]=fly_x;q[30]=fly_y;q[31]=(u32)fly_pose;
   q[32]=ogre_pose;q[33]=rock_active;q[34]=rock_x>>8;q[35]=rock_y>>8;q[36]=rock_shots;q[37]=rock_hits;q[38]=skull_age;
   q[39]=lives;q[40]=life_phase;q[41]=deaths;q[42]=hurt_pose;q[43]=(lives==0);q[44]=heart_age;q[45]=death_cause;q[46]=fade;q[47]=invuln;
+  q[48]=green_defeated;q[49]=green_hp;q[50]=green_pose;q[51]=green_x;q[52]=green_hits;q[53]=green_wounds;q[54]=ogre2_pose;q[55]=rock2_active;q[56]=rock2_x>>8;q[57]=rock2_y>>8;q[58]=rock2_shots;q[59]=rock2_hits;
  }
 }

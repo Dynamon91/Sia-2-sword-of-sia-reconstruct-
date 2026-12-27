@@ -120,3 +120,19 @@ bayou_life_labels_runs: .incbin "level2_data/life_labels_runs.bin"
 .balign 4
 .global bayou_life_labels_offs
 bayou_life_labels_offs: .incbin "level2_data/life_labels_offs.bin"
+
+.balign 4
+.global bayou_green_guard
+bayou_green_guard: .incbin "level2_data/green_guard.bin"
+
+.balign 4
+.global bayou_green_guard_runs
+bayou_green_guard_runs: .incbin "level2_data/green_guard_runs.bin"
+
+.balign 4
+.global bayou_green_guard_offs
+bayou_green_guard_offs: .incbin "level2_data/green_guard_offs.bin"
+
+.balign 4
+.global bayou_lily_three
+bayou_lily_three: .incbin "level2_data/lily_three.bin"

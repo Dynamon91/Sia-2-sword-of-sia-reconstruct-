@@ -26,11 +26,16 @@ assert hashlib.sha256(v32delta).hexdigest()=='54940f9374e84e831b821baeff8de272c4
 v33delta=(base/'checkpoint'/'v0.33-delta.zip').read_bytes()
 assert len(v33delta)==28589
 assert hashlib.sha256(v33delta).hexdigest()=='cb5313536ca630b9e20652b373d4beb7abfc4b4d3991ec8b45832e1634522f64'
-for data in (packed,fixtures,delta,v31delta,v32delta,v33delta):
+v34parts=sorted((base/'checkpoint').glob('v0.34-delta.part-*'))
+assert len(v34parts)==12
+v34delta=b''.join(p.read_bytes() for p in v34parts)
+assert len(v34delta)==5782749
+assert hashlib.sha256(v34delta).hexdigest()=='435533ba30112a373188ff3a088cf9156c70accaf963c6285e0288a6d8861b88'
+for data in (packed,fixtures,delta,v31delta,v32delta,v33delta,v34delta):
     with zipfile.ZipFile(BytesIO(data)) as z:
         assert z.testzip() is None
         for member in z.infolist():
             dest=(base/member.filename).resolve()
             assert dest.is_relative_to(base), member.filename
         z.extractall(base)
-print('Verified and restored v0.29 base, v0.30 storage, v0.31 bridge, v0.32 lily/raft, v0.33 damage/lifecycle and QA.')
+print('Verified and restored v0.29 base, v0.30 storage, v0.31 bridge, v0.32 lily/raft, v0.33 damage/lifecycle, v0.34 grass island/third lily and QA.')
