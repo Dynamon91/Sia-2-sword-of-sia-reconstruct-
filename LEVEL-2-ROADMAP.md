@@ -1,4 +1,4 @@
-# World 1 Level 2: The Bayou — source coverage and next work (v0.30)
+# World 1 Level 2: The Bayou — source coverage and next work (v0.31)
 
 ## Source
 User-supplied Level 2 clip, 720×480, 30 fps, 4,096 frames, 136.533 s video; AAC stereo 44.1 kHz.
@@ -44,6 +44,12 @@ Full 240×160 source frame index in `level2_data/frame-index.csv`. The top ~14 n
 - Native build 27,048,220 bytes unpadded / 6,506,212 bytes free; this is 2,021,244 extra cartridge bytes over v0.29. Native ROM SHA-256 f844da8ab6b1ae3358f34b564eec86927ebd8250b809f9fc3bf9fd1a94d4f27b.
 - Source extension reviewed with fixed gem4 world x642, bridge end x~624 and second lily source region x~665–721; farther forest and dynamic guard/mosquito extraction require further refinement. Draft source atlas has unacceptable upper artifacts and was intentionally not integrated.
 - Level 2 actual playable progress remains 3/24 gems, both first enemies. Next source-supported bridge and fourth gem, no claim of completion.
+
+## v0.31 verified bridge/guard milestone — WIP
+- Source near/far atlas cleaned through cx400 and native player can walk to world x608; source bridge end x~624. New 35 camera phases (101 total), 66 prior page RGB555 values provably unchanged.
+- 10 source whip guard cels (F570,585,588,591,603,609,612,633,642,645), 7 actual winged creature cels (F573,576,579,597,609,621,624). Source stationary whip guard pivot x~560, y149; actual source fly trajectory x428–559, y~54–93. Native independent guard windup, strike, damage and two hits, source hit/collapse/corpse, derived fly patrol/departure after guard defeat. Source hidden/occluded pixels and exact internal health/timing remain inferred. No score or gem invented.
+- Palette duplicate RGB555 slots recycled while preserving all previous visible pixels. Lossless source page dictionary 763,104 bytes for 101 phases; ROM 27,408,592 bytes unpadded / 6,145,840 free. Worst measured draw 2,737 Timer1 /64 ticks (~10.44 ms); 639 grounded contacts, all 101 phases, no reported allocation/plan-late/VBlank failure. Native QA: 2 sword hits, 3 intentionally suffered wounds, guard death persists with HP2, normal reverse route/2 water retries and cold revisit. Prior 21-gem clear, legacy save, three-file tests passed. Actual mGBA screenshots, source-only audio unchanged.
+- WIP remains 3/24 gems. Next fourth gem world x642, source bridge edge x624, lily x~665–721, fifth gem x736, next actual green ground guard and ladder. Source boar-like overhead enemy is actually a large bipedal creature, recover its full source pose later in the clip; do not substitute unrelated Level1 boar.
 
 ## Next milestone / quality gates
 1. Extend atlas/cartridge efficiently to the next bridge swath. Lossless dictionary verified in v0.30; use separate region banks before exceeding u16 block count and maintain renderer timing; remove camera cap only when next scene is clean. Source footage ~18.5–35s: actual flying mosquito, armed human guard, heart, green ground enemy and ladder; capture their source cels/behaviors, source skull/heart/energy effects and verify collision.

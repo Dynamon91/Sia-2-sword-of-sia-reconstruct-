@@ -1,14 +1,23 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.30 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.31 (work in progress)
 
-Independent native Game Boy Advance reconstruction of the unreleased game from user-provided footage. The goal is to restore each source-supported level with faithful art and animation, real gameplay and collision, persistent progress and game audio. It is not a recovered original ROM or original engine.
+Independent reconstruction of the unreleased original for native Game Boy Advance. The goal is to restore each level as faithfully as surviving footage allows, with interactive gameplay, source-derived assets, collision, animations, audio and progression. This is not a recovered original ROM or engine.
 
-## Build the current checkpoint
+## Current WIP milestone: Bayou bridge and guard
+- World 1 Level 1 source-supported route complete; true 22- and 21-gem clears retained.
+- Level 2: **3/24 gems**, new far bridge route through world x608, 101 camera phases, actual source whip guard and winged creature. Two sword hits defeat the whip guard; damage, corpse, flight departure, backtracking and cold revisit tested.
+- All existing 66 scenery phase RGB values are exactly preserved, palette duplicate slots recycled for actual new source cels. Source hidden regions remain inferred. Actual guard health/timing are fitted to source, not recovered engine constants. No fake gem/score.
+- mGBA tests (0.10.5): 639 grounded-contact observations, all 101 camera phases, 2 guard hits, 3 deliberately suffered wounds, reverse travel, cold revisit with saved guard defeat and HP2, 0 reported sprite allocation/plan-late/VBlank failures. Legacy and 21-gem Level1 continue plus three independent file regression passed.
+- Native build 27,408,592 bytes unpadded / 6,145,840 bytes free; native ROM SHA-256 `1e1ba913ba53a1eb48824e46ea0e6cab90bbd804fa6fc08ef38d6c2984411527`.
+- Actual emulator proof: [v0.31 screenshots](proof/v0.31). Physical cartridge hardware not yet tested.
+- Full Level 2 source footage is available and being implemented. Next: fourth gem, next lily, green guard, upper ladder, further traversal, map, scoring and source sound. Level 3 footage will only be needed after the supplied Level 2 is complete.
+
+## Restore and build
 ```sh
 python3 restore_assets.py
 ARM_TOOLCHAIN=/usr/bin sh build.sh
 sha256sum lady-sia-2-pilot.gba
 ```
-Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binutils 2.44); adjust ARM_TOOLCHAIN to their executable directory. The assets are split into verified base chunks and a small incremental v0.30 delta; user-supplied original recordings remain private. Current ROM SHA-256 `f844da8ab6b1ae3358f34b564eec86927ebd8250b809f9fc3bf9fd1a94d4f27b`. Native screenshots in [proof/v0.30](proof/v0.30). See LEVEL-2-ROADMAP.md for work remaining. The mGBA tests use the MGBA_LIBRETRO environment variable and require NumPy/Pillow. Source extraction requires authorized source footage.
+Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binutils 2.44); adjust ARM_TOOLCHAIN to their executable directory. Base checkpoint parts and incremental ZIPs include generated runtime assets and QA. Original reference recordings remain private. QA scripts require NumPy, Pillow, and MGBA_LIBRETRO pointing to the mGBA core.
 
 ## v0.30 — lossless scenery storage and native timing verification
 - All 66 actual controller-camera phases reproduced byte-for-byte; raw 2,534,400 bytes replaced by exact 8-by-4 block dictionary and 16-bit phase indices (512,896 bytes).
@@ -23,15 +32,14 @@ Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binuti
 Independent native reconstruction from the supplied source recording,
 not a recovered original ROM. World 1 Level 1 is playable from the title
 and complete supplied intro through the final guard, victory and saved
-results. All subsequent areas require new source footage. Earlier
+results. At v0.27, no Level 2 footage had yet been supplied; the Level 2 source has since arrived and is being reconstructed. Further footage will be needed for Level 3 onward. Earlier
 releases, source checkpoints and saves remain preserved.
 
 ## v0.27 — source-supported Level 1 completion
 The supplied first video ends with World 1 Level 1 results. The playable
 native reconstruction now covers that entire sequence. See
 LEVEL-1-FINAL-AUDIT.md for concrete scene/action coverage, final test
-results, and the limitations of footage-based reconstruction. Level 2
-requires the next footage, rather than invented levels.
+results, and the limitations of footage-based reconstruction. At the time of v0.27, Level 2 awaited new footage; the supplied Level 2 recording is now the active reconstruction source.
 
 - The final source audit recovered the lower-altitude original mountain/
   volcano behind the opening bridge and ladder. Eight registered source

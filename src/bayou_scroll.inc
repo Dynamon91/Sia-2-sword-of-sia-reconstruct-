@@ -9,6 +9,8 @@ extern void bayou_decode(const u16*,const u32*,volatile u16*) __attribute__((lon
 extern const u8 bayou_tentacle_runs[],bayou_creature_runs[],bayou_heart_runs[],bayou_energy_runs[];
 extern const u16 bayou_tentacle_offs[],bayou_creature_offs[],bayou_heart_offs[],bayou_energy_offs[];
 extern const u8 bayou_far[],bayou_near[],bayou_tentacle[],bayou_creature[],bayou_water[],bayou_energy_hud[],bayou_heart_hud[];
+extern const u8 bayou_whip_guard[],bayou_whip_guard_runs[],bayou_flying_creature[],bayou_flying_creature_runs[];
+extern const u16 bayou_whip_guard_offs[],bayou_flying_creature_offs[];
 static inline void by_dma16(const void*src,volatile u16*dst,unsigned halfwords){
  if(halfwords){DMA3SAD=(u32)src;DMA3DAD=(u32)dst;DMA3CNT=0x80000000u|halfwords;}
 }
@@ -44,7 +46,7 @@ static inline void by_sparse(volatile u16*dst,const u8*src,const u8*runs,const u
  }
 }
 __attribute__((section(".iwram"),long_call,noinline))
-static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int heart,int energy){
+static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int heart,int energy,int guard_pose,int fly_pose,int fly_x,int fly_y){
  volatile u16*dst=VRAM+(front?0x5000:0);
  // Camera-indexed scenery, not timeline footage. Exact 8-row x 4-pixel
  // block dictionary restores the same source palette indices directly
@@ -59,6 +61,8 @@ static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_po
  }else by_overlay(dst,water,36,27,wx,133);
  if(tent_pose>=0)by_sparse(dst,bayou_tentacle,bayou_tentacle_runs,bayou_tentacle_offs,65,80,tent_pose,376-cx,76);
  if(creature_pose>=0)by_sparse(dst,bayou_creature,bayou_creature_runs,bayou_creature_offs,44,49,creature_pose,435+creature_dx-cx,110);
+ if(guard_pose>=0)by_sparse(dst,bayou_whip_guard,bayou_whip_guard_runs,bayou_whip_guard_offs,84,80,guard_pose,560-52-cx,149-69);
+ if(fly_pose>=0)by_sparse(dst,bayou_flying_creature,bayou_flying_creature_runs,bayou_flying_creature_offs,72,72,fly_pose,fly_x-36-cx,fly_y-33);
  if(heart)by_sparse(dst,bayou_heart_hud,bayou_heart_runs,bayou_heart_offs,29,23,0,207,137);
  if(energy)by_sparse(dst,bayou_energy_hud,bayou_energy_runs,bayou_energy_offs,44,27,0,2,130);
 }

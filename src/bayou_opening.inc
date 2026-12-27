@@ -25,7 +25,7 @@ static void bayou_save(int slot,BayouSave*r){
  for(unsigned i=4;i<sizeof(*r);i++)p[i]=q[i];
  for(unsigned i=0;i<4;i++)p[i]=q[i];
 }
-static const int bayou_left[5]={2,81,186,288,370},bayou_right[5]={45,124,228,337,470},bayou_feet[5]={145,143,143,145,145},bayou_home[5]={19,102,207,312,383};
+static const int bayou_left[5]={2,81,186,288,370},bayou_right[5]={45,124,228,337,608},bayou_feet[5]={145,143,143,145,145},bayou_home[5]={19,102,207,312,383};
 static const int bgemx[3]={160,255,344},bgemy[3]={98,97,101};
 static const u8 tent_cycle[16]={0,0,1,2,3,3,4,5,4,1,0,0,0,1,2,3};
 static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
@@ -43,15 +43,18 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   saved.dialogue|=1;bayou_save(slot,&saved);
  }
  wait_vblank();REG_DISPCNT=0x1484;reset_objs();copy_words(bayou_scroll_palette,(volatile u16*)0x05000000,128);
- bayou_draw(0,0,0,0,0,0,0,0);
+ bayou_draw(0,0,0,0,0,0,0,0,-1,-1,0,0);
  int x=bayou_home[saved.platform]*256,y=bayou_feet[saved.platform]*256,vy=0,ground=1,platform=saved.platform,face=1,attack=0,front=0;
  int owl_x=bayou_home[saved.platform]+8,owl_y=67,falls=0,land_age=0;
- int cx=clamp((bayou_home[saved.platform]-75)&~3,0,260);
+ int cx=clamp((bayou_home[saved.platform]-75)&~3,0,400);
  int health=(saved.dialogue>>4)?(int)(saved.dialogue>>4)-1:5;
  health=clamp(health,1,5);
  int invuln=0,hits=0,hit_age=0,energy=0,enemy_x=455,enemy_dir=-1;
  int tent_defeated=(saved.dialogue&2)!=0,creature_defeated=(saved.dialogue&4)!=0;
  unsigned attack_hits=0;
+ int guard_defeated=(saved.dialogue&8)!=0,guard_hp=guard_defeated?0:2,guard_clock=0,guard_hurt=0,guard_death=0,guard_hits=0,guard_wounds=0;
+ int fly_x=502,fly_y=56,fly_dir=-1,fly_retreat=guard_defeated?180:0,fly_active=guard_defeated;
+ int fly_pose=-1,guard_pose=guard_defeated?9:0;
  GameAudio audio={0};audio.level=2;
  volatile u32*const q=(volatile u32*)0x02000480;
  // Timer1 is free (audio uses 0,2,3). Count 64-cycle ticks for renderer audit.
@@ -61,7 +64,7 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
  for(unsigned t=0;;t++){
   while(REG_VCOUNT>=160){}
   unsigned k=(~REG_KEYINPUT)&1023,pressed=k&~held;held=k;
-  if(pressed&KSTART){saved.dialogue=(saved.dialogue&7)|((health+1)<<4);bayou_save(slot,&saved);game_audio_stop(&audio);timer[1]=0;return;}
+  if(pressed&KSTART){saved.dialogue=(saved.dialogue&15)|((health+1)<<4);bayou_save(slot,&saved);game_audio_stop(&audio);timer[1]=0;return;}
   game_audio_update(&audio,audio_enabled);
   int dir=((k&KRIGHT)!=0)-((k&KLEFT)!=0);if(dir)face=dir;
   int ox=x>>8,oy=y>>8,was_ground=ground;
@@ -72,7 +75,7 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   if(invuln)invuln--;
   if(hit_age)hit_age--;
   if(attack>0)attack--;
-  x=clamp(x+dir*640,2*256,470*256);int px=x>>8;
+  x=clamp(x+dir*640,2*256,608*256);int px=x>>8;
   if(ground&&(px<bayou_left[platform]||px>bayou_right[platform])){ground=0;vy=0;}
   if(!ground){
    vy=clamp(vy+68,-1536,1664);y+=vy;
@@ -92,21 +95,66 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
    if(!tent_defeated&&iabs((x>>8)+face*19-418)<30){tent_defeated=1;saved.dialogue|=2;tentpose=6;attack_hits++;bayou_save(slot,&saved);game_audio_effect(&audio,SFX_HIT);}
    if(!creature_defeated&&iabs((x>>8)+face*19-enemy_x)<25){creature_defeated=1;saved.dialogue|=4;attack_hits++;bayou_save(slot,&saved);game_audio_effect(&audio,SFX_HIT);}
   }
+  // Second source whip guard stands on the far bridge at x560.
+  // Source shows repeated attacks, wind-up and whip strike before a
+  // flashing hit and settled corpse. Timings and HP are reconstruction,
+  // not claims about the unreleased engine's internal constants.
+  int guard_dist=iabs(px-560);
+  if(guard_hurt)guard_hurt--;
+  if(!guard_defeated){
+   if(guard_dist<100)guard_clock=(guard_clock+1)%52;
+   else guard_clock=0;
+   if(guard_hurt)guard_pose=7;
+   else if(guard_clock<8)guard_pose=0;
+   else if(guard_clock<15)guard_pose=1;
+   else if(guard_clock<22)guard_pose=2;
+   else if(guard_clock<30)guard_pose=3;
+   else if(guard_clock<36)guard_pose=4;
+   else if(guard_clock<42)guard_pose=5;
+   else guard_pose=6;
+   if(!guard_hurt&&attack>0&&attack<=17&&(y>>8)>110&&iabs(px+face*19-560)<30){
+    guard_hp--;guard_hurt=28;guard_hits++;attack_hits++;guard_pose=7;game_audio_effect(&audio,SFX_HIT);
+    if(guard_hp<=0){guard_defeated=1;guard_death=26;fly_retreat=1;saved.dialogue|=8;bayou_save(slot,&saved);}
+   }
+  }else{
+   if(guard_death){guard_pose=guard_death>18?7:guard_death>9?8:9;guard_death--;}
+   else guard_pose=9;
+  }
+  // The actual winged creature follows its own source-derived flight
+  // over the first bridge. It departs left after the guard falls in the
+  // supplied footage; do not claim a defeat/score reward for it.
+  if(!guard_defeated){
+   if(px>=390)fly_active=1;
+   if(fly_active)fly_x+=fly_dir*2;
+   if(fly_x>=559){fly_x=559;fly_dir=-1;}
+   else if(fly_x<=428){fly_x=428;fly_dir=1;}
+   int wave=(int)((t/3)%28);if(wave>14)wave=28-wave;
+   fly_y=54+wave;
+   if(px>470&&guard_clock>=30&&guard_clock<45)fly_y=74+(guard_clock-30)*2;
+   if(fly_dir>0)fly_pose=(t/6)&1?3:4;
+   else fly_pose=(fly_y>83)?6:(t/6)%3;
+   if(!fly_active)fly_pose=-1;
+  }else if(fly_retreat<58){
+   fly_retreat++;fly_x-=3;fly_y=approach(fly_y,80,2);fly_pose=fly_retreat<24?6:5;
+  }else fly_pose=-1;
+  int whiphit=!guard_defeated&&!guard_hurt&&guard_clock>=36&&guard_clock<42&&px<560&&px>514&&(y>>8)>111;
+  int guardbody=!guard_defeated&&!guard_hurt&&iabs(px-560)<13&&(y>>8)>127;
   int tenthit=!tent_defeated&&tentpose>=1&&iabs((x>>8)-418)<18&&(y>>8)>101;
   int creaturehit=!creature_defeated&&iabs((x>>8)-enemy_x)<17&&(y>>8)>126;
-  if(!invuln&&(tenthit||creaturehit)){
+  if(!invuln&&(tenthit||creaturehit||whiphit||guardbody)){
+   if(whiphit||guardbody)guard_wounds++;
    hits++;health--;hit_age=13;invuln=50;ground=0;vy=-900;
-   x=clamp(x-(face*12)*256,2*256,470*256);game_audio_effect(&audio,SFX_HIT);
+   x=clamp(x-(face*12)*256,2*256,608*256);game_audio_effect(&audio,SFX_HIT);
    if(health<=0){health=5;x=bayou_home[saved.platform]*256;y=bayou_feet[saved.platform]*256;vy=0;ground=1;platform=saved.platform;}
-   saved.dialogue=(saved.dialogue&7)|((health+1)<<4);bayou_save(slot,&saved);
+   saved.dialogue=(saved.dialogue&15)|((health+1)<<4);bayou_save(slot,&saved);
   }
   if(ground&&!was_ground){land_age=5;game_audio_effect(&audio,SFX_LAND);}
   if(land_age>0)land_age--;
-  owl_x=approach(owl_x,clamp((x>>8)-32,19,455),3);owl_y=approach(owl_y,clamp((y>>8)-82,37,77),2);
-  cx=approach(cx,clamp((x>>8)-75,0,260)&~3,8);cx&=~3;
+  owl_x=approach(owl_x,clamp((x>>8)-32,19,593),3);owl_y=approach(owl_y,clamp((y>>8)-82,37,77),2);
+  cx=approach(cx,clamp((x>>8)-75,0,400)&~3,8);cx&=~3;
   obj_begin();front^=1;
   u16 draw_begin=timer[0], draw_line=REG_VCOUNT;
-  bayou_draw(cx,front,t,tentpose,creature_defeated?-1:(int)((t/6)%4),enemy_x-455,health<5||hit_age,energy>0);
+  bayou_draw(cx,front,t,tentpose,creature_defeated?-1:(int)((t/6)%4),enemy_x-455,health<5||hit_age,energy>0,guard_pose,fly_pose,fly_x,fly_y);
   u16 draw_end=timer[0],end_line=REG_VCOUNT;u32 dt=(u16)(draw_end-draw_begin);
   if(dt>draw_max)draw_max=dt;
   px=x>>8;int py=y>>8;
@@ -127,5 +175,6 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   q[0]=0x42594F32u;q[1]=platform;q[2]=saved.platform;q[3]=saved.gems;q[4]=falls;q[5]=saved.seq;q[6]=ground?bayou_feet[platform]:999;q[7]=saved.dialogue;q[8]=ox;q[9]=cx;q[10]=cx/2;q[11]=health;q[12]=tentpose;q[13]=enemy_x;q[14]=hits;q[15]=attack_hits;q[16]=tent_defeated;q[17]=creature_defeated;q[18]=(t/8)&3;
   u16 now=timer[0];u32 gap=(u16)(now-last_timer);last_timer=now;if(t&&gap>gap_max)gap_max=gap;
   q[19]=dt;q[20]=draw_max;q[21]=draw_line;q[22]=end_line;q[23]=gap_max;
+  q[24]=guard_defeated;q[25]=guard_hp;q[26]=guard_pose;q[27]=guard_hits;q[28]=guard_wounds;q[29]=fly_x;q[30]=fly_y;q[31]=(u32)fly_pose;
  }
 }

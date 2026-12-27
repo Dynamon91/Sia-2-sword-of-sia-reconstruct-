@@ -13,11 +13,16 @@ fixtures=(base/'checkpoint'/'qa-fixtures-v0.29.zip').read_bytes()
 assert hashlib.sha256(fixtures).hexdigest()=='90d3a7a3ef7bb39e702dd9fa2b36f2254d082c9555a5b6a86e519d87524a6cd7'
 delta=(base/'checkpoint'/'v0.30-delta.zip').read_bytes()
 assert hashlib.sha256(delta).hexdigest()=='1e7457e9b27cdc19014d91b8c7fa6f9a01df024cbd6290f718a78ffef07023f2'
-for data in (packed,fixtures,delta):
+v31parts=sorted((base/'checkpoint').glob('v0.31-delta.part-*'))
+assert len(v31parts)==6
+v31delta=b''.join(p.read_bytes() for p in v31parts)
+assert len(v31delta)==2718971
+assert hashlib.sha256(v31delta).hexdigest()=='bfca3c996d096f2fac557e76f620d6b37cf627524dd8e3bec1cad44e7138e645'
+for data in (packed,fixtures,delta,v31delta):
     with zipfile.ZipFile(BytesIO(data)) as z:
         assert z.testzip() is None
         for member in z.infolist():
             dest=(base/member.filename).resolve()
             assert dest.is_relative_to(base), member.filename
         z.extractall(base)
-print('Verified and restored v0.29 base plus v0.30 exact scenery storage and QA fixtures.')
+print('Verified and restored v0.29 base, v0.30 storage, v0.31 bridge and QA fixtures.')

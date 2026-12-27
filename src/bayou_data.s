@@ -63,3 +63,21 @@ bayou_energy_runs: .incbin "level2_data/energy_runs.bin"
 .balign 4
 .global bayou_energy_offs
 bayou_energy_offs: .incbin "level2_data/energy_offs.bin"
+.balign 4
+.global bayou_whip_guard
+bayou_whip_guard: .incbin "level2_data/whip_guard.bin"
+.balign 4
+.global bayou_whip_guard_runs
+bayou_whip_guard_runs: .incbin "level2_data/whip_guard_runs.bin"
+.balign 4
+.global bayou_whip_guard_offs
+bayou_whip_guard_offs: .incbin "level2_data/whip_guard_offs.bin"
+.balign 4
+.global bayou_flying_creature
+bayou_flying_creature: .incbin "level2_data/flying_creature.bin"
+.balign 4
+.global bayou_flying_creature_runs
+bayou_flying_creature_runs: .incbin "level2_data/flying_creature_runs.bin"
+.balign 4
+.global bayou_flying_creature_offs
+bayou_flying_creature_offs: .incbin "level2_data/flying_creature_offs.bin"
