@@ -385,3 +385,42 @@ bayou_vertical_near_offs_v44: .incbin "level2_data/vertical_near_offs_v44.bin"
 .balign 4
 .global bayou_vertical_far_v44_shift2
 bayou_vertical_far_v44_shift2: .incbin "level2_data/vertical_far_v44_shift2.bin"
+
+.balign 4
+.global bayou_vertical_near_v45
+bayou_vertical_near_v45: .incbin "level2_data/vertical_near_v45.bin"
+
+.balign 4
+.global bayou_vertical_far_v45
+bayou_vertical_far_v45: .incbin "level2_data/vertical_far_v45.bin"
+
+.balign 4
+.global bayou_vertical_near_runs_v45
+bayou_vertical_near_runs_v45: .incbin "level2_data/vertical_near_runs_v45.bin"
+
+.balign 4
+.global bayou_vertical_near_offs_v45
+bayou_vertical_near_offs_v45: .incbin "level2_data/vertical_near_offs_v45.bin"
+
+.balign 4
+.global bayou_vertical_far_v45_shift2
+bayou_vertical_far_v45_shift2: .incbin "level2_data/vertical_far_v45_shift2.bin"
+
+.balign 4
+.global bayou_results45_base
+bayou_results45_base: .incbin "level2_data/results_base_v45.bin"
+.balign 4
+.global bayou_results45_audio
+bayou_results45_audio: .incbin "level2_data/results_audio_v45.bin"
+.balign 4
+.global bayou_map_world
+bayou_map_world: .incbin "level2_data/map_world_v45.bin"
+.balign 4
+.global bayou_map_level
+bayou_map_level: .incbin "level2_data/map_bayou_v45.bin"
+.balign 4
+.global bayou_map_world_audio
+bayou_map_world_audio: .incbin "level2_data/map_world_audio_v45.bin"
+.balign 4
+.global bayou_map_level_audio
+bayou_map_level_audio: .incbin "level2_data/map_bayou_audio_v45.bin"

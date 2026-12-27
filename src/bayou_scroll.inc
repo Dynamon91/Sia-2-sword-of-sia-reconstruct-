@@ -267,10 +267,13 @@ extern const u16 bayou_vertical_near_runs_v44[],bayou_vertical_near_offs_v44[];
 // These three source banks share identical coordinate conventions. A
 // single IWRAM renderer keeps the native stack clear of code, unlike
 // cloning another multi-kilobyte inlined copier for every new bank.
+extern const u8 bayou_vertical_far_v45[],bayou_vertical_far_v45_shift2[],bayou_vertical_near_v45[];
+extern const u16 bayou_vertical_near_runs_v45[],bayou_vertical_near_offs_v45[];
 typedef struct {const u8*far,*shift,*near;const u16*runs,*offs;int fx,sx,fw,nw,opaque;} BayouBank;
 static const BayouBank by_bank42={bayou_vertical_far_v42,0,bayou_vertical_near_v42,bayou_vertical_near_runs_v42,bayou_vertical_near_offs_v42,1492,2984,392,504,105};
 static const BayouBank by_bank43={bayou_vertical_far_v43,0,bayou_vertical_near_v43,bayou_vertical_near_runs_v43,bayou_vertical_near_offs_v43,1624,3248,448,648,126};
 static const BayouBank by_bank44={bayou_vertical_far_v44,bayou_vertical_far_v44_shift2,bayou_vertical_near_v44,bayou_vertical_near_runs_v44,bayou_vertical_near_offs_v44,1826,3652,544,848,137};
+static const BayouBank by_bank45={bayou_vertical_far_v45,bayou_vertical_far_v45_shift2,bayou_vertical_near_v45,bayou_vertical_near_runs_v45,bayou_vertical_near_offs_v45,2128,4256,424,608,126};
 __attribute__((section(".iwram"),noinline,noclone,long_call))
 static void by_vertical_scene_bank(int cx,int cy,volatile u16*dst,const BayouBank*b){
  volatile u16*tm=(volatile u16*)0x04000104;volatile u32*q=(volatile u32*)0x02000480;u16 ts=tm[0];
@@ -301,7 +304,8 @@ static void bayou_draw(int cx,int cy,int front,unsigned t,int tent_pose,int crea
  // Camera-indexed scenery, not timeline footage. Exact 8-row x 4-pixel
  // block dictionary restores the same source palette indices directly
  // into the hidden page. The independent camera phases remain unchanged.
- if(cx>3648)by_vertical_scene_bank(cx,clamp(cy,-56,0),dst,&by_bank44);
+ if(cx>4252)by_vertical_scene_bank(cx,clamp(cy,-56,0),dst,&by_bank45);
+ else if(cx>3648)by_vertical_scene_bank(cx,clamp(cy,-56,0),dst,&by_bank44);
  else if(cx>3244)by_vertical_scene_bank(cx,clamp(cy,-56,0),dst,&by_bank43);
  else if(cx>2980)by_vertical_scene_bank(cx,clamp(cy,-56,0),dst,&by_bank42);
  else if(cx>2520)by_vertical_scene_v41(cx,clamp(cy,-56,0),dst);

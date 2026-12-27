@@ -1,3 +1,11 @@
+## v0.45 checkpoint — Level 2 source-supported route complete; full game WIP
+
+- [x] Actual source Island and Bayou map selection, source loading and four dialogues; only supported destination selectable.
+- [x] Source final ledge catch/pull-up, optional high green gem (25th), high/lower green guards, final stone thrower and independently timed rock, final plank/grass bank, source victory and native dynamic results.
+- [x] True 24-gem recorded route from earned Level 1 save through 15 linked native controller tests, 6,731 active recorded frames / 01:52, rating 89; genuine miss-one rating 88 and optional 25 score 90; cold result exact.
+- [x] v6 two-bank timer/clear CRC, older journal fallback, separate three slots; HP0, real falls, Game Over/Continue, both Level1 variants, actual native source audio maps/results. Native mGBA screenshots, no video-only playback.
+- [ ] Full game's later levels: await **World 1 Level 3 footage**, preferably map selection through result transition. Cartridge has only 366,868 bytes free; optimize packed source assets before extended stage development. Original-obscured pixels/audio stems and exact internal rules remain uncertain, no claim of perfect original code or physical hardware testing.
+
 ## v0.44 checkpoint — WIP
 
 - [x] Actual 21st–24th source-route gems, five lilies and one raft, true world heart, native forward/backtracking and cold saves. Source still shows one green gem above the ledge; 24 is observed finishing count, not confirmed total.

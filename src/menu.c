@@ -3,6 +3,7 @@
 #include "menu.h"
 #include "menu_asset_info.h"
 #include "results_audio_info.h"
+#include "bayou_results_audio45.h"
 extern const u16 title_anim_pixels[],menu_clean_pixels[],submenu_pixels[],arrow_pixels[];
 extern const u32 menu_audio_data[];
 #define REG_DISPCNT (*(volatile u16*)0x04000000)
@@ -184,6 +185,28 @@ void results_audio_update(int enabled,int*running,int*started){
  TM0D=0xFC00;TM0CNT=0x80;*running=1;
 }
 
+/* Original Level2 supplied result artwork, variable numbers composed at
+ * runtime using the same actual source digit font. */
+extern const u16 bayou_results45_base[];
+extern const u32 bayou_results45_audio[];
+void bayou_results_draw(const LevelResult*v){
+ copy_words(bayou_results45_base,BUF,19200);
+ result_pair(128,21,v->seconds/60);result_pair(152,21,v->seconds%60);
+ result_pair(64,53,v->gems);result_pair(64,93,v->skull_points);
+ result_pair(151,53,v->health);result_pair(151,93,v->energy);result_pair(168,125,v->rating);
+ wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
+ REG_DISPCNT=0x0403;copy_words(BUF,VRAM,19200);
+}
+void bayou_results_audio_update(int enabled,int*running,int*started){
+ if(!enabled){menu_audio_stop(running);return;}
+ if(*started){if(*running&&elapsed()>=BAYOU_RESULTS_AUDIO_SAMPLES*16u)menu_audio_stop(running);return;}
+ menu_audio_stop(running);*started=1;
+ SOUNDCNT_X=0x80;SOUNDBIAS=0x0200;SOUNDCNT_L=0;SOUNDCNT_H=0x0B04;
+ DMA1SAD=(u32)bayou_results45_audio;DMA1DAD=0x040000A0;DMA1CNT=0xB6400004;
+ TM2CNT=0;TM3CNT=0;TM2D=0;TM3D=0;TM3CNT=0x0084;TM2CNT=0x0081;
+ TM0D=0xFC00;TM0CNT=0x80;*running=1;
+}
+
 /* The supplied source does not show Game Over. This new interactive screen
  * uses the established source-derived menu backdrop and existing font. */
 void bayou_gameover_draw(int pick,int gems){
@@ -198,4 +221,26 @@ void bayou_gameover_draw(int pick,int gems){
  footer("A SELECT    B QUIT");
  wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
  REG_DISPCNT=0x0403;*(volatile u16*)0x04000050=0;*(volatile u16*)0x04000054=0;copy_words(BUF,VRAM,19200);
+}
+
+extern const u16 bayou_map_world[],bayou_map_level[];
+extern const u32 bayou_map_world_audio[],bayou_map_level_audio[];
+void bayou_map_audio(int page,int enabled,int*running){
+ const u32*clip=page?bayou_map_level_audio:bayou_map_world_audio;
+ menu_audio_stop(running);if(!enabled)return;
+ SOUNDCNT_X=0x80;SOUNDBIAS=0x0200;SOUNDCNT_L=0;SOUNDCNT_H=0x0B04;
+ DMA1SAD=(u32)clip;DMA1DAD=0x040000A0;DMA1CNT=0xB6400004;
+ TM2CNT=0;TM3CNT=0;TM2D=0;TM3D=0;TM3CNT=0x0084;TM2CNT=0x0081;
+ TM0D=0xFC00;TM0CNT=0x80;*running=1;
+}
+void bayou_map_draw(int page){
+ wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
+ REG_DISPCNT=0x0403;
+ copy_words(page?bayou_map_level:bayou_map_world,BUF,19200);
+ text(4,4,page?"THE BAYOU":"THE ISLAND",1,CREAM);
+ copy_words(BUF,VRAM,19200);
+}
+void bayou_map_audio_tick(int page,int*running){
+ unsigned limit=page?65536u:46421u;
+ if(*running&&elapsed()>=limit*16u)menu_audio_stop(running);
 }
