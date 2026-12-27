@@ -1,3 +1,13 @@
+## v0.38 checkpoint — WIP
+
+- [x] First overhead rope traversable both ways; normal jump + Up catch, stationary grip, release to next board.
+- [x] Gems 9 and 10; native gem counter displays 10 without overflow.
+- [x] Source skull creature contact damage, sword defeat, two-phase source-colored flash and skull count 2; save/reopen preserves defeat and pickups.
+- [x] Mid-rope fall and life debit, retry; prior route and slots retained.
+- [ ] Refine extra hanging animation cels, source-obscured upper foliage, exact timing and new sound cues.
+- [ ] Next source flying creature, spell/charge, second overhead rope, gems 11–12 and next board.
+- [ ] Remaining Level 2 route and 24-gem results; then request Level 3 footage.
+
 # Lady Sia 2: Sword of Sia — reconstruction roadmap
 
 **Checkpoint: v0.27 — Level 1 source-supported complete | native Game Boy Advance | 27 December 2026**

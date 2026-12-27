@@ -96,3 +96,19 @@ with zipfile.ZipFile(BytesIO(v37delta)) as z:
     z.extractall(base)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.37 local vertical source atlas and actual ladder QA.')
+
+# v0.38 extends the source-registered vertical corridor. Older
+# tiles, horizontal pages, and save migration remain byte-for-byte.
+v38parts=sorted((base/'checkpoint').glob('v0.38-delta.part-*'))
+assert len(v38parts)==1
+v38delta=b''.join(p.read_bytes() for p in v38parts)
+assert len(v38delta)==183049
+assert hashlib.sha256(v38delta).hexdigest()=='38c9a7b4fcb340d2b5341906d79909026f7f6259e484d314d46598550049810b'
+with zipfile.ZipFile(BytesIO(v38delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
+print('Verified and restored v0.38 source rope, branch, and native QA.')

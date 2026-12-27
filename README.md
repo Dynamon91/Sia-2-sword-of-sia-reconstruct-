@@ -1,14 +1,14 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.37 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.38 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. The goal is to restore each source-supported level with the original-feeling visual style, animation, collision, interactive gameplay, source audio and progression. This is not a recovered original ROM or engine.
 
-## Current WIP milestone: climb, vertical camera and upper platforms
-- Level 1 source-supported route complete; true 22- and 21-gem clears retained. Level 2 **8/24 gems**, playable through the second suspended wooden board (approximately 42.8 seconds of the supplied footage); next source green gem visible on rope but not yet reachable.
-- Actual ladder catch, climb with existing source-character cels, stop, descend and land on the moving raft. Genuine vertical source-registered near/far camera adjusts independently; HUD remains anchored and feet stay within view on lower landing. Actual upper guard can damage Sia, be defeated and leave source corpse; persistent source heart pickup heals +1 as measured from original HP fill.
-- Ordinary native mGBA gameplay: real prior eight-gem raft save, catch/pause/descent and ascent, upper guard damage/two sword hits, +1 heart, jump to next suspended board, cold saves at both upper platforms, land below without losing life, true water death/one life debit and cold retry both upper/raft. 305 grounded contacts, 97 native vertical positions, worst draw 2883 timer ticks. No reported VBlank, plan-late or OBJ allocation errors; prior v36/v35/v34, health, Level1 alternate/legacy and three files regressed successfully.
-- 408 existing horizontal camera pages preserved. Local tall source raw atlases and sparse near foreground avoid full X×Y page cache; source upper background, branches, rope and tree dwelling reconstructed from actual supplied footage, hidden source details and exact mechanics remain inferred. Source audio mixed excerpt is not clean stems, no private original recordings in GitHub. [Actual mGBA screenshots](proof/v0.37).
-- ROM 30,255,020 unpadded bytes, 3,299,412 bytes cartridge headroom. SHA-256 `fd94423a0f9663fd0a026039fe7c06c2d6ab5733307c0cbbc8796fe9cd41aaa2`. Physical hardware untested.
-- Next: actual rope traversal and ninth gem, additional source paths, map, magic/audio/results and Level1 lifecycle consistency.
+## Current WIP milestone: overhead rope and the next branch
+- Level 1 source-supported route retained. Level 2 **10/24 gems**: two-way overhead rope, actual ninth and tenth gems, source skull creature and next wooden branch. Next source gem is visible but not yet reachable.
+- Jump+Up catches the rope, D-pad traverses and reverses, Down or A releases. Two source hanging poses are hardware OBJ sprites, not video playback. Actual skull contact causes damage; sword defeat shows source-colored two-phase hit feedback and source skull count 2; no respawning after a saved defeat. Source audio remains the previously supplied mixed gameplay material; no new soundtrack introduced.
+- Actual mGBA input-only route checks grab/pause/reverse, collection, release/branch landing, defeat, cold reopen, full reverse path and true fall/retry with health/lives and both gems preserved. See [actual emulator proof](proof/v0.38).
+- Previous 408 horizontal camera pages and old vertical atlas remain unchanged. The added near/far region uses registered source footage, with some source-obscured sections inferred from nearby source pixels. The two recovered hanging cels and upper scenery still need refinement against additional exposures. Physical hardware untested.
+- ROM 30,659,620 unpadded bytes, 2,894,812 bytes cartridge headroom. SHA-256 `e95ab3eb1beee4450f14a237d364b5d27a77bcfeff70cbf770eb18934e394ce9`.
+- Next: source flying creature, charged magic sequence, second rope, gems 11–12 and next long board; later source route and 24-gem results; ongoing visual/animation, HUD, collision, audio and lifecycle QA.
 
 ## Restore and build
 ```sh
@@ -614,3 +614,12 @@ From an earned Level 1 clear, press A/Start on its results to start Level 2. Pre
 
 ### v0.29: The Bayou first plank and encounters
 Use the existing Level 1 results -> A/Start. A jumps, D-pad moves, B swings; Start saves and exits. Three gems, both boats, lily, first plank, source animated tentacle and small creature are playable. Reverse travel and prior save compatibility verified. Camera follows up to the current source-supported cap; R previews the source energy HUD (full magic remains to implement). Source-derived scenery cache follows controller coordinates, not reference video timeline. Source source audio only, mixed track remains provisional. See LEVEL-2-ROADMAP.md for precise scope and limits.
+
+## v0.37 historical WIP milestone: climb, vertical camera and upper platforms
+- Level 1 source-supported route complete; true 22- and 21-gem clears retained. Level 2 **8/24 gems**, playable through the second suspended wooden board (approximately 42.8 seconds of the supplied footage); next source green gem visible on rope but not yet reachable.
+- Actual ladder catch, climb with existing source-character cels, stop, descend and land on the moving raft. Genuine vertical source-registered near/far camera adjusts independently; HUD remains anchored and feet stay within view on lower landing. Actual upper guard can damage Sia, be defeated and leave source corpse; persistent source heart pickup heals +1 as measured from original HP fill.
+- Ordinary native mGBA gameplay: real prior eight-gem raft save, catch/pause/descent and ascent, upper guard damage/two sword hits, +1 heart, jump to next suspended board, cold saves at both upper platforms, land below without losing life, true water death/one life debit and cold retry both upper/raft. 305 grounded contacts, 97 native vertical positions, worst draw 2883 timer ticks. No reported VBlank, plan-late or OBJ allocation errors; prior v36/v35/v34, health, Level1 alternate/legacy and three files regressed successfully.
+- 408 existing horizontal camera pages preserved. Local tall source raw atlases and sparse near foreground avoid full X×Y page cache; source upper background, branches, rope and tree dwelling reconstructed from actual supplied footage, hidden source details and exact mechanics remain inferred. Source audio mixed excerpt is not clean stems, no private original recordings in GitHub. [Actual mGBA screenshots](proof/v0.37).
+- ROM 30,255,020 unpadded bytes, 3,299,412 bytes cartridge headroom. SHA-256 `fd94423a0f9663fd0a026039fe7c06c2d6ab5733307c0cbbc8796fe9cd41aaa2`. Physical hardware untested.
+- Next: actual rope traversal and ninth gem, additional source paths, map, magic/audio/results and Level1 lifecycle consistency.
+
