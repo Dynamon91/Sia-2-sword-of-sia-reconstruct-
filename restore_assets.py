@@ -174,3 +174,18 @@ with zipfile.ZipFile(BytesIO(v42delta)) as z:
     z.extractall(base)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.42 source retry, moving raft, heart and lily.')
+
+# v0.43 source plank/hut, fourth skull and second orb, full lifecycle QA.
+v43parts=sorted((base/'checkpoint').glob('v0.43-delta.part-*'))
+assert len(v43parts)==2
+v43delta=b''.join(p.read_bytes() for p in v43parts)
+assert len(v43delta)==920727
+assert hashlib.sha256(v43delta).hexdigest()=='6638662d753ad0619a256b7c05a9c5a34c06ce026f5f1eb16377dab45bc12dc1'
+with zipfile.ZipFile(BytesIO(v43delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
+print('Verified and restored v0.43 source plank, hut, skull, orb and native lifecycle QA.')

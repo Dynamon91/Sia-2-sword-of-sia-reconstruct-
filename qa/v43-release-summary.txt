@@ -1,0 +1,38 @@
+v0.43 WIP
+ROM SHA256 b447948bd901b652af738f4242958d9d0f89fe4b745a18aafc10eb3476558826
+Actual native 489 grounded checks / 94 camera phases / maximum draw 2429 / maximum gap 5071.
+Original F3180–3420 source: plank and fourth skull, energy orb, ground stone thrower, hut gap, second whip guard, 20th gem + visible life increase. One-time fitted reward20 restores a life only below cap3.
+Old test_finish.py aggressive 22-gem bypass legitimately loses its last HP at dark boar; new test_finish_all22_v43.py uses original learned Water on safe lip and sign, no Level1 code changes; actual 22-gem clear plus independent 21-gem clear verified.
+v43-finish-all22-regression.log: PASS: actual Level 1 alternate source-style ending, 22 gems, four skull pickups, computed result, cold cleared-slot reload, no duplicate reward; grounded contact checks 1174 peak OBJ bytes 13632
+v43-finish_slots-regression.log: PASS: new Files 2 and 3 created normally; exact cleared File 1 and other slot bytes preserved
+v43-finish_variant_v26-regression.log: PASS: actual Level 1 source ending, 21 gems, four skull pickups, computed result, cold cleared-slot reload, no duplicate reward; grounded contact checks 950 peak OBJ bytes 13632
+v43-lifecycle.log: PASS: new source fatal HP0 flash/fade, cold debit, two falls, native Game Over and Continue, retained fourth skull/blue/19 gems and separate slots
+v43-plank.log: PASS: source fourth skull, energy orb, 19th/20th gems, both independent enemies, gap reverse, cold save
+v43-plank.log: CONTACTS 489 CAMERA_PHASES 94 DRAW_TICKS 2429 MAX_GAP_TICKS 5071
+v43-v33-health-regression.log: CONTACTS 220 CAMERA_PHASES 85 DRAW_TICKS 2579 MAX_GAP_TICKS 5045
+v43-v33-health-regression.log: PASS: all five actual health depths, hit flash/recoil, invulnerability, HP0 and life loss
+v43-v33-lifecycle-regression.log: CONTACTS 294 CAMERA_PHASES 65 DRAW_TICKS 2250 MAX_GAP_TICKS 4894
+v43-v33-lifecycle-regression.log: PASS: HP0 hit death, pending-death reset, two water falls, real game over, quit, cold game over, continue, cold continue, slot/gems/defeats retained
+v43-v33-migration-regression.log: PASS: genuine v32 five-gem raft migration, raft fall/retry and cold restart, other file bytes unchanged
+v43-v37-ladder-regression.log: CONTACTS 305 CAMERA_PHASES 34 DRAW_TICKS 2886 MAX_GAP_TICKS 5033
+v43-v37-ladder-regression.log: PASS: genuine ladder catch, pause, descend, ascent, upper damage/defeat, source +1 heart, upper board jump, cold upper saves, lower landing, real fall/retry and prior progress
+v43-v38-rope-regression.log: CONTACTS 93 CAMERA_PHASES 80 DRAW_TICKS 2644 MAX_GAP_TICKS 4739 VERTICAL_DRAW_MAX 2644
+v43-v38-rope-regression.log: PASS: grab, pause, two actual gems, reverse hand-over-hand, landing, source skull defeat, cold save and return
+v43-v39-magic-regression.log: CONTACTS 344 CAMERA_PHASES 1 DRAW_TICKS 2475 MAX_GAP_TICKS 4888
+v43-v39-magic-regression.log: PASS: earned v38 save, real hold/charge/release, large projectile hits flying creature, retreat and spent gauge, cold persistence, three slots preserved
+v43-v39-rope-regression.log: CONTACTS 137 CAMERA_PHASES 82 DRAW_TICKS 2671 MAX_GAP_TICKS 4794
+v43-v39-rope-regression.log: PASS: second source rope, 11th and 12th gems, long-board landing, cold save, full reverse path and higher branch return
+v43-v40-board-regression.log: CONTACTS 498 CAMERA_PHASES 79 DRAW_TICKS 3155 MAX_GAP_TICKS 5068
+v43-v40-board-regression.log: PASS: source statue/flash once, slope contact reverse, whip damage/defeat, lower skull, 13–14 gems and ground cold save
+v43-v40-retry-regression.log: PASS: actual fall debit and cold statue-safe retry, no duplicate flash or defeat reset
+v43-v41-damage-regression.log: PASS: independently thrown ground stone and animated source tentacle cause real separate damage, health and invulnerability
+v43-v41-journal-regression.log: PASS: independent v5 banks CRC, previous bank recoverable, original v4 state and separate slots preserved
+v43-v41-local-retry-regression.log: PASS: full boat backtrack, water fall debits one life and cold retry preserves 16 gems/encounters
+v43-v41-walkway-regression.log: CONTACTS 419 CAMERA_PHASES 112 DRAW_TICKS 2915 MAX_GAP_TICKS 5193
+v43-v41-walkway-regression.log: PASS: actual source walkway combat, persistent v5 migration, two real boats, 15th and 16th gems and cold save
+v43-v42-raft-final-regression.log: PASS: real moving raft, gem17, source heart, gem18 lily, cold earned state, reverse traversal and cold moving raft
+v43-v42-raft-final-regression.log: CONTACTS 818 CAMERA_PHASES 66 DRAW_TICKS 2952 MAX_GAP_TICKS 4819
+v43-v42-raft-regression.log: PASS: real moving raft, gem17, source heart, gem18 lily, cold earned state, reverse traversal and cold moving raft
+v43-v42-raft-regression.log: CONTACTS 818 CAMERA_PHASES 66 DRAW_TICKS 2952 MAX_GAP_TICKS 4819
+v43-v42-statue-final-regression.log: PASS: observed source second-boat death, actual loading screen, journaled statue retry live/cold, 16 gems and defeat state retained; exact SRAM match
+v43-v42-statue-regression.log: PASS: observed source second-boat death, actual loading screen, journaled statue retry live/cold, 16 gems and defeat state retained; exact SRAM match

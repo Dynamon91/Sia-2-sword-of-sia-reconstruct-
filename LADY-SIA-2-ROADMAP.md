@@ -1,3 +1,12 @@
+## v0.43 checkpoint — WIP
+
+- [x] Actual next plank, lower skull 4, second blue world orb and full gauge, independently active ground thrower and whip guard, source hut bank, gems 19–20, native backtracking and cold saves.
+- [x] Source observed life portrait at 20 gems; fitted one-time extra life, proven ordinary gameplay 2→3. Preserve earned progress and refill.
+- [x] New encounter fatal HP0, instant white hit flash and empty heart, fade, pending-death reset, two water falls, real interactive Game Over/Continue and cold saves, correct slot and all earned state.
+- [x] Genuine previous Level2 routes and both 21- and 22-gem Level1 clears plus three file slots tested; alternate all22 route uses learned Water to safely avoid legitimate fatal dark-boar contact.
+- [ ] Source lily/raft route, world heart, gems 21–24, raised platform green guards, final source stone thrower and original results screen with real score/timer.
+- [ ] Polish source scenery seams, source audio triggers, end-to-end/alternate route and lifecycle QA; Level3 only after completed Level2.
+
 ## v0.42 checkpoint — WIP
 
 - [x] Actual drifting raft, source heart, source lily, gems 17–18; native forward and reverse platform traversal and cold saves.

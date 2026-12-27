@@ -349,3 +349,19 @@ bayou_lily_v42_runs: .incbin "level2_data/lily_v42_runs.bin"
 .balign 4
 .global bayou_lily_v42_offs
 bayou_lily_v42_offs: .incbin "level2_data/lily_v42_offs.bin"
+
+.balign 4
+.global bayou_vertical_near_v43
+bayou_vertical_near_v43: .incbin "level2_data/vertical_near_v43.bin"
+
+.balign 4
+.global bayou_vertical_far_v43
+bayou_vertical_far_v43: .incbin "level2_data/vertical_far_v43.bin"
+
+.balign 4
+.global bayou_vertical_near_runs_v43
+bayou_vertical_near_runs_v43: .incbin "level2_data/vertical_near_runs_v43.bin"
+
+.balign 4
+.global bayou_vertical_near_offs_v43
+bayou_vertical_near_offs_v43: .incbin "level2_data/vertical_near_offs_v43.bin"
