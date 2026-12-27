@@ -1,3 +1,12 @@
+## v0.44 checkpoint — WIP
+
+- [x] Actual 21st–24th source-route gems, five lilies and one raft, true world heart, native forward/backtracking and cold saves. Source still shows one green gem above the ledge; 24 is observed finishing count, not confirmed total.
+- [x] Real last-lily water fall, exactly one life debit, fitted local retry and cold preservation of all 24 gems and earned state.
+- [x] Original HUD 23/24 and source position, actual later upper-camera hut art; shared native source renderer, scoped fast ROM waitstate, reserved stack margin; prior source frames unchanged outside HUD correction.
+- [x] Earlier native fatal HP0, Game Over/Continue, exact source statue reload, source route segments, both genuine Level1 clears and three independent slots tested.
+- [ ] Source upper ledge grab/pull-up, actual green guards high and low, optional high gem, lower final plank and stone thrower, source victory and native dynamic results.
+- [ ] Persist active gameplay time in versioned journal, label legacy partial time, actual 24- and miss-one finishes/score verification and cold results; full route, remaining audio/visual and lifecycle QA. Level3 only once Level2 source-supported route is complete.
+
 ## v0.43 checkpoint — WIP
 
 - [x] Actual next plank, lower skull 4, second blue world orb and full gauge, independently active ground thrower and whip guard, source hut bank, gems 19–20, native backtracking and cold saves.

@@ -365,3 +365,23 @@ bayou_vertical_near_runs_v43: .incbin "level2_data/vertical_near_runs_v43.bin"
 .balign 4
 .global bayou_vertical_near_offs_v43
 bayou_vertical_near_offs_v43: .incbin "level2_data/vertical_near_offs_v43.bin"
+
+.balign 4
+.global bayou_vertical_near_v44
+bayou_vertical_near_v44: .incbin "level2_data/vertical_near_v44.bin"
+
+.balign 4
+.global bayou_vertical_far_v44
+bayou_vertical_far_v44: .incbin "level2_data/vertical_far_v44.bin"
+
+.balign 4
+.global bayou_vertical_near_runs_v44
+bayou_vertical_near_runs_v44: .incbin "level2_data/vertical_near_runs_v44.bin"
+
+.balign 4
+.global bayou_vertical_near_offs_v44
+bayou_vertical_near_offs_v44: .incbin "level2_data/vertical_near_offs_v44.bin"
+
+.balign 4
+.global bayou_vertical_far_v44_shift2
+bayou_vertical_far_v44_shift2: .incbin "level2_data/vertical_far_v44_shift2.bin"

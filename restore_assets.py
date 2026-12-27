@@ -189,3 +189,18 @@ with zipfile.ZipFile(BytesIO(v43delta)) as z:
     z.extractall(base)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.43 source plank, hut, skull, orb and native lifecycle QA.')
+
+# v0.44 source lily chain, final source HUD digits and native QA.
+v44parts=sorted((base/'checkpoint').glob('v0.44-delta.part-*'))
+assert len(v44parts)==2
+v44delta=b''.join(p.read_bytes() for p in v44parts)
+assert len(v44delta)==806460
+assert hashlib.sha256(v44delta).hexdigest()=='142eb795fcff4d028823996d5acad2e5ca49e242f744dc4b02ad0823080c9a2f'
+with zipfile.ZipFile(BytesIO(v44delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
+print('Verified and restored v0.44 source lily chain, heart, HUD and native QA.')

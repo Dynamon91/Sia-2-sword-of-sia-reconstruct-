@@ -377,7 +377,7 @@ int main(void){
      else if(ok){scene=CONTROLS;pick=0;}
     }
     if(back){scene=op_return;pick=op_return==PAUSE?2:1;}
-   }else if(scene==RESULTS){if(ok){menu_audio_stop(&menu_audio);bayou_run(slot,&slots[slot],settings.flags&1);scene=FILES;pick=slot;active_slot=-1;results_audio_started=0;dirty=1;old=(~REG_KEYINPUT)&1023;}else if(back){menu_audio_stop(&menu_audio);scene=FILES;pick=slot;active_slot=-1;results_audio_started=0;}}else if(scene==CONTROLS){if(back||ok){scene=OPTIONS;pick=2;}}
+   }else if(scene==RESULTS){if(ok){menu_audio_stop(&menu_audio);u16 oldwait=WAITCNT;WAITCNT=0x4014;bayou_run(slot,&slots[slot],settings.flags&1);WAITCNT=oldwait;scene=FILES;pick=slot;active_slot=-1;results_audio_started=0;dirty=1;old=(~REG_KEYINPUT)&1023;}else if(back){menu_audio_stop(&menu_audio);scene=FILES;pick=slot;active_slot=-1;results_audio_started=0;}}else if(scene==CONTROLS){if(back||ok){scene=OPTIONS;pick=2;}}
    else if(scene==CREDITS){if(back||ok){scene=MENU;pick=2;}}
    else if(scene==PAUSE){
     if(up){if(--pick<0)pick=2;} if(down){if(++pick>2)pick=0;}
