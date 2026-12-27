@@ -55,3 +55,28 @@ new=old+append
 assert hashlib.sha256(new).hexdigest()=='cbb64ae4c6c962ff9013ceda85899819fc4973fd05684d2fe1a61aeb130c6501'
 camera.write_bytes(new)
 print('Verified and restored v0.29–v0.35 source assets and QA; appended 70 exact camera phases.')
+
+# v0.36 preserves v0.35's fully reconstructed 305-page bank and adds
+# a separate 103-page dictionary. Extract only after the v35 raw
+# append has been applied.
+v36parts=sorted((base/'checkpoint').glob('v0.36-delta.part-*'))
+assert len(v36parts)==6
+v36delta=b''.join(p.read_bytes() for p in v36parts)
+assert len(v36delta)==2893449
+assert hashlib.sha256(v36delta).hexdigest()=='6f33197f7d919ba9726936f9f05a42256bc99354d4206cdce9580d178bcf9f12'
+with zipfile.ZipFile(BytesIO(v36delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+camera=base/'level2_data/scroll_camera_cache.bin'
+old=camera.read_bytes()
+assert hashlib.sha256(old).hexdigest()=='cbb64ae4c6c962ff9013ceda85899819fc4973fd05684d2fe1a61aeb130c6501'
+append=(base/'level2_data/v36-camera-append.bin').read_bytes()
+assert len(append)==3955200
+assert hashlib.sha256(append).hexdigest()=='b38a9edb2841650506dd966e9d8c167525ab0db1059a407c005862d43e67bfd9'
+new=old+append
+assert hashlib.sha256(new).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
+camera.write_bytes(new)
+print('Verified and restored v0.36 separate dictionary and 103 source camera phases.')

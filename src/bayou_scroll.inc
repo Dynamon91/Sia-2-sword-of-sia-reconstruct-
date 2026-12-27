@@ -21,6 +21,10 @@ extern const u8 bayou_bat_v35[],bayou_bat_v35_runs[],bayou_blue_v35[],bayou_blue
 extern const u16 bayou_bat_v35_offs[],bayou_blue_v35_offs[];
 extern const u8 bayou_lily_v35[],bayou_lily_v35_runs[];
 extern const u16 bayou_lily_v35_offs[];
+extern const u32 bayou_dict_v36[];
+extern const u16 bayou_indices_v36[];
+extern const u8 bayou_ogre_ground_v36[],bayou_ogre_ground_v36_runs[],bayou_lily_v36[],bayou_lily_v36_runs[],bayou_raft_v36[],bayou_raft_v36_runs[];
+extern const u16 bayou_ogre_ground_v36_offs[],bayou_lily_v36_offs[],bayou_raft_v36_offs[];
 static inline void by_dma16(const void*src,volatile u16*dst,unsigned halfwords){
  if(halfwords){DMA3SAD=(u32)src;DMA3DAD=(u32)dst;DMA3CNT=0x80000000u|halfwords;}
 }
@@ -73,12 +77,13 @@ __attribute__((section(".iwram"),noinline,long_call)) static void by_sparse(vola
  }
 }
 __attribute__((section(".iwram"),long_call,noinline))
-static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int energy,int guard_pose,int fly_pose,int fly_x,int fly_y,int ogre_pose,int rock_x,int rock_y,int skull_age,int lives_label,int green_pose,int green_x,int ogre2_pose,int rock2_x,int rock2_y,int raft1_pose,int raft1_x,int raft2_pose,int raft2_x,int bat_pose,int bat_x,int bat_y,int blue_pose,int ogre3_pose,int rock3_x,int rock3_y){
+static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int energy,int guard_pose,int fly_pose,int fly_x,int fly_y,int ogre_pose,int rock_x,int rock_y,int skull_age,int lives_label,int green_pose,int green_x,int ogre2_pose,int rock2_x,int rock2_y,int raft1_pose,int raft1_x,int raft2_pose,int raft2_x,int bat_pose,int bat_x,int bat_y,int blue_pose,int ogre3_pose,int rock3_x,int rock3_y,int ogre3_x,int raft_left,int high_guard_pose){
  volatile u16*dst=VRAM+(front?0x5000:0);
  // Camera-indexed scenery, not timeline footage. Exact 8-row x 4-pixel
  // block dictionary restores the same source palette indices directly
  // into the hidden page. The independent camera phases remain unchanged.
- bayou_decode(bayou_indices+(cx/4)*1200,bayou_dict,dst);
+ if(cx<=1216)bayou_decode(bayou_indices+(cx/4)*1200,bayou_dict,dst);
+ else bayou_decode(bayou_indices_v36+((cx-1220)/4)*1200,bayou_dict_v36,dst);
  // Source water changes independently of camera and controller. Draw only
  // inside the observed empty-water gap, never over a platform.
  const u8*water=bayou_water+((t/8)&3)*27*36;
@@ -97,6 +102,12 @@ static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_po
  if(cx>936)by_sparse(dst,bayou_lily_v35,bayou_lily_v35_runs,bayou_lily_v35_offs,56,28,(t/10)&3,lx3,132);
  else if(lx3>=0&&lx3+56<=240){for(int j=0;j<28;j++)by_dma32(lily3+j*56,(volatile u32*)(dst+(132+j)*120+lx3/2),14);}
  else if(lx3<240&&lx3+56>0)by_overlay(dst,lily3,56,28,lx3,132);
+ // Actual fourth lily and drifting source raft, independently moving
+ // over original source water. Old camera bank unchanged.
+ if(cx>1216){
+  by_sparse(dst,bayou_lily_v36,bayou_lily_v36_runs,bayou_lily_v36_offs,60,28,(t/10)&3,1548-cx,132);
+  by_sparse(dst,bayou_raft_v36,bayou_raft_v36_runs,bayou_raft_v36_offs,48,20,(t/12)%3,raft_left-cx,140);
+ }
  if(tent_pose>=0)by_sparse(dst,bayou_tentacle,bayou_tentacle_runs,bayou_tentacle_offs,65,80,tent_pose,376-cx,76);
  if(creature_pose>=0)by_sparse(dst,bayou_creature,bayou_creature_runs,bayou_creature_offs,44,49,creature_pose,435+creature_dx-cx,110);
  if(guard_pose>=0)by_sparse(dst,bayou_whip_guard,bayou_whip_guard_runs,bayou_whip_guard_offs,84,80,guard_pose,560-52-cx,149-69);
@@ -110,7 +121,8 @@ static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_po
  if(raft2_pose>=0)by_sparse(dst,bayou_green_guard,bayou_green_guard_runs,bayou_green_guard_offs,88,64,raft2_pose,raft2_x-44-cx,150-59);
  if(bat_pose>=0)by_sparse(dst,bayou_bat_v35,bayou_bat_v35_runs,bayou_bat_v35_offs,72,60,bat_pose,bat_x-36-cx,bat_y-51);
  if(blue_pose>=0)by_sparse(dst,bayou_blue_v35,bayou_blue_v35_runs,bayou_blue_v35_offs,18,18,blue_pose,1325-9-cx,115-9);
- if(ogre3_pose>=0)by_sparse(dst,bayou_ogre,bayou_ogre_runs,bayou_ogre_offs,72,70,ogre3_pose,1450-36-cx,151-60);
+ if(ogre3_pose>=0)by_sparse(dst,bayou_ogre_ground_v36,bayou_ogre_ground_v36_runs,bayou_ogre_ground_v36_offs,72,70,ogre3_pose,ogre3_x-36-cx,150-60);
+ if(high_guard_pose>=0)by_sparse(dst,bayou_whip_guard,bayou_whip_guard_runs,bayou_whip_guard_offs,84,80,high_guard_pose,1662-52-cx,51-69);
  if(rock3_x>=0)by_sparse(dst,bayou_rock,bayou_rock_runs,bayou_rock_offs,13,13,0,rock3_x-6-cx,rock3_y-6);
  if(skull_age)by_sparse(dst,bayou_skull_ui,bayou_skull_ui_runs,bayou_skull_ui_offs,37,32,0,196,13);
  if(lives_label>=0)by_sparse(dst,bayou_life_labels,bayou_life_labels_runs,bayou_life_labels_offs,47,11,clamp(lives_label,0,3),4,5);

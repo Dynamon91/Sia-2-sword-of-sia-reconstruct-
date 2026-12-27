@@ -172,3 +172,47 @@ bayou_lily_v35_runs: .incbin "level2_data/lily_v35_runs.bin"
 .balign 4
 .global bayou_lily_v35_offs
 bayou_lily_v35_offs: .incbin "level2_data/lily_v35_offs.bin"
+
+.balign 4
+.global bayou_dict_v36
+bayou_dict_v36: .incbin "level2_data/scroll_dict_v36.bin"
+
+.balign 4
+.global bayou_indices_v36
+bayou_indices_v36: .incbin "level2_data/scroll_indices_v36.bin"
+
+.balign 4
+.global bayou_ogre_ground_v36
+bayou_ogre_ground_v36: .incbin "level2_data/ogre_ground_v36.bin"
+
+.balign 4
+.global bayou_ogre_ground_v36_runs
+bayou_ogre_ground_v36_runs: .incbin "level2_data/ogre_ground_v36_runs.bin"
+
+.balign 4
+.global bayou_ogre_ground_v36_offs
+bayou_ogre_ground_v36_offs: .incbin "level2_data/ogre_ground_v36_offs.bin"
+
+.balign 4
+.global bayou_lily_v36
+bayou_lily_v36: .incbin "level2_data/lily_v36.bin"
+
+.balign 4
+.global bayou_lily_v36_runs
+bayou_lily_v36_runs: .incbin "level2_data/lily_v36_runs.bin"
+
+.balign 4
+.global bayou_lily_v36_offs
+bayou_lily_v36_offs: .incbin "level2_data/lily_v36_offs.bin"
+
+.balign 4
+.global bayou_raft_v36
+bayou_raft_v36: .incbin "level2_data/raft_v36.bin"
+
+.balign 4
+.global bayou_raft_v36_runs
+bayou_raft_v36_runs: .incbin "level2_data/raft_v36_runs.bin"
+
+.balign 4
+.global bayou_raft_v36_offs
+bayou_raft_v36_offs: .incbin "level2_data/raft_v36_offs.bin"
