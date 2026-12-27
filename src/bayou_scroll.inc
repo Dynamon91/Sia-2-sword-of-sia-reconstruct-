@@ -257,13 +257,44 @@ static void by_vertical_scene_v41(int cx,int cy,volatile u16*dst){
  }
  q[109]=(u16)(tm[0]-ts);
 }
+extern const u8 bayou_vertical_far_v42[],bayou_vertical_near_v42[],bayou_lily_v42[],bayou_lily_v42_runs[];
+extern const u16 bayou_lily_v42_offs[];
+extern const u16 bayou_vertical_near_runs_v42[],bayou_vertical_near_offs_v42[];
+__attribute__((section(".iwram"),noinline,long_call))
+static void by_vertical_scene_v42(int cx,int cy,volatile u16*dst){
+ volatile u16*tm=(volatile u16*)0x04000104;volatile u32*q=(volatile u32*)0x02000480;u16 ts=tm[0];
+ int fy=(cy*2)/3+48,fx=cx/2-1492;
+ // Do not decode/draw far rows covered by the fully opaque near-water
+ // plane. Only reachable v39 columns are stored; stride aligned to words.
+ int height=clamp(105-cy,0,160);
+ for(int y=0;y<height;y++){
+  const u8*src=bayou_vertical_far_v42+(fy+y)*392+fx;
+  if(fx&2)by_dma16(src,dst+y*120,120);
+  else by_dma32(src,(volatile u32*)(dst+y*120),60);
+ }
+ // Render actual transparent foreground over independently registered
+ // distant forest. This is a local world atlas, not video playback.
+ q[108]=(u16)(tm[0]-ts);ts=tm[0];
+ int row0=cy+64,sx=cx-2984;
+ for(int y=0;y<160;y++){
+  int row=row0+y;const u8*src=bayou_vertical_near_v42+row*504;
+  volatile u16*out=dst+y*120;
+  if(row>=169){by_dma32(src+sx,(volatile u32*)out,60);continue;}
+  for(unsigned k=bayou_vertical_near_offs_v42[row];k<bayou_vertical_near_offs_v42[row+1];k++){
+   int l=clamp(bayou_vertical_near_runs_v42[k*2],sx,sx+240),r=clamp(bayou_vertical_near_runs_v42[k*2+1],sx,sx+240);
+   by_vertical_span(out,src,sx,l,r);
+  }
+ }
+ q[109]=(u16)(tm[0]-ts);
+}
 __attribute__((section(".iwram"),long_call,noinline))
 static void bayou_draw(int cx,int cy,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int energy,int guard_pose,int fly_pose,int fly_x,int fly_y,int ogre_pose,int rock_x,int rock_y,int skull_age,int lives_label,int green_pose,int green_x,int ogre2_pose,int rock2_x,int rock2_y,int raft1_pose,int raft1_x,int raft2_pose,int raft2_x,int bat_pose,int bat_x,int bat_y,int blue_pose,int ogre3_pose,int rock3_x,int rock3_y,int ogre3_x,int raft_left,int high_guard_pose){
  volatile u16*dst=VRAM+(front?0x5000:0);
  // Camera-indexed scenery, not timeline footage. Exact 8-row x 4-pixel
  // block dictionary restores the same source palette indices directly
  // into the hidden page. The independent camera phases remain unchanged.
- if(cx>2520)by_vertical_scene_v41(cx,clamp(cy,-56,0),dst);
+ if(cx>2980)by_vertical_scene_v42(cx,clamp(cy,-56,0),dst);
+ else if(cx>2520)by_vertical_scene_v41(cx,clamp(cy,-56,0),dst);
  else if(cx>2220)by_vertical_scene_v40(cx,cy,dst);
  else if(cx>1940)by_vertical_scene_v39(cx,cy,dst);
  else if(cx>1628||cy<-96)by_vertical_scene_v38(cx,cy,dst);

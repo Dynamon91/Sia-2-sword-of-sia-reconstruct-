@@ -321,3 +321,31 @@ bayou_boats_v41_runs: .incbin "level2_data/boats_v41_runs.bin"
 .balign 4
 .global bayou_boats_v41_offs
 bayou_boats_v41_offs: .incbin "level2_data/boats_v41_offs.bin"
+
+.balign 4
+.global bayou_vertical_near_v42
+bayou_vertical_near_v42: .incbin "level2_data/vertical_near_v42.bin"
+
+.balign 4
+.global bayou_vertical_far_v42
+bayou_vertical_far_v42: .incbin "level2_data/vertical_far_v42.bin"
+
+.balign 4
+.global bayou_vertical_near_runs_v42
+bayou_vertical_near_runs_v42: .incbin "level2_data/vertical_near_runs_v42.bin"
+
+.balign 4
+.global bayou_vertical_near_offs_v42
+bayou_vertical_near_offs_v42: .incbin "level2_data/vertical_near_offs_v42.bin"
+
+.balign 4
+.global bayou_lily_v42
+bayou_lily_v42: .incbin "level2_data/lily_v42.bin"
+
+.balign 4
+.global bayou_lily_v42_runs
+bayou_lily_v42_runs: .incbin "level2_data/lily_v42_runs.bin"
+
+.balign 4
+.global bayou_lily_v42_offs
+bayou_lily_v42_offs: .incbin "level2_data/lily_v42_offs.bin"

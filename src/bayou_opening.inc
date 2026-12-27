@@ -6,6 +6,7 @@
 #include "bayou_scroll.inc"
 #include "bayou_hurt_assets.h"
 #include "bayou_blue_assets.h"
+#include "bayou_retry_portrait.h"
 extern const u16 bayou_palette[],bayou_dialogue[],bayou_loading[];
 extern const u32 bayou_screen[];
 #define BAYOU_SRAM ((volatile u8*)0x0E000400)
@@ -18,7 +19,8 @@ extern const u32 bayou_screen[];
 #define BAYOU_EXTRA_TENTACLE_DEAD 2u
 #define BAYOU_EXTRA_HEART_PICKED 4u
 #define BAYOU_EXTRA_OGRE_POS (63u<<3)
-#define BAYOU_EXTRA_FLAGS (BAYOU_EXTRA_OGRE_DEAD|BAYOU_EXTRA_TENTACLE_DEAD|BAYOU_EXTRA_HEART_PICKED|BAYOU_EXTRA_OGRE_POS)
+#define BAYOU_EXTRA_STATUE_RETRY (1u<<9)
+#define BAYOU_EXTRA_FLAGS (BAYOU_EXTRA_OGRE_DEAD|BAYOU_EXTRA_TENTACLE_DEAD|BAYOU_EXTRA_HEART_PICKED|BAYOU_EXTRA_OGRE_POS|BAYOU_EXTRA_STATUE_RETRY)
 // The v4 record preserves 24 gem bits; high bits are reserved for new
 // source-supported encounter and central magic-bead state.
 #define BAYOU_FLY2_RETREATED (1u<<30)
@@ -33,10 +35,12 @@ extern const u32 bayou_screen[];
 #define BAYOU_GAMEOVER 16u
 #define BAYOU_HIGH_GUARD_DEAD 32u
 #define BAYOU_HIGH_HEART_PICKED 64u
-#define BAYOU_GEM_COUNT 16u
+#define BAYOU_GEM_COUNT 18u
 #define BAYOU_WALK_BOARD 20
 #define BAYOU_BOAT1 21
 #define BAYOU_BOAT2 22
+#define BAYOU_RAFT3 23
+#define BAYOU_LILY4 24
 #define BAYOU_WALK_OGRE_X 2787
 #define BAYOU_WALK_TENTACLE_X 2844
 #define BAYOU_HIGH4_X 2998
@@ -61,15 +65,15 @@ extern const u32 bayou_screen[];
 #include "checkpoint_v40.inc"
 #include "lower_skull_v40.inc"
 #define BAYOU_GEM_MASK ((1u<<BAYOU_GEM_COUNT)-1u)
-#define BAYOU_PLATFORM_COUNT 23u
+#define BAYOU_PLATFORM_COUNT 25u
 #define BAYOU_LADDER_X 1700
 #define BAYOU_LADDER_TOP 51
 #define BAYOU_LADDER_BOTTOM 122
 #define BAYOU_UPPER_PLANK 13
 #define BAYOU_SECOND_PLANK 14
 #define BAYOU_MOVING_RAFT 12
-#define BAYOU_CAM_MAX 2980
-#define BAYOU_X_MAX 3055
+#define BAYOU_CAM_MAX 3244
+#define BAYOU_X_MAX 3320
 #define BAYOU_BAT_DEFEATED (1u<<24)
 #define BAYOU_OGRE3_DEFEATED (1u<<25)
 #define BAYOU_OGRE3_POS_MASK (63u<<26)
@@ -110,6 +114,7 @@ static void bayou_save(int slot,BayouSave*r){
  // Avoid two slow SRAM reads on the same active frame as a landing.
  int bank=bayou_active_bank;
  if(bayou_active_slot!=slot||bayou_active_parent!=r->source_seq){BayouSave prev;bank=bayou_load(slot,r->source_seq,&prev);r->seq=bank<0?0:prev.seq;}
+ if(r->platform!=BAYOU_SLOPE_BOARD)r->extra&=~BAYOU_EXTRA_STATUE_RETRY;
  int target=(bank<0||bank>=2)?0:bank^1;r->magic=BAYOU_SAVE_V5;r->seq++;r->crc=bayou_crc(r);
  volatile u8*p=BAYOU_SRAM_V5+slot*80+target*40;const u8*q=(const u8*)r;
  for(unsigned i=0;i<4;i++)p[i]=0;
@@ -139,16 +144,18 @@ static int bayou_gameover_select(unsigned gems){
   if(pressed&(KA|KSTART))return pick==0;
  }
 }
-static const int bayou_left[BAYOU_PLATFORM_COUNT]={2,81,186,288,370,670,780,869,1081,1202,1461,1555,1668,1641,1641,1979,2244,2355,2483,2574,2616,2925,3009},bayou_right[BAYOU_PLATFORM_COUNT]={45,124,228,337,624,716,821,995,1122,1460,1507,1603,1745,1720,1737,2048,2354,2521,2528,2615,2893,2966,3050},bayou_feet[BAYOU_PLATFORM_COUNT]={145,143,143,145,145,145,145,150,146,150,150,149,146,51,-10,-10,10,10,96,145,145,145,145},bayou_home[BAYOU_PLATFORM_COUNT]={19,102,207,312,383,694,800,875,1101,1207,1488,1578,1690,1698,1690,2003,2292,2378,2506,2594,2640,2945,3031};
+static const int bayou_left[BAYOU_PLATFORM_COUNT]={2,81,186,288,370,670,780,869,1081,1202,1461,1555,1668,1641,1641,1979,2244,2355,2483,2574,2616,2925,3009,3098,3268},bayou_right[BAYOU_PLATFORM_COUNT]={45,124,228,337,624,716,821,995,1122,1460,1507,1603,1745,1720,1737,2048,2354,2521,2528,2615,2893,2966,3050,3140,3313},bayou_feet[BAYOU_PLATFORM_COUNT]={145,143,143,145,145,145,145,150,146,150,150,149,146,51,-10,-10,10,10,96,145,145,145,145,146,145},bayou_home[BAYOU_PLATFORM_COUNT]={19,102,207,312,383,694,800,875,1101,1207,1488,1578,1690,1698,1690,2003,2292,2378,2506,2594,2640,2945,3031,3120,3290};
 // The raft's observed source drift spans about 34 native pixels.
 // Motion is independent of camera and player, lower bounds follow it.
 static inline int by_raft_left(unsigned t){int q=(int)((t/2)%68);return 1668+(q<34?q:68-q);}
-static inline int by_platform_left(int j,int raft){return j==BAYOU_MOVING_RAFT?raft+2:bayou_left[j];}
-static inline int by_platform_right(int j,int raft){return j==BAYOU_MOVING_RAFT?raft+44:bayou_right[j];}
+static inline int by_raft3_left(unsigned t){int q=(t/2)%224;return 3098+(q<112?q:224-q);}
+static inline int by_platform_left(int j,int raft,int raft3){return j==BAYOU_RAFT3?raft3+2:j==BAYOU_MOVING_RAFT?raft+2:bayou_left[j];}
+static inline int by_platform_right(int j,int raft,int raft3){return j==BAYOU_RAFT3?raft3+44:j==BAYOU_MOVING_RAFT?raft+44:bayou_right[j];}
 static inline int by_platform_feet_at(int j,int x){return j==BAYOU_LONG_BOARD||j==BAYOU_SLOPE_BOARD?10+clamp((x-2358)/4,0,21):bayou_feet[j];}
-static inline int by_platform_home(int j,unsigned t){return j==BAYOU_MOVING_RAFT?by_raft_left(t)+22:bayou_home[j];}
-static const int bgemx[BAYOU_GEM_COUNT]={160,255,344,642,736,863,1044,1171,1791,1903,2123,2202,2550,2593,2911,2998},bgemy[BAYOU_GEM_COUNT]={98,97,101,96,98,102,101,101,-42,-42,-32,-31,33,82,107,110};
-static const ObjPose*const by_digit[17]={0,&hudone_obj,&hudtwo_obj,&hudthree_obj,&hudfour_obj,&hudfive_obj,&hudsix_obj,&hudseven_obj,&hudeight_obj,&hudnine_obj,&hudten_obj,&hudeleven_obj,&hudtwelve_obj,&hudthirteen_obj,&hudfourteen_obj,&hudfifteen_obj,&hud16_obj};
+static inline int by_platform_home(int j,unsigned t){return j==BAYOU_RAFT3?by_raft3_left(t)+22:j==BAYOU_MOVING_RAFT?by_raft_left(t)+22:bayou_home[j];}
+static inline int by_resume_home(const BayouSave*s,unsigned t){return s->platform==BAYOU_SLOPE_BOARD&&(s->extra&BAYOU_EXTRA_STATUE_RETRY)?2358:by_platform_home(s->platform,t);}
+static const int bgemx[BAYOU_GEM_COUNT]={160,255,344,642,736,863,1044,1171,1791,1903,2123,2202,2550,2593,2911,2998,3100,3228},bgemy[BAYOU_GEM_COUNT]={98,97,101,96,98,102,101,101,-42,-42,-32,-31,33,82,107,110,112,101};
+static const ObjPose*const by_digit[19]={0,&hudone_obj,&hudtwo_obj,&hudthree_obj,&hudfour_obj,&hudfive_obj,&hudsix_obj,&hudseven_obj,&hudeight_obj,&hudnine_obj,&hudten_obj,&hudeleven_obj,&hudtwelve_obj,&hudthirteen_obj,&hudfourteen_obj,&hudfifteen_obj,&hud16_obj,&hud17_obj,&hud18_obj};
 static const u8 tent_cycle[16]={0,0,1,2,3,3,4,5,4,1,0,0,0,1,2,3};
 static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
  BayouSave saved;int source_bank=bayou_load(slot,parent->seq,&saved);
@@ -168,16 +175,17 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
  }
  wait_vblank();REG_DISPCNT=0x1484;reset_objs();copy_words(bayou_scroll_palette,(volatile u16*)0x05000000,128);
  bayou_draw(0,0,0,0,0,0,0,0,-1,-1,0,0,-1,-1,0,0,-1,-1,905,-1,-1,0,-1,1235,-1,1340,-1,1370,103,-1,-1,-1,0,1450,1668,-1);
- int x=bayou_home[saved.platform]*256,y=by_platform_feet_at(saved.platform,x>>8)*256,vy=0,ground=1,platform=saved.platform,face=1,attack=0,front=0;
- int owl_x=bayou_home[saved.platform]+8,owl_y=67,falls=(saved.lifecycle>>16)&255,land_age=0;
- int cx=clamp((bayou_home[saved.platform]-75)&~3,0,BAYOU_CAM_MAX);
+ int spawn_x=saved.platform==BAYOU_MOVING_RAFT?bayou_home[saved.platform]:by_resume_home(&saved,0);
+ int x=spawn_x*256,y=by_platform_feet_at(saved.platform,x>>8)*256,vy=0,ground=1,platform=saved.platform,face=1,attack=0,front=0;
+ int owl_x=spawn_x+8,owl_y=67,falls=(saved.lifecycle>>16)&255,land_age=0;
+ int cx=clamp((spawn_x-75)&~3,0,BAYOU_CAM_MAX);
  int cy=saved.platform>=BAYOU_SLOPE_BOARD?clamp((y>>8)-103,-144,0):saved.platform==BAYOU_LONG_BOARD?-90:saved.platform==BAYOU_BRANCH?-117:saved.platform>=BAYOU_UPPER_PLANK?-96:0,vertical_active=saved.platform>=BAYOU_UPPER_PLANK,climb=0,climb_pose=0,climb_catches=0,climb_tops=0,climb_releases=0;
  int rope_zone=saved.platform>=BAYOU_BRANCH,rope2_zone=saved.platform>=BAYOU_LONG_BOARD,late_zone=saved.platform>=BAYOU_SLOPE_BOARD,walk_zone=saved.platform>=BAYOU_WALK_BOARD,rope2_catches=0,rope2_releases=0,rope=0,rope_catches=0,rope_releases=0,rope_dist=0,rope_pose=0,rope_cool=0,rope_skull_dead=(saved.lifecycle&BAYOU_SKULL_DEAD)!=0,rope_skull_age=0,rope_skull_hits=0;
  if(walk_zone)owl_y=cy+18;else if(late_zone)owl_y=cy-65;else if(vertical_active)owl_y=clamp((y>>8)-95,cy+15,cy+80);
  int hpcode=(saved.dialogue>>4)&7;
  int health=hpcode?hpcode-1:5;health=clamp(health,0,5);
  int lives=saved.lifecycle&7;unsigned deaths=(saved.lifecycle>>8)&255;
- int life_phase=0,life_age=0,death_cause=0,life_hud=90,heart_age=health<5?90:0,fade=0,knock_vx=0,hurt_pose=0;
+ int life_phase=0,life_age=0,death_cause=0,life_hud=90,heart_age=health<5?90:0,fade=0,knock_vx=0,hurt_pose=0,source_retry=0;
  if(lives==0)life_phase=3;
  else if(saved.lifecycle&BAYOU_PENDING){
   // A reset during a lost-life transition resumes at the saved safe
@@ -208,7 +216,7 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
  int ogre3_clock=0,ogre3_pose=0,rock3_active=0,rock3_x=0,rock3_y=0,rock3_vy=0,rock3_shots=0,rock3_hits=0;
  int ogre3_dead=(saved.lifecycle&BAYOU_OGRE3_DEFEATED)!=0,ogre3_code=(saved.lifecycle>>26)&63u;
  int ogre3_x=ogre3_dead&&ogre3_code?1430+ogre3_code-1:1450,ogre3_hp=ogre3_dead?0:3,ogre3_hurt=0,ogre3_death=0,ogre3_strikes=0,ogre3_wounds=0;
- int raft_left=1668,raft_prev=1668,raft_carry=0,high_guard_pose=0;
+ int raft_left=1668,raft_prev=1668,raft_carry=0,high_guard_pose=0,raft3_left=3098,raft3_prev=3098,raft3_carry=0,world_heart=(saved.extra&BAYOU_EXTRA_HEART_PICKED)!=0;
  int high_dead=(saved.lifecycle&BAYOU_HIGH_GUARD_DEAD)!=0,high_heart=(saved.lifecycle&BAYOU_HIGH_HEART_PICKED)!=0;
  int high_hp=high_dead?0:2,high_clock=0,high_hurt=0,high_death=0,high_hits=0,high_wounds=0,high_dir=1,heart_healed=0;
  int statue_active=(saved.gems&BAYOU_STATUE_ACTIVE)!=0,statue_delay=0,statue_flash=0,statue_uses=0;
@@ -236,7 +244,8 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   if(pressed&KSTART&&!life_phase){bayou_sync_life(&saved,health,lives,0,deaths,falls);bayou_save(slot,&saved);game_audio_stop(&audio);timer[1]=0;return;}
   game_audio_update(&audio,audio_enabled);
   int dir=((k&KRIGHT)!=0)-((k&KLEFT)!=0);
-  raft_prev=raft_left;raft_left=by_raft_left(t);
+  raft_prev=raft_left;raft_left=by_raft_left(t);raft3_prev=raft3_left;raft3_left=by_raft3_left(t);
+  if(ground&&platform==BAYOU_RAFT3&&raft3_left!=raft3_prev){x+=(raft3_left-raft3_prev)*256;raft3_carry++;}
   if(ground&&platform==BAYOU_MOVING_RAFT&&raft_left!=raft_prev){x+=(raft_left-raft_prev)*256;raft_carry++;}
   int ox=x>>8,oy=y>>8,was_ground=ground,px=x>>8;
   int tentpose=tent_defeated?6:tent_cycle[(t/7)&15];
@@ -248,7 +257,7 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
    q[39]=lives;q[40]=life_phase;q[41]=deaths;q[43]=1;
    if(!bayou_gameover_select(saved.gems))return;
    lives=3;health=5;life_phase=2;life_age=0;death_cause=0;
-   x=by_platform_home(saved.platform,t)*256;y=by_platform_feet_at(saved.platform,x>>8)*256;ground=1;platform=saved.platform;vy=0;attack=0;knock_vx=0;hit_age=0;invuln=50;
+   x=by_resume_home(&saved,t)*256;y=by_platform_feet_at(saved.platform,x>>8)*256;ground=1;platform=saved.platform;vy=0;attack=0;knock_vx=0;hit_age=0;invuln=50;
    owl_x=(x>>8)-25;owl_y=(y>>8)-82;climb=0;rope=0;rope_cool=0;rope_zone=platform>=BAYOU_BRANCH;rope2_zone=platform>=BAYOU_LONG_BOARD;late_zone=platform>=BAYOU_SLOPE_BOARD;walk_zone=platform>=BAYOU_WALK_BOARD;magic_hold=magic_charging=magic_age=0;if(!fly2_retired){fly2_active=0;fly2_age=0;fly2_x=2126;fly2_y=-24;fly2_dir=-1;}vertical_active=platform>=BAYOU_UPPER_PLANK;cy=platform>=BAYOU_SLOPE_BOARD?clamp((y>>8)-103,-144,0):platform==BAYOU_LONG_BOARD?-90:platform==BAYOU_BRANCH?-117:vertical_active?-96:0;if(walk_zone)owl_y=cy+18;else if(late_zone)owl_y=cy-65;if(!high_dead){high_hp=2;high_clock=high_hurt=0;}statue_delay=statue_flash=0;if(!late_dead){late_hp=2;late_clock=late_hurt=0;}if(!late_green_dead){late_green_hp=2;late_green_x=BAYOU_LATE_GREEN_X;late_green_clock=late_green_hurt=0;}rock_active=rock2_active=rock3_active=0;walk_rock=high4_rock=0;walk_ogre_clock=high4_clock=0;if(!walk_ogre_dead){walk_ogre_hp=3;walk_ogre_hurt=0;walk_ogre_x=BAYOU_WALK_OGRE_X;}guard_clock=ogre_clock=ogre2_clock=ogre3_clock=0;for(int j=0;j<2;j++)if(!raft_dead[j]){raft_hp[j]=2;raft_x[j]=raft_home[j];raft_clock[j]=raft_hurt[j]=0;}if(!bat_defeated){bat_x=1372;bat_y=105;}if(!ogre3_dead){ogre3_hp=3;ogre3_x=1450;ogre3_hurt=0;}if(!guard_defeated)guard_hp=2;if(!green_defeated){green_hp=2;green_x=916;green_clock=green_hurt=0;}
    life_hud=130;heart_age=100;cx=clamp(((x>>8)-75)&~3,0,BAYOU_CAM_MAX);
    bayou_sync_life(&saved,health,lives,0,deaths,falls);bayou_save(slot,&saved);
@@ -260,14 +269,27 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   if(life_phase==1){
    // Hit death uses actual source hurt poses. Water death sinks below
    // the visible screen, then a short fade and life debit are visible.
-   life_age++;fade=clamp(life_age-7,0,16);dir=0;
+   life_age++;fade=source_retry?clamp(life_age-152,0,16):clamp(life_age-7,0,16);dir=0;
    if(death_cause==1){x=clamp(x+knock_vx,2*256,BAYOU_X_MAX*256);knock_vx=approach(knock_vx,0,44);vy=clamp(vy+68,-1536,1664);y+=vy;if((y>>8)>177)y=177*256;}
    else y=181*256;
-   if(life_age>=25){
+   if(life_age>=(source_retry?168:25)){
     if(lives==0){life_phase=3;life_age=0;fade=16;}
     else{
+     if(source_retry){
+      // Source F2380–2459 shows the same clean loading card as entry.
+      // The retry destination was journaled with the life debit. A cold
+      // reset during this wait uses the normal entry panel only once.
+      game_audio_stop(&audio);timer[1]=0;
+      debug->screen=11;wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
+      BLDCNT=0;BLDY=0;REG_DISPCNT=0x0403;copy_words(bayou_loading,VRAM,19200);
+      for(int i=0;i<159;i++)wait_vblank();
+      wait_vblank();REG_DISPCNT=0x1484;reset_objs();copy_words(bayou_scroll_palette,(volatile u16*)0x05000000,128);
+      front=0;timer[0]=0;timer[1]=0x0081;last_timer=timer[0];held=(~REG_KEYINPUT)&1023;
+      game_audio_update(&audio,audio_enabled);source_retry=0;
+      while(REG_VCOUNT<160){}while(REG_VCOUNT>=160){}last_timer=timer[0];
+     }
      health=5;life_phase=2;life_age=0;fade=16;hit_age=0;attack=0;knock_vx=0;invuln=50;
-     x=by_platform_home(saved.platform,t)*256;y=by_platform_feet_at(saved.platform,x>>8)*256;ground=1;platform=saved.platform;vy=0;owl_x=(x>>8)-25;owl_y=(y>>8)-82;climb=0;rope=0;rope_cool=0;rope_zone=platform>=BAYOU_BRANCH;rope2_zone=platform>=BAYOU_LONG_BOARD;late_zone=platform>=BAYOU_SLOPE_BOARD;walk_zone=platform>=BAYOU_WALK_BOARD;magic_hold=magic_charging=magic_age=0;if(!fly2_retired){fly2_active=0;fly2_age=0;fly2_x=2126;fly2_y=-24;fly2_dir=-1;}vertical_active=platform>=BAYOU_UPPER_PLANK;cy=platform>=BAYOU_SLOPE_BOARD?clamp((y>>8)-103,-144,0):platform==BAYOU_LONG_BOARD?-90:platform==BAYOU_BRANCH?-117:vertical_active?-96:0;if(walk_zone)owl_y=cy+18;else if(late_zone)owl_y=cy-65;if(!high_dead){high_hp=2;high_clock=high_hurt=0;}statue_delay=statue_flash=0;if(!late_dead){late_hp=2;late_clock=late_hurt=0;}if(!late_green_dead){late_green_hp=2;late_green_x=BAYOU_LATE_GREEN_X;late_green_clock=late_green_hurt=0;}
+     x=by_resume_home(&saved,t)*256;y=by_platform_feet_at(saved.platform,x>>8)*256;ground=1;platform=saved.platform;vy=0;owl_x=(x>>8)-25;owl_y=(y>>8)-82;climb=0;rope=0;rope_cool=0;rope_zone=platform>=BAYOU_BRANCH;rope2_zone=platform>=BAYOU_LONG_BOARD;late_zone=platform>=BAYOU_SLOPE_BOARD;walk_zone=platform>=BAYOU_WALK_BOARD;magic_hold=magic_charging=magic_age=0;if(!fly2_retired){fly2_active=0;fly2_age=0;fly2_x=2126;fly2_y=-24;fly2_dir=-1;}vertical_active=platform>=BAYOU_UPPER_PLANK;cy=platform>=BAYOU_SLOPE_BOARD?clamp((y>>8)-103,-144,0):platform==BAYOU_LONG_BOARD?-90:platform==BAYOU_BRANCH?-117:vertical_active?-96:0;if(walk_zone)owl_y=cy+18;else if(late_zone)owl_y=cy-65;if(!high_dead){high_hp=2;high_clock=high_hurt=0;}statue_delay=statue_flash=0;if(!late_dead){late_hp=2;late_clock=late_hurt=0;}if(!late_green_dead){late_green_hp=2;late_green_x=BAYOU_LATE_GREEN_X;late_green_clock=late_green_hurt=0;}
      rock_active=rock2_active=rock3_active=0;walk_rock=high4_rock=0;walk_ogre_clock=high4_clock=0;if(!walk_ogre_dead){walk_ogre_hp=3;walk_ogre_hurt=0;walk_ogre_x=BAYOU_WALK_OGRE_X;}guard_clock=ogre_clock=ogre2_clock=ogre3_clock=0;for(int j=0;j<2;j++)if(!raft_dead[j]){raft_hp[j]=2;raft_x[j]=raft_home[j];raft_clock[j]=raft_hurt[j]=0;}if(!bat_defeated){bat_x=1372;bat_y=105;}if(!ogre3_dead){ogre3_hp=3;ogre3_x=1450;ogre3_hurt=0;}if(!guard_defeated)guard_hp=2;if(!green_defeated){green_hp=2;green_x=916;green_clock=green_hurt=0;}
      heart_age=100;life_hud=130;cx=clamp(((x>>8)-75)&~3,0,BAYOU_CAM_MAX);
      bayou_sync_life(&saved,health,lives,0,deaths,falls);bayou_save(slot,&saved);
@@ -361,11 +383,11 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
    if(ground&&platform==BAYOU_SLOPE_BOARD&&px<=2354){platform=BAYOU_LONG_BOARD;saved.platform=platform;bayou_save(slot,&saved);}
    if(ground&&platform==9&&px>=1461&&px<=1507){platform=10;saved.platform=10;bayou_save(slot,&saved);}
    if(ground&&platform==10&&px>=1202&&px<=1460){platform=9;saved.platform=9;bayou_save(slot,&saved);}
-   if(ground&&(px<by_platform_left(platform,raft_left)||px>by_platform_right(platform,raft_left))){ground=0;vy=0;}
+   if(ground&&(px<by_platform_left(platform,raft_left,raft3_left)||px>by_platform_right(platform,raft_left,raft3_left))){ground=0;vy=0;}
    if(ground)y=by_platform_feet_at(platform,px)*256;
    if(!ground){
     vy=clamp(vy+68,-1536,1664);y+=vy;
-    if(vy>=0)for(unsigned j=0;j<BAYOU_PLATFORM_COUNT;j++)if(px>=by_platform_left(j,raft_left)&&px<=by_platform_right(j,raft_left)&&(oy<=by_platform_feet_at(j,px)||oy<=by_platform_feet_at(j,ox))&&(y>>8)>=by_platform_feet_at(j,px)){
+    if(vy>=0)for(unsigned j=0;j<BAYOU_PLATFORM_COUNT;j++)if(px>=by_platform_left(j,raft_left,raft3_left)&&px<=by_platform_right(j,raft_left,raft3_left)&&(oy<=by_platform_feet_at(j,px)||oy<=by_platform_feet_at(j,ox))&&(y>>8)>=by_platform_feet_at(j,px)){
      y=by_platform_feet_at(j,px)*256;vy=0;ground=1;platform=j;saved.platform=j;bayou_save(slot,&saved);break;
     }
    }
@@ -385,11 +407,19 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   else if(ground&&platform<BAYOU_UPPER_PLANK&&!climb&&!rope)vertical_active=0;
   if((y>>8)>177){
    falls++;deaths++;if(lives>0)lives--;health=0;ground=0;attack=0;knock_vx=0;life_phase=1;life_age=0;death_cause=2;life_hud=130;heart_age=100;
+   // Only the second-boat fall is source-confirmed. Persist the statue
+   // destination atomically with the life debit. Preserve earned items
+   // and defeated encounters (a deliberate reconstruction convenience).
+   source_retry=statue_active&&platform==BAYOU_BOAT2&&lives>0;
+   if(source_retry){saved.platform=BAYOU_SLOPE_BOARD;saved.extra|=BAYOU_EXTRA_STATUE_RETRY;}
    bayou_sync_life(&saved,health,lives,1,deaths,falls);bayou_save(slot,&saved);game_audio_effect(&audio,SFX_HIT);
    goto render_bayou;
   }
   for(unsigned j=0;j<BAYOU_GEM_COUNT;j++)if(!(saved.gems&(1u<<j))&&iabs((x>>8)-bgemx[j])<17&&(y>>8)>bgemy[j]-(j>=6?11:7)&&(y>>8)-39<bgemy[j]+8){
    saved.gems|=1u<<j;bayou_save(slot,&saved);game_audio_effect(&audio,SFX_GEM);
+  }
+  if(!world_heart&&iabs(px-3155)<15&&(y>>8)>90&&(y>>8)-39<106){
+   world_heart=1;health=clamp(health+1,0,5);heart_age=160;saved.extra|=BAYOU_EXTRA_HEART_PICKED;bayou_sync_life(&saved,health,lives,0,deaths,falls);bayou_save(slot,&saved);game_audio_effect(&audio,SFX_GEM);
   }
   // The actual source blue orb tracks the world instead of the HUD.
   // Source F924 shows a blue energy gauge following the pickup; amount
@@ -747,7 +777,7 @@ render_bayou:
   owl_y=approach(owl_y,walk_zone?cy+16+(int)((t/12)%6):rope_region?cy-65:vertical_active?clamp((y>>8)-95,cy+15,cy+80):clamp((y>>8)-82,37,77),2);
   obj_begin();front^=1;
   u16 draw_begin=timer[0], draw_line=REG_VCOUNT;
-  bayou_draw(cx,cy,front,t,tentpose,creature_defeated?-1:(int)((t/6)%4),enemy_x-455,0,guard_pose,cx>1800?fly2_pose:fly_pose,cx>1800?fly2_x:fly_x,cx>1800?fly2_y:fly_y,ogre_pose,rock_active?rock_x>>8:-1,rock_y>>8,skull_age,life_hud?lives:-1,green_pose,green_x,ogre2_pose,rock2_active?rock2_x>>8:-1,rock2_y>>8,raft_pose[0],raft_x[0],raft_pose[1],raft_x[1],bat_pose,bat_x,bat_y,-1,ogre3_pose,rock3_active?rock3_x>>8:-1,rock3_y>>8,ogre3_x,raft_left,high_guard_pose);
+  bayou_draw(cx,cy,front,t,tentpose,creature_defeated?-1:(int)((t/6)%4),enemy_x-455,0,guard_pose,cx>1800?fly2_pose:fly_pose,cx>1800?fly2_x:fly_x,cx>1800?fly2_y:fly_y,ogre_pose,rock_active?rock_x>>8:-1,rock_y>>8,skull_age,(source_retry?(life_age>=30&&life_age<150&&lives!=2?lives:-1):life_hud?lives:-1),green_pose,green_x,ogre2_pose,rock2_active?rock2_x>>8:-1,rock2_y>>8,raft_pose[0],raft_x[0],raft_pose[1],raft_x[1],bat_pose,bat_x,bat_y,-1,ogre3_pose,rock3_active?rock3_x>>8:-1,rock3_y>>8,ogre3_x,raft_left,high_guard_pose);
   if(cx>2200){
    volatile u16*target=VRAM+(front?0x5000:0);
    if(late_pose>=0)by_sparse(target,bayou_upper_guard_v37,bayou_upper_guard_v37_runs,bayou_upper_guard_v37_offs,104,80,late_pose,BAYOU_LATE_GUARD_X-52-cx,31-69-cy);
@@ -762,6 +792,8 @@ render_bayou:
    if(high4_rock)by_sparse_fast(target,bayou_rock,bayou_rock_runs,bayou_rock_offs,13,13,0,(high4_rock_x>>8)-6-cx,(high4_rock_y>>8)-6-cy);
    by_sparse_fast(target,bayou_boats_v41,bayou_boats_v41_runs,bayou_boats_v41_offs,50,28,(t/12)%3,2922-cx,132-cy);
    by_sparse_fast(target,bayou_boats_v41,bayou_boats_v41_runs,bayou_boats_v41_offs,50,28,3,3005-cx,132-cy);
+   by_sparse_fast(target,bayou_raft_v36,bayou_raft_v36_runs,bayou_raft_v36_offs,48,20,(t/12)%3,raft3_left-cx,140-cy);
+   by_sparse_fast(target,bayou_lily_v42,bayou_lily_v42_runs,bayou_lily_v42_offs,60,28,(t/10)&1,3262-cx,132-cy);
   }
   u16 draw_end=timer[0],end_line=REG_VCOUNT;u32 dt=(u16)(draw_end-draw_begin);
   if(dt>draw_max)draw_max=dt;
@@ -795,11 +827,14 @@ render_bayou:
   else if(land_age)obj_quad(0,70,split_landpose,px,py,face<0,cx,cy);
   else {const ObjPose*s=dir?(t/5%3==0?&walka_obj:t/5%3==1?&walkb_obj:&walkc_obj):&idle_obj;obj_show(0,s,px,py,face<0,0,cx,cy);obj_clear_parts(70);}
   // Source heart uses the actual bright red OBJ palette, not the forest palette.
-  if(heart_age||life_phase)obj_show(1,bayou_heart_poses[clamp(health,0,5)],212,137,0,0,0,0);else obj_hide(1);
+  if(!source_retry&&(heart_age||life_phase))obj_show(1,bayou_heart_poses[clamp(health,0,5)],212,137,0,0,0,0);else obj_hide(1);
   int num=0;
   for(unsigned j=0;j<BAYOU_GEM_COUNT;j++){if(saved.gems&(1u<<j)){num++;obj_hide(4+j);}else obj_show(4+j,&gem_obj,bgemx[j],bgemy[j],0,0,cx,cy);}
-  obj_show(20,&gem_obj,3100,112,0,0,cx,cy);obj_show(21,&heartitem_obj,3155,97,0,0,cx,cy);
-  if(num){obj_show(2,&hudgem_obj,95,14,0,0,0,0);const ObjPose*d=by_digit[num];obj_show(3,d,129,27,0,0,0,0);}else{obj_hide(2);obj_hide(3);}
+  if(!world_heart)obj_show(22,&heartitem_obj,3155,97,0,0,cx,cy);else obj_hide(22);
+  obj_show(23,&gem_obj,3337,100,0,0,cx,cy);
+  obj_show(24,bayou_blue_poses[(t/6)&3],3445,100,0,0,cx,cy);
+  if(num&&!source_retry){obj_show(2,&hudgem_obj,95,14,0,0,0,0);const ObjPose*d=by_digit[num];obj_show(3,d,129,27,0,0,0,0);}else{obj_hide(2);obj_hide(3);}
+  if(source_retry&&lives==2&&life_age>=30&&life_age<150)obj_show(2,&by_retry_life2_obj,3,3,0,0,0,0);
   if(!energy_picked)obj_show(40,bayou_blue_poses[(t/6)&3],1325,115+((int)((t/6)&3)-1),0,0,cx,cy);else obj_hide(40);
   if(magic_hud)obj_show(41,magic_spent?&bayou_chargehud1_obj:&bayou_chargehud0_obj,2,130,0,0,0,0);
   else if(energy)obj_show(41,magic_spent?&bayou_chargehud1_obj:&bayou_energy_obj,2,130,0,0,0,0);else obj_hide(41);
@@ -834,6 +869,6 @@ render_bayou:
   for(int j=0;j<2;j++){q[60+j*6]=raft_dead[j];q[61+j*6]=raft_hp[j];q[62+j*6]=raft_x[j];q[63+j*6]=raft_pose[j];q[64+j*6]=raft_hits[j];q[65+j*6]=raft_wounds[j];}
   q[72]=bat_defeated;q[73]=bat_pose;q[74]=bat_x;q[75]=bat_y;q[76]=bat_hits;q[77]=bat_wounds;q[78]=energy_picked;q[79]=energy;q[80]=ogre3_pose;q[81]=rock3_active;q[82]=rock3_x>>8;q[83]=rock3_y>>8;q[84]=rock3_shots;q[85]=rock3_hits;
   q[86]=ogre3_dead;q[87]=ogre3_hp;q[88]=ogre3_x;q[89]=ogre3_strikes;q[90]=ogre3_wounds;q[91]=ogre3_death;q[92]=raft_left;q[93]=raft_carry;q[94]=high_guard_pose;
-  q[95]=climb;q[96]=climb_pose;q[97]=(u32)cy;q[98]=climb_catches;q[99]=climb_tops;q[100]=climb_releases;q[101]=high_dead;q[102]=high_hp;q[103]=high_hits;q[104]=high_wounds;q[105]=high_heart;q[106]=heart_healed;q[107]=vertical_active;q[110]=rope;q[111]=rope_pose;q[112]=rope_catches;q[113]=rope_releases;q[114]=rope_dist;q[115]=rope_skull_dead;q[116]=rope_skull_hits;q[117]=rope_skull_age;q[118]=fly2_retired;q[119]=fly2_pose;q[120]=fly2_x;q[121]=fly2_y;q[122]=fly2_hits;q[123]=fly2_wounds;q[124]=magic_hold;q[125]=magic_charging;q[126]=magic_age;q[127]=magic_size;q[128]=magic_shots;q[129]=magic_hits;q[130]=magic_spent;q[131]=magic_hud;q[132]=magic_x>>8;q[133]=magic_y>>8;q[134]=rope2_zone;q[135]=rope2_catches;q[136]=rope2_releases;q[137]=late_zone;q[138]=statue_active;q[139]=statue_delay;q[140]=statue_flash;q[141]=statue_uses;q[142]=late_dead;q[143]=late_hp;q[144]=late_hits;q[145]=late_wounds;q[146]=lower_dead;q[147]=lower_hits;q[148]=lower_wounds;q[149]=late_green_dead;q[150]=late_green_hp;q[151]=late_green_hits;q[152]=late_green_wounds;q[153]=late_green_x;q[154]=walk_zone;q[155]=walk_ogre_dead;q[156]=walk_ogre_hp;q[157]=walk_ogre_hits;q[158]=walk_ogre_wounds;q[159]=walk_rock_shots;q[160]=walk_rock_hits;q[161]=walk_tent_dead;q[162]=walk_tent_hits;q[163]=walk_tent_wounds;q[164]=high4_shots;q[165]=high4_hits;q[166]=saved.extra;q[167]=walk_ogre_x;
+  q[95]=climb;q[96]=climb_pose;q[97]=(u32)cy;q[98]=climb_catches;q[99]=climb_tops;q[100]=climb_releases;q[101]=high_dead;q[102]=high_hp;q[103]=high_hits;q[104]=high_wounds;q[105]=high_heart;q[106]=heart_healed;q[107]=vertical_active;q[110]=rope;q[111]=rope_pose;q[112]=rope_catches;q[113]=rope_releases;q[114]=rope_dist;q[115]=rope_skull_dead;q[116]=rope_skull_hits;q[117]=rope_skull_age;q[118]=fly2_retired;q[119]=fly2_pose;q[120]=fly2_x;q[121]=fly2_y;q[122]=fly2_hits;q[123]=fly2_wounds;q[124]=magic_hold;q[125]=magic_charging;q[126]=magic_age;q[127]=magic_size;q[128]=magic_shots;q[129]=magic_hits;q[130]=magic_spent;q[131]=magic_hud;q[132]=magic_x>>8;q[133]=magic_y>>8;q[134]=rope2_zone;q[135]=rope2_catches;q[136]=rope2_releases;q[137]=late_zone;q[138]=statue_active;q[139]=statue_delay;q[140]=statue_flash;q[141]=statue_uses;q[142]=late_dead;q[143]=late_hp;q[144]=late_hits;q[145]=late_wounds;q[146]=lower_dead;q[147]=lower_hits;q[148]=lower_wounds;q[149]=late_green_dead;q[150]=late_green_hp;q[151]=late_green_hits;q[152]=late_green_wounds;q[153]=late_green_x;q[154]=walk_zone;q[155]=walk_ogre_dead;q[156]=walk_ogre_hp;q[157]=walk_ogre_hits;q[158]=walk_ogre_wounds;q[159]=walk_rock_shots;q[160]=walk_rock_hits;q[161]=walk_tent_dead;q[162]=walk_tent_hits;q[163]=walk_tent_wounds;q[164]=high4_shots;q[165]=high4_hits;q[166]=saved.extra;q[167]=walk_ogre_x;q[168]=source_retry;q[169]=life_age;q[170]=raft3_left;q[171]=raft3_carry;q[172]=world_heart;
  }
 }

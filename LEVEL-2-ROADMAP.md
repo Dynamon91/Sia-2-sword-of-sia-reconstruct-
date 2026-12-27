@@ -1,3 +1,11 @@
+## v0.42 checkpoint — WIP
+
+- [x] Actual drifting raft, source heart, source lily, gems 17–18; native forward and reverse platform traversal and cold saves.
+- [x] Source-confirmed second-boat fall: portrait ×2, actual loading screen, one-life loss, statue retry; live and power-reset paths preserve earned state exactly.
+- [x] Retain prior source stages, previous v5/v4 journal and other save files. Source original rollback differs deliberately from retained progress.
+- [ ] Next source walkway, skull, blue orb and gems 19–24; continue source scenery seams and exact combat/audio fidelity.
+- [ ] Actual Level 2 results, full route and all slot/lifecycle QA. Level 3 footage only after source-supported Level 2 completion.
+
 ## v0.41 checkpoint — WIP
 
 - [x] Actual source ground walkway, stone thrower projectiles and independently animated tentacle; damage and defeat.

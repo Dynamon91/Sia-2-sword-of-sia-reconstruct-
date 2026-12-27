@@ -159,3 +159,18 @@ with zipfile.ZipFile(BytesIO(v41delta)) as z:
     z.extractall(base)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.41 source ground, boat cels and v5 journal.')
+
+# v0.42 source raft, lily, exact source retry portrait and native QA.
+v42parts=sorted((base/'checkpoint').glob('v0.42-delta.part-*'))
+assert len(v42parts)==2
+v42delta=b''.join(p.read_bytes() for p in v42parts)
+assert len(v42delta)==598970
+assert hashlib.sha256(v42delta).hexdigest()=='35ccbccfc33c053fb824de9d9f36a71aed315a1f5575613b7b9e3f3b5479256c'
+with zipfile.ZipFile(BytesIO(v42delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
+print('Verified and restored v0.42 source retry, moving raft, heart and lily.')
