@@ -81,3 +81,33 @@ bayou_flying_creature_runs: .incbin "level2_data/flying_creature_runs.bin"
 .balign 4
 .global bayou_flying_creature_offs
 bayou_flying_creature_offs: .incbin "level2_data/flying_creature_offs.bin"
+.balign 4
+.global bayou_ogre
+bayou_ogre: .incbin "level2_data/ogre.bin"
+.balign 4
+.global bayou_ogre_runs
+bayou_ogre_runs: .incbin "level2_data/ogre_runs.bin"
+.balign 4
+.global bayou_ogre_offs
+bayou_ogre_offs: .incbin "level2_data/ogre_offs.bin"
+.balign 4
+.global bayou_rock
+bayou_rock: .incbin "level2_data/rock.bin"
+.balign 4
+.global bayou_rock_runs
+bayou_rock_runs: .incbin "level2_data/rock_runs.bin"
+.balign 4
+.global bayou_rock_offs
+bayou_rock_offs: .incbin "level2_data/rock_offs.bin"
+.balign 4
+.global bayou_skull_ui
+bayou_skull_ui: .incbin "level2_data/skull_ui.bin"
+.balign 4
+.global bayou_skull_ui_runs
+bayou_skull_ui_runs: .incbin "level2_data/skull_ui_runs.bin"
+.balign 4
+.global bayou_skull_ui_offs
+bayou_skull_ui_offs: .incbin "level2_data/skull_ui_offs.bin"
+.balign 4
+.global bayou_lily_two
+bayou_lily_two: .incbin "level2_data/lily_two.bin"

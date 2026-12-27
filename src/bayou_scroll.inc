@@ -11,6 +11,8 @@ extern const u16 bayou_tentacle_offs[],bayou_creature_offs[],bayou_heart_offs[],
 extern const u8 bayou_far[],bayou_near[],bayou_tentacle[],bayou_creature[],bayou_water[],bayou_energy_hud[],bayou_heart_hud[];
 extern const u8 bayou_whip_guard[],bayou_whip_guard_runs[],bayou_flying_creature[],bayou_flying_creature_runs[];
 extern const u16 bayou_whip_guard_offs[],bayou_flying_creature_offs[];
+extern const u8 bayou_ogre[],bayou_ogre_runs[],bayou_rock[],bayou_rock_runs[],bayou_skull_ui[],bayou_skull_ui_runs[],bayou_lily_two[];
+extern const u16 bayou_ogre_offs[],bayou_rock_offs[],bayou_skull_ui_offs[];
 static inline void by_dma16(const void*src,volatile u16*dst,unsigned halfwords){
  if(halfwords){DMA3SAD=(u32)src;DMA3DAD=(u32)dst;DMA3CNT=0x80000000u|halfwords;}
 }
@@ -25,15 +27,32 @@ static inline void by_span(volatile u16*row,const u8*src,int l,int r){
  if(r&2){r-=2;by_dma16(src+r,row+r/2,1);}
  if(r>l)by_dma32(src+l,(volatile u32*)(row+l/2),(r-l)/4);
 }
-static void by_overlay(volatile u16*dst,const u8*src,int w,int h,int x,int y){
+// Copy an opaque run with aligned 16/32-bit stores on Mode4 VRAM.
+// Preserve neighboring transparent pixels only at the two unpaired edges.
+// The original per-pixel read-modify-write loop became too slow when
+// the bridge guard, flying creature and stone thrower shared one view.
+__attribute__((always_inline)) static inline void by_copy_run(volatile u16*row,const u8*in,int x,int a,int z){
+ if(a>=z)return;
+ if((x+a)&1){by_pixel(row,x+a,in[a]);a++;}
+ if(a>=z)return;
+ if(((u32)(in+a)&1u)==0){
+  if(((u32)(in+a)&3u)==((u32)(x+a)&3u)){
+   if((x+a)&2 && a+1<z){row[(x+a)>>1]=*(const u16*)(in+a);a+=2;}
+   for(;a+3<z;a+=4)*(volatile u32*)(row+((x+a)>>1))=*(const u32*)(in+a);
+  }
+  for(;a+1<z;a+=2)row[(x+a)>>1]=*(const u16*)(in+a);
+ }else{
+  for(;a+1<z;a+=2)row[(x+a)>>1]=(u16)in[a]|((u16)in[a+1]<<8);
+ }
+ if(a<z)by_pixel(row,x+a,in[a]);
+}
+// Both source water and second-lily rectangles are entirely opaque.
+__attribute__((section(".iwram"),noinline,long_call)) static void by_overlay(volatile u16*dst,const u8*src,int w,int h,int x,int y){
  int l=clamp(-x,0,w),r=clamp(240-x,0,w),u=clamp(-y,0,h),b=clamp(160-y,0,h);
  if(l>=r||u>=b)return;
- for(int j=u;j<b;j++){
-  volatile u16*row=dst+(y+j)*120;const u8*in=src+j*w;
-  for(int i=l;i<r;i++){u8 p=in[i];if(p)by_pixel(row,x+i,p);}
- }
+ for(int j=u;j<b;j++)by_copy_run(dst+(y+j)*120,src+j*w,x,l,r);
 }
-static inline void by_sparse(volatile u16*dst,const u8*src,const u8*runs,const u16*offs,int w,int h,int pose,int x,int y){
+__attribute__((section(".iwram"),noinline,long_call)) static void by_sparse(volatile u16*dst,const u8*src,const u8*runs,const u16*offs,int w,int h,int pose,int x,int y){
  int l=clamp(-x,0,w),r=clamp(240-x,0,w),u=clamp(-y,0,h),b=clamp(160-y,0,h);
  if(l>=r||u>=b)return;
  src+=pose*w*h;offs+=pose*(h+1);
@@ -41,12 +60,12 @@ static inline void by_sparse(volatile u16*dst,const u8*src,const u8*runs,const u
   volatile u16*row=dst+(y+j)*120;const u8*in=src+j*w;
   for(unsigned k=offs[j];k<offs[j+1];k++){
    int a=clamp(runs[k*2],l,r),z=clamp(runs[k*2+1],l,r);
-   for(int i=a;i<z;i++)by_pixel(row,x+i,in[i]);
+   by_copy_run(row,in,x,a,z);
   }
  }
 }
 __attribute__((section(".iwram"),long_call,noinline))
-static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int heart,int energy,int guard_pose,int fly_pose,int fly_x,int fly_y){
+static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_pose,int creature_dx,int heart,int energy,int guard_pose,int fly_pose,int fly_x,int fly_y,int ogre_pose,int rock_x,int rock_y,int skull_age){
  volatile u16*dst=VRAM+(front?0x5000:0);
  // Camera-indexed scenery, not timeline footage. Exact 8-row x 4-pixel
  // block dictionary restores the same source palette indices directly
@@ -59,10 +78,19 @@ static void bayou_draw(int cx,int front,unsigned t,int tent_pose,int creature_po
  if(wx>=0&&wx+36<=240){
   for(int j=0;j<27;j++)by_dma32(water+j*36,(volatile u32*)(dst+(133+j)*120+wx/2),9);
  }else by_overlay(dst,water,36,27,wx,133);
+ // Four source lily phases are world-registered and independent of
+ // the camera. Collision stays at its observed contact height.
+ const u8*lily=bayou_lily_two+((t/10)&3)*28*60;
+ int lx=664-cx;
+ if(lx>=0&&lx+60<=240){for(int j=0;j<28;j++)by_dma32(lily+j*60,(volatile u32*)(dst+(132+j)*120+lx/2),15);}
+ else if(lx<240&&lx+60>0)by_overlay(dst,lily,60,28,lx,132);
  if(tent_pose>=0)by_sparse(dst,bayou_tentacle,bayou_tentacle_runs,bayou_tentacle_offs,65,80,tent_pose,376-cx,76);
  if(creature_pose>=0)by_sparse(dst,bayou_creature,bayou_creature_runs,bayou_creature_offs,44,49,creature_pose,435+creature_dx-cx,110);
  if(guard_pose>=0)by_sparse(dst,bayou_whip_guard,bayou_whip_guard_runs,bayou_whip_guard_offs,84,80,guard_pose,560-52-cx,149-69);
  if(fly_pose>=0)by_sparse(dst,bayou_flying_creature,bayou_flying_creature_runs,bayou_flying_creature_offs,72,72,fly_pose,fly_x-36-cx,fly_y-33);
+ if(ogre_pose>=0)by_sparse(dst,bayou_ogre,bayou_ogre_runs,bayou_ogre_offs,72,70,ogre_pose,686-36-cx,44-60);
+ if(rock_x>=0)by_sparse(dst,bayou_rock,bayou_rock_runs,bayou_rock_offs,13,13,0,rock_x-6-cx,rock_y-6);
+ if(skull_age)by_sparse(dst,bayou_skull_ui,bayou_skull_ui_runs,bayou_skull_ui_offs,37,32,0,196,13);
  if(heart)by_sparse(dst,bayou_heart_hud,bayou_heart_runs,bayou_heart_offs,29,23,0,207,137);
  if(energy)by_sparse(dst,bayou_energy_hud,bayou_energy_runs,bayou_energy_offs,44,27,0,2,130);
 }

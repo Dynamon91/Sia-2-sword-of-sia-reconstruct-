@@ -18,11 +18,16 @@ assert len(v31parts)==6
 v31delta=b''.join(p.read_bytes() for p in v31parts)
 assert len(v31delta)==2718971
 assert hashlib.sha256(v31delta).hexdigest()=='bfca3c996d096f2fac557e76f620d6b37cf627524dd8e3bec1cad44e7138e645'
-for data in (packed,fixtures,delta,v31delta):
+v32parts=sorted((base/'checkpoint').glob('v0.32-delta.part-*'))
+assert len(v32parts)==8
+v32delta=b''.join(p.read_bytes() for p in v32parts)
+assert len(v32delta)==3905763
+assert hashlib.sha256(v32delta).hexdigest()=='54940f9374e84e831b821baeff8de272c43d1e3930206e70dd12934276b14e2c'
+for data in (packed,fixtures,delta,v31delta,v32delta):
     with zipfile.ZipFile(BytesIO(data)) as z:
         assert z.testzip() is None
         for member in z.infolist():
             dest=(base/member.filename).resolve()
             assert dest.is_relative_to(base), member.filename
         z.extractall(base)
-print('Verified and restored v0.29 base, v0.30 storage, v0.31 bridge and QA fixtures.')
+print('Verified and restored v0.29 base, v0.30 storage, v0.31 bridge, v0.32 lily/raft and QA.')

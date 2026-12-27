@@ -1,15 +1,15 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.31 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.32 (work in progress)
 
-Independent reconstruction of the unreleased original for native Game Boy Advance. The goal is to restore each level as faithfully as surviving footage allows, with interactive gameplay, source-derived assets, collision, animations, audio and progression. This is not a recovered original ROM or engine.
+Independent reconstruction of the unreleased original for native Game Boy Advance. The goal is to restore each source-supported level with the original-feeling visual style, animation, collision, interactive gameplay, source audio and progression. This is not a recovered original ROM or engine.
 
-## Current WIP milestone: Bayou bridge and guard
-- World 1 Level 1 source-supported route complete; true 22- and 21-gem clears retained.
-- Level 2: **3/24 gems**, new far bridge route through world x608, 101 camera phases, actual source whip guard and winged creature. Two sword hits defeat the whip guard; damage, corpse, flight departure, backtracking and cold revisit tested.
-- All existing 66 scenery phase RGB values are exactly preserved, palette duplicate slots recycled for actual new source cels. Source hidden regions remain inferred. Actual guard health/timing are fitted to source, not recovered engine constants. No fake gem/score.
-- mGBA tests (0.10.5): 639 grounded-contact observations, all 101 camera phases, 2 guard hits, 3 deliberately suffered wounds, reverse travel, cold revisit with saved guard defeat and HP2, 0 reported sprite allocation/plan-late/VBlank failures. Legacy and 21-gem Level1 continue plus three independent file regression passed.
-- Native build 27,408,592 bytes unpadded / 6,145,840 bytes free; native ROM SHA-256 `1e1ba913ba53a1eb48824e46ea0e6cab90bbd804fa6fc08ef38d6c2984411527`.
-- Actual emulator proof: [v0.31 screenshots](proof/v0.31). Physical cartridge hardware not yet tested.
-- Full Level 2 source footage is available and being implemented. Next: fourth gem, next lily, green guard, upper ladder, further traversal, map, scoring and source sound. Level 3 footage will only be needed after the supplied Level 2 is complete.
+## Current WIP milestone: second lily and raft
+- Level 1 source-supported route complete; true 22- and 21-gem clears retained.
+- Level 2: **5/24 gems**. Fourth and fifth source gems, actual second lily and raft, source near hut and forest, overhead stone-throwing creature, source stone projectile and visible skull counter are playable.
+- 156 controller-driven camera phases over the opening Bayou. All 101 previously verified scenery pages have exactly the same RGB555 values; newly recovered source visuals are registered and permanently hidden source pixels remain inferred. Native source stone thrower and perch use the same actor from later clear source exposures; timing/collision are fitted, not recovered engine constants.
+- mGBA 0.10.5: 726 grounded terrain-contact checks, all 156 camera phases, both new gems, two-way lily/raft crossing, fall/retry and cold reopen on the earned raft. An independent real v0.31 save test intentionally took a stone hit, confirmed saved HP and prior guard defeat. Both Level 1 clear paths and three-file reuse regression passed.
+- Native renderer paired aligned opaque runs in IWRAM; no plan-late/VBlank/allocation errors reported on complete main/variant routes. ROM 27,825,220 bytes unpadded / free 5,729,212; native ROM SHA-256 `c20620ae038796f28aa5827209f369ab3b81ca39d5274117e76d28d322d8a33c`.
+- Actual emulator proof: [v0.32 screenshots](proof/v0.32). Physical cartridge hardware untested.
+- The full Level 2 recording has been supplied and is being implemented. Next: island entrance, sixth gem, source green ground enemy and ladder, remaining source progression and results, map/menus, audio and effects. Level 3 footage will only be needed when the supplied Level 2 is complete.
 
 ## Restore and build
 ```sh
@@ -17,7 +17,10 @@ python3 restore_assets.py
 ARM_TOOLCHAIN=/usr/bin sh build.sh
 sha256sum lady-sia-2-pilot.gba
 ```
-Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binutils 2.44); adjust ARM_TOOLCHAIN to their executable directory. Base checkpoint parts and incremental ZIPs include generated runtime assets and QA. Original reference recordings remain private. QA scripts require NumPy, Pillow, and MGBA_LIBRETRO pointing to the mGBA core.
+Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binutils 2.44); adjust ARM_TOOLCHAIN to their executable directory. Base and incremental verified archives include the generated runtime assets and QA. Original reference recordings remain private. QA scripts require NumPy, Pillow and an MGBA_LIBRETRO path.
+
+## v0.31 — source bridge milestone (historical)
+Far bridge source route, animated whip guard and flying creature, second sword hit, corpse and persistent health. 3/24 gems then; 639 contact checks and 101 camera phases, 27,408,592 bytes unpadded. Pinned prior GitHub commit: a58a3b4afb7d13d1df58b9ad2536c730eacc4f9f.
 
 ## v0.30 — lossless scenery storage and native timing verification
 - All 66 actual controller-camera phases reproduced byte-for-byte; raw 2,534,400 bytes replaced by exact 8-by-4 block dictionary and 16-bit phase indices (512,896 bytes).
