@@ -80,3 +80,19 @@ new=old+append
 assert hashlib.sha256(new).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 camera.write_bytes(new)
 print('Verified and restored v0.36 separate dictionary and 103 source camera phases.')
+
+# v0.37 introduces a compact local vertical atlas and actual upper
+# guard while preserving all previous horizontal camera pages.
+v37parts=sorted((base/'checkpoint').glob('v0.37-delta.part-*'))
+assert len(v37parts)==2
+v37delta=b''.join(p.read_bytes() for p in v37parts)
+assert len(v37delta)==658005
+assert hashlib.sha256(v37delta).hexdigest()=='2a65fbda575168b22801ffef00e2c54c914f5fc879684aa6a7393ce7d0f7e3f1'
+with zipfile.ZipFile(BytesIO(v37delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
+print('Verified and restored v0.37 local vertical source atlas and actual ladder QA.')

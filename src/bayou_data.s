@@ -216,3 +216,32 @@ bayou_raft_v36_runs: .incbin "level2_data/raft_v36_runs.bin"
 .balign 4
 .global bayou_raft_v36_offs
 bayou_raft_v36_offs: .incbin "level2_data/raft_v36_offs.bin"
+
+
+.balign 4
+.global bayou_vertical_near_v37
+bayou_vertical_near_v37: .incbin "level2_data/vertical_near_v37.bin"
+
+.balign 4
+.global bayou_vertical_near_runs_v37
+bayou_vertical_near_runs_v37: .incbin "level2_data/vertical_near_runs_v37.bin"
+
+.balign 4
+.global bayou_vertical_near_offs_v37
+bayou_vertical_near_offs_v37: .incbin "level2_data/vertical_near_offs_v37.bin"
+
+.balign 4
+.global bayou_upper_guard_v37
+bayou_upper_guard_v37: .incbin "level2_data/upper_guard_v37.bin"
+
+.balign 4
+.global bayou_upper_guard_v37_runs
+bayou_upper_guard_v37_runs: .incbin "level2_data/upper_guard_v37_runs.bin"
+
+.balign 4
+.global bayou_upper_guard_v37_offs
+bayou_upper_guard_v37_offs: .incbin "level2_data/upper_guard_v37_offs.bin"
+
+.balign 4
+.global bayou_vertical_far_v37
+bayou_vertical_far_v37: .incbin "level2_data/vertical_far_v37.bin"

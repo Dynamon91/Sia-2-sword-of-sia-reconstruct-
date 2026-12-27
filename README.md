@@ -1,14 +1,14 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.36 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.37 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. The goal is to restore each source-supported level with the original-feeling visual style, animation, collision, interactive gameplay, source audio and progression. This is not a recovered original ROM or engine.
 
-## Current WIP milestone: ground stone thrower and drifting raft below ladder
-- Level 1 source-supported route complete; true 22- and 21-gem clears retained. Level 2 **8/24 gems**, through approximately 37.1 seconds of the supplied footage: ground stone thrower, more of the bridge, grass bank, fourth lily and moving raft under the first visible ladder.
-- Actual source stone thrower and fallen sprite, fitted three-hit combat/feedback, preserved corpse coordinate, actual source damage. The raft carries the player as it drifts, with moving collision and safe respawn; source ladder, upper whip guard and heart visible, not yet climbable.
-- Real mGBA native gameplay: genuine eight-gem previous saved checkpoint, three actual sword hits, one-hit damage and cold HP test, continuous grass collision, forward and reverse jumps, ride the drifting raft, fall/life debit and cold retry on same raft while preserving eight gems, energy, earlier enemies, new corpse and other save files. 662 grounded contact checks and 125 observed camera phases; no reported VBlank, plan-late or OBJ allocation errors. v0.35 eight-gem Game Over/Continue, v0.34 seven-gem route, alternate Level1 clear/legacy migration and three-slot tests passed.
-- Separate camera dictionary region retains all earlier 305 pages and original palette byte-for-byte; 103 new registered source phases. Some source occluded pixels and exact internal mechanics remain inferred; source music is the user-supplied mixed excerpt, not clean soundtrack stems. No private original recordings in GitHub. [Actual mGBA screenshots](proof/v0.36).
-- ROM 29,919,516 unpadded bytes, 3,634,916 bytes cartridge headroom. SHA-256 `ba56121e8ffe3622819dbb8e8cd93fac5a602d04236f748b11742b92ec223947`. Physical hardware untested.
-- Next: actual ladder ascent with bounded source vertical camera, upper whip guard and heart pickup, then remaining source routes, map, magic/audio/results and Level1 lifecycle consistency.
+## Current WIP milestone: climb, vertical camera and upper platforms
+- Level 1 source-supported route complete; true 22- and 21-gem clears retained. Level 2 **8/24 gems**, playable through the second suspended wooden board (approximately 42.8 seconds of the supplied footage); next source green gem visible on rope but not yet reachable.
+- Actual ladder catch, climb with existing source-character cels, stop, descend and land on the moving raft. Genuine vertical source-registered near/far camera adjusts independently; HUD remains anchored and feet stay within view on lower landing. Actual upper guard can damage Sia, be defeated and leave source corpse; persistent source heart pickup heals +1 as measured from original HP fill.
+- Ordinary native mGBA gameplay: real prior eight-gem raft save, catch/pause/descent and ascent, upper guard damage/two sword hits, +1 heart, jump to next suspended board, cold saves at both upper platforms, land below without losing life, true water death/one life debit and cold retry both upper/raft. 305 grounded contacts, 97 native vertical positions, worst draw 2883 timer ticks. No reported VBlank, plan-late or OBJ allocation errors; prior v36/v35/v34, health, Level1 alternate/legacy and three files regressed successfully.
+- 408 existing horizontal camera pages preserved. Local tall source raw atlases and sparse near foreground avoid full X×Y page cache; source upper background, branches, rope and tree dwelling reconstructed from actual supplied footage, hidden source details and exact mechanics remain inferred. Source audio mixed excerpt is not clean stems, no private original recordings in GitHub. [Actual mGBA screenshots](proof/v0.37).
+- ROM 30,255,020 unpadded bytes, 3,299,412 bytes cartridge headroom. SHA-256 `fd94423a0f9663fd0a026039fe7c06c2d6ab5733307c0cbbc8796fe9cd41aaa2`. Physical hardware untested.
+- Next: actual rope traversal and ninth gem, additional source paths, map, magic/audio/results and Level1 lifecycle consistency.
 
 ## Restore and build
 ```sh
@@ -17,6 +17,14 @@ ARM_TOOLCHAIN=/usr/bin sh build.sh
 sha256sum lady-sia-2-pilot.gba
 ```
 Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binutils 2.44); adjust ARM_TOOLCHAIN to their executable directory. Base and incremental verified archives include generated runtime assets and QA. Original reference recordings remain private. QA scripts require NumPy, Pillow and an MGBA_LIBRETRO path.
+
+## v0.36 historical milestone: ground stone thrower and drifting raft below ladder
+- Level 1 source-supported route complete; true 22- and 21-gem clears retained. Level 2 **8/24 gems**, through approximately 37.1 seconds of the supplied footage: ground stone thrower, more of the bridge, grass bank, fourth lily and moving raft under the first visible ladder.
+- Actual source stone thrower and fallen sprite, fitted three-hit combat/feedback, preserved corpse coordinate, actual source damage. The raft carries the player as it drifts, with moving collision and safe respawn; source ladder, upper whip guard and heart visible, not yet climbable.
+- Real mGBA native gameplay: genuine eight-gem previous saved checkpoint, three actual sword hits, one-hit damage and cold HP test, continuous grass collision, forward and reverse jumps, ride the drifting raft, fall/life debit and cold retry on same raft while preserving eight gems, energy, earlier enemies, new corpse and other save files. 662 grounded contact checks and 125 observed camera phases; no reported VBlank, plan-late or OBJ allocation errors. v0.35 eight-gem Game Over/Continue, v0.34 seven-gem route, alternate Level1 clear/legacy migration and three-slot tests passed.
+- Separate camera dictionary region retains all earlier 305 pages and original palette byte-for-byte; 103 new registered source phases. Some source occluded pixels and exact internal mechanics remain inferred; source music is the user-supplied mixed excerpt, not clean soundtrack stems. No private original recordings in GitHub. [Actual mGBA screenshots](proof/v0.36).
+- ROM 29,919,516 unpadded bytes, 3,634,916 bytes cartridge headroom. SHA-256 `ba56121e8ffe3622819dbb8e8cd93fac5a602d04236f748b11742b92ec223947`. Physical hardware untested.
+- Next: actual ladder ascent with bounded source vertical camera, upper whip guard and heart pickup, then remaining source routes, map, magic/audio/results and Level1 lifecycle consistency.
 
 ## v0.35 historical milestone: eighth gem, bridge enemies and energy
 - Level 1 source-supported route complete; true 22- and 21-gem clears retained. Level 2 **8/24 gems**, through the next wooden bridge (approximately 30.8 seconds of the supplied footage).
