@@ -1,7 +1,7 @@
 ENTRY(_start)
 SECTIONS {
  . = 0x08000000;
- .text : { KEEP(*(.text.start)) *(.text*) *(.rodata*) }
+ .text : { KEEP(*(.text.start)) *(.text*) KEEP(*(.rodata.save_signature)) *(.rodata*) }
  . = ALIGN(4);
  .data : { *(.data*) }
  . = ALIGN(4);

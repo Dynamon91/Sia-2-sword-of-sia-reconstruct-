@@ -1,3 +1,9 @@
+## v0.46 checkpoint — WIP
+
+- [x] Verified and indexed the entire user-supplied Level 3 source. [Mountain Tops roadmap](LEVEL-3-ROADMAP.md).
+- [x] Lossless Level 1 sky panorama packing, independent GC and aligned retained SRAM marker; 8,925,772 bytes free. Prior native scenes and full gameplay/audio/save regressions pass.
+- [ ] Actual playable transition and first Level 3 route from earned Bayou results; no invented unseen content.
+
 ## v0.45 checkpoint — Level 2 source-supported route complete; full game WIP
 
 - [x] Actual source Island and Bayou map selection, source loading and four dialogues; only supported destination selectable.

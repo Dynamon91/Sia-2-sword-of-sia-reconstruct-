@@ -1,6 +1,14 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.45 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.46 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.46 — lossless cartridge headroom for Mountain Tops (work in progress)
+
+- User supplied the complete 7:15 World 1 Level 3 walkthrough split into three parts. All per-part hashes and the reconstructed 41,732,263-byte video hash verified; all 13,053 source frames indexed. Reference remains private. [Level 3 roadmap](LEVEL-3-ROADMAP.md).
+- Exact Level 1 sky: 156 original 240×224 pages all share horizontal 2-pixel shifts; repacked into two word-aligned 548×224 panoramas, preserving every pixel of every phase. 8,386,560 bytes reduced to 245,504 bytes. Native row DMA uses same source palette and coordinates.
+- Independent asset sections and linker GC remove obsolete unreferenced data while preserving the explicit aligned SRAM_V113 save marker. Preserved original intro/audio with frozen decoded RGB555/active PCM digests and complete native frame/PCM regressions.
+- Unpadded ROM **24,628,660 bytes**, cartridge headroom **8,925,772 bytes** (previous 366,868). SHA256 `66444d62ae9eeb50e9c601a4a6b1be5357155994f2218e878d3f894ee1babbde`. Full expanded native mGBA suite passed; selected Level 1 bridge/crawl/checkpoint and Level 2 map/results captures were byte-for-byte identical to v0.45. No physical hardware test.
+- Level 3 is **not yet playable**; next implement the source map transition from genuine earned Bayou result, source dialogues, ledge/ladder route and first gem. Level 1 and Level 2 remain playable. Actual native GBA proof is in [proof/v0.46](proof/v0.46).
 
 ## v0.45: source-supported World 1 Level 2 complete — game WIP
 

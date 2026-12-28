@@ -49,11 +49,17 @@ __attribute__((section(".iwram"),long_call,noinline)) void bridge_draw(int cx,in
  // Render into a *hidden* page. Even-aligned camera enables row DMA.
  volatile u16*dst=front?PAGE0:PAGE1;
  cx&=~1;
- // The current source sky layer is fixed; a single contiguous DMA replaces
- // 160 short ROM DMA starts without changing any source pixels.
+ // Lossless source sky; the two aligned panorama strips share repeated pixels.
  unsigned phase=((cx/2+frames/2+278u)%312u)/2;
  int by=max(0,min(64,60+cy/16));
- DMA3SAD=(u32)(bridge_bg+phase*224*240+by*240);DMA3DAD=(u32)dst;DMA3CNT=0x84000000|9600;
+ /* Exact source phase strips: two parity panoramas preserve word-aligned
+  * reads at every phase, with the original 224-row vertical window. */
+ const u8*sky=bridge_bg+(phase&1)*224*548+by*548+(phase>>1)*4;
+ volatile u16*sky_row=dst;
+ for(int y=0;y<160;y++){
+  DMA3SAD=(u32)sky;DMA3DAD=(u32)sky_row;DMA3CNT=0x84000000|60;
+  sky+=548;sky_row+=120;
+ }
  // Lower-altitude source mountain/volcano visible behind the opening
  // bridge, first ladder and summit. The actual source plume/rock pixels
  // were registered across eight exposures (124–139.5 seconds).

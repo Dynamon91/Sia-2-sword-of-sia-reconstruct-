@@ -7,6 +7,7 @@ export ARM_TOOLCHAIN="${ARM_TOOLCHAIN:-/usr/bin}"
 export MGBA_LIBRETRO="${MGBA_LIBRETRO:-/usr/lib/x86_64-linux-gnu/libretro/mgba_libretro.so}"
 test -f "$MGBA_LIBRETRO"
 python3 restore_assets.py
+python3 qa/audit_lossless_v46.py
 sh build.sh
 python3 - <<'PY'
 from pathlib import Path
@@ -16,7 +17,9 @@ rom=Path("lady-sia-2-pilot.gba").read_bytes()
 assert 192 <= len(raw) <= 32*1024*1024
 assert len(rom) == 32*1024*1024
 assert rom[0xbd] == (-sum(rom[0xa0:0xbd])-0x19)&255
-assert raw.find(b"SRAM_V113") >= 0 and rom.find(b"SRAM_V113") >= 0
+for data in (raw,rom):
+    marker=data.find(b"SRAM_V113")
+    assert marker>=0 and marker%4==0
 print("Native ROM SHA-256:", hashlib.sha256(rom).hexdigest())
 PY
 # Link earned gameplay segments in an isolated workspace; each stage produces

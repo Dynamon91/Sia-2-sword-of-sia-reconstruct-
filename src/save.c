@@ -4,7 +4,7 @@
 #define SRAM ((volatile u8*)0x0E000000)
 #define MAGIC 0x53494135u
 #define VERSION 1u
-const char sram_signature[] __attribute__((used))="SRAM_V113";
+const char sram_signature[] __attribute__((used,aligned(4),section(".rodata.save_signature")))="SRAM_V113";
 typedef char assert_sizeof_save[(sizeof(SaveRecord)==60)?1:-1];
 static u32 checksum(const SaveRecord*r){
  const u8*p=(const u8*)r;u32 h=2166136261u;

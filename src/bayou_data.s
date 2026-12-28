@@ -1,426 +1,543 @@
 .syntax unified
 .section .rodata,"a",%progbits
+.section .rodata.asset.bayou_palette,"a",%progbits
 .balign 4
 .global bayou_palette
 bayou_palette: .incbin "level2_data/opening_palette.bin"
+.section .rodata.asset.bayou_screen,"a",%progbits
 .balign 4
 .global bayou_screen
 bayou_screen: .incbin "level2_data/opening_screen.bin"
+.section .rodata.asset.bayou_dialogue,"a",%progbits
 .balign 4
 .global bayou_dialogue
 bayou_dialogue: .incbin "level2_data/dialogue.bin"
+.section .rodata.asset.source_bayou_bgm,"a",%progbits
 .balign 4
 .global source_bayou_bgm
 source_bayou_bgm: .incbin "level2_data/source_bayou_mixed.bin"
+.section .rodata.asset.bayou_loading,"a",%progbits
 .balign 4
 .global bayou_loading
 bayou_loading: .incbin "level2_data/loading.bin"
+.section .rodata.asset.bayou_scroll_palette,"a",%progbits
 .balign 4
 .global bayou_scroll_palette
 bayou_scroll_palette: .incbin "level2_data/scroll_palette.bin"
+.section .rodata.asset.bayou_tentacle,"a",%progbits
 .balign 4
 .global bayou_tentacle
 bayou_tentacle: .incbin "level2_data/tentacle.bin"
+.section .rodata.asset.bayou_creature,"a",%progbits
 .balign 4
 .global bayou_creature
 bayou_creature: .incbin "level2_data/creature.bin"
+.section .rodata.asset.bayou_water,"a",%progbits
 .balign 4
 .global bayou_water
 bayou_water: .incbin "level2_data/water.bin"
+.section .rodata.asset.bayou_energy_hud,"a",%progbits
 .balign 4
 .global bayou_energy_hud
 bayou_energy_hud: .incbin "level2_data/energy.bin"
+.section .rodata.asset.bayou_heart_hud,"a",%progbits
 .balign 4
 .global bayou_heart_hud
 bayou_heart_hud: .incbin "level2_data/heart.bin"
+.section .rodata.asset.bayou_dict,"a",%progbits
 .balign 4
 .global bayou_dict
 bayou_dict: .incbin "level2_data/scroll_dict.bin"
+.section .rodata.asset.bayou_indices,"a",%progbits
 .balign 4
 .global bayou_indices
 bayou_indices: .incbin "level2_data/scroll_indices.bin"
+.section .rodata.asset.bayou_tentacle_runs,"a",%progbits
 .balign 4
 .global bayou_tentacle_runs
 bayou_tentacle_runs: .incbin "level2_data/tentacle_runs.bin"
+.section .rodata.asset.bayou_tentacle_offs,"a",%progbits
 .balign 4
 .global bayou_tentacle_offs
 bayou_tentacle_offs: .incbin "level2_data/tentacle_offs.bin"
+.section .rodata.asset.bayou_creature_runs,"a",%progbits
 .balign 4
 .global bayou_creature_runs
 bayou_creature_runs: .incbin "level2_data/creature_runs.bin"
+.section .rodata.asset.bayou_creature_offs,"a",%progbits
 .balign 4
 .global bayou_creature_offs
 bayou_creature_offs: .incbin "level2_data/creature_offs.bin"
+.section .rodata.asset.bayou_heart_runs,"a",%progbits
 .balign 4
 .global bayou_heart_runs
 bayou_heart_runs: .incbin "level2_data/heart_runs.bin"
+.section .rodata.asset.bayou_heart_offs,"a",%progbits
 .balign 4
 .global bayou_heart_offs
 bayou_heart_offs: .incbin "level2_data/heart_offs.bin"
+.section .rodata.asset.bayou_energy_runs,"a",%progbits
 .balign 4
 .global bayou_energy_runs
 bayou_energy_runs: .incbin "level2_data/energy_runs.bin"
+.section .rodata.asset.bayou_energy_offs,"a",%progbits
 .balign 4
 .global bayou_energy_offs
 bayou_energy_offs: .incbin "level2_data/energy_offs.bin"
+.section .rodata.asset.bayou_whip_guard,"a",%progbits
 .balign 4
 .global bayou_whip_guard
 bayou_whip_guard: .incbin "level2_data/whip_guard.bin"
+.section .rodata.asset.bayou_whip_guard_runs,"a",%progbits
 .balign 4
 .global bayou_whip_guard_runs
 bayou_whip_guard_runs: .incbin "level2_data/whip_guard_runs.bin"
+.section .rodata.asset.bayou_whip_guard_offs,"a",%progbits
 .balign 4
 .global bayou_whip_guard_offs
 bayou_whip_guard_offs: .incbin "level2_data/whip_guard_offs.bin"
+.section .rodata.asset.bayou_flying_creature,"a",%progbits
 .balign 4
 .global bayou_flying_creature
 bayou_flying_creature: .incbin "level2_data/flying_creature.bin"
+.section .rodata.asset.bayou_flying_creature_runs,"a",%progbits
 .balign 4
 .global bayou_flying_creature_runs
 bayou_flying_creature_runs: .incbin "level2_data/flying_creature_runs.bin"
+.section .rodata.asset.bayou_flying_creature_offs,"a",%progbits
 .balign 4
 .global bayou_flying_creature_offs
 bayou_flying_creature_offs: .incbin "level2_data/flying_creature_offs.bin"
+.section .rodata.asset.bayou_ogre,"a",%progbits
 .balign 4
 .global bayou_ogre
 bayou_ogre: .incbin "level2_data/ogre.bin"
+.section .rodata.asset.bayou_ogre_runs,"a",%progbits
 .balign 4
 .global bayou_ogre_runs
 bayou_ogre_runs: .incbin "level2_data/ogre_runs.bin"
+.section .rodata.asset.bayou_ogre_offs,"a",%progbits
 .balign 4
 .global bayou_ogre_offs
 bayou_ogre_offs: .incbin "level2_data/ogre_offs.bin"
+.section .rodata.asset.bayou_rock,"a",%progbits
 .balign 4
 .global bayou_rock
 bayou_rock: .incbin "level2_data/rock.bin"
+.section .rodata.asset.bayou_rock_runs,"a",%progbits
 .balign 4
 .global bayou_rock_runs
 bayou_rock_runs: .incbin "level2_data/rock_runs.bin"
+.section .rodata.asset.bayou_rock_offs,"a",%progbits
 .balign 4
 .global bayou_rock_offs
 bayou_rock_offs: .incbin "level2_data/rock_offs.bin"
+.section .rodata.asset.bayou_skull_ui,"a",%progbits
 .balign 4
 .global bayou_skull_ui
 bayou_skull_ui: .incbin "level2_data/skull_ui.bin"
+.section .rodata.asset.bayou_skull_ui_runs,"a",%progbits
 .balign 4
 .global bayou_skull_ui_runs
 bayou_skull_ui_runs: .incbin "level2_data/skull_ui_runs.bin"
+.section .rodata.asset.bayou_skull_ui_offs,"a",%progbits
 .balign 4
 .global bayou_skull_ui_offs
 bayou_skull_ui_offs: .incbin "level2_data/skull_ui_offs.bin"
+.section .rodata.asset.bayou_lily_two,"a",%progbits
 .balign 4
 .global bayou_lily_two
 bayou_lily_two: .incbin "level2_data/lily_two.bin"
+.section .rodata.asset.bayou_life_labels,"a",%progbits
 .balign 4
 .global bayou_life_labels
 bayou_life_labels: .incbin "level2_data/life_labels.bin"
+.section .rodata.asset.bayou_life_labels_runs,"a",%progbits
 .balign 4
 .global bayou_life_labels_runs
 bayou_life_labels_runs: .incbin "level2_data/life_labels_runs.bin"
+.section .rodata.asset.bayou_life_labels_offs,"a",%progbits
 .balign 4
 .global bayou_life_labels_offs
 bayou_life_labels_offs: .incbin "level2_data/life_labels_offs.bin"
 
+.section .rodata.asset.bayou_green_guard,"a",%progbits
 .balign 4
 .global bayou_green_guard
 bayou_green_guard: .incbin "level2_data/green_guard.bin"
 
+.section .rodata.asset.bayou_green_guard_runs,"a",%progbits
 .balign 4
 .global bayou_green_guard_runs
 bayou_green_guard_runs: .incbin "level2_data/green_guard_runs.bin"
 
+.section .rodata.asset.bayou_green_guard_offs,"a",%progbits
 .balign 4
 .global bayou_green_guard_offs
 bayou_green_guard_offs: .incbin "level2_data/green_guard_offs.bin"
 
+.section .rodata.asset.bayou_lily_three,"a",%progbits
 .balign 4
 .global bayou_lily_three
 bayou_lily_three: .incbin "level2_data/lily_three.bin"
 
+.section .rodata.asset.bayou_bat_v35,"a",%progbits
 .balign 4
 .global bayou_bat_v35
 bayou_bat_v35: .incbin "level2_data/bat_v35.bin"
 
+.section .rodata.asset.bayou_bat_v35_runs,"a",%progbits
 .balign 4
 .global bayou_bat_v35_runs
 bayou_bat_v35_runs: .incbin "level2_data/bat_v35_runs.bin"
 
+.section .rodata.asset.bayou_bat_v35_offs,"a",%progbits
 .balign 4
 .global bayou_bat_v35_offs
 bayou_bat_v35_offs: .incbin "level2_data/bat_v35_offs.bin"
 
+.section .rodata.asset.bayou_blue_v35,"a",%progbits
 .balign 4
 .global bayou_blue_v35
 bayou_blue_v35: .incbin "level2_data/blue_v35.bin"
 
+.section .rodata.asset.bayou_blue_v35_runs,"a",%progbits
 .balign 4
 .global bayou_blue_v35_runs
 bayou_blue_v35_runs: .incbin "level2_data/blue_v35_runs.bin"
 
+.section .rodata.asset.bayou_blue_v35_offs,"a",%progbits
 .balign 4
 .global bayou_blue_v35_offs
 bayou_blue_v35_offs: .incbin "level2_data/blue_v35_offs.bin"
 
+.section .rodata.asset.bayou_lily_v35,"a",%progbits
 .balign 4
 .global bayou_lily_v35
 bayou_lily_v35: .incbin "level2_data/lily_v35.bin"
 
+.section .rodata.asset.bayou_lily_v35_runs,"a",%progbits
 .balign 4
 .global bayou_lily_v35_runs
 bayou_lily_v35_runs: .incbin "level2_data/lily_v35_runs.bin"
 
+.section .rodata.asset.bayou_lily_v35_offs,"a",%progbits
 .balign 4
 .global bayou_lily_v35_offs
 bayou_lily_v35_offs: .incbin "level2_data/lily_v35_offs.bin"
 
+.section .rodata.asset.bayou_dict_v36,"a",%progbits
 .balign 4
 .global bayou_dict_v36
 bayou_dict_v36: .incbin "level2_data/scroll_dict_v36.bin"
 
+.section .rodata.asset.bayou_indices_v36,"a",%progbits
 .balign 4
 .global bayou_indices_v36
 bayou_indices_v36: .incbin "level2_data/scroll_indices_v36.bin"
 
+.section .rodata.asset.bayou_ogre_ground_v36,"a",%progbits
 .balign 4
 .global bayou_ogre_ground_v36
 bayou_ogre_ground_v36: .incbin "level2_data/ogre_ground_v36.bin"
 
+.section .rodata.asset.bayou_ogre_ground_v36_runs,"a",%progbits
 .balign 4
 .global bayou_ogre_ground_v36_runs
 bayou_ogre_ground_v36_runs: .incbin "level2_data/ogre_ground_v36_runs.bin"
 
+.section .rodata.asset.bayou_ogre_ground_v36_offs,"a",%progbits
 .balign 4
 .global bayou_ogre_ground_v36_offs
 bayou_ogre_ground_v36_offs: .incbin "level2_data/ogre_ground_v36_offs.bin"
 
+.section .rodata.asset.bayou_lily_v36,"a",%progbits
 .balign 4
 .global bayou_lily_v36
 bayou_lily_v36: .incbin "level2_data/lily_v36.bin"
 
+.section .rodata.asset.bayou_lily_v36_runs,"a",%progbits
 .balign 4
 .global bayou_lily_v36_runs
 bayou_lily_v36_runs: .incbin "level2_data/lily_v36_runs.bin"
 
+.section .rodata.asset.bayou_lily_v36_offs,"a",%progbits
 .balign 4
 .global bayou_lily_v36_offs
 bayou_lily_v36_offs: .incbin "level2_data/lily_v36_offs.bin"
 
+.section .rodata.asset.bayou_raft_v36,"a",%progbits
 .balign 4
 .global bayou_raft_v36
 bayou_raft_v36: .incbin "level2_data/raft_v36.bin"
 
+.section .rodata.asset.bayou_raft_v36_runs,"a",%progbits
 .balign 4
 .global bayou_raft_v36_runs
 bayou_raft_v36_runs: .incbin "level2_data/raft_v36_runs.bin"
 
+.section .rodata.asset.bayou_raft_v36_offs,"a",%progbits
 .balign 4
 .global bayou_raft_v36_offs
 bayou_raft_v36_offs: .incbin "level2_data/raft_v36_offs.bin"
 
 
+.section .rodata.asset.bayou_vertical_near_v37,"a",%progbits
 .balign 4
 .global bayou_vertical_near_v37
 bayou_vertical_near_v37: .incbin "level2_data/vertical_near_v37.bin"
 
+.section .rodata.asset.bayou_vertical_near_runs_v37,"a",%progbits
 .balign 4
 .global bayou_vertical_near_runs_v37
 bayou_vertical_near_runs_v37: .incbin "level2_data/vertical_near_runs_v37.bin"
 
+.section .rodata.asset.bayou_vertical_near_offs_v37,"a",%progbits
 .balign 4
 .global bayou_vertical_near_offs_v37
 bayou_vertical_near_offs_v37: .incbin "level2_data/vertical_near_offs_v37.bin"
 
+.section .rodata.asset.bayou_upper_guard_v37,"a",%progbits
 .balign 4
 .global bayou_upper_guard_v37
 bayou_upper_guard_v37: .incbin "level2_data/upper_guard_v37.bin"
 
+.section .rodata.asset.bayou_upper_guard_v37_runs,"a",%progbits
 .balign 4
 .global bayou_upper_guard_v37_runs
 bayou_upper_guard_v37_runs: .incbin "level2_data/upper_guard_v37_runs.bin"
 
+.section .rodata.asset.bayou_upper_guard_v37_offs,"a",%progbits
 .balign 4
 .global bayou_upper_guard_v37_offs
 bayou_upper_guard_v37_offs: .incbin "level2_data/upper_guard_v37_offs.bin"
 
+.section .rodata.asset.bayou_vertical_far_v37,"a",%progbits
 .balign 4
 .global bayou_vertical_far_v37
 bayou_vertical_far_v37: .incbin "level2_data/vertical_far_v37.bin"
 
+.section .rodata.asset.bayou_vertical_near_v38,"a",%progbits
 .balign 4
 .global bayou_vertical_near_v38
 bayou_vertical_near_v38: .incbin "level2_data/vertical_near_v38.bin"
 
+.section .rodata.asset.bayou_vertical_far_v38,"a",%progbits
 .balign 4
 .global bayou_vertical_far_v38
 bayou_vertical_far_v38: .incbin "level2_data/vertical_far_v38.bin"
 
+.section .rodata.asset.bayou_vertical_near_runs_v38,"a",%progbits
 .balign 4
 .global bayou_vertical_near_runs_v38
 bayou_vertical_near_runs_v38: .incbin "level2_data/vertical_near_runs_v38.bin"
 
+.section .rodata.asset.bayou_vertical_near_offs_v38,"a",%progbits
 .balign 4
 .global bayou_vertical_near_offs_v38
 bayou_vertical_near_offs_v38: .incbin "level2_data/vertical_near_offs_v38.bin"
 
+.section .rodata.asset.bayou_vertical_near_v39,"a",%progbits
 .balign 4
 .global bayou_vertical_near_v39
 bayou_vertical_near_v39: .incbin "level2_data/vertical_near_v39_trim.bin"
 
+.section .rodata.asset.bayou_vertical_far_v39,"a",%progbits
 .balign 4
 .global bayou_vertical_far_v39
 bayou_vertical_far_v39: .incbin "level2_data/vertical_far_v39_trim.bin"
 
+.section .rodata.asset.bayou_vertical_near_runs_v39,"a",%progbits
 .balign 4
 .global bayou_vertical_near_runs_v39
 bayou_vertical_near_runs_v39: .incbin "level2_data/vertical_near_runs_v39_trim.bin"
 
+.section .rodata.asset.bayou_vertical_near_offs_v39,"a",%progbits
 .balign 4
 .global bayou_vertical_near_offs_v39
 bayou_vertical_near_offs_v39: .incbin "level2_data/vertical_near_offs_v39_trim.bin"
 
+.section .rodata.asset.bayou_vertical_near_v40,"a",%progbits
 .balign 4
 .global bayou_vertical_near_v40
 bayou_vertical_near_v40: .incbin "level2_data/vertical_near_v40.bin"
 
+.section .rodata.asset.bayou_vertical_far_v40,"a",%progbits
 .balign 4
 .global bayou_vertical_far_v40
 bayou_vertical_far_v40: .incbin "level2_data/vertical_far_v40.bin"
 
+.section .rodata.asset.bayou_vertical_near_runs_v40,"a",%progbits
 .balign 4
 .global bayou_vertical_near_runs_v40
 bayou_vertical_near_runs_v40: .incbin "level2_data/vertical_near_runs_v40.bin"
 
+.section .rodata.asset.bayou_vertical_near_offs_v40,"a",%progbits
 .balign 4
 .global bayou_vertical_near_offs_v40
 bayou_vertical_near_offs_v40: .incbin "level2_data/vertical_near_offs_v40.bin"
 
+.section .rodata.asset.bayou_vertical_near_v41,"a",%progbits
 .balign 4
 .global bayou_vertical_near_v41
 bayou_vertical_near_v41: .incbin "level2_data/vertical_near_v41.bin"
 
+.section .rodata.asset.bayou_vertical_far_v41,"a",%progbits
 .balign 4
 .global bayou_vertical_far_v41
 bayou_vertical_far_v41: .incbin "level2_data/vertical_far_v41.bin"
 
+.section .rodata.asset.bayou_vertical_near_runs_v41,"a",%progbits
 .balign 4
 .global bayou_vertical_near_runs_v41
 bayou_vertical_near_runs_v41: .incbin "level2_data/vertical_near_runs_v41.bin"
 
+.section .rodata.asset.bayou_vertical_near_offs_v41,"a",%progbits
 .balign 4
 .global bayou_vertical_near_offs_v41
 bayou_vertical_near_offs_v41: .incbin "level2_data/vertical_near_offs_v41.bin"
 
+.section .rodata.asset.bayou_boats_v41,"a",%progbits
 .balign 4
 .global bayou_boats_v41
 bayou_boats_v41: .incbin "level2_data/boats_v41.bin"
 
+.section .rodata.asset.bayou_boats_v41_runs,"a",%progbits
 .balign 4
 .global bayou_boats_v41_runs
 bayou_boats_v41_runs: .incbin "level2_data/boats_v41_runs.bin"
 
+.section .rodata.asset.bayou_boats_v41_offs,"a",%progbits
 .balign 4
 .global bayou_boats_v41_offs
 bayou_boats_v41_offs: .incbin "level2_data/boats_v41_offs.bin"
 
+.section .rodata.asset.bayou_vertical_near_v42,"a",%progbits
 .balign 4
 .global bayou_vertical_near_v42
 bayou_vertical_near_v42: .incbin "level2_data/vertical_near_v42.bin"
 
+.section .rodata.asset.bayou_vertical_far_v42,"a",%progbits
 .balign 4
 .global bayou_vertical_far_v42
 bayou_vertical_far_v42: .incbin "level2_data/vertical_far_v42.bin"
 
+.section .rodata.asset.bayou_vertical_near_runs_v42,"a",%progbits
 .balign 4
 .global bayou_vertical_near_runs_v42
 bayou_vertical_near_runs_v42: .incbin "level2_data/vertical_near_runs_v42.bin"
 
+.section .rodata.asset.bayou_vertical_near_offs_v42,"a",%progbits
 .balign 4
 .global bayou_vertical_near_offs_v42
 bayou_vertical_near_offs_v42: .incbin "level2_data/vertical_near_offs_v42.bin"
 
+.section .rodata.asset.bayou_lily_v42,"a",%progbits
 .balign 4
 .global bayou_lily_v42
 bayou_lily_v42: .incbin "level2_data/lily_v42.bin"
 
+.section .rodata.asset.bayou_lily_v42_runs,"a",%progbits
 .balign 4
 .global bayou_lily_v42_runs
 bayou_lily_v42_runs: .incbin "level2_data/lily_v42_runs.bin"
 
+.section .rodata.asset.bayou_lily_v42_offs,"a",%progbits
 .balign 4
 .global bayou_lily_v42_offs
 bayou_lily_v42_offs: .incbin "level2_data/lily_v42_offs.bin"
 
+.section .rodata.asset.bayou_vertical_near_v43,"a",%progbits
 .balign 4
 .global bayou_vertical_near_v43
 bayou_vertical_near_v43: .incbin "level2_data/vertical_near_v43.bin"
 
+.section .rodata.asset.bayou_vertical_far_v43,"a",%progbits
 .balign 4
 .global bayou_vertical_far_v43
 bayou_vertical_far_v43: .incbin "level2_data/vertical_far_v43.bin"
 
+.section .rodata.asset.bayou_vertical_near_runs_v43,"a",%progbits
 .balign 4
 .global bayou_vertical_near_runs_v43
 bayou_vertical_near_runs_v43: .incbin "level2_data/vertical_near_runs_v43.bin"
 
+.section .rodata.asset.bayou_vertical_near_offs_v43,"a",%progbits
 .balign 4
 .global bayou_vertical_near_offs_v43
 bayou_vertical_near_offs_v43: .incbin "level2_data/vertical_near_offs_v43.bin"
 
+.section .rodata.asset.bayou_vertical_near_v44,"a",%progbits
 .balign 4
 .global bayou_vertical_near_v44
 bayou_vertical_near_v44: .incbin "level2_data/vertical_near_v44.bin"
 
+.section .rodata.asset.bayou_vertical_far_v44,"a",%progbits
 .balign 4
 .global bayou_vertical_far_v44
 bayou_vertical_far_v44: .incbin "level2_data/vertical_far_v44.bin"
 
+.section .rodata.asset.bayou_vertical_near_runs_v44,"a",%progbits
 .balign 4
 .global bayou_vertical_near_runs_v44
 bayou_vertical_near_runs_v44: .incbin "level2_data/vertical_near_runs_v44.bin"
 
+.section .rodata.asset.bayou_vertical_near_offs_v44,"a",%progbits
 .balign 4
 .global bayou_vertical_near_offs_v44
 bayou_vertical_near_offs_v44: .incbin "level2_data/vertical_near_offs_v44.bin"
 
+.section .rodata.asset.bayou_vertical_far_v44_shift2,"a",%progbits
 .balign 4
 .global bayou_vertical_far_v44_shift2
 bayou_vertical_far_v44_shift2: .incbin "level2_data/vertical_far_v44_shift2.bin"
 
+.section .rodata.asset.bayou_vertical_near_v45,"a",%progbits
 .balign 4
 .global bayou_vertical_near_v45
 bayou_vertical_near_v45: .incbin "level2_data/vertical_near_v45.bin"
 
+.section .rodata.asset.bayou_vertical_far_v45,"a",%progbits
 .balign 4
 .global bayou_vertical_far_v45
 bayou_vertical_far_v45: .incbin "level2_data/vertical_far_v45.bin"
 
+.section .rodata.asset.bayou_vertical_near_runs_v45,"a",%progbits
 .balign 4
 .global bayou_vertical_near_runs_v45
 bayou_vertical_near_runs_v45: .incbin "level2_data/vertical_near_runs_v45.bin"
 
+.section .rodata.asset.bayou_vertical_near_offs_v45,"a",%progbits
 .balign 4
 .global bayou_vertical_near_offs_v45
 bayou_vertical_near_offs_v45: .incbin "level2_data/vertical_near_offs_v45.bin"
 
+.section .rodata.asset.bayou_vertical_far_v45_shift2,"a",%progbits
 .balign 4
 .global bayou_vertical_far_v45_shift2
 bayou_vertical_far_v45_shift2: .incbin "level2_data/vertical_far_v45_shift2.bin"
 
+.section .rodata.asset.bayou_results45_base,"a",%progbits
 .balign 4
 .global bayou_results45_base
 bayou_results45_base: .incbin "level2_data/results_base_v45.bin"
+.section .rodata.asset.bayou_results45_audio,"a",%progbits
 .balign 4
 .global bayou_results45_audio
 bayou_results45_audio: .incbin "level2_data/results_audio_v45.bin"
+.section .rodata.asset.bayou_map_world,"a",%progbits
 .balign 4
 .global bayou_map_world
 bayou_map_world: .incbin "level2_data/map_world_v45.bin"
+.section .rodata.asset.bayou_map_level,"a",%progbits
 .balign 4
 .global bayou_map_level
 bayou_map_level: .incbin "level2_data/map_bayou_v45.bin"
+.section .rodata.asset.bayou_map_world_audio,"a",%progbits
 .balign 4
 .global bayou_map_world_audio
 bayou_map_world_audio: .incbin "level2_data/map_world_audio_v45.bin"
+.section .rodata.asset.bayou_map_level_audio,"a",%progbits
 .balign 4
 .global bayou_map_level_audio
 bayou_map_level_audio: .incbin "level2_data/map_bayou_audio_v45.bin"
