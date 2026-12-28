@@ -1,6 +1,14 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.50 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.51 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.51 — Mountain Tops rock arch, fourth gem and second skull (work in progress)
+
+- Actual source third-lip descent and floating fourth gem: collected by ordinary airborne overlap, not on landing. A deliberate high jump bypasses the gem yet lands on the source arch. Expanded source near atlas and independently registered exterior mountain/sky, with source HUD/recording overlays excluded. Some permanently occluded rock and far pixels remain fitted.
+- Actual lower rock slope, spikes and fourth ladder, ordinary climb in both directions, grounded foot positions and valid camera bounds during descent. Genuine native mGBA cold resume on arch with four gems and prior save bytes preserved; a separate real unsupported right-edge gap still costs exactly one life.
+- Dark armed source guard: recovered running, ready, intentional flash and fallen cels, native movement, actual HP damage/recoil and two-hit defeat. Second skull creature, separate persistent flag and actual Skull 2 HUD; visible digit pixels survive cold reset and repeat strike does not duplicate it.
+- Native ROM 27,129,436 unpadded / 6,424,996 bytes headroom. SHA256 `f90fbbb34892cbbb1374b3dce5c022257fc7ff9ae955dfb1131a6004a9e938d7`. [Actual mGBA captures](proof/v0.51). Existing source-only audio preserved; exact original sound triggers, original physics/frame internals and physical hardware unverified.
+- **Next:** optional exterior heart, lower ledge and suspended plank bridge, next source gems and archer; continue later source route. Level 3 and the full game are still WIP.
 
 ## v0.50 — Mountain Tops third ladder and floating islands (work in progress)
 

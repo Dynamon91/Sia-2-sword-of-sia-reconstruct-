@@ -3,6 +3,14 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.51 — fourth gem, rock arch, fourth ladder and second skull
+
+- [x] Actual source gem 4 collected while airborne (x325,y736), independently tested deliberate miss without blocking arch landing. Native camera follows descent before ground; source independent near/far assets expanded; actual arch and lower floor feet.
+- [x] Fourth ladder x392 top y770/bottom y852, both directions, cold arch resume; source lower slope and spike damage; real right-edge gap retry.
+- [x] Dark armored guard source poses, native HP damage and two hits, persistent actual fallen defeat; second skull and source-style Skull 2 tally. Pixel comparison on actual opaque HUD digit and cold restart, no duplicate pickup.
+- [ ] Next source F1550–1610 optional exterior heart (visible x~490,y703), F1670–1750 lower ledge and suspended planks with green gems and archer; source repeat F8580–8700. Register further exterior far/near, actual signs and source actor cels.
+- [ ] Remaining Mountain Tops route, spell use, exact supplied-audio trigger review, full results and alternate routes. Physical hardware and exact original inner code unverified.
+
 ## v0.50 — third ladder, floating islands and lower armored guard
 
 - [x] Actual source third ladder from F970/1000/8395; true release at y638, two-way climb and earned native landing on three rock supports, lower real sloped terrain and spike intervals.

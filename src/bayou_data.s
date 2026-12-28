@@ -704,3 +704,38 @@ mountain50_guard_runs: .incbin "level3_data/mountain50_guard_runs.bin"
 .balign 4
 .global mountain50_guard_offs
 mountain50_guard_offs: .incbin "level3_data/mountain50_guard_offs.bin"
+
+.section .rodata.asset.mountain51_near,"a",%progbits
+.balign 4
+.global mountain51_near
+mountain51_near: .incbin "level3_data/mountain51_near.bin"
+
+.section .rodata.asset.mountain51_far,"a",%progbits
+.balign 4
+.global mountain51_far
+mountain51_far: .incbin "level3_data/mountain51_far.bin"
+
+.section .rodata.asset.mountain51_near_runs,"a",%progbits
+.balign 4
+.global mountain51_near_runs
+mountain51_near_runs: .incbin "level3_data/mountain51_near_runs.bin"
+
+.section .rodata.asset.mountain51_near_offs,"a",%progbits
+.balign 4
+.global mountain51_near_offs
+mountain51_near_offs: .incbin "level3_data/mountain51_near_offs.bin"
+
+.section .rodata.asset.mountain51_guard,"a",%progbits
+.balign 4
+.global mountain51_guard
+mountain51_guard: .incbin "level3_data/mountain51_guard.bin"
+
+.section .rodata.asset.mountain51_guard_runs,"a",%progbits
+.balign 4
+.global mountain51_guard_runs
+mountain51_guard_runs: .incbin "level3_data/mountain51_guard_runs.bin"
+
+.section .rodata.asset.mountain51_guard_offs,"a",%progbits
+.balign 4
+.global mountain51_guard_offs
+mountain51_guard_offs: .incbin "level3_data/mountain51_guard_offs.bin"
