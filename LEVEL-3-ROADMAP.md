@@ -3,6 +3,15 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.57 — eighth hanging ladder, exterior checkpoint and nest
+
+- [x] Actual source F9500–9770 upper exterior ledge, eighth hanging ladder (jump+Up, no ground snap, release, actual top and reverse route), bridge and fixed board. Distinct near/far scrolling with source-derived visible far pinnacle, cloud bank, mast and cable; footage-overlaid top edge suppressed. Some occluded terrain/sky and exact parallax remain fitted.
+- [x] Source bridge sparkle, white statue and intentional full white flash (F9554–9575); original small skull marker is not the trigger. Reuse earlier captured user-supplied source checkpoint cue, verify it starts exactly once and does not repeat on cold reopen/backtrack.
+- [x] Later source retry (F10671 onward) starts beside statue, not at level opening. F9845 and F11095 both show tally 5 when same first exterior gem is collected after death. Store actual earned snapshot separately from normal last-safe platform. Version-compatible pre-checkpoint CRC plus checksum-authenticated snapshot in existing 48-byte journal. Verify live and cold pending debit route, ordinary cold resume on a different platform, post-activation enemy defeat rollback, fall/life count, Game Over/Continue fallback, previous slots intact.
+- [x] Independent red bird nest, actual recovered wing/defeat cels, body and sword contact, three fitted hits; normal save/cold reload and checkpoint respawn. Nine implemented gems. Shared gem count helper for Game Over and gameplay, source-specific tenth gem not yet reached.
+- [ ] Next source F9770–9885 moving rope board, heart, gems on the cable, moving platform carries Sia relative to the same render/collision world pose. Test no-input carry through reversal, deliberate miss, real jumping, tenth and eleventh gems, true two-digit HUD and Game Over.
+- [ ] Finish original alternate bridge and further exterior/later caves, source results, actual audio triggers, animation and terrain/enemy collision. Level 3 remains unfinished; exact original engine and physical console unverified.
+
 ## v0.56 — upper cave, sixth/seventh ladder, four enemies, ninth gem
 
 - [x] Directly registered F9090–9500 source upper cave, actual suspended ladder ends/y720 and upper platform at y658. Native no ground snap, no-Up jump, deliberate lateral miss, valid jump catch, pause, top-out, reverse down/free drop and cold rollback. Source front-lip F9240–9350 second hang/pull and actual seventh ladder x1395 y582→476; source exact contact samples and both directions. Source far match F2010→F9260 NCC .961 recovers actual upper silhouette, no abrupt rectangular sky patch; earlier colors retained outside observed region.

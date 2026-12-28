@@ -1064,3 +1064,53 @@ mountain56_mace_offs: .incbin "level3_data/mountain56_mace_offs.bin"
 .balign 4
 .global mountain56_far
 mountain56_far: .incbin "level3_data/mountain56_far.bin"
+
+.section .rodata.asset.mountain57_near,"a",%progbits
+.balign 4
+.global mountain57_near
+mountain57_near: .incbin "level3_data/mountain57_near.bin"
+
+.section .rodata.asset.mountain57_near_runs,"a",%progbits
+.balign 4
+.global mountain57_near_runs
+mountain57_near_runs: .incbin "level3_data/mountain57_near_runs.bin"
+
+.section .rodata.asset.mountain57_near_offs,"a",%progbits
+.balign 4
+.global mountain57_near_offs
+mountain57_near_offs: .incbin "level3_data/mountain57_near_offs.bin"
+
+.section .rodata.asset.mountain57_far,"a",%progbits
+.balign 4
+.global mountain57_far
+mountain57_far: .incbin "level3_data/mountain57_far.bin"
+
+.section .rodata.asset.mountain57_statue,"a",%progbits
+.balign 4
+.global mountain57_statue
+mountain57_statue: .incbin "level3_data/mountain57_statue.bin"
+
+.section .rodata.asset.mountain57_statue_runs,"a",%progbits
+.balign 4
+.global mountain57_statue_runs
+mountain57_statue_runs: .incbin "level3_data/mountain57_statue_runs.bin"
+
+.section .rodata.asset.mountain57_statue_offs,"a",%progbits
+.balign 4
+.global mountain57_statue_offs
+mountain57_statue_offs: .incbin "level3_data/mountain57_statue_offs.bin"
+
+.section .rodata.asset.mountain57_sparkle,"a",%progbits
+.balign 4
+.global mountain57_sparkle
+mountain57_sparkle: .incbin "level3_data/mountain57_sparkle.bin"
+
+.section .rodata.asset.mountain57_sparkle_runs,"a",%progbits
+.balign 4
+.global mountain57_sparkle_runs
+mountain57_sparkle_runs: .incbin "level3_data/mountain57_sparkle_runs.bin"
+
+.section .rodata.asset.mountain57_sparkle_offs,"a",%progbits
+.balign 4
+.global mountain57_sparkle_offs
+mountain57_sparkle_offs: .incbin "level3_data/mountain57_sparkle_offs.bin"

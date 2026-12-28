@@ -217,7 +217,8 @@ static void stage_gameover_draw(int pick,int gems,int reset){
  text(96,44,count,1,CREAM);
  item(40,66,"CONTINUE",pick==0);
  item(40,96,"QUIT TO FILES",pick==1);
- if(reset)text(62,125,"RETRY LEVEL",1,GREEN);
+ if(reset==2)text(40,125,"RETRY CHECKPOINT",1,GREEN);
+ else if(reset)text(62,125,"RETRY LEVEL",1,GREEN);
  else text(54,125,"PROGRESS SAVED",1,GREEN);
  footer("A SELECT    B QUIT");
  wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
@@ -225,7 +226,7 @@ static void stage_gameover_draw(int pick,int gems,int reset){
 }
 
 void bayou_gameover_draw(int pick,int gems){stage_gameover_draw(pick,gems,0);}
-void mountain_gameover_draw(int pick,int gems){stage_gameover_draw(pick,gems,1);}
+void mountain_gameover_draw(int pick,int gems,int checkpoint){stage_gameover_draw(pick,gems,checkpoint?2:1);}
 
 extern const u16 bayou_map_world[],bayou_map_level[];
 extern const u32 bayou_map_world_audio[],bayou_map_level_audio[];
