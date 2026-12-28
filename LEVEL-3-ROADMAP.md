@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.69 — three final cable boards, source victory and native results
+
+- [x] Actual F12570–12930 three independently timed decks, source near cable anchors and background pillars, proper swept landings, horizontal/vertical rider carry and reverse traversal, source gems 21–23 and final rock contact.
+- [x] Native source victory pose and results, dynamic elapsed timer/health/gems/skulls/energy/rating; actual 23 gems/four skulls, score73. Cold results frozen with MTN2 clear bit, prior slots intact. Legacy historical timing remains unavailable so the inherited test fixture shows only its actual saved timer, not a copied recording score.
+- [x] Actual reverse first cable, cold gem retention, true unsupported fall/Game Over/Continue and own checkpoint rollback. Source result cue confirmed from user supplied audio, native result audio captured. 1,167 grounded contacts / 3,199 emulator frames. 225,120 exact projected rows.
+- [ ] Earlier alternate bridge F2320–2620 and final source animation, art, camera, audio QA; do not claim Level 3 complete until those pass. Do not invent later levels.
+
 ## v0.68 — source upper ladder, flyer and final cable launch
 
 - [x] Actual lower sign deck and source-visible lower rungs, real main ladder catch/pause/reverse and both way landings. Source F12300–12570 upper shelf, right pole, independent far cloud silhouettes and native source spin cel. Unseen lower branch not invented.

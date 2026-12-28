@@ -1,3 +1,9 @@
+## v0.69 checkpoint — Mountain Tops main source route reaches results (WIP)
+
+- [x] All three ending moving cables, all three remaining observed source gems, source final landing/victory and native variable results with frozen cold save.
+- [x] Actual reverse traversal, life loss and own checkpoint rollback, verified source result cue and native gameplay proof. 23 collected gems/four skulls in the tested route; exact original internals and occluded source areas remain fitted.
+- [ ] Earlier alternate Mountain Tops branch and final visual/animation/audio QA before declaring Level 3 complete. [Level 3 roadmap](LEVEL-3-ROADMAP.md).
+
 ## v0.47 checkpoint — Mountain Tops opening WIP
 
 - [x] Actual earned Bayou result → Island/Mountain Tops interactive map, loading and four source dialogues → native controllable opening.

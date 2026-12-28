@@ -2,6 +2,13 @@
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
 
+## v0.69 — final Mountain Tops cables and source results (work in progress)
+
+- Actual source F12570–12930 three independent moving cable decks; registered near attachment rocks and final shelf, independently scrolling pillars/clouds, source board cel and pulley/slings. Source occluded top and hidden rock pixels fitted from neighboring supplied texture; no baked character, HUD, gem or recording graphics. Near width 3584, far width 2560; preserved previous terrain and validated all 225,120 even-camera disjoint span projections.
+- Actual normal-input timed launch and swept deck collision, per-deck dwell/reversal and no-input carry, separate pickup bits for source gems 21–23, real final rock terrain ramp. The source victory pose and results are native, not video playback. Fully dynamic score from actual state: 23 gems, four skulls, 5 health points, 25 energy, rating 73. The v68 inherited timer starts after legacy migration; example results 00:30 from 1,808 ticks, not the original recorded 02:12. MTN2 clear flag bit3 freezes results; prior bank format/slots and checkpoint snapshots retain compatibility.
+- Actual reverse jump to cave, cold 21-gem restore, unsupported fall and own checkpoint rollback to nine gems, warm/cold result and retry equivalence, unchanged earlier slot regions. Native result cue is the exact previously supplied mixed audio, verified against Level3 at 431.418 sec; native result audio capture 82,292 samples/RMS 2,707. No external or synthesized music. 1,167 grounded contacts / 3,199 native frames. Unpadded 32,630,864 bytes / 923,568 free, ROM SHA-256 `45a92453353f0b4e6ccef1995c2be50986c56782edfe460b584a29350564be48`. [Actual native proof](proof/v0.69).
+- Next: earlier alternate bridge F2320–2620, source presentation and animation/audio audits, full source-supported completion before requesting later footage. Full game WIP, physical hardware untested.
+
 ## v0.68 — main cave ladder, upper flying creature and final launch (work in progress)
 
 - Registered source F12300–12570 lower sign deck, actual main ladder and upper shelf, clean right cliff and source cable pole. Source-visible lower rungs can be traversed down and up; their unseen destination is not invented. Actual source ladder catch, pause, reversal and both upper/lower landings. Native expanded indexed banks retain earlier near/scenery; source sky/cloud silhouettes remove the prior far rectangular seam, 100,240 projection rows exact.

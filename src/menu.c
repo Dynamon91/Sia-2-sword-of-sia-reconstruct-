@@ -197,6 +197,15 @@ void bayou_results_draw(const LevelResult*v){
  wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
  REG_DISPCNT=0x0403;copy_words(BUF,VRAM,19200);
 }
+extern const u16 mountain69_results_base[];
+void mountain_results_draw(const LevelResult*v){
+ copy_words(mountain69_results_base,BUF,19200);
+ result_pair(128,21,v->seconds/60);result_pair(152,21,v->seconds%60);
+ result_pair(64,53,v->gems);result_pair(64,93,v->skull_points);
+ result_pair(151,53,v->health);result_pair(151,93,v->energy);result_pair(168,125,v->rating);
+ wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
+ REG_DISPCNT=0x0403;copy_words(BUF,VRAM,19200);
+}
 void bayou_results_audio_update(int enabled,int*running,int*started){
  if(!enabled){menu_audio_stop(running);return;}
  if(*started){if(*running&&elapsed()>=BAYOU_RESULTS_AUDIO_SAMPLES*16u)menu_audio_stop(running);return;}

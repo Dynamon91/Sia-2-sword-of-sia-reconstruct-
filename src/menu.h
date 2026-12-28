@@ -16,6 +16,7 @@ void bayou_gameover_draw(int pick,int gems);
 void mountain_gameover_draw(int pick,int gems,int checkpoint);
 
 void bayou_results_draw(const LevelResult*v);
+void mountain_results_draw(const LevelResult*v);
 void bayou_results_audio_update(int enabled,int*running,int*started);
 
 void bayou_map_draw(int page);

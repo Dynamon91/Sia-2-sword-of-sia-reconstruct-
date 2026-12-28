@@ -1565,3 +1565,28 @@ mountain68_spin_runs: .incbin "level3_data/mountain68_spin_runs.bin"
 .balign 4
 .global mountain68_spin_offs
 mountain68_spin_offs: .incbin "level3_data/mountain68_spin_offs.bin"
+
+.section .rodata.asset.mountain69_near,"a",%progbits
+.balign 4
+.global mountain69_near
+mountain69_near: .incbin "level3_data/mountain69_strip.bin"
+
+.section .rodata.asset.mountain69_near_runs,"a",%progbits
+.balign 4
+.global mountain69_near_runs
+mountain69_near_runs: .incbin "level3_data/mountain69_near_runs.bin"
+
+.section .rodata.asset.mountain69_near_offs,"a",%progbits
+.balign 4
+.global mountain69_near_offs
+mountain69_near_offs: .incbin "level3_data/mountain69_near_offs.bin"
+
+.section .rodata.asset.mountain69_far,"a",%progbits
+.balign 4
+.global mountain69_far
+mountain69_far: .incbin "level3_data/mountain69_far.bin"
+
+.section .rodata.asset.mountain69_results_base,"a",%progbits
+.balign 4
+.global mountain69_results_base
+mountain69_results_base: .incbin "level3_data/mountain69_results_base.bin"

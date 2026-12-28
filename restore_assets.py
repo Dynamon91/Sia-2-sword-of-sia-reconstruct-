@@ -510,3 +510,17 @@ with zipfile.ZipFile(BytesIO(v68delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.68 actual upper shelf, source spin and native QA.')
+
+# v0.69 source ending cables, native results and verified earned fixture.
+v69parts=sorted((base/'checkpoint').glob('v0.69-delta.part-*'))
+assert len(v69parts)==1
+v69delta=b''.join(p.read_bytes() for p in v69parts)
+assert len(v69delta)==463805
+assert hashlib.sha256(v69delta).hexdigest()=='290bb142ba2dfc1195aa021b61bd7fda98418c3abb29cdc1bac6943ed8cb8823'
+with zipfile.ZipFile(BytesIO(v69delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.69 source final cables, results and native QA.')
