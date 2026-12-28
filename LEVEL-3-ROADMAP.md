@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.52 — exterior heart, suspended planks, archer, gems 5–6
+
+- [x] Optional source heart x488/y704: ordinary jump, independent bypass, +1 HP, consumed/healed HP atomically saved and tested via immediate midair cold boot.
+- [x] Correct near registration of actual sign ledge and three plank supports; rope gaps not solid, real failed jump costs one life; airborne gems 5 and 6 (x580/y836, x633/y840).
+- [x] Recovered actual archer and arrow cels; timing fitted. Demonstrated visible projectile, ranged damage, dodge, two hits and persistent defeat in native mGBA. Six gems/two skulls remain on cold reopen and older slots unchanged.
+- [ ] Next source F1840–1910 right slope, mace guard, long board; actual source route and later gems. Continue to source-supported results; source audio and spell mechanics still need review. Work in progress.
+
 ## v0.51 — fourth gem, rock arch, fourth ladder and second skull
 
 - [x] Actual source gem 4 collected while airborne (x325,y736), independently tested deliberate miss without blocking arch landing. Native camera follows descent before ground; source independent near/far assets expanded; actual arch and lower floor feet.

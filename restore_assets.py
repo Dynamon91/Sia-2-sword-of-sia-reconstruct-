@@ -289,3 +289,17 @@ with zipfile.ZipFile(BytesIO(v51delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.51 source arch, fourth gem, lower guard/skull and native QA.')
+
+# v0.52 registered optional heart, real suspended bridge, source archer and native QA.
+v52parts=sorted((base/'checkpoint').glob('v0.52-delta.part-*'))
+assert len(v52parts)==1
+v52delta=b''.join(p.read_bytes() for p in v52parts)
+assert len(v52delta)==138400
+assert hashlib.sha256(v52delta).hexdigest()=='efb90daadf00c0a4727789ad746b657bc5b372c5a27def9066acb5ef9fb43ea9'
+with zipfile.ZipFile(BytesIO(v52delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.52 source heart, suspended bridge, archer, and native QA.')

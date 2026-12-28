@@ -739,3 +739,53 @@ mountain51_guard_runs: .incbin "level3_data/mountain51_guard_runs.bin"
 .balign 4
 .global mountain51_guard_offs
 mountain51_guard_offs: .incbin "level3_data/mountain51_guard_offs.bin"
+
+.section .rodata.asset.mountain52_near,"a",%progbits
+.balign 4
+.global mountain52_near
+mountain52_near: .incbin "level3_data/mountain52_near.bin"
+
+.section .rodata.asset.mountain52_far,"a",%progbits
+.balign 4
+.global mountain52_far
+mountain52_far: .incbin "level3_data/mountain52_far.bin"
+
+.section .rodata.asset.mountain52_near_runs,"a",%progbits
+.balign 4
+.global mountain52_near_runs
+mountain52_near_runs: .incbin "level3_data/mountain52_near_runs.bin"
+
+.section .rodata.asset.mountain52_near_offs,"a",%progbits
+.balign 4
+.global mountain52_near_offs
+mountain52_near_offs: .incbin "level3_data/mountain52_near_offs.bin"
+
+.section .rodata.asset.mountain52_archer,"a",%progbits
+.balign 4
+.global mountain52_archer
+mountain52_archer: .incbin "level3_data/mountain52_archer.bin"
+
+.section .rodata.asset.mountain52_archer_runs,"a",%progbits
+.balign 4
+.global mountain52_archer_runs
+mountain52_archer_runs: .incbin "level3_data/mountain52_archer_runs.bin"
+
+.section .rodata.asset.mountain52_archer_offs,"a",%progbits
+.balign 4
+.global mountain52_archer_offs
+mountain52_archer_offs: .incbin "level3_data/mountain52_archer_offs.bin"
+
+.section .rodata.asset.mountain52_arrow,"a",%progbits
+.balign 4
+.global mountain52_arrow
+mountain52_arrow: .incbin "level3_data/mountain52_arrow.bin"
+
+.section .rodata.asset.mountain52_arrow_runs,"a",%progbits
+.balign 4
+.global mountain52_arrow_runs
+mountain52_arrow_runs: .incbin "level3_data/mountain52_arrow_runs.bin"
+
+.section .rodata.asset.mountain52_arrow_offs,"a",%progbits
+.balign 4
+.global mountain52_arrow_offs
+mountain52_arrow_offs: .incbin "level3_data/mountain52_arrow_offs.bin"
