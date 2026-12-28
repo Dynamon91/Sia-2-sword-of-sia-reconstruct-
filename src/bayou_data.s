@@ -674,3 +674,33 @@ mountain49_marker_runs: .incbin "level3_data/mountain49_marker_runs.bin"
 .balign 4
 .global mountain49_marker_offs
 mountain49_marker_offs: .incbin "level3_data/mountain49_marker_offs.bin"
+
+.section .rodata.asset.mountain50_near,"a",%progbits
+.balign 4
+.global mountain50_near
+mountain50_near: .incbin "level3_data/mountain50_near.bin"
+
+.section .rodata.asset.mountain50_near_runs,"a",%progbits
+.balign 4
+.global mountain50_near_runs
+mountain50_near_runs: .incbin "level3_data/mountain50_near_runs.bin"
+
+.section .rodata.asset.mountain50_near_offs,"a",%progbits
+.balign 4
+.global mountain50_near_offs
+mountain50_near_offs: .incbin "level3_data/mountain50_near_offs.bin"
+
+.section .rodata.asset.mountain50_guard,"a",%progbits
+.balign 4
+.global mountain50_guard
+mountain50_guard: .incbin "level3_data/mountain50_guard.bin"
+
+.section .rodata.asset.mountain50_guard_runs,"a",%progbits
+.balign 4
+.global mountain50_guard_runs
+mountain50_guard_runs: .incbin "level3_data/mountain50_guard_runs.bin"
+
+.section .rodata.asset.mountain50_guard_offs,"a",%progbits
+.balign 4
+.global mountain50_guard_offs
+mountain50_guard_offs: .incbin "level3_data/mountain50_guard_offs.bin"

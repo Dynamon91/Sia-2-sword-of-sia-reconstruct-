@@ -1,6 +1,14 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.49 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.50 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.50 — Mountain Tops third ladder and floating islands (work in progress)
+
+- Recovered the actual third ladder, two detached floating rocks, the visible third rock lip and lower sloped spike floor from repeated, registered source frames. Native Down releases Sia into airborne motion at the last rung, with ordinary jump/up reverse catch and exact fitted terrain support on all four new platforms. No fake grounded snap or forced life loss while climbing.
+- Recovered two observed green armored guard cels with native contact damage, sword hits, intentional damage flash and defeat persistence. The source blue energy orb is collectible, with the original-style energy HUD and durable pickup flag. The original fallen cel is occluded; defeat presentation and Mountain Tops spell-use mechanics remain to refine.
+- Genuine earned v0.49 three-gem floor save: cold reset mid-rung and midair restores last safe floor, cold island reload, reverse climb, three floating rocks, guard HP damage and one-life retry, orb and saved defeat, reverse floor jump, genuine missed right gap with exactly one life debit. Previous slots and frozen Bayou bytes remain retained. Source exact internal physics and masked pixels are fitted, not original code.
+- Native ROM 26,491,524 unpadded / 7,062,908 bytes headroom. SHA256 `0a325db9d0aa713f809317ad4105b9698c8507bdf4fc2080c1791f03c4a34a75`. [Actual mGBA captures](proof/v0.50); physical hardware untested.
+- **Next:** fourth gem, rock arch and fourth ladder, lower dark guard and second skull. The source route beyond this point, spell use and audio trigger refinement are still work in progress.
 
 ## v0.49 — Mountain Tops lower cliff and third gem (work in progress)
 

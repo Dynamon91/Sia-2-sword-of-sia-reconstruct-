@@ -3,6 +3,14 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.50 — third ladder, floating islands and lower armored guard
+
+- [x] Actual source third ladder from F970/1000/8395; true release at y638, two-way climb and earned native landing on three rock supports, lower real sloped terrain and spike intervals.
+- [x] Source lower armored guard, contact damage, two sword hits, intentional source-style damage flash and saved defeat. Blue orb pickup and source-style energy HUD, cold persistence. Native spell use still pending.
+- [x] Mid-rung/midair cold rollback, earned island reset, reverse traversal, HP0 guard retry and genuine new right gap one life, prior save bytes preserved. Expanded near bounds and exact previous upper atlas.
+- [ ] Next: source F1210–1270 / F8430+ rock arch and gem 4, fourth ladder; F1300–1420 dark armed guard, second skull. Recover clean arch exposures; implement actual support and backtracking. Current three gems deliberately WIP.
+- [ ] Further source ropes/lifts, combat, magic, complete results and source audio timing. Do not invent later levels.
+
 ## v0.49 — lower shelf, guard island, skull and third gem
 
 - [x] Source lower shelf and three additional source ledges; true terrain and reverse guard/left route.

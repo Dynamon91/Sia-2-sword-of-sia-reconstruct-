@@ -261,3 +261,17 @@ with zipfile.ZipFile(BytesIO(v49delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.49 source lower cliff, guard, skull, native renderer and QA.')
+
+# v0.50 source third ladder, floating islands, lower cave and native QA.
+v50parts=sorted((base/'checkpoint').glob('v0.50-delta.part-*'))
+assert len(v50parts)==1
+v50delta=b''.join(p.read_bytes() for p in v50parts)
+assert len(v50delta)==80517
+assert hashlib.sha256(v50delta).hexdigest()=='818a4f744a77604ef05ef457544574179bb1f05220112112e506ffe4a9618c99'
+with zipfile.ZipFile(BytesIO(v50delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.50 native ladder, floating platforms, lower guard and source QA.')
