@@ -1,6 +1,14 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.52 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.53 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.53 — Mountain Tops right slope, mace, second archer and collision/scrolling polish (work in progress)
+
+- Source right cliff peak and slope, continuous suspended board and second sign/short board now playable with measured terrain contact and two-way seam transitions. The next wide rope gap is a true unsupported fall, not a hidden solid bridge. Six gems and two skulls retained; no speculative pickups added.
+- Source mace runner/ready/raised, hit stars, airborne knockdown and fallen cels (F1870/F1930, F8860/F8890). Independent second archer source aim/release/crouch/knockdown/fallen cels and its own arrow. Actual fitted source-shaped blade, active mace weapon, player body, enemy body and arrow-leading-tip collision rectangles. Proven nonlethal mace contact, actual ranged arrow wound, airborne dodge, archer overhead clearance versus body contact, three mace and two archer strikes, separate durable defeat bits and both arrow streams live simultaneously in alternate route.
+- Smooth two-pixel native horizontal scrolling with separate far parallax and aligned DMA16 renderer; both phases tested without timing/OBJ failures. Actual source three-phase companion wing animation during long-board jump; static source cloud/rope kept static (no fabricated sway). Source art and occluded pixels remain fitted where not observed.
+- Native ROM 28,492,028 unpadded / 5,062,404 bytes headroom. SHA256 `ed45e38f19fd615018869a193dd129700a04f8fe55d53e0a05aabccca5b8ed33`. [Actual mGBA captures](proof/v0.53). Source-only mixed audio retained; physical hardware, exact original physics and some original animations remain unverified.
+- **Next:** lower archer and diagonal arrow, observed empty heart/fall/prone/life tally/loading/restart, jump to next cave. Further source animation, collision, scrolling and audio audits throughout prior routes and the remainder of Level 3. Full game WIP.
 
 ## v0.52 — Mountain Tops exterior heart, suspended bridge and archer (work in progress)
 

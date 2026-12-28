@@ -3,6 +3,14 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.53 — right slope, long suspended board, second sign, combat and fine scroll
+
+- [x] Actual source sloped rock and attached board, accurate fitted foot/contact and two-way seams, second sign/short board, actual gap fall life debit. No new gem before source shows it.
+- [x] Source mace ready/run/raised/flash/tumble/fallen, second archer aim/release/crouch/knockdown/fallen, independent arrows and flags with cold journal. Native explicit body, blade, mace weapon and leading arrow tip collision; tested over-head clear, body collision, ranged damage and dodge; no arrow credited as melee contact.
+- [x] Finer two-pixel horizontal native scrolling, independent parallax and stack-safe DMA16; both camera phases verified. Source companion wing phases along jump; actual source stationary cloud/rope not arbitrarily animated. Further original animations and old enemy/player collision need review throughout.
+- [ ] Next source F8930–8970 lower archer and diagonal arrow, true large gap jump and cave. Source F2030–2130 empty HP, prone Sia, animated life icon and count 2; F2150–2210 loading; F2230–2290 retry opening dialogue. Implement visual and cold-reset single life debit tests; distinguish nonfinal retry from existing true void and zero-life Game Over. Source original retry collectible reset unconfirmed.
+- [ ] Continue remaining source-supported route, spell use, exact supplied-audio trigger review, complete results and alternate routes. Physical hardware and exact original code unverified.
+
 ## v0.52 — exterior heart, suspended planks, archer, gems 5–6
 
 - [x] Optional source heart x488/y704: ordinary jump, independent bypass, +1 HP, consumed/healed HP atomically saved and tested via immediate midair cold boot.

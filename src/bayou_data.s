@@ -789,3 +789,68 @@ mountain52_arrow_runs: .incbin "level3_data/mountain52_arrow_runs.bin"
 .balign 4
 .global mountain52_arrow_offs
 mountain52_arrow_offs: .incbin "level3_data/mountain52_arrow_offs.bin"
+
+.section .rodata.asset.mountain53_near,"a",%progbits
+.balign 4
+.global mountain53_near
+mountain53_near: .incbin "level3_data/mountain53_near.bin"
+
+.section .rodata.asset.mountain53_far,"a",%progbits
+.balign 4
+.global mountain53_far
+mountain53_far: .incbin "level3_data/mountain53_far.bin"
+
+.section .rodata.asset.mountain53_near_runs,"a",%progbits
+.balign 4
+.global mountain53_near_runs
+mountain53_near_runs: .incbin "level3_data/mountain53_near_runs.bin"
+
+.section .rodata.asset.mountain53_near_offs,"a",%progbits
+.balign 4
+.global mountain53_near_offs
+mountain53_near_offs: .incbin "level3_data/mountain53_near_offs.bin"
+
+.section .rodata.asset.mountain53_mace,"a",%progbits
+.balign 4
+.global mountain53_mace
+mountain53_mace: .incbin "level3_data/mountain53_mace.bin"
+
+.section .rodata.asset.mountain53_mace_runs,"a",%progbits
+.balign 4
+.global mountain53_mace_runs
+mountain53_mace_runs: .incbin "level3_data/mountain53_mace_runs.bin"
+
+.section .rodata.asset.mountain53_mace_offs,"a",%progbits
+.balign 4
+.global mountain53_mace_offs
+mountain53_mace_offs: .incbin "level3_data/mountain53_mace_offs.bin"
+
+.section .rodata.asset.mountain53_archer,"a",%progbits
+.balign 4
+.global mountain53_archer
+mountain53_archer: .incbin "level3_data/mountain53_archer.bin"
+
+.section .rodata.asset.mountain53_archer_runs,"a",%progbits
+.balign 4
+.global mountain53_archer_runs
+mountain53_archer_runs: .incbin "level3_data/mountain53_archer_runs.bin"
+
+.section .rodata.asset.mountain53_archer_offs,"a",%progbits
+.balign 4
+.global mountain53_archer_offs
+mountain53_archer_offs: .incbin "level3_data/mountain53_archer_offs.bin"
+
+.section .rodata.asset.mountain53_stars,"a",%progbits
+.balign 4
+.global mountain53_stars
+mountain53_stars: .incbin "level3_data/mountain53_stars.bin"
+
+.section .rodata.asset.mountain53_stars_runs,"a",%progbits
+.balign 4
+.global mountain53_stars_runs
+mountain53_stars_runs: .incbin "level3_data/mountain53_stars_runs.bin"
+
+.section .rodata.asset.mountain53_stars_offs,"a",%progbits
+.balign 4
+.global mountain53_stars_offs
+mountain53_stars_offs: .incbin "level3_data/mountain53_stars_offs.bin"

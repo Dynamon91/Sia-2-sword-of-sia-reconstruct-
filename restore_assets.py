@@ -303,3 +303,17 @@ with zipfile.ZipFile(BytesIO(v52delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.52 source heart, suspended bridge, archer, and native QA.')
+
+# v0.53 source right slope, mace, second archer, sign and native QA.
+v53parts=sorted((base/'checkpoint').glob('v0.53-delta.part-*'))
+assert len(v53parts)==1
+v53delta=b''.join(p.read_bytes() for p in v53parts)
+assert len(v53delta)==171468
+assert hashlib.sha256(v53delta).hexdigest()=='e1277feea7811766b3ea8a80a6db42140538c8357de5e0ec11b31786bbf186c3'
+with zipfile.ZipFile(BytesIO(v53delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.53 source slope, mace/archer, fine scroll and native QA.')
