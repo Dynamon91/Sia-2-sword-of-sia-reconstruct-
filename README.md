@@ -1,6 +1,12 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.64 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.65 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.65 — Mountain Tops upper cable anchor and spike rock (work in progress)
+
+- Registered F11980–12100; recovered the actual upper rocky island, wooden cable pole and visible cable, spike rock and actual guard ready cel. Same-species source hit/tumble/prone cels retained; two visible sword hits fit the source. Hidden geometry is fitted, not presented as recovered engine data.
+- Corrected the moving deck from a fitted upper y762 to source-observed y810 with a 100-tick stationary dwell. Actual board carry, controller jump onto upper island, guard body contact damage, two sword hits, cold defeated state, reverse board jump, real spike head collision and unsafe anchor protection. Actual gap fall restores the player's own 9-gem checkpoint, warm/cold retry identical. 17 gems/3 skulls retained.
+- Lossless exterior strip packing stores changed x1024–2559 rows445–1004 and reuses the unchanged left bank. Recovered 517,260 bytes net headroom; original cave retained. 820 terrain contact checks, 3,549 native frames in new test. Unpadded 31,662,680 bytes / 1,891,752 free. Native ROM SHA-256 `93af997859f43e502261e448b1a4a66bdbae773b204330ae663ba0f19cbfaa1d`. [Actual mGBA captures](proof/v0.65). Existing source audio remains unchanged; physical hardware untested. Next: moving cable and final cave.
 
 ## v0.64 — Mountain Tops vertical moving board and diagonal archer (work in progress)
 

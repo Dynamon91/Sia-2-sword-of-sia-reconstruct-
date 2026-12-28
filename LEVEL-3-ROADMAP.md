@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.65 — source upper cable pole and spike rock
+
+- [x] Source F11980–12100 upper island, pole and visible cable, spike rock with individually fitted spike heads, same-species source guard two-hit defeat. Actual body and spike contact reduce HP.
+- [x] Source-measured board upper stop y810 (100 tick dwell), real no-input carry / reverse jump, normal cold restart upper island and defeated guard. Spike rock never becomes a safe respawn. Actual void life-loss and own checkpoint rollback, warm/cold equivalence.
+- [x] Lossless exterior horizontal strip with unchanged left bank and cave preserved; 820 actual grounded contact checks and 3,549 native frames.
+- [ ] Next source F12060–12230 moving cable/deck and further final cave route. Earlier alternate bridge still pending; remaining source results, audio and animation QA. Full game WIP, physical hardware untested.
+
 ## v0.64 — actual moving board and lower diagonal archer
 
 - [x] Source F10460–10560/repeat F11650–11760: actual vertical wooden deck and lower island, restrained source crest repair, separate exterior width 2560 and far 1920, previous legacy rows/banks intact.

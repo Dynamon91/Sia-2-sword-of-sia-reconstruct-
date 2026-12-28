@@ -1415,3 +1415,33 @@ mountain64_arrow_runs: .incbin "level3_data/mountain64_arrow_runs.bin"
 .balign 4
 .global mountain64_arrow_offs
 mountain64_arrow_offs: .incbin "level3_data/mountain64_arrow_offs.bin"
+
+.section .rodata.asset.mountain65_near,"a",%progbits
+.balign 4
+.global mountain65_near
+mountain65_near: .incbin "level3_data/mountain65_strip.bin"
+
+.section .rodata.asset.mountain65_near_runs,"a",%progbits
+.balign 4
+.global mountain65_near_runs
+mountain65_near_runs: .incbin "level3_data/mountain65_near_runs.bin"
+
+.section .rodata.asset.mountain65_near_offs,"a",%progbits
+.balign 4
+.global mountain65_near_offs
+mountain65_near_offs: .incbin "level3_data/mountain65_near_offs.bin"
+
+.section .rodata.asset.mountain65_guard,"a",%progbits
+.balign 4
+.global mountain65_guard
+mountain65_guard: .incbin "level3_data/mountain65_guard.bin"
+
+.section .rodata.asset.mountain65_guard_runs,"a",%progbits
+.balign 4
+.global mountain65_guard_runs
+mountain65_guard_runs: .incbin "level3_data/mountain65_guard_runs.bin"
+
+.section .rodata.asset.mountain65_guard_offs,"a",%progbits
+.balign 4
+.global mountain65_guard_offs
+mountain65_guard_offs: .incbin "level3_data/mountain65_guard_offs.bin"

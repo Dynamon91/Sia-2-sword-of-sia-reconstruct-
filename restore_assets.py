@@ -454,3 +454,17 @@ with zipfile.ZipFile(BytesIO(v64delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.64 source moving board, diagonal archer, source cels and native QA.')
+
+# v0.65 source upper island, spike rock, lossless strip and native QA.
+v65parts=sorted((base/'checkpoint').glob('v0.65-delta.part-*'))
+assert len(v65parts)==1
+v65delta=b''.join(p.read_bytes() for p in v65parts)
+assert len(v65delta)==343309
+assert hashlib.sha256(v65delta).hexdigest()=='042fc4c5fe07a4dfef4d5dd10ec2cf584a46064f3485728c297db4cb2aea5015'
+with zipfile.ZipFile(BytesIO(v65delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.65 source upper anchor, source cels, strip, and native QA.')
