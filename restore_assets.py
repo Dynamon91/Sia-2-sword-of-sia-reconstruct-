@@ -468,3 +468,17 @@ with zipfile.ZipFile(BytesIO(v65delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.65 source upper anchor, source cels, strip, and native QA.')
+
+# v0.66 source second cable, source far pillar and independent board.
+v66parts=sorted((base/'checkpoint').glob('v0.66-delta.part-*'))
+assert len(v66parts)==1
+v66delta=b''.join(p.read_bytes() for p in v66parts)
+assert len(v66delta)==373114
+assert hashlib.sha256(v66delta).hexdigest()=='a063b1cb1104fd42bd6c1dd495a5d6510e3f1f1e468c00fed06e047a5c531e05'
+with zipfile.ZipFile(BytesIO(v66delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.66 source second cable, far pillar, moving board and native QA.')

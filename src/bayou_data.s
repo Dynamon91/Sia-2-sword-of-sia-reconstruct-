@@ -1445,3 +1445,53 @@ mountain65_guard_runs: .incbin "level3_data/mountain65_guard_runs.bin"
 .balign 4
 .global mountain65_guard_offs
 mountain65_guard_offs: .incbin "level3_data/mountain65_guard_offs.bin"
+
+.section .rodata.asset.mountain66_near,"a",%progbits
+.balign 4
+.global mountain66_near
+mountain66_near: .incbin "level3_data/mountain66_strip.bin"
+
+.section .rodata.asset.mountain66_near_runs,"a",%progbits
+.balign 4
+.global mountain66_near_runs
+mountain66_near_runs: .incbin "level3_data/mountain66_near_runs.bin"
+
+.section .rodata.asset.mountain66_near_offs,"a",%progbits
+.balign 4
+.global mountain66_near_offs
+mountain66_near_offs: .incbin "level3_data/mountain66_near_offs.bin"
+
+.section .rodata.asset.mountain66_far,"a",%progbits
+.balign 4
+.global mountain66_far
+mountain66_far: .incbin "level3_data/mountain66_far.bin"
+
+.section .rodata.asset.mountain66_board,"a",%progbits
+.balign 4
+.global mountain66_board
+mountain66_board: .incbin "level3_data/mountain66_board.bin"
+
+.section .rodata.asset.mountain66_board_runs,"a",%progbits
+.balign 4
+.global mountain66_board_runs
+mountain66_board_runs: .incbin "level3_data/mountain66_board_runs.bin"
+
+.section .rodata.asset.mountain66_board_offs,"a",%progbits
+.balign 4
+.global mountain66_board_offs
+mountain66_board_offs: .incbin "level3_data/mountain66_board_offs.bin"
+
+.section .rodata.asset.mountain66_nest_preview,"a",%progbits
+.balign 4
+.global mountain66_nest_preview
+mountain66_nest_preview: .incbin "level3_data/mountain66_nest_preview.bin"
+
+.section .rodata.asset.mountain66_nest_preview_runs,"a",%progbits
+.balign 4
+.global mountain66_nest_preview_runs
+mountain66_nest_preview_runs: .incbin "level3_data/mountain66_nest_preview_runs.bin"
+
+.section .rodata.asset.mountain66_nest_preview_offs,"a",%progbits
+.balign 4
+.global mountain66_nest_preview_offs
+mountain66_nest_preview_offs: .incbin "level3_data/mountain66_nest_preview_offs.bin"

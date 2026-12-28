@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.66 — moving cable board and cave approach
+
+- [x] Actual F12060–12240 board and pulley/slings, source cable, source far pillar and clouds; right cliff registered with separately animated source nest preview (next cave not yet reachable). No recording overlay or actors baked; occluded interior fitted.
+- [x] Genuine controller braked jump from upper island; board feet x2193/y750→x2346/y707, both directions, no-input carry; independent 18th gem and orb collected on actual ride. Reverse jump and cold static anchor, no duplicate pickup.
+- [x] Unsigned bit31 independently journals the third source orb; prior 48-byte records intact. Actual unsupported fall and 18→9 player checkpoint rollback, warm/cold equivalent; 745 grounded contacts / 2,110 native emulator frames.
+- [ ] Next source F12240–12300 final cave entry: actual left lip and ledge, two new green gems, source skull and nest, ladder. Before adding flags, implement backwards-compatible journal extension and run all old saves/slots/checkpoint migration tests. Earlier alternate bridge F2320–2620 remains; source finale/results, audio and animation QA. Full game WIP, physical hardware untested.
+
 ## v0.65 — source upper cable pole and spike rock
 
 - [x] Source F11980–12100 upper island, pole and visible cable, spike rock with individually fitted spike heads, same-species source guard two-hit defeat. Actual body and spike contact reduce HP.

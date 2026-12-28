@@ -1,6 +1,12 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.65 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.66 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.66 — Mountain Tops second suspended cable board (work in progress)
+
+- Source F12060–12240 actual moving deck, separate slings/pulley and clean source cable, new independent far pillar, source sky gradient (removed previous upper pale seam) and cloud exposures, right cliff and two source nest preview cels; no actors or recording UI baked into scenery. Occluded cliff interior and return timing fitted. The next cave ledge, skull, bird and gems are visible source previews and not yet reachable; no full-level completion claim.
+- Actual 153-pixel cable travel x2193→2346, foot y750→707; ~1 pixel/native tick with measured left dwell and fitted far dwell/return. Real braked jump onto board, swept top, no-input horizontal/vertical rider carry through both reversals and normal reverse jump to safe upper island. Actual source gem x2279/y717 (18th gem) and independent blue orb x2330/y695 from body contact during ride; timed source orb HUD and existing supplied cue.
+- Unsigned independent orb bit31 preserved by previous 48-byte journal layout, real cold board recovery to prior safe island retains 18 and orb without duplicate reward. Actual unsupported right approach fall commits one life, Continue restores own 9-gem checkpoint including cleared new pickup bit; warm/cold retry byte-identical. 745 grounded contacts / 2,110 native frames in new test. Unpadded 31,686,244 bytes / 1,868,188 free. Native ROM SHA-256 `db071919503ef75429950a7c97685567efc599d8599832e04d388f584d00d8d8`. [Actual mGBA captures](proof/v0.66). Existing supplied audio assets unchanged; physical hardware untested. Next: final cave, source skull/enemy, ladder and result; backwards-compatible journal extension needed beyond bit31.
 
 ## v0.65 — Mountain Tops upper cable anchor and spike rock (work in progress)
 
