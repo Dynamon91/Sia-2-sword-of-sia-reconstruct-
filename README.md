@@ -1,6 +1,13 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.58 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.59 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.59 — Mountain Tops right arch and lower island route (work in progress)
+
+- Native moving-board jump now reaches the original right fixed deck and arch (F9890–9970). Retained original summit silhouette, arch opening, pink shelf, wood and rope. Direct source registration +73,-50 F9910, +103,+14 F9920, clean F9970 +14,+45 near match (NCC .998 rock/.995 deck). Widened near/far atlases and separately preserved the prior cave's rightmost strip byte-exact. Source F10025 lower distant pinnacle/mist replaces part of the old flat cutoff; other occluded edges and distant base continuation remain fitted.
+- Actual tan guard ready F9890, source white-hit style, airborne knockdown F9936 and prone F9960. Independent fitted two-hit encounter with real body and blade boxes, airborne attack and second grounded attack, source hit effect/cue. Deliberate body contact reduces HP; correctly timed blade attacks defeat the guard without damage. Both alive/defeated cold states verified. Source observed no additional ranged/whip attack, so none invented.
+- Source lower path F9970–10030: true unsupported descent onto first plain island, actual third exterior green gem x1837/y465, spike rock with four fitted tip boxes, fourth exterior gem x1725/y494 and west plain island. Real 11→12→13 tally; bad step hits actual spikes and ordinary cold recovery retains last safe island, correctly timed jump clears all spikes. Reverse jumps from western island to first island and back onto arch verified. Normal cold save retains 13, guard defeat, HP and earlier files; actual loss/Continue 13→9 restores checkpoint and enemy. The v0.58 intentional-miss test now uses a true gap at x1659 because former WIP void x1713 has an authentic recovered island; the genuine previous earned save remains unchanged.
+- Native ROM 30,396,344 unpadded / 3,158,088 bytes headroom, SHA-256 `5095f532d513d024dd8547bda3802aefc4fd56e6805d436a6650cb4caec28f67`. [Actual mGBA captures](proof/v0.59). Existing supplied mixed audio preserved. **Next:** lower spike island and next moving board, later descent and original upper alternate route, remaining animation/collision, audio triggers and results. Full game WIP, physical GBA untested; no claim of original engine source.
 
 ## v0.58 — Mountain Tops suspended moving board (work in progress)
 

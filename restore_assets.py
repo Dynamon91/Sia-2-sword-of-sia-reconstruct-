@@ -384,3 +384,17 @@ with zipfile.ZipFile(BytesIO(v58delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.58 moving cable platform, source scenery, pickups and native QA.')
+
+# v0.59 actual source arch, guard and lower island route.
+v59parts=sorted((base/'checkpoint').glob('v0.59-delta.part-*'))
+assert len(v59parts)==1
+v59delta=b''.join(p.read_bytes() for p in v59parts)
+assert len(v59delta)==247887
+assert hashlib.sha256(v59delta).hexdigest()=='686adda8a547ef39e2f4a8a55c3c0d9346206be3c766e8a226200afe9d64e98e'
+with zipfile.ZipFile(BytesIO(v59delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.59 source arch, guard and lower island route.')

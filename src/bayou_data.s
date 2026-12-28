@@ -1149,3 +1149,53 @@ mountain58_board_runs: .incbin "level3_data/mountain58_board_runs.bin"
 .balign 4
 .global mountain58_board_offs
 mountain58_board_offs: .incbin "level3_data/mountain58_board_offs.bin"
+
+.section .rodata.asset.mountain59_near,"a",%progbits
+.balign 4
+.global mountain59_near
+mountain59_near: .incbin "level3_data/mountain59_near.bin"
+
+.section .rodata.asset.mountain59_near_runs,"a",%progbits
+.balign 4
+.global mountain59_near_runs
+mountain59_near_runs: .incbin "level3_data/mountain59_near_runs.bin"
+
+.section .rodata.asset.mountain59_near_offs,"a",%progbits
+.balign 4
+.global mountain59_near_offs
+mountain59_near_offs: .incbin "level3_data/mountain59_near_offs.bin"
+
+.section .rodata.asset.mountain59_far,"a",%progbits
+.balign 4
+.global mountain59_far
+mountain59_far: .incbin "level3_data/mountain59_far.bin"
+
+.section .rodata.asset.mountain59_guard,"a",%progbits
+.balign 4
+.global mountain59_guard
+mountain59_guard: .incbin "level3_data/mountain59_guard.bin"
+
+.section .rodata.asset.mountain59_guard_runs,"a",%progbits
+.balign 4
+.global mountain59_guard_runs
+mountain59_guard_runs: .incbin "level3_data/mountain59_guard_runs.bin"
+
+.section .rodata.asset.mountain59_guard_offs,"a",%progbits
+.balign 4
+.global mountain59_guard_offs
+mountain59_guard_offs: .incbin "level3_data/mountain59_guard_offs.bin"
+
+.section .rodata.asset.mountain59_legacy,"a",%progbits
+.balign 4
+.global mountain59_legacy
+mountain59_legacy: .incbin "level3_data/mountain59_legacy.bin"
+
+.section .rodata.asset.mountain59_legacy_runs,"a",%progbits
+.balign 4
+.global mountain59_legacy_runs
+mountain59_legacy_runs: .incbin "level3_data/mountain59_legacy_runs.bin"
+
+.section .rodata.asset.mountain59_legacy_offs,"a",%progbits
+.balign 4
+.global mountain59_legacy_offs
+mountain59_legacy_offs: .incbin "level3_data/mountain59_legacy_offs.bin"

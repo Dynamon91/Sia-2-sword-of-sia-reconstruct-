@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.59 — source right-hand arch, guard, lower islands
+
+- [x] Actual jump from the moving board to the right fixed destination board and pink rock shelf. Original right rock arch and summit direct registered from F9890–9970 with clean source exposures, separate far parallax and lower pillar/mist detail; wider atlas preserves previous cave right strip exactly.
+- [x] Source tan guard actual ready/white-hit/tumble/prone cels, independent fitted two-hit battle. Real body wound and ordinary cold live guard, air sword contact, ground sword defeat, persistent defeated cold state. Source hit cue reused. No additional unobserved ranged attack.
+- [x] F9970/F9985/F10030 source plain rock island and spiked island. Third and fourth exterior gems (x1837/y465, x1725/y494) acquired through actual descent and west jump; 13 implemented. Individual spike-tip overlap hurts, avoiding tips in real jump does not. Safe cold state, reverse jumps back to arch, actual fall/Game Over 13 and Continue/checkpoint rollback 9, earlier slots/levels retained. Old v58 miss test moves to newly confirmed gap instead of now-recovered lower island.
+- [ ] Next source F10030–10100+ lower-left spiked island and suspended board, further lower route. Source actual left-side scenery previewed but not yet reachable. Recover every remaining source supported level section and results, original alternate bridge F2320–2620, animation/collision/audio audit. Level 3 WIP, physical hardware and original engine unverified.
+
 ## v0.58 — moving rope platform, two exterior gems and authentic tally
 
 - [x] Actual source F9770–9900 board and sloped cable; F9820 clean deck and F9900 pulley, source-colored slings, independent same-world render/collision and carry pose. Native input jump from fixed board, descent, two direction reversals, constant local rider offset and reverse jump, deliberate missed boarding and actual fall. Reversal is fitted because it is not shown directly. F9970 clean right arch visible; next landing not reachable yet.
