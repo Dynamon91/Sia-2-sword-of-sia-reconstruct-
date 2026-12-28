@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.61 — lossless cartridge space recovery
+
+- [x] Actual linked foreground bank reduced by storing full-width rows 445–813 only; row boundaries, full occupancy spans, prior cave strip and far banks exactly equal to v0.60.
+- [x] Native full regression, exact compared frame streams from v55 cave and v60 lifts, 532 exact captures and 14 earned save files; no gameplay or source audio change.
+- [ ] Next source F10220–10430: lower skull deck (F10280 near 1680,709; F10320 near 1648,700), optional gem x1792/y760, rock island x1800–1857 around y830 and gem x1852/y800; next green gem x1899/y856. Registration NCC .998 on island F10285–10330 and .935 F10355. Source skull collectible, not contact-damage enemy, actual slash/dissolve/tally F10305–10330. Earlier alternate bridge still pending.
+- [ ] Complete actual source route, collision, animation, audio cues and results. WIP.
+
 ## v0.60 — source two vertical platforms and lower sign ledge
 
 - [x] Actual F10030/F10070–10180 separate vertical boards. Extracted two clean F10120 wooden deck cels, removed baked preview, verified one-way swept airborne collision and exact feet-to-actual-top carry. Source board 1 native arrival y607 (source around609), source board2 y683→652→lower, fitted reversal/dwell. Separate phases, both direction changes and transient cold SRAM anchors; true missed jumps remain falls.

@@ -270,19 +270,19 @@ __attribute__((section(".iwram"),noinline,long_call))
 static void mtn_draw(int cx,int cy,int front,int exterior){
  volatile u16*dst=(volatile u16*)(front?0x06000000:0x0600A000);
  int sx=cx+24,fx=((cx*2)/3+24)&~1,fy=cy/5;
- const u8*mainnear=exterior?mountain60_near:mountain59_near;
  const u16*mainoffs=exterior?mountain60_near_offs:mountain59_near_offs;
  const u16*mainruns=exterior?mountain60_near_runs:mountain59_near_runs;
  for(int y=0;y<160;y++){
   volatile u16*row=dst+y*120;const u8*far=exterior?mountain60_far+(fy+y)*MTN_FAR_W+fx:mountain56_far+(fy+y)*1280+fx;
   if(fx&2)by_dma16(far,row,120);else by_dma32(far,(volatile u32*)row,60);
   int wy=cy+y;
+  const u8*nearrow=(exterior&&wy>=445&&wy<814)?mountain60_near+(wy-445)*MTN_NEAR_W:mountain59_near+wy*MTN_NEAR_W;
   // The lower exterior loop overlaps the earlier cave in world x/y.
   // Keep the previous cave's rightmost strip byte-exact whenever the
   // exterior route is not active. No second full atlas is needed.
   int legacy=!exterior&&sx+240>1604;
   for(int pass=0;pass<(legacy?2:1);pass++){
-   const u8*n=pass?mountain59_legacy+wy*100:mainnear+wy*MTN_NEAR_W;
+   const u8*n=pass?mountain59_legacy+wy*100:nearrow;
    const u16*o=pass?mountain59_legacy_offs:mainoffs;
    const u16*rs=pass?mountain59_legacy_runs:mainruns;
    int off=pass?1604:0,limit=legacy&&!pass?clamp(1604,sx,sx+240):sx+240;

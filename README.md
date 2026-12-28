@@ -1,6 +1,13 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.60 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.61 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.61 — lossless cartridge-space recovery (work in progress)
+
+- Store the exterior foreground's changed full-width rows 445–813 once; reuse the earlier bank on every other row, preserving exact indexed colors and spans, both far banks and the non-exterior cave strip.
+- Recovered **1,730,180 bytes** of real ROM headroom without reducing image quality, animation, scrolling, gameplay, music or sound assets. Native ROM 31,341,720 unpadded / 2,212,712 bytes headroom, SHA-256 `b4a879bc3d90ea192a30d894469aaa4ed08c7af20803742a15b07ea306d14a49`.
+- All 36 native tests and 15 linked segments pass. Compared against the original v0.60 native build: 532 actual captured PNGs and 14 earned Mountain save files match byte-for-byte; dense cave (5,478 frames) and vertical lifts (5,869 frames) raw callback streams have matching SHA-256. [Native mGBA captures and verification](proof/v0.61). No source gameplay changes or new gems in this checkpoint.
+- Next: reconstruct actual lower skull deck, optional green gem, lower island and next descending source route. Level 3 and the full game remain WIP; physical GBA untested.
 
 ## v0.60 — Mountain Tops two vertical elevators and lower sign ledge (work in progress)
 

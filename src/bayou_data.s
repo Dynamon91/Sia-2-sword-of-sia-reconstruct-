@@ -1203,7 +1203,9 @@ mountain59_legacy_offs: .incbin "level3_data/mountain59_legacy_offs.bin"
 .section .rodata.asset.mountain60_near,"a",%progbits
 .balign 4
 .global mountain60_near
-mountain60_near: .incbin "level3_data/mountain60_near.bin"
+// Only the changed full rows are on cartridge. The complete original bank
+// remains in the source archive for lossless audit.
+mountain60_near: .incbin "level3_data/mountain60_near.bin", 1025280, 850176
 
 .section .rodata.asset.mountain60_near_runs,"a",%progbits
 .balign 4
