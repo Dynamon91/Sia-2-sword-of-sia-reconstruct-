@@ -1350,3 +1350,68 @@ mountain63_archer_runs: .incbin "level3_data/mountain63_archer_runs.bin"
 .balign 4
 .global mountain63_archer_offs
 mountain63_archer_offs: .incbin "level3_data/mountain63_archer_offs.bin"
+
+.section .rodata.asset.mountain64_near,"a",%progbits
+.balign 4
+.global mountain64_near
+mountain64_near: .incbin "level3_data/mountain64_near.bin", 1139200, 1433600
+
+.section .rodata.asset.mountain64_near_runs,"a",%progbits
+.balign 4
+.global mountain64_near_runs
+mountain64_near_runs: .incbin "level3_data/mountain64_near_runs.bin"
+
+.section .rodata.asset.mountain64_near_offs,"a",%progbits
+.balign 4
+.global mountain64_near_offs
+mountain64_near_offs: .incbin "level3_data/mountain64_near_offs.bin"
+
+.section .rodata.asset.mountain64_far,"a",%progbits
+.balign 4
+.global mountain64_far
+mountain64_far: .incbin "level3_data/mountain64_far.bin"
+
+.section .rodata.asset.mountain64_board,"a",%progbits
+.balign 4
+.global mountain64_board
+mountain64_board: .incbin "level3_data/mountain64_board.bin"
+
+.section .rodata.asset.mountain64_board_runs,"a",%progbits
+.balign 4
+.global mountain64_board_runs
+mountain64_board_runs: .incbin "level3_data/mountain64_board_runs.bin"
+
+.section .rodata.asset.mountain64_board_offs,"a",%progbits
+.balign 4
+.global mountain64_board_offs
+mountain64_board_offs: .incbin "level3_data/mountain64_board_offs.bin"
+
+.section .rodata.asset.mountain64_archer,"a",%progbits
+.balign 4
+.global mountain64_archer
+mountain64_archer: .incbin "level3_data/mountain64_archer.bin"
+
+.section .rodata.asset.mountain64_archer_runs,"a",%progbits
+.balign 4
+.global mountain64_archer_runs
+mountain64_archer_runs: .incbin "level3_data/mountain64_archer_runs.bin"
+
+.section .rodata.asset.mountain64_archer_offs,"a",%progbits
+.balign 4
+.global mountain64_archer_offs
+mountain64_archer_offs: .incbin "level3_data/mountain64_archer_offs.bin"
+
+.section .rodata.asset.mountain64_arrow,"a",%progbits
+.balign 4
+.global mountain64_arrow
+mountain64_arrow: .incbin "level3_data/mountain64_arrow.bin"
+
+.section .rodata.asset.mountain64_arrow_runs,"a",%progbits
+.balign 4
+.global mountain64_arrow_runs
+mountain64_arrow_runs: .incbin "level3_data/mountain64_arrow_runs.bin"
+
+.section .rodata.asset.mountain64_arrow_offs,"a",%progbits
+.balign 4
+.global mountain64_arrow_offs
+mountain64_arrow_offs: .incbin "level3_data/mountain64_arrow_offs.bin"

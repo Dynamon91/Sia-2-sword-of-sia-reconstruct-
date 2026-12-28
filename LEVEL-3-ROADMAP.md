@@ -3,6 +3,14 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.64 — actual moving board and lower diagonal archer
+
+- [x] Source F10460–10560/repeat F11650–11760: actual vertical wooden deck and lower island, restrained source crest repair, separate exterior width 2560 and far 1920, previous legacy rows/banks intact.
+- [x] Board timed source rate and measured lower dwell, one-way sweep, visible top and feet agree, two no-input direction reversals, actual reverse jump and cold static anchor. Genuine 17th gem.
+- [x] Independent lower archer and angled source projectile, real body/arrow hurt, one slash defeat, actual cold p41 save. Four normal hits earn HP1, next real airborne diagonal hit commits one life debit, physical landing then source collapse/life tally. Warm/cold equivalent, actual 17→9 rollback.
+- [ ] Next source F11960–12060 upper cable anchor/island/guard, spike rock and moving cable route through F12230; then final cave, skull, ladders, flying enemies and results. Earlier alternate bridge still pending.
+- [ ] Complete actual source route/results and audio/visual/collision QA. Physical hardware untested.
+
 ## v0.63 — lower archer bridge and sixteenth gem
 
 - [x] Actual source near registration F10425–10460 and repeat F11590–11630: true left shelf, sagging bridge, right sign rock/foliage and independent sky/clouds, no actor or recording overlay baked.

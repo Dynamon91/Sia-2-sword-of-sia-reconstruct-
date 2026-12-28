@@ -440,3 +440,17 @@ with zipfile.ZipFile(BytesIO(v63delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.63 source archer bridge, source cels and native QA.')
+
+# v0.64 source moving board, independent archer and native QA.
+v64parts=sorted((base/'checkpoint').glob('v0.64-delta.part-*'))
+assert len(v64parts)==1
+v64delta=b''.join(p.read_bytes() for p in v64parts)
+assert len(v64delta)==266931
+assert hashlib.sha256(v64delta).hexdigest()=='2caa098f36fec9b73d4da1909f5dd06d5e7360345c5e473dff960d37ec7900d4'
+with zipfile.ZipFile(BytesIO(v64delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.64 source moving board, diagonal archer, source cels and native QA.')

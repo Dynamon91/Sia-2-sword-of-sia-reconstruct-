@@ -1,6 +1,13 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.63 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.64 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.64 — Mountain Tops vertical moving board and diagonal archer (work in progress)
+
+- Registered F10460–10560 and repeat F11650–11760. Recovered actual independent wooden deck cel and lower floating island, direct source crest exposures (small occluded gap fitted), and source archer ready/draw/tumble/prone species poses. Extended only the exterior atlas width, preserving all earlier cave pixel indices and timings; clean source sky continuation, no recording overlay or actors baked.
+- Actual board x2065..2118 moves ~1 native pixel/tick, measured lower dwell around 100 native ticks, fitted upper endpoint/dwell. One-way swept collision, synchronized visible top/feet and real no-input carry through upper and lower reversals. Cold save while riding resumes the last true static platform. Real gem x2068/y834, 16→17, and genuine jump onto the lower archer island.
+- Actual separate bow creature and source diagonal arrow cel; fitted aiming/two projectile angles, one slash defeat and durable independent state. Native arrows really reduce HP, and lethal airborne hit commits a single life debit, then actual fall to rock, source-style kneel, prone and life tally. Warm/cold pending retry byte-identical. Genuine 17→9 checkpoint rollback restores source archer and pickups. Existing original supplied audio assets unchanged.
+- 1,467 grounded contacts / 4,482 emulator frames in new test. Native ROM 32,179,940 bytes unpadded /1,374,492 free, SHA-256 `654197e8e18f7a7b1c04c67acc4f1f8b1d0e19849ca4a21e67ad1ad2b67cf7ef`. [Actual mGBA captures](proof/v0.64). Still WIP, physical hardware untested; next upper cable anchor island, guard and moving cable.
 
 ## v0.63 — Mountain Tops lower archer bridge (work in progress)
 
