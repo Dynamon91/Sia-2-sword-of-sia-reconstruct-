@@ -200,14 +200,14 @@ static LevelResult by_level_result(const BayouSave*s){
  v.rating=v.gems+v.skull_points+v.health+v.energy;
  return v;
 }
-static void bayou_show_results(const BayouSave*s,int enabled){
+static void bayou_show_results(const BayouSave*s,int enabled,int slot){
  LevelResult v=by_level_result(s);int running=0,started=0;
  BLDCNT=0;BLDY=0;bayou_results_draw(&v);
  debug->magic=0x53494132;debug->screen=16;debug->mode=(s->meta&BAYOU_META_PARTIAL)!=0;debug->gem=v.gems;
  volatile u32*q=(volatile u32*)0x02000480;
  q[213]=v.seconds;q[214]=v.gems;q[215]=v.skull_points;q[216]=v.health;q[217]=v.energy;q[218]=v.rating;q[219]=(s->meta&BAYOU_META_PARTIAL)!=0;q[220]=s->active_frames;q[221]=s->seq;q[222]=1;
  unsigned held=(~REG_KEYINPUT)&1023;
- for(;;){wait_vblank();bayou_results_audio_update(enabled,&running,&started);unsigned k=(~REG_KEYINPUT)&1023,pressed=k&~held;held=k;if(pressed&(KA|KB|KSTART)){menu_audio_stop(&running);return;}}
+ for(;;){wait_vblank();bayou_results_audio_update(enabled,&running,&started);unsigned k=(~REG_KEYINPUT)&1023,pressed=k&~held;held=k;if(pressed&(KA|KB|KSTART)){menu_audio_stop(&running);if(pressed&(KA|KSTART))mountain_run(slot,s->source_seq,s->seq,enabled);return;}}
 }
 static const int bayou_left[BAYOU_PLATFORM_COUNT]={2,81,186,288,370,670,780,869,1081,1202,1461,1555,1668,1641,1641,1979,2244,2355,2483,2574,2616,2925,3009,3098,3268,3351,3641,3788,3892,3976,4084,4189,4279,4206,4335,4367,4544,4744},bayou_right[BAYOU_PLATFORM_COUNT]={45,124,228,337,624,716,821,995,1122,1460,1507,1603,1745,1720,1737,2048,2354,2521,2528,2615,2893,2966,3050,3140,3313,3585,3720,3837,3941,4025,4125,4237,4322,4261,4453,4500,4743,4860},bayou_feet[BAYOU_PLATFORM_COUNT]={145,143,143,145,145,145,145,150,146,150,150,149,146,51,-10,-10,10,10,96,145,145,145,145,146,145,145,145,145,145,145,146,145,145,52,48,145,145,145},bayou_home[BAYOU_PLATFORM_COUNT]={19,102,207,312,383,694,800,875,1101,1207,1488,1578,1690,1698,1690,2003,2292,2378,2506,2594,2640,2945,3031,3120,3290,3375,3655,3812,3916,4000,4103,4212,4300,4243,4370,4390,4560,4792};
 // The raft's observed source drift spans about 34 native pixels.
@@ -249,7 +249,7 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
  BayouSave saved;int source_bank=bayou_load(slot,parent->seq,&saved);
  bayou_active_slot=slot;bayou_active_parent=parent->seq;bayou_active_bank=source_bank;
  if(source_bank>=2)bayou_save(slot,&saved); // migrate before active gameplay.
- if(saved.meta&BAYOU_META_CLEAR){bayou_show_results(&saved,audio_enabled);return;}
+ if(saved.meta&BAYOU_META_CLEAR){bayou_show_results(&saved,audio_enabled,slot);return;}
  if(source_bank<0&&!bayou_map_select(audio_enabled))return;
  debug->screen=11;wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
  REG_DISPCNT=0x0403;copy_words(bayou_loading,VRAM,19200);
@@ -404,7 +404,7 @@ static void bayou_run(int slot,const SaveRecord*parent,int audio_enabled){
   }
   if(clear_age){
    dir=0;attack=0;knock_vx=0;
-   if(++clear_age>=64){game_audio_stop(&audio);timer[1]=0;bayou_show_results(&saved,audio_enabled);return;}
+   if(++clear_age>=64){game_audio_stop(&audio);timer[1]=0;bayou_show_results(&saved,audio_enabled,slot);return;}
    goto render_bayou;
   }
   if(saved.active_frames<4294967u)saved.active_frames++;

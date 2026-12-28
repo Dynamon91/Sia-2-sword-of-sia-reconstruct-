@@ -1,6 +1,14 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.46 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.47 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.47 — Mountain Tops opening, actual native campaign transition (work in progress)
+
+- Complete user-provided Level 3 source indexed; reconstructed first approximately 24 seconds of the actual route, not a standalone video player. From the genuine earned Bayou result, A/Start now proceeds to the Island and Mountain Tops selectors; B returns to prior selection/files. Real source loading screen, four captured source dialogue pages and first playable ledge.
+- Independent source-registered near cliff and far mountain, source player and companion cels, actual first ladder, second ladder, lower bank and **first gem**, normal jump/sword, source nest bird poses and two-hit fitted combat, hurt/recoil, source collapse pose, persistent corpse removal. Reverse both ladders, take damage, real cliff falls with one-life debit, native Game Over/Continue and cold restart with earned state. The remaining Mountain Tops route is not yet implemented.
+- New independent v1 Level 3 two-bank CRC journal per slot linked to the frozen Bayou result and Level 1 sequence; existing bytes below 0xA00 and other slots untouched. Genuine 24-gem Bayou save, level selection, first gem, cold reopen, reverse and alternate route lifecycle tested with ordinary controller input, no gameplay RAM edits. Expanded old Level 1/2 tests retained, results B now returns to files while A proceeds.
+- Source-only exact supplied map and mixed opening excerpts (0–1.5s, 1.5–6.2s, 9.8–13.8s), provisionally repeated 4s gameplay excerpt, earlier supplied event sounds; actual native map/game PCM callback active. Not isolated original soundtrack or exact unknown trigger timing. Recorder strip/corner excluded; permanently occluded texture/physics fitted from adjacent source pixels. The recorded map zoom sequence and later Level 3 content remain pending.
+- ROM 25,444,536 unpadded / 8,109,896 bytes free, SHA-256 `320cbc03747c6006b355f624803c40b8e825c5adcdae12cc18986bc030e00538`. Actual native mGBA proof in [proof/v0.47](proof/v0.47), physical hardware untested.
 
 ## v0.46 — lossless cartridge headroom for Mountain Tops (work in progress)
 

@@ -4,7 +4,8 @@
 #include "game_audio.h"
 #include "game_audio_info.h"
 extern const u32 source_bgm[],source_orb_sfx[],source_gem_sfx[],source_hit_sfx[],source_land_sfx[],source_checkpoint_sfx[],source_water_sfx[],source_sword_sfx[];
-extern const u32 source_bayou_bgm[];
+extern const u32 source_bayou_bgm[],mountain_bgm_audio[];
+#define MOUNTAIN_BGM_SAMPLES 65536u
 #define BAYOU_BGM_SAMPLES 245760u
 #define REG16(x) (*(volatile u16*)(x))
 #define REG32(x) (*(volatile u32*)(x))
@@ -37,8 +38,8 @@ void game_audio_stop(GameAudio*a){
 }
 static void music_start(GameAudio*a,u32 now){
  DMA1CNT=0;SCH=a->active==SFX_CHECKPOINT?0x3808:0x3B08; /* A reset only; independent FIFO B survives. */
- DMA1SAD=(u32)(a->level==2?source_bayou_bgm:source_bgm);DMA1DAD=0x040000A0;DMA1CNT=0xB6400004;
- a->music_end=now+(a->level==2?BAYOU_BGM_SAMPLES:BGM_SAMPLES)*16u;a->loops++;
+ DMA1SAD=(u32)(a->level==3?mountain_bgm_audio:a->level==2?source_bayou_bgm:source_bgm);DMA1DAD=0x040000A0;DMA1CNT=0xB6400004;
+ a->music_end=now+(a->level==3?MOUNTAIN_BGM_SAMPLES:a->level==2?BAYOU_BGM_SAMPLES:BGM_SAMPLES)*16u;a->loops++;
 }
 static void start(GameAudio*a){
  SCX=0x80;BIAS=0x0200;SCL=0;SCH=0xBB08;

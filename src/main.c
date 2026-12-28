@@ -311,7 +311,9 @@ static int commit(int slot,SaveRecord*slots,u32*valid,int x,int y,int surface,in
  if(!save_read(slot,&slots[slot]))return 0;
  *valid|=1u<<slot;return 1;
 }
+static void mountain_run(int slot,u32 parent,u32 bayou,int enabled);
 #include "bayou_opening.inc"
+#include "mountain_opening.inc"
 int main(void){
  REG_DISPCNT=0x1443;reset_objs();
  int scene=TITLE,mode=IDLE,face=1,x=63*256,y=158*256,vy=0,ground=1,gems=0,attack=0,climb=0,grab=0,surface=0;

@@ -8,6 +8,7 @@ export MGBA_LIBRETRO="${MGBA_LIBRETRO:-/usr/lib/x86_64-linux-gnu/libretro/mgba_l
 test -f "$MGBA_LIBRETRO"
 python3 restore_assets.py
 python3 qa/audit_lossless_v46.py
+python3 qa/audit_mountain_v47.py
 sh build.sh
 python3 - <<'PY'
 from pathlib import Path
@@ -48,6 +49,8 @@ tests=(
   test_finish_all22_v43
   test_finish_variant_v26
   test_finish_slots
+  test_mountain_v47
+  test_mountain_v47_lifecycle
 )
 mkdir -p build/ci-logs
 for t in "${tests[@]}"; do

@@ -244,3 +244,22 @@ void bayou_map_audio_tick(int page,int*running){
  unsigned limit=page?65536u:46421u;
  if(*running&&elapsed()>=limit*16u)menu_audio_stop(running);
 }
+extern const u16 mountain_map[];
+extern const u32 mountain_world_audio[],mountain_map_audio[];
+void mountain_map_draw(int page){
+ if(!page){bayou_map_draw(0);return;}
+ wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
+ REG_DISPCNT=0x0403;copy_words(mountain_map,BUF,19200);
+ text(4,4,"MOUNTAIN TOPS",1,CREAM);copy_words(BUF,VRAM,19200);
+}
+void mountain_map_audio_start(int page,int enabled,int*running){
+ menu_audio_stop(running);if(!enabled)return;
+ SOUNDCNT_X=0x80;SOUNDBIAS=0x0200;SOUNDCNT_L=0;SOUNDCNT_H=0x0B04;
+ DMA1SAD=(u32)(page?mountain_map_audio:mountain_world_audio);DMA1DAD=0x040000A0;DMA1CNT=0xB6400004;
+ TM2CNT=0;TM3CNT=0;TM2D=0;TM3D=0;TM3CNT=0x0084;TM2CNT=0x0081;
+ TM0D=0xFC00;TM0CNT=0x80;*running=1;
+}
+void mountain_map_audio_tick(int page,int*running){
+ unsigned limit=page?77005u:24576u;
+ if(*running&&elapsed()>=limit*16u)menu_audio_stop(running);
+}

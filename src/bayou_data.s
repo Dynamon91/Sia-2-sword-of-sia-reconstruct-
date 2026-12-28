@@ -541,3 +541,68 @@ bayou_map_world_audio: .incbin "level2_data/map_world_audio_v45.bin"
 .balign 4
 .global bayou_map_level_audio
 bayou_map_level_audio: .incbin "level2_data/map_bayou_audio_v45.bin"
+
+.section .rodata.asset.mountain_palette,"a",%progbits
+.balign 4
+.global mountain_palette
+mountain_palette: .incbin "level3_data/mountain_palette.bin"
+
+.section .rodata.asset.mountain_near,"a",%progbits
+.balign 4
+.global mountain_near
+mountain_near: .incbin "level3_data/mountain_near.bin"
+
+.section .rodata.asset.mountain_far,"a",%progbits
+.balign 4
+.global mountain_far
+mountain_far: .incbin "level3_data/mountain_far.bin"
+
+.section .rodata.asset.mountain_near_runs,"a",%progbits
+.balign 4
+.global mountain_near_runs
+mountain_near_runs: .incbin "level3_data/mountain_near_runs.bin"
+
+.section .rodata.asset.mountain_near_offs,"a",%progbits
+.balign 4
+.global mountain_near_offs
+mountain_near_offs: .incbin "level3_data/mountain_near_offs.bin"
+
+.section .rodata.asset.mountain_nestbird,"a",%progbits
+.balign 4
+.global mountain_nestbird
+mountain_nestbird: .incbin "level3_data/mountain_nestbird.bin"
+
+.section .rodata.asset.mountain_nestbird_runs,"a",%progbits
+.balign 4
+.global mountain_nestbird_runs
+mountain_nestbird_runs: .incbin "level3_data/mountain_nestbird_runs.bin"
+
+.section .rodata.asset.mountain_nestbird_offs,"a",%progbits
+.balign 4
+.global mountain_nestbird_offs
+mountain_nestbird_offs: .incbin "level3_data/mountain_nestbird_offs.bin"
+
+.section .rodata.asset.mountain_map,"a",%progbits
+.balign 4
+.global mountain_map
+mountain_map: .incbin "level3_data/mountain_map.bin"
+
+.section .rodata.asset.mountain_dialogues,"a",%progbits
+.balign 4
+.global mountain_dialogues
+mountain_dialogues: .incbin "level3_data/mountain_dialogues.bin"
+
+.section .rodata.asset.mountain_world_audio,"a",%progbits
+.balign 4
+.global mountain_world_audio
+mountain_world_audio: .incbin "level3_data/mountain_world_audio.bin"
+
+.section .rodata.asset.mountain_map_audio,"a",%progbits
+.balign 4
+.global mountain_map_audio
+mountain_map_audio: .incbin "level3_data/mountain_map_audio.bin"
+
+.section .rodata.asset.mountain_bgm_audio,"a",%progbits
+.balign 4
+.global mountain_bgm_audio
+mountain_bgm_audio: .incbin "level3_data/mountain_bgm_audio.bin"

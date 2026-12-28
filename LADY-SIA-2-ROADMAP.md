@@ -1,3 +1,10 @@
+## v0.47 checkpoint — Mountain Tops opening WIP
+
+- [x] Actual earned Bayou result → Island/Mountain Tops interactive map, loading and four source dialogues → native controllable opening.
+- [x] Independently registered source cliff/far mountain, source first two ladders, lower bank and first gem, reverse route, source bird fight/hurt/collapse, real fall/life loss/Game Over/Continue and cold persistent Level 3 state; previous levels/slots preserved.
+- [ ] Next source route after the first nest: lower cliff, additional enemies and narrow platforms, map zoom and source animation/foot-contact/foley polish; preserve native real game and verified prior progress. No claim of unseen original rules.
+- [ ] Full Mountain Tops route, actual results and alternate route QA before next footage.
+
 ## v0.46 checkpoint — WIP
 
 - [x] Verified and indexed the entire user-supplied Level 3 source. [Mountain Tops roadmap](LEVEL-3-ROADMAP.md).

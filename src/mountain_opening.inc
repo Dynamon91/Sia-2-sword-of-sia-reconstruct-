@@ -1,0 +1,165 @@
+/* Mountain Tops source opening. Source-registered cliff and separate far
+ * mountain; all movement is native gameplay. Unseen mechanics are fitted. */
+extern const u16 mountain_palette[],mountain_dialogues[];
+extern const u8 mountain_near[],mountain_far[],mountain_nestbird[],mountain_nestbird_runs[];
+extern const u16 mountain_near_runs[],mountain_near_offs[],mountain_nestbird_offs[];
+typedef struct {u32 magic,parent,bayou,seq,platform,gems,hp,lives,flags,crc;} MountainSave;
+#define MTN_MAGIC 0x4D544E31u
+#define MTN_SRAM ((volatile u8*)0x0E000A00)
+#define MTN_DIALOGUE 1u
+#define MTN_BIRD_DEAD 2u
+static int mtn_load(int slot,u32 parent,u32 bayou,MountainSave*r){
+ int best=-1;
+ for(int bank=0;bank<2;bank++){
+  MountainSave a;u8*d=(u8*)&a;volatile u8*p=MTN_SRAM+slot*96+bank*48;
+  for(unsigned i=0;i<sizeof(a);i++)d[i]=p[i];
+  if(a.magic!=MTN_MAGIC||a.parent!=parent||a.bayou!=bayou||a.platform>3||a.gems>1||a.hp>5||a.lives>3||a.flags>3||a.crc!=bayou_hash(&a,sizeof(a)-4))continue;
+  if(best<0||(int)(a.seq-r->seq)>0){*r=a;best=bank;}
+ }
+ if(best<0)*r=(MountainSave){MTN_MAGIC,parent,bayou,0,0,0,5,3,0,0};
+ return best;
+}
+static void mtn_save(int slot,MountainSave*r,int*bank){
+ int dst=*bank<0?0:*bank^1;r->seq++;r->crc=bayou_hash(r,sizeof(*r)-4);
+ volatile u8*p=MTN_SRAM+slot*96+dst*48;const u8*q=(const u8*)r;
+ for(unsigned i=0;i<4;i++)p[i]=0;
+ for(unsigned i=4;i<sizeof(*r);i++)p[i]=q[i];
+ for(unsigned i=0;i<4;i++)p[i]=q[i];
+ *bank=dst;
+}
+static const int mtn_lo[4]={4,48,1,1},mtn_hi[4]={112,129,94,189};
+static const int mtn_home[4]={31,77,70,26};
+static int mtn_feet(int p,int x){
+ if(p==0)return 98+clamp((x-86)/3,0,9);
+ if(p==1)return 159+clamp((x-105)/5,0,5);
+ if(p==2)return 252;
+ return 373+clamp((x-43)/4,0,30);
+}
+static const int mtn_ladderx[2]={76,20},mtn_laddertop[2]={159,252},mtn_ladderend[2]={252,308};
+static int mtn_select(int enabled){
+ int page=0,run=0;unsigned held=(~REG_KEYINPUT)&1023;
+ for(;;){
+  BLDCNT=0;BLDY=0;mountain_map_draw(page);debug->screen=page?20:19;debug->mode=page;
+  mountain_map_audio_start(page,enabled,&run);
+  for(;;){
+   wait_vblank();mountain_map_audio_tick(page,&run);
+   unsigned k=(~REG_KEYINPUT)&1023,press=k&~held;held=k;
+   if(press&(KA|KSTART)){page++;break;}if(press&KB){page--;break;}
+  }
+  menu_audio_stop(&run);if(page<0)return 0;
+  for(int f=0;f<=16;f+=2){wait_vblank();BLDCNT=0x00FF;BLDY=f;}BLDCNT=0;BLDY=0;
+  if(page>=2)return 1;
+ }
+}
+__attribute__((section(".iwram"),noinline,long_call))
+static void mtn_draw(int cx,int cy,int front){
+ volatile u16*dst=(volatile u16*)(front?0x06000000:0x0600A000);
+ int sx=cx+24,fx=((cx*2)/3+24)&~1,fy=cy/5;
+ for(int y=0;y<160;y++){
+  volatile u16*row=dst+y*120;const u8*far=mountain_far+(fy+y)*320+fx;
+  if(fx&2)by_dma16(far,row,120);else by_dma32(far,(volatile u32*)row,60);
+  int wy=cy+y;const u8*n=mountain_near+wy*320;
+  for(unsigned k=mountain_near_offs[wy];k<mountain_near_offs[wy+1];k++){
+   int l=clamp(mountain_near_runs[k*2],sx,sx+240),r=clamp(mountain_near_runs[k*2+1],sx,sx+240);
+   by_vertical_span(row,n,sx,l,r);
+  }
+ }
+}
+static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
+ MountainSave saved;int bank=mtn_load(slot,parent,bayou,&saved);
+ if(bank<0&&!mtn_select(enabled))return;
+ debug->screen=11;wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
+ REG_DISPCNT=0x0403;copy_words(bayou_loading,VRAM,19200);for(int i=0;i<171;i++)wait_vblank();
+ unsigned held=(~REG_KEYINPUT)&1023;
+ if(!(saved.flags&MTN_DIALOGUE)){
+  for(int page=0;page<4;page++){
+   wait_vblank();REG_DISPCNT=0x0403;copy_words(mountain_dialogues+page*38400,VRAM,19200);
+   debug->screen=21;debug->mode=page;
+   for(;;){wait_vblank();unsigned k=(~REG_KEYINPUT)&1023,press=k&~held;held=k;if(press&(KA|KB|KSTART))break;}
+  }
+  saved.flags|=MTN_DIALOGUE;mtn_save(slot,&saved,&bank);
+ }
+ int platform=saved.platform,x=mtn_home[platform]*256,y=mtn_feet(platform,x>>8)*256,vy=0,ground=1,climb=0,face=1,attack=0,front=0;
+ int cx=0,cy=clamp((y>>8)-100,0,314),health=saved.hp,lives=saved.lives,birdhp=(saved.flags&MTN_BIRD_DEAD)?0:2,birddeath=0,hit=0,invuln=0,death=0,falls=0,knock=0;
+ unsigned t=0,catches=0,top=0,birdhits=0;GameAudio audio={0};audio.level=3;
+ wait_vblank();REG_DISPCNT=0x1484;reset_objs();copy_words(mountain_palette,(volatile u16*)0x05000000,128);
+ held=(~REG_KEYINPUT)&1023;
+ for(;;){
+  unsigned k=(~REG_KEYINPUT)&1023,press=k&~held;held=k;t++;
+  if(press&KSTART){saved.hp=health;saved.lives=lives;mtn_save(slot,&saved,&bank);game_audio_stop(&audio);return;}
+  if(!lives){
+   game_audio_stop(&audio);if(!bayou_gameover_select(saved.gems,0))return;
+   lives=3;health=5;saved.lives=lives;saved.hp=health;mtn_save(slot,&saved,&bank);held=(~REG_KEYINPUT)&1023;
+   wait_vblank();reset_objs();copy_words(mountain_palette,(volatile u16*)0x05000000,128);
+  }
+  game_audio_update(&audio,enabled);
+  if(birddeath>0)birddeath--;
+  if(hit>0)hit--;
+  if(invuln>0)invuln--;
+  if(attack>0)attack--;
+  if(death){k=0;press=0;}
+  int dir=((k&KRIGHT)!=0)-((k&KLEFT)!=0),px=x>>8,py=y>>8,prev=py;
+  if(dir)face=dir;
+  if(!climb && (k&(KUP|KDOWN)))for(int j=0;j<2;j++){
+   if(iabs(px-mtn_ladderx[j])<=9&&py>=mtn_laddertop[j]-5&&py<=mtn_ladderend[j]+5&&(((k&KDOWN)&&py<mtn_ladderend[j]-1)||((k&KUP)&&py>mtn_laddertop[j]+1))){
+    climb=j+1;ground=0;vy=0;x=mtn_ladderx[j]*256;catches++;break;
+   }
+  }
+  if(climb){
+   int j=climb-1,dy=((k&KDOWN)!=0)-((k&KUP)!=0);
+   y+=dy*384;
+   if(y<=mtn_laddertop[j]*256 && dy<0){platform=j+1;y=mtn_feet(platform,mtn_ladderx[j])*256;ground=1;climb=0;top++;}
+   else if(y>=mtn_ladderend[j]*256&&dy>0){y=mtn_ladderend[j]*256;climb=0;if(!j){platform=2;ground=1;}else{ground=0;vy=64;}}
+   else if(press&KA){climb=0;ground=0;vy=-1200;}
+  }else{
+   if(knock){x=clamp(x+knock,3*256,204*256);knock=approach(knock,0,96);}
+   else if(dir)x=clamp(x+dir*448,3*256,204*256);
+   px=x>>8;if(ground&&(px<mtn_lo[platform]||px>mtn_hi[platform])){ground=0;vy=0;}
+   if(ground){y=mtn_feet(platform,px)*256;if(press&KA){ground=0;vy=-1300;}}
+   if(!ground){
+    prev=y>>8;vy=clamp(vy+46,-1300,1450);y+=vy;py=y>>8;
+    if(vy>=0)for(int j=0;j<4;j++)if(px>=mtn_lo[j]&&px<=mtn_hi[j]&&prev<=mtn_feet(j,px)&&py>=mtn_feet(j,px)){
+     platform=j;ground=1;y=mtn_feet(j,px)*256;vy=0;game_audio_effect(&audio,SFX_LAND);
+     if(saved.platform!=(u32)j){saved.platform=j;saved.hp=health;saved.lives=lives;mtn_save(slot,&saved,&bank);}
+     break;
+    }
+   }
+  }
+  px=x>>8;py=y>>8;
+  if(ground&&saved.platform!=(u32)platform){saved.platform=platform;saved.hp=health;saved.lives=lives;mtn_save(slot,&saved,&bank);}
+  if(press&KB){attack=22;game_audio_effect(&audio,SFX_SWORD);}
+  if(!(saved.gems&1)&&iabs(px-67)<=16&&iabs(py-328)<=26){saved.gems|=1;game_audio_effect(&audio,SFX_GEM);mtn_save(slot,&saved,&bank);}
+  if(birdhp&&attack==18&&iabs(px-124)<45&&iabs(py-338)<45&&((face>0&&px<=124)||(face<0&&px>=124))){birdhp--;birdhits++;game_audio_effect(&audio,SFX_HIT);if(!birdhp){birddeath=26;saved.flags|=MTN_BIRD_DEAD;mtn_save(slot,&saved,&bank);}}
+  if(birdhp&&!invuln&&iabs(px-124)<19&&iabs(py-338)<23){health--;hit=21;invuln=60;attack=0;knock=px<124?-512:512;game_audio_effect(&audio,SFX_HIT);if(health>0){saved.hp=health;mtn_save(slot,&saved,&bank);}}
+  if(py>483||health<=0){falls++;lives=clamp(lives-1,0,3);health=5;death=30;platform=saved.platform;x=mtn_home[platform]*256;y=mtn_feet(platform,x>>8)*256;ground=1;climb=0;vy=0;knock=0;attack=0;saved.hp=health;saved.lives=lives;mtn_save(slot,&saved,&bank);}
+  if(death>0)death--;
+  px=x>>8;py=y>>8;cx=approach(cx,clamp((px-85)&~3,0,48),4);cy=approach(cy,clamp(py-100,0,314),4);
+  mtn_draw(cx,cy,front);
+  volatile u16*target=(volatile u16*)(front?0x06000000:0x0600A000);
+  if(birdhp||birddeath)by_sparse_fast(target,mountain_nestbird,mountain_nestbird_runs,mountain_nestbird_offs,64,64,birddeath?2:(t/15)&1,94-cx,299-cy);
+  obj_begin();for(int i=0;i<116;i++)obj_hide(i);
+  if(hit){const ObjPose*const*pose=hit>=15?(((hit>>1)&1)?split_flash_hurta:split_hurta):split_hurtb;obj_quad(0,70,pose,px,py,face<0,cx,cy);}
+  else if(invuln&&((invuln>>2)&1))obj_hide(0);
+  else if(climb){const ObjPose*p=(iabs(py)/5)&1?&climba_obj:&climbb_obj;obj_show(0,p,px,py,0,0,cx,cy);}
+  else if(attack>17)obj_quad(0,70,split_swordwind,px,py,face<0,cx,cy);
+  else if(attack)obj_quad(0,70,split_attack,px,py,face<0,cx,cy);
+  else if(!ground)obj_quad(0,70,vy<0?split_jump:split_jumpb,px,py,face<0,cx,cy);
+  else {const ObjPose*p=dir?((t/6)&1?&walka_obj:&walkb_obj):&idle_obj;obj_show(0,p,px,py,face<0,0,cx,cy);}
+  if(!saved.gems)obj_show(4,&gem_obj,67,328,0,0,cx,cy);
+  else{obj_show(2,&hudgem_obj,95,14,0,0,0,0);obj_show(3,&hudone_obj,121,27,0,0,0,0);}
+  if(health<5||hit)obj_show(1,bayou_heart_poses[clamp(health,0,5)],212,137,0,0,0,0);
+  // The source companion flies upward from the starting perch. It remains
+  // a separate animated actor; later route commands require source audit.
+  if(t<90&&platform==0){int ox=60+(int)(t/2),oy=52-(int)t;int phase=(t/6)%3;
+   if(phase==0){obj_show(47,&owluptop_obj,ox,oy,0,0,cx,cy);obj_show(62,&owlupbottom_obj,ox,oy,0,0,cx,cy);}
+   else if(phase==1)obj_show(47,&owlfold_obj,ox,oy,0,0,cx,cy);
+   else{obj_show(47,&owldowntop_obj,ox,oy,0,0,cx,cy);obj_show(62,&owldownbottom_obj,ox,oy,0,0,cx,cy);}
+  }
+
+  front^=1;obj_end(climb,front,0,0,0);if(death){BLDCNT=0x00FF;BLDY=clamp(death/2,0,16);}
+  game_audio_flush(&audio);game_audio_debug(&audio);
+  debug->magic=0x53494132;debug->screen=22;debug->x=px;debug->y=py;debug->grounded=ground;debug->gem=saved.gems;debug->mode=climb?4:ground?(dir?1:0):2;debug->face=face;debug->attack=attack;debug->tick=t;
+  volatile u32*q=(volatile u32*)0x02000480;
+  q[0]=MTN_MAGIC;q[1]=platform;q[2]=saved.platform;q[3]=saved.gems;q[4]=falls;q[5]=saved.seq;q[6]=ground?mtn_feet(platform,px):999;q[7]=cx;q[8]=cy;q[9]=health;q[10]=lives;q[11]=climb;q[12]=catches;q[13]=top;q[14]=birdhp;q[15]=birdhits;q[16]=saved.flags;q[17]=birddeath;
+ }
+}
