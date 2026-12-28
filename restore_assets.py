@@ -317,3 +317,16 @@ with zipfile.ZipFile(BytesIO(v53delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.53 source slope, mace/archer, fine scroll and native QA.')
+
+v54parts=sorted((base/'checkpoint').glob('v0.54-delta.part-*'))
+assert len(v54parts)==1
+v54delta=b''.join(p.read_bytes() for p in v54parts)
+assert len(v54delta)==45472
+assert hashlib.sha256(v54delta).hexdigest()=='e6ebe8ce7a3d6185271c833fc4150139bf3b4254be2455be901a56f5950601b9'
+with zipfile.ZipFile(BytesIO(v54delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.54 source death, diagonal arrow and continuous far atlas.')

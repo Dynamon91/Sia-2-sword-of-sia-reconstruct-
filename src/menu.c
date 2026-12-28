@@ -209,7 +209,7 @@ void bayou_results_audio_update(int enabled,int*running,int*started){
 
 /* The supplied source does not show Game Over. This new interactive screen
  * uses the established source-derived menu backdrop and existing font. */
-void bayou_gameover_draw(int pick,int gems){
+static void stage_gameover_draw(int pick,int gems,int reset){
  copy_words(submenu_pixels,BUF,19200);
  title(65,"GAME OVER");
  char count[]="GEMS 00";
@@ -217,11 +217,15 @@ void bayou_gameover_draw(int pick,int gems){
  text(96,44,count,1,CREAM);
  item(40,66,"CONTINUE",pick==0);
  item(40,96,"QUIT TO FILES",pick==1);
- text(54,125,"PROGRESS SAVED",1,GREEN);
+ if(reset)text(62,125,"RETRY LEVEL",1,GREEN);
+ else text(54,125,"PROGRESS SAVED",1,GREEN);
  footer("A SELECT    B QUIT");
  wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
  REG_DISPCNT=0x0403;*(volatile u16*)0x04000050=0;*(volatile u16*)0x04000054=0;copy_words(BUF,VRAM,19200);
 }
+
+void bayou_gameover_draw(int pick,int gems){stage_gameover_draw(pick,gems,0);}
+void mountain_gameover_draw(int pick,int gems){stage_gameover_draw(pick,gems,1);}
 
 extern const u16 bayou_map_world[],bayou_map_level[];
 extern const u32 bayou_map_world_audio[],bayou_map_level_audio[];

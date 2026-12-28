@@ -13,6 +13,7 @@ void results_draw(const SaveRecord*r);
 void results_audio_update(int enabled,int*running,int*started);
 
 void bayou_gameover_draw(int pick,int gems);
+void mountain_gameover_draw(int pick,int gems);
 
 void bayou_results_draw(const LevelResult*v);
 void bayou_results_audio_update(int enabled,int*running,int*started);

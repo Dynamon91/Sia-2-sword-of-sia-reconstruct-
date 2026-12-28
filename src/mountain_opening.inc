@@ -37,7 +37,12 @@ typedef struct {u32 magic,parent,bayou,seq,platform,gems,hp,lives,flags,crc;} Mo
 #define MTN_ARCHER_DEAD 2048u
 #define MTN_MACE_DEAD 4096u
 #define MTN_ARCHER2_DEAD 8192u
-#define MTN_FLAG_MASK 16383u
+#define MTN_RETRY_PENDING 16384u
+#define MTN_FLAG_MASK 32767u
+extern const u8 mountain54_far[],mountain54_perch[],mountain54_perch_runs[];
+extern const u16 mountain54_perch_offs[];
+extern const u8 mountain54_death[],mountain54_death_runs[],mountain54_arrow[],mountain54_arrow_runs[],mountain54_life[],mountain54_life_runs[],mountain54_archer[],mountain54_archer_runs[];
+extern const u16 mountain54_death_offs[],mountain54_arrow_offs[],mountain54_life_offs[],mountain54_archer_offs[];
 extern const u8 mountain53_near[],mountain53_far[],mountain53_mace[],mountain53_mace_runs[],mountain53_archer[],mountain53_archer_runs[],mountain53_stars[],mountain53_stars_runs[];
 extern const u16 mountain53_near_runs[],mountain53_near_offs[],mountain53_mace_offs[],mountain53_archer_offs[],mountain53_stars_offs[];
 extern const u8 mountain52_near[],mountain52_far[],mountain52_archer[],mountain52_archer_runs[],mountain52_arrow[],mountain52_arrow_runs[];
@@ -146,7 +151,7 @@ static void mtn_draw(int cx,int cy,int front){
  volatile u16*dst=(volatile u16*)(front?0x06000000:0x0600A000);
  int sx=cx+24,fx=((cx*2)/3+24)&~1,fy=cy/5;
  for(int y=0;y<160;y++){
-  volatile u16*row=dst+y*120;int oldfar=(cy<550||(cx<=112&&cy<700))&&fx+240<=512&&fy+160<=320;const u8*far=oldfar?mountain49_far+(fy+y)*512+fx:(cx<=260?mountain51_far+(fy+y)*640+fx:mountain53_far+(fy+y)*MTN_FAR_W+fx);
+  volatile u16*row=dst+y*120;const u8*far=mountain54_far+(fy+y)*MTN_FAR_W+fx;
   if(fx&2)by_dma16(far,row,120);else by_dma32(far,(volatile u32*)row,60);
   int wy=cy+y;const u8*n=mountain53_near+wy*MTN_NEAR_W;
   for(unsigned k=mountain53_near_offs[wy];k<mountain53_near_offs[wy+1];k++){
@@ -171,11 +176,34 @@ static inline int mtn_blade(int px,int py,int face,int ex,int ey){
 static inline int mtn_body(int px,int py,int ex,int ey,int eh){
  return mtn_box(px-8,py-36,px+8,py-2,ex-9,ey-eh,ex+9,ey-1);
 }
+// The supplied footage shows a nonfinal life retry, not Game Over.
+// Reuse the established interactive fallback but label the source-style
+// full-level reset accurately instead of implying Mountain gems persist.
+static int mtn_full_gameover(unsigned gems){
+ int num=0;for(int g=0;g<6;g++)num+=(gems>>g)&1;
+ int pick=0;unsigned held=(~REG_KEYINPUT)&1023;
+ mountain_gameover_draw(pick,num);debug->screen=15;debug->mode=pick;debug->gem=num;
+ for(;;){
+  wait_vblank();unsigned k=(~REG_KEYINPUT)&1023,press=k&~held;held=k;
+  if(press&(KUP|KDOWN)){pick^=1;mountain_gameover_draw(pick,num);debug->mode=pick;}
+  if(press&KB)return 0;
+  if(press&(KA|KSTART))return pick==0;
+ }
+}
 static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
  MountainSave saved;int bank=mtn_load(slot,parent,bayou,&saved);
  if(bank<0&&!mtn_select(enabled))return;
+retry_stage:
+ ;int stage_retry=(saved.flags&MTN_RETRY_PENDING)!=0;
+ // Live retry and interrupted cold retry share the same initialization.
+ // Journal debit is already durable: never debit again while recovering.
+ if(saved.flags&MTN_RETRY_PENDING){
+  if(!saved.lives){if(!mtn_full_gameover(saved.gems))return;saved.lives=3;}
+  saved.platform=0;saved.gems=0;saved.hp=5;saved.flags=0;
+  mtn_save(slot,&saved,&bank);
+ }
  debug->screen=11;wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
- REG_DISPCNT=0x0403;copy_words(bayou_loading,VRAM,19200);for(int i=0;i<171;i++)wait_vblank();
+ REG_DISPCNT=0x0403;copy_words(bayou_loading,VRAM,19200);for(int i=0;i<(stage_retry?176:171);i++)wait_vblank();
  unsigned held=(~REG_KEYINPUT)&1023;
  if(!(saved.flags&MTN_DIALOGUE)){
   for(int page=0;page<4;page++){
@@ -195,11 +223,20 @@ static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
  int macehp=(saved.flags&MTN_MACE_DEAD)?0:3,macex=866,macephase=0,maceface=-1,maceflash=0,macedeath=0,macehits=0,macewounds=0,macedeathdir=1;
  int archer2hp=(saved.flags&MTN_ARCHER2_DEAD)?0:2,archer2phase=0,archer2flash=0,archer2death=0,archer2hits=0,arrow2age=0,arrow2x=0,arrow2y=0,arrow2dir=0,arrow2shots=0,arrow2hits=0,archer2deathdir=1;
  int starage=0,starx=0,stary=0,seams=0,hitcause=0,archer2bodyhits=0,owl53age=0,owl53x=0,owl53y=0,owl53pose=0;
+ int diagphase=0,diagage=0,diagx=0,diagy=0,diagprevx=0,diagprevy=0,diagshots=0,diaghits=0,diagmisses=0,deathseq=0,deathpose=0,deathface=1;
  unsigned t=0,catches=0,top=0,birdhits=0,releases=0;GameAudio audio={0};audio.level=3;
  wait_vblank();REG_DISPCNT=0x1484;reset_objs();copy_words(mountain_palette,(volatile u16*)0x05000000,128);
  held=(~REG_KEYINPUT)&1023;
  for(;;){
   unsigned k=(~REG_KEYINPUT)&1023,press=k&~held;held=k;t++;
+  int dir=((k&KRIGHT)!=0)-((k&KLEFT)!=0),px=x>>8,py=y>>8,prev=py,arrow2tip=(arrow2x>>8)+arrow2dir*18;
+  if(deathseq){
+   // Source F2030–2130: still normal scene, empty heart, impact,
+   // intermittent blink, kneel, collapse, prone, then life count.
+   game_audio_update(&audio,enabled);
+   if(++deathseq>=202){game_audio_stop(&audio);goto retry_stage;}
+   dir=0;goto render_mountain;
+  }
   if(press&KSTART){saved.hp=health;saved.lives=lives;mtn_save(slot,&saved,&bank);game_audio_stop(&audio);return;}
   if(!lives){
    game_audio_stop(&audio);if(!bayou_gameover_select(saved.gems,0))return;
@@ -252,6 +289,18 @@ static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
   }else if(!archer2hp||(x>>8)<806)archer2phase=0;
   if(arrow2age){arrow2age--;arrow2x+=arrow2dir*3*256;if((arrow2x>>8)<760||(arrow2x>>8)>1150)arrow2age=0;}
 
+  // Archer on the visible lower right rock (F8930/F8940).
+  // Source diagonal shot anchor is leading point, never the feather.
+  // The actual bow is below the short board; shots are independent of
+  // both upper archers. Early source gap and existing route unaffected.
+  if((x>>8)>=1070&&(x>>8)<=1128&&(y>>8)>=800){
+   diagphase=(diagphase+1)%124;
+   if(diagphase==40&&!diagage){diagx=1194*256;diagy=942*256;diagage=66;diagshots++;}
+  }else if(!diagage)diagphase=0;
+  if(diagage){
+   diagprevx=diagx;diagprevy=diagy;diagx-=896;diagy-=538;
+   if(!--diagage||(diagx>>8)<980)diagage=0;
+  }
   if(guard3hp&&(y>>8)>820&&iabs((x>>8)-guard3x)<100){
    guard3phase=(guard3phase+1)%64;
    if(guard3phase<18&&iabs((x>>8)-guard3x)>27)guard3x=clamp(guard3x+((x>>8)>guard3x?1:-1),145,205);
@@ -273,7 +322,7 @@ static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
   if(invuln>0)invuln--;
   if(attack>0)attack--;
   if(death){k=0;press=0;}
-  int dir=((k&KRIGHT)!=0)-((k&KLEFT)!=0),px=x>>8,py=y>>8,prev=py;
+  dir=((k&KRIGHT)!=0)-((k&KLEFT)!=0);px=x>>8;py=y>>8;prev=py;
   if(dir)face=dir;
   if(!climb && (k&(KUP|KDOWN)))for(int j=0;j<4;j++){
    if(iabs(px-mtn_ladderx[j])<=9&&py>=mtn_laddertop[j]-5&&py<=mtn_ladderend[j]+5&&(((k&KDOWN)&&py<mtn_ladderend[j]-1)||((k&KUP)&&py>mtn_laddertop[j]+1))){
@@ -355,7 +404,7 @@ static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
    health--;macewounds++;hitcause=1;hit=21;invuln=60;attack=0;knock=px<macex?-512:512;game_audio_effect(&audio,SFX_HIT);
    if(health>0){saved.hp=health;mtn_save(slot,&saved,&bank);}
   }
-  int arrow2tip=(arrow2x>>8)+arrow2dir*18;
+  arrow2tip=(arrow2x>>8)+arrow2dir*18;
   if(arrow2age&&!invuln&&mtn_box(px-8,py-36,px+8,py-2,arrow2tip-4,arrow2y-3,arrow2tip+4,arrow2y+4)){
    arrow2age=0;arrow2hits++;health--;hitcause=2;hit=21;invuln=60;attack=0;knock=arrow2dir*512;game_audio_effect(&audio,SFX_HIT);
    if(health>0){saved.hp=health;mtn_save(slot,&saved,&bank);}
@@ -435,9 +484,41 @@ static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
   }
   // Old upper gap remains a true invalid route. The new descent from
   // third lip engages expanded camera and valid lower supports.
+  if(diagage){
+   // Sweep the short previous-to-current leading point segment.
+   // Fixed 2-pixel tip radius and three sampled positions at <=2 px
+   // spacing. Shaft and feather are intentionally not collision boxes.
+   int tx=diagx>>8,ty=diagy>>8,ox=diagprevx>>8,oy=diagprevy>>8;
+   int tiphit=0;
+   for(int j=0;j<=2;j++){
+    int sx=ox+(tx-ox)*j/2,sy=oy+(ty-oy)*j/2;
+    tiphit|=mtn_box(px-8,py-36,px+8,py-2,sx-2,sy-2,sx+3,sy+3);
+   }
+   if(!invuln&&tiphit){
+    diaghits++;hitcause=4;diagage=0;health--;hit=21;invuln=60;
+    attack=0;knock=0;game_audio_effect(&audio,SFX_HIT);
+    if(health>0){saved.hp=health;mtn_save(slot,&saved,&bank);}
+    else if(ground){
+     // Commit life debit and pending retry before displaying death.
+     // Preserve old scene/count until the source loading transition.
+     lives=clamp(lives-1,0,3);saved.hp=0;saved.lives=lives;saved.flags|=MTN_RETRY_PENDING;
+     mtn_save(slot,&saved,&bank);deathseq=1;deathface=face;hit=0;invuln=0;knock=0;dir=0;
+     arrowage=arrow2age=0;starage=0;owl53age=0;
+     goto render_mountain;
+    }
+   }else if(!tiphit&&mtn_box(px-8,py-36,px+8,py-2,tx+5,ty+5,tx+30,ty+30)){
+    // Confirm an actual opaque source shaft/feather pixel intersects
+    // the protagonist body, rather than counting a broad empty box.
+    int ol=clamp(px-8-(tx-5),10,40),or=clamp(px+8-(tx-5),10,40);
+    int ot=clamp(py-36-(ty-5),10,40),ob=clamp(py-2-(ty-5),10,40),overlap=0;
+    for(int sy=ot;sy<ob&&!overlap;sy++)for(int sx=ol;sx<or;sx++)if(mountain54_arrow[sy*40+sx]){overlap=1;break;}
+    if(overlap)diagmisses++;
+   }
+  }
   if((!ground&&!climb&&py>((platform<=7&&px>315)?630:MTN_VOID_Y))||health<=0){falls++;lives=clamp(lives-1,0,3);health=5;death=30;platform=saved.platform;x=mtn_home[platform]*256;y=mtn_feet(platform,x>>8)*256;ground=1;climb=0;vy=0;knock=0;attack=0;saved.hp=health;saved.lives=lives;mtn_save(slot,&saved,&bank);}
   if(death>0)death--;
   if(death==29){arrowage=0;archerphase=0;arrow2age=0;archer2phase=0;macephase=0;starage=0;}
+render_mountain:
   px=x>>8;py=y>>8;int opening=platform<=3&&px<=189;cx=approach(cx,clamp((px-85)&~1,0,opening?48:((platform>=8||(platform==7&&py>630))?(px>=265||py>=800?MTN_CAM_X:112):252)),4);cy=approach(cy,clamp(py-100,0,opening?314:MTN_CAM_Y),4);
   mtn_draw(cx,cy,front);
   volatile u16*target=(volatile u16*)(front?0x06000000:0x0600A000);
@@ -485,12 +566,26 @@ static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
    if(archer2death||!archer2flash||((archer2flash>>1)&1))by_sparse_fast(target,mountain53_archer,mountain53_archer_runs,mountain53_archer_offs,80,80,pose,ax-40-cx,ay-64-cy);
   }
   if(arrow2age)by_sparse_fast(target,mountain52_arrow,mountain52_arrow_runs,mountain52_arrow_offs,48,16,arrow2dir>0,(arrow2x>>8)-24-cx,arrow2y-8-cy);
+  if(cx+240>=1182&&cy+160>=926){
+   by_sparse_fast(target,mountain54_perch,mountain54_perch_runs,mountain54_perch_offs,80,24,0,1182-cx,984-cy);
+   by_sparse_fast(target,mountain54_archer,mountain54_archer_runs,mountain54_archer_offs,80,80,diagphase>=16&&diagphase<40?0:1,1217-40-cx,990-64-cy);
+  }
+  if(diagage)by_sparse_fast(target,mountain54_arrow,mountain54_arrow_runs,mountain54_arrow_offs,40,40,0,(diagx>>8)-5-cx,(diagy>>8)-5-cy);
+  if(deathseq){
+   deathpose=deathseq<8?0:deathseq<16?1:deathseq<20?2:deathseq<28?3:deathseq<36?4:deathseq<44?5:deathseq<52?6:deathseq<58?7:deathseq<64?8:9;
+   // The supplied footage intermittently blinks only during the collapse.
+   if(!(deathseq>=32&&deathseq<64&&!((deathseq/4)&1)))
+    by_sparse_fast(target,mountain54_death,mountain54_death_runs,mountain54_death_offs,80,80,deathpose+(deathface<0?10:0),px-40-cx,py-64-cy);
+   if(deathseq>=64&&deathseq<202)
+    by_sparse_fast(target,mountain54_life,mountain54_life_runs,mountain54_life_offs,40,40,0,3,13);
+  }
   if(starage&&((starage>>1)&1))by_sparse_fast(target,mountain53_stars,mountain53_stars_runs,mountain53_stars_offs,48,48,0,starx-24-cx,stary-24-cy);
   unsigned skullcount=((saved.flags&MTN_SKULL)!=0)+((saved.flags&MTN_SKULL2)!=0);
-  if(skullcount==1)by_sparse_fast(target,mountain49_skullhud,mountain49_skullhud_runs,mountain49_skullhud_offs,64,48,0,190,0);
+  if(skullcount==1&&!deathseq)by_sparse_fast(target,mountain49_skullhud,mountain49_skullhud_runs,mountain49_skullhud_offs,64,48,0,190,0);
   obj_begin();for(int i=0;i<116;i++)obj_hide(i);
-  if(skullcount==2)obj_show(11,&ropehud2_obj,196,14,0,0,0,0);
-  if(hit){const ObjPose*const*pose=hit>=15?(((hit>>1)&1)?split_flash_hurta:split_hurta):split_hurtb;obj_quad(0,70,pose,px,py,face<0,cx,cy);}
+  if(skullcount==2&&!deathseq)obj_show(11,&ropehud2_obj,196,14,0,0,0,0);
+  if(deathseq){if(deathseq>=64&&deathseq<202)obj_show(1,by_digit[lives],49,46,0,0,0,0);}
+  else if(hit){const ObjPose*const*pose=hit>=15?(((hit>>1)&1)?split_flash_hurta:split_hurta):split_hurtb;obj_quad(0,70,pose,px,py,face<0,cx,cy);}
   else if(invuln&&((invuln>>2)&1))obj_hide(0);
   else if(climb){const ObjPose*p=(iabs(py)/5)&1?&climba_obj:&climbb_obj;obj_show(0,p,px,py,0,0,cx,cy);}
   else if(attack>17)obj_quad(0,70,split_swordwind,px,py,face<0,cx,cy);
@@ -505,14 +600,14 @@ static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
   if(!(saved.gems&32))obj_show(14,&gem_obj,633,840,0,0,cx,cy);
   if(!(saved.flags&MTN_HEART))obj_show(15,&heartitem_obj,488,704+((t/8)&1),0,0,cx,cy);
   unsigned ng=0;for(int g=0;g<6;g++)ng+=(saved.gems>>g)&1;
-  if(ng){obj_show(2,&hudgem_obj,95,14,0,0,0,0);obj_show(3,by_digit[ng],121,27,0,0,0,0);}
+  if(ng&&!deathseq){obj_show(2,&hudgem_obj,95,14,0,0,0,0);obj_show(3,by_digit[ng],121,27,0,0,0,0);}
   if(!(saved.flags&MTN_SKULL))obj_show(7,(t/10)&1?&skulla_obj:&skullb_obj,22,500,0,0,cx,cy);
   else if(skullage)obj_show(7,skullage>15?&skulldissolvea_obj:&skulldissolveb_obj,22,500,0,0,cx,cy);
   if(!(saved.flags&MTN_SKULL2))obj_show(12,(t/10)&1?&skulla_obj:&skullb_obj,98,mtn_feet(12,98),0,0,cx,cy);
   else if(skull2age)obj_show(12,skull2age>15?&skulldissolvea_obj:&skulldissolveb_obj,98,mtn_feet(12,98),0,0,cx,cy);
   if(!(saved.flags&MTN_BLUE))obj_show(8,bayou_blue_poses[(t/6)&3],13,699,0,0,cx,cy);
   if(blueage)obj_show(9,&bayou_energy_obj,2,130,0,0,0,0);
-  if(health<5||hit||heartage)obj_show(1,bayou_heart_poses[clamp(health,0,5)],212,137,0,0,0,0);
+  if((health<5||hit||heartage)&&deathseq<110)obj_show(deathseq>=64?16:1,bayou_heart_poses[clamp(health,0,5)],212,137,0,0,0,0);
   // The source companion flies upward from the starting perch. It remains
   // a separate animated actor; later route commands require source audit.
   if(owl53age){
@@ -531,6 +626,6 @@ static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
   game_audio_flush(&audio);game_audio_debug(&audio);
   debug->magic=0x53494132;debug->screen=22;debug->x=px;debug->y=py;debug->grounded=ground;debug->gem=ng;debug->mode=climb?4:ground?(dir?1:0):2;debug->face=face;debug->attack=attack;debug->tick=t;
   volatile u32*q=(volatile u32*)0x02000480;
-  q[0]=MTN_MAGIC;q[1]=platform;q[2]=saved.platform;q[3]=saved.gems;q[4]=falls;q[5]=saved.seq;q[6]=ground?mtn_feet(platform,px):999;q[7]=cx;q[8]=cy;q[9]=health;q[10]=lives;q[11]=climb;q[12]=catches;q[13]=top;q[14]=birdhp;q[15]=birdhits;q[16]=saved.flags;q[17]=birddeath;q[18]=flyhp;q[19]=flyage;q[20]=flyx;q[21]=flyy;q[22]=flyhits;q[23]=flywounds;q[24]=flydeath;q[25]=guardhp;q[26]=guardhits;q[27]=guardwounds;q[28]=guarddeath;q[29]=skullhits;q[30]=skullage;q[31]=bird2hp;q[32]=ng;q[33]=releases;q[34]=guard2hp;q[35]=guard2hits;q[36]=guard2wounds;q[37]=blueage;q[38]=guard3hp;q[39]=guard3x;q[40]=guard3hits;q[41]=guard3wounds;q[42]=guard3death;q[43]=skull2hits;q[44]=skullcount;q[45]=skull2age;q[46]=gem4air;q[47]=heartheal;q[48]=heartage;q[49]=gem5air;q[50]=gem6air;q[51]=archerhp;q[52]=archerhits;q[53]=archerdeath;q[54]=arrowage;q[55]=arrowx>>8;q[56]=arrowy;q[57]=arrowshots;q[58]=arrowhits;q[59]=macehp;q[60]=macex;q[61]=macehits;q[62]=macewounds;q[63]=macedeath;q[64]=macephase;q[65]=archer2hp;q[66]=archer2hits;q[67]=archer2death;q[68]=arrow2age;q[69]=arrow2x>>8;q[70]=arrow2y;q[71]=arrow2shots;q[72]=arrow2hits;q[73]=seams;q[74]=hitcause;q[75]=starage;q[76]=archer2phase;q[77]=archer2bodyhits;q[78]=owl53age;q[79]=owl53pose;q[80]=arrow2tip;q[81]=((cx&2)!=0);
+  q[0]=MTN_MAGIC;q[1]=platform;q[2]=saved.platform;q[3]=saved.gems;q[4]=falls;q[5]=saved.seq;q[6]=ground?mtn_feet(platform,px):999;q[7]=cx;q[8]=cy;q[9]=health;q[10]=lives;q[11]=climb;q[12]=catches;q[13]=top;q[14]=birdhp;q[15]=birdhits;q[16]=saved.flags;q[17]=birddeath;q[18]=flyhp;q[19]=flyage;q[20]=flyx;q[21]=flyy;q[22]=flyhits;q[23]=flywounds;q[24]=flydeath;q[25]=guardhp;q[26]=guardhits;q[27]=guardwounds;q[28]=guarddeath;q[29]=skullhits;q[30]=skullage;q[31]=bird2hp;q[32]=ng;q[33]=releases;q[34]=guard2hp;q[35]=guard2hits;q[36]=guard2wounds;q[37]=blueage;q[38]=guard3hp;q[39]=guard3x;q[40]=guard3hits;q[41]=guard3wounds;q[42]=guard3death;q[43]=skull2hits;q[44]=skullcount;q[45]=skull2age;q[46]=gem4air;q[47]=heartheal;q[48]=heartage;q[49]=gem5air;q[50]=gem6air;q[51]=archerhp;q[52]=archerhits;q[53]=archerdeath;q[54]=arrowage;q[55]=arrowx>>8;q[56]=arrowy;q[57]=arrowshots;q[58]=arrowhits;q[59]=macehp;q[60]=macex;q[61]=macehits;q[62]=macewounds;q[63]=macedeath;q[64]=macephase;q[65]=archer2hp;q[66]=archer2hits;q[67]=archer2death;q[68]=arrow2age;q[69]=arrow2x>>8;q[70]=arrow2y;q[71]=arrow2shots;q[72]=arrow2hits;q[73]=seams;q[74]=hitcause;q[75]=starage;q[76]=archer2phase;q[77]=archer2bodyhits;q[78]=owl53age;q[79]=owl53pose;q[80]=arrow2tip;q[81]=((cx&2)!=0);q[82]=diagphase;q[83]=diagage;q[84]=diagx>>8;q[85]=diagy>>8;q[86]=diagshots;q[87]=diaghits;q[88]=diagmisses;q[89]=deathseq;q[90]=deathpose;q[91]=diagprevx>>8;q[92]=diagprevy>>8;
  }
 }

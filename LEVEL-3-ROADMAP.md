@@ -3,12 +3,20 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.54 — source death/retry, diagonal arrow and continuous far scrolling
+
+- [x] Actual source F2020–2028 diagonal arrow and observed lower archer bow cels F8930/F8940; swept shared leading-tip anchor, exact visible shaft overlap near-miss without damage, independent ranged tip contact/HP damage in mGBA.
+- [x] Source F2030–2062 impact/recoil/kneel/collapse/prone sequence, intentional source blink, empty HP and original source life face/count. Source-paced loading around F2131, repeated opening dialogue. Durable pending debit, live/cold retry same native opening image and SRAM/actors, source 6→0 gem reset; other actor/item reset fitted, earlier levels/slots and ordinary void fall preserved. Last-life Game Over/Continue is a fitted interactive fallback.
+- [x] Confirmed far atlas switch mismatch fixed with a single source-spatially blended far atlas, actual bidirectional x260→262 compensated mGBA pixel checks, clean continuous sky gradient/fog. Earlier source opening colors preserved. Other near/far/animation fidelity still subject to further source review.
+- [ ] Next source F8950–9010: jump over the 74-pixel unsupported rope gap onto the actual right board and cave; lower archer full support/defeat, cave nest and fifth ladder. F9020–9090: next two source gems, upper/lower path. Earlier alternate opening upper bridge F2320–2620 with two gems and guard/archer/perch remains absent; include before Level3 completion.
+- [ ] Remaining Level 3 progression, source spell use, all original recoverable sprites/animations, further hitbox refinement, exact supplied-audio trigger review, actual results and alternate routes. Physical hardware and exact original inner code unverified.
+
 ## v0.53 — right slope, long suspended board, second sign, combat and fine scroll
 
 - [x] Actual source sloped rock and attached board, accurate fitted foot/contact and two-way seams, second sign/short board, actual gap fall life debit. No new gem before source shows it.
 - [x] Source mace ready/run/raised/flash/tumble/fallen, second archer aim/release/crouch/knockdown/fallen, independent arrows and flags with cold journal. Native explicit body, blade, mace weapon and leading arrow tip collision; tested over-head clear, body collision, ranged damage and dodge; no arrow credited as melee contact.
 - [x] Finer two-pixel horizontal native scrolling, independent parallax and stack-safe DMA16; both camera phases verified. Source companion wing phases along jump; actual source stationary cloud/rope not arbitrarily animated. Further original animations and old enemy/player collision need review throughout.
-- [ ] Next source F8930–8970 lower archer and diagonal arrow, true large gap jump and cave. Source F2030–2130 empty HP, prone Sia, animated life icon and count 2; F2150–2210 loading; F2230–2290 retry opening dialogue. Implement visual and cold-reset single life debit tests; distinguish nonfinal retry from existing true void and zero-life Game Over. Source original retry collectible reset unconfirmed.
+- [ ] Next source F8930–8970 lower archer and diagonal arrow, true large gap jump and cave. Source F2030–2130 empty HP, prone Sia, animated life icon and count 2; F2150–2210 loading; F2230–2290 retry opening dialogue. Implement visual and cold-reset single life debit tests; distinguish nonfinal retry from existing true void and zero-life Game Over. Source later confirmed six-to-zero gem tally reset; other item/actor reset fitted in v0.54.
 - [ ] Continue remaining source-supported route, spell use, exact supplied-audio trigger review, complete results and alternate routes. Physical hardware and exact original code unverified.
 
 ## v0.52 — exterior heart, suspended planks, archer, gems 5–6

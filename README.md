@@ -1,6 +1,14 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.53 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.54 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.54 — Mountain Tops source death, diagonal projectile and continuous parallax (work in progress)
+
+- Actual supplied F2020–2028 diagonal arrow cutout plus independently timed lower archer: leading pixel uses the same native render and collision anchor, with a swept tip test. Timed ordinary jump allows an actual opaque shaft/feather pixel near-miss without damage; separate tip contacts wound Sia from range. Two source archer bow poses and observed lower rock rim are visible as camera descends; its full lower route and defeat are still pending.
+- Ten source-derived impact, recoil, kneel, collapse and prone poses (F2030–2062, including intentional blinking) replace instant teleport for the observed grounded lethal diagonal shot. Original-style empty HP, source life face and count, ~200 native frames before the actual loading screen, then repeated opening dialogue. One durable life debit, no double-debit on interrupted cold restart. Actual source six-to-zero stage gem reset; initial enemy/item state is fitted using shared fresh-stage initialization. Prior cleared levels, other slots and ordinary void-fall persistence are retained. The final-life Game Over and interactive retry UI are fitted, not directly shown in source.
+- One continuous spatially registered far atlas replaces abrupt camera-driven atlas swaps. Preserves opening source colors, blends observed source sky/fog and eliminates the old x260 boundary pop; native forward and reverse comparison shows 98.53%/98.69% of 4,815/4,959 exposed background pixels identical after compensating expected parallax. No invented drift. Some obscured scenery remains fitted.
+- Native ROM 28,237,608 unpadded / 5,316,824 bytes headroom. SHA256 `69263ae9409b1bce3f8623343982297311290056fb4341b737215f78e42e4ede`. [Actual mGBA captures](proof/v0.54). Full level/game, exact original physics, sound triggers, some source animations and physical hardware remain unverified. Supplied mixed audio retained.
+- **Next:** cross the real wide rope gap to the cave and native lower archer/platform route, then nest, ladder, seven/eighth gems, alternate earlier upper bridge route and further collision/animation/scroll/audio review. Level 3 remains at six implemented gems.
 
 ## v0.53 — Mountain Tops right slope, mace, second archer and collision/scrolling polish (work in progress)
 

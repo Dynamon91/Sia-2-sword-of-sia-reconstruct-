@@ -854,3 +854,83 @@ mountain53_stars_runs: .incbin "level3_data/mountain53_stars_runs.bin"
 .balign 4
 .global mountain53_stars_offs
 mountain53_stars_offs: .incbin "level3_data/mountain53_stars_offs.bin"
+
+.section .rodata.asset.mountain54_death,"a",%progbits
+.balign 4
+.global mountain54_death
+mountain54_death: .incbin "level3_data/mountain54_death.bin"
+
+.section .rodata.asset.mountain54_death_runs,"a",%progbits
+.balign 4
+.global mountain54_death_runs
+mountain54_death_runs: .incbin "level3_data/mountain54_death_runs.bin"
+
+.section .rodata.asset.mountain54_death_offs,"a",%progbits
+.balign 4
+.global mountain54_death_offs
+mountain54_death_offs: .incbin "level3_data/mountain54_death_offs.bin"
+
+.section .rodata.asset.mountain54_arrow,"a",%progbits
+.balign 4
+.global mountain54_arrow
+mountain54_arrow: .incbin "level3_data/mountain54_arrow.bin"
+
+.section .rodata.asset.mountain54_arrow_runs,"a",%progbits
+.balign 4
+.global mountain54_arrow_runs
+mountain54_arrow_runs: .incbin "level3_data/mountain54_arrow_runs.bin"
+
+.section .rodata.asset.mountain54_arrow_offs,"a",%progbits
+.balign 4
+.global mountain54_arrow_offs
+mountain54_arrow_offs: .incbin "level3_data/mountain54_arrow_offs.bin"
+
+.section .rodata.asset.mountain54_life,"a",%progbits
+.balign 4
+.global mountain54_life
+mountain54_life: .incbin "level3_data/mountain54_life.bin"
+
+.section .rodata.asset.mountain54_life_runs,"a",%progbits
+.balign 4
+.global mountain54_life_runs
+mountain54_life_runs: .incbin "level3_data/mountain54_life_runs.bin"
+
+.section .rodata.asset.mountain54_life_offs,"a",%progbits
+.balign 4
+.global mountain54_life_offs
+mountain54_life_offs: .incbin "level3_data/mountain54_life_offs.bin"
+
+.section .rodata.asset.mountain54_archer,"a",%progbits
+.balign 4
+.global mountain54_archer
+mountain54_archer: .incbin "level3_data/mountain54_archer.bin"
+
+.section .rodata.asset.mountain54_archer_runs,"a",%progbits
+.balign 4
+.global mountain54_archer_runs
+mountain54_archer_runs: .incbin "level3_data/mountain54_archer_runs.bin"
+
+.section .rodata.asset.mountain54_archer_offs,"a",%progbits
+.balign 4
+.global mountain54_archer_offs
+mountain54_archer_offs: .incbin "level3_data/mountain54_archer_offs.bin"
+
+.section .rodata.asset.mountain54_far,"a",%progbits
+.balign 4
+.global mountain54_far
+mountain54_far: .incbin "level3_data/mountain54_far.bin"
+
+.section .rodata.asset.mountain54_perch,"a",%progbits
+.balign 4
+.global mountain54_perch
+mountain54_perch: .incbin "level3_data/mountain54_perch.bin"
+
+.section .rodata.asset.mountain54_perch_runs,"a",%progbits
+.balign 4
+.global mountain54_perch_runs
+mountain54_perch_runs: .incbin "level3_data/mountain54_perch_runs.bin"
+
+.section .rodata.asset.mountain54_perch_offs,"a",%progbits
+.balign 4
+.global mountain54_perch_offs
+mountain54_perch_offs: .incbin "level3_data/mountain54_perch_offs.bin"
