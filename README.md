@@ -3,13 +3,13 @@
 **An independent reconstruction of an unreleased Game Boy Advance game.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.66
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.67
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
 | ![Native GBA title screen](proof/readme/title.png) | ![Level 1 platforming and scenery running on mGBA](proof/readme/level-1.png) |
 | **World 1, Level 2 — Bayou** | **World 1, Level 3 — Mountain Tops** |
-| ![Bayou ledge traversal running on mGBA](proof/readme/level-2.png) | ![Mountain Tops moving cable platform running on mGBA](proof/readme/level-3.png) |
+| ![Bayou ledge traversal running on mGBA](proof/readme/level-2.png) | ![Mountain Tops cave entrance running on mGBA](proof/readme/level-3.png) |
 
 *Actual screenshots from the reconstruction running in mGBA, displayed at 2× native resolution. These are not concept images or frames from the reference video.*
 
@@ -48,12 +48,12 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | Title, introduction and interactive menus | Implemented and playable |
 | World 1, Level 1 | Source-supported walkthrough reconstructed through results |
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
-| World 1, Level 3 — Mountain Tops | **In progress:** second cable platform, 18 gems, 3 skulls; final cave approach visible |
+| World 1, Level 3 — Mountain Tops | **In progress:** final cave entry, 20 gems, 4 skulls; main ladder and upper route next |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.66.** The current build supports the second moving cable platform with real carrying and reverse traversal, two independently collectible items on that route, and persistent checkpoint recovery. 41 native mGBA tests and 15 linked gameplay segments pass, including earlier levels, full intro validation and save-file regressions. The ROM rebuilds byte-for-byte from a fresh checkout. Physical GBA hardware testing is still pending.
+**Latest verified milestone: v0.67.** The source cave entrance is now playable, including the ledge hang and pull-up, two more gems, the fourth skull, and an optional same-species bird encounter. The extended, backwards-compatible save journal preserves earlier progress and the active timer. 42 native mGBA tests and 15 linked gameplay segments pass, including earlier levels, full intro validation and save-file regressions. The ROM rebuilds byte-for-byte from a fresh checkout. Physical GBA hardware testing is still pending.
 
-- [Latest actual emulator proof](proof/v0.66/)
+- [Latest actual emulator proof](proof/v0.67/)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
 - [Project roadmap](LADY-SIA-2-ROADMAP.md) · [Level 2 roadmap](LEVEL-2-ROADMAP.md) · [Level 3 roadmap](LEVEL-3-ROADMAP.md)
 

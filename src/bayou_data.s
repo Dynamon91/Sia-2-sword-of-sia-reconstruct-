@@ -1495,3 +1495,38 @@ mountain66_nest_preview_runs: .incbin "level3_data/mountain66_nest_preview_runs.
 .balign 4
 .global mountain66_nest_preview_offs
 mountain66_nest_preview_offs: .incbin "level3_data/mountain66_nest_preview_offs.bin"
+
+.section .rodata.asset.mountain67_near,"a",%progbits
+.balign 4
+.global mountain67_near
+mountain67_near: .incbin "level3_data/mountain67_strip.bin"
+
+.section .rodata.asset.mountain67_near_runs,"a",%progbits
+.balign 4
+.global mountain67_near_runs
+mountain67_near_runs: .incbin "level3_data/mountain67_near_runs.bin"
+
+.section .rodata.asset.mountain67_near_offs,"a",%progbits
+.balign 4
+.global mountain67_near_offs
+mountain67_near_offs: .incbin "level3_data/mountain67_near_offs.bin"
+
+.section .rodata.asset.mountain67_far,"a",%progbits
+.balign 4
+.global mountain67_far
+mountain67_far: .incbin "level3_data/mountain67_far.bin"
+
+.section .rodata.asset.mountain67_empty_nest,"a",%progbits
+.balign 4
+.global mountain67_empty_nest
+mountain67_empty_nest: .incbin "level3_data/mountain67_empty_nest.bin"
+
+.section .rodata.asset.mountain67_empty_nest_runs,"a",%progbits
+.balign 4
+.global mountain67_empty_nest_runs
+mountain67_empty_nest_runs: .incbin "level3_data/mountain67_empty_nest_runs.bin"
+
+.section .rodata.asset.mountain67_empty_nest_offs,"a",%progbits
+.balign 4
+.global mountain67_empty_nest_offs
+mountain67_empty_nest_offs: .incbin "level3_data/mountain67_empty_nest_offs.bin"

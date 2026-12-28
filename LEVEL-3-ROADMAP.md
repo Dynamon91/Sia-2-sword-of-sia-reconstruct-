@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.67 — actual cave ledge and durable extended state
+
+- [x] Actual source F12240–12400 cave entry/slope, higher wall, new ladder/deck preview; source lip hang and pull-up, true alternate clean jump, actual gem19/20, slash-only fourth skull. Source idle nest, optional same-species fitted contact/flight/three-hit defeat and durable independent state.
+- [x] Authenticated backward-compatible MTN2 60-byte journal at 0xC00. Old 48-byte journals unchanged; genuine v2 migration with latest/previous/legacy corruption fallback. Active timer persisted from migration onward; earlier legacy historical time unavailable. Reverse back onto cable, real death and native checkpoint20→9 warm/cold identical, other slots untouched.
+- [x] Dense cave lossless disjoint compositor and Bayou→Mountain stage handoff with previous stack unwound, 36,960 projection rows verified. 1,403 grounded contacts / 6,099 emulator frames.
+- [ ] Next source F12300–12550 actual main ladder, upper ledge, airborne creature encounter with source attack/hurt/defeat, right cable pole. Then F12570–12930 three final moving boards / three remaining source gems and landing. Actual F12950 result fields and timing/rating; earlier alternate bridge F2320–2620 remains. Full game WIP, physical hardware untested.
+
 ## v0.66 — moving cable board and cave approach
 
 - [x] Actual F12060–12240 board and pulley/slings, source cable, source far pillar and clouds; right cliff registered with separately animated source nest preview (next cave not yet reachable). No recording overlay or actors baked; occluded interior fitted.

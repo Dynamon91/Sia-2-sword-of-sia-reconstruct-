@@ -1,6 +1,13 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.66 (work in progress)
+# Development history — Lady Sia 2 native GBA reconstruction (WIP)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.67 — Mountain Tops final cave entry and backward-compatible save journal (work in progress)
+
+- Registered F12240–12400 actual cliff lip, sloping cave wall and floor, source main ladder / upper shelf and lower sign deck previews. Actual source two nest cels, independent skull and both gems. Source upper rock is recovered from later clean frames and source-obscured edges fitted; no recording overlays or baked actors. Actual clean alternate controller jump, source-style Up hang and pull-up onto p44, correct floor contact, 19th/20th gems and slash-only fourth skull. The next ladder / upper route remains WIP.
+- Source idle nest remains unprovoked on the recorded route. Optional close airborne contact causes genuine HP damage and provokes same-species fitted flight. Three real sword strikes defeat it with falling source cels, durable independent state and source-derived empty nest. Main source-route fixture retains the live nest; optional defeat fixture is separate.
+- Journal MTN2 uses a disjoint 60-byte bank at SRAM 0xC00, two banks per slot, full-record CRC and magic last; legacy 48-byte records remain byte-exact and migration triggers only on new durable cave content. Actual independent extra flags, original source checkpoint snapshot, active timer (legacy historic time unavailable), cold 20-gem/four-skull restore, deliberate newest CRC failure recovers previous v2 bank; both bad recover genuine v0.66 legacy save. Reverse to cable and cold cave anchor, true gap fall and own checkpoint20→9 warm/cold byte-identical.
+- Retained old near/far bank indices and exact new cave span composition; 36,960 source projection rows checked. New cave renderer skips hidden far pixels, and native Bayou→Mountain handoff unwinds the earlier stack before the next level. This resolved a real stack exhaustion in dense cave retry and native plan-late issue; actual before/after shared gameplay captures are pixel-identical. 1,403 grounded contacts / 6,099 native frames in new test. Unpadded 31,846,316 bytes / 1,708,116 headroom. Native ROM SHA-256 `a687c761e0174f6711d0633f71b34f3d98e44a72a2c5c20102f3c67839a149a4`. [Actual native proof](proof/v0.67). Existing supplied audio assets unchanged; physical hardware untested.
 
 ## v0.66 — Mountain Tops second suspended cable board (work in progress)
 

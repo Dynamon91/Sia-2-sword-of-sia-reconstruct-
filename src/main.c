@@ -311,6 +311,10 @@ static int commit(int slot,SaveRecord*slots,u32*valid,int x,int y,int surface,in
  if(!save_read(slot,&slots[slot]))return 0;
  *valid|=1u<<slot;return 1;
 }
+// Stage handoff values are copied out of Bayou's frame before entering
+// Mountain Tops. The GBA's native IWRAM stack must not keep both large
+// gameplay frames alive when rendering a dense scene or retry menu.
+typedef struct {u32 parent,bayou;int requested;} MountainHandoff;
 static void mountain_run(int slot,u32 parent,u32 bayou,int enabled);
 #include "bayou_opening.inc"
 #include "mountain_opening.inc"
@@ -379,7 +383,7 @@ int main(void){
      else if(ok){scene=CONTROLS;pick=0;}
     }
     if(back){scene=op_return;pick=op_return==PAUSE?2:1;}
-   }else if(scene==RESULTS){if(ok){menu_audio_stop(&menu_audio);u16 oldwait=WAITCNT;WAITCNT=0x4014;bayou_run(slot,&slots[slot],settings.flags&1);WAITCNT=oldwait;scene=FILES;pick=slot;active_slot=-1;results_audio_started=0;dirty=1;old=(~REG_KEYINPUT)&1023;}else if(back){menu_audio_stop(&menu_audio);scene=FILES;pick=slot;active_slot=-1;results_audio_started=0;}}else if(scene==CONTROLS){if(back||ok){scene=OPTIONS;pick=2;}}
+   }else if(scene==RESULTS){if(ok){menu_audio_stop(&menu_audio);u16 oldwait=WAITCNT;WAITCNT=0x4014;MountainHandoff next={0};bayou_run(slot,&slots[slot],settings.flags&1,&next);if(next.requested)mountain_run(slot,next.parent,next.bayou,settings.flags&1);WAITCNT=oldwait;scene=FILES;pick=slot;active_slot=-1;results_audio_started=0;dirty=1;old=(~REG_KEYINPUT)&1023;}else if(back){menu_audio_stop(&menu_audio);scene=FILES;pick=slot;active_slot=-1;results_audio_started=0;}}else if(scene==CONTROLS){if(back||ok){scene=OPTIONS;pick=2;}}
    else if(scene==CREDITS){if(back||ok){scene=MENU;pick=2;}}
    else if(scene==PAUSE){
     if(up){if(--pick<0)pick=2;} if(down){if(++pick>2)pick=0;}
