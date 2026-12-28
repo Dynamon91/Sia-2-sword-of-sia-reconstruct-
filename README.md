@@ -1,6 +1,13 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.61 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.62 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.62 — Mountain Tops lower skull deck and next island (work in progress)
+
+- Registered supplied F10280–10395 against the actual deck and rock island (clean island matches up to NCC .998), with separate far-layer registration. Recovered wooden deck support, small source sign, actual lower rock and yellow foliage, and the next plain floating island. Recovered continuous source sky gradient and clean visible source clouds without copying the recording overlay or actors into scenery. Hidden pillar continuation below recorded rows is fitted and not solid; no claim that unseen artwork is exact.
+- Lower p36 wooden deck and p37 island have one-way swept foot contact, actual source-height separation, reverse jump to the earlier sign ledge and island-to-deck. Raised/lowered purple skull collectible uses the original source cels, real blade-facing overlap and source dissolution, no damage on body overlap and no automatic tally. Earned third skull uses existing source-style HUD glyph.
+- Actual independent green gems at x1792/y760 and x1852/y800; real bypass, airborne collection and later return, native 13→14→15 gem tally. Genuine cold save p37 at x1828/y831 with 15 gems, 3 skulls and earlier defeat flags. Actual unsupported gap and Game Over/Continue restore player’s own 9-gem/2-skull checkpoint; 15→9 and 3→2 verified; interrupted retry warm/cold byte-identical.
+- Native ROM 31,540,920 bytes unpadded / 2,013,512 bytes headroom, SHA-256 `9e580764cba32c596c1368439d17bb448f481b621cdc08107f964e44fac6722b`. [Actual mGBA captures](proof/v0.62). Existing source audio assets preserved and actual sword, hit, landing and pickup cues trigger. Level 3 WIP: next lower gem x1899/y856, archer and bridge, remaining source routes and earlier alternate bridge, full fidelity/audio/results. Physical GBA untested.
 
 ## v0.61 — lossless cartridge-space recovery (work in progress)
 

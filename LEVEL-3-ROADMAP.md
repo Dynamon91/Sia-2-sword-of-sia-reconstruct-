@@ -3,6 +3,14 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.62 — source lower skull deck and plain island
+
+- [x] Actual registered wooden deck, source sign, rocky pillar and shrub, next source island; clean independently registered gradient/clouds, no actor/recording overlay baked. Occluded bottom of pillar fitted, non-solid.
+- [x] Real p36 and p37 physics; land from upper sign ledge, reverse jump to upper sign, alternate missed gem and actual airborne catch, third skull slash-only reward with raised/lowered/dissolve poses and correct HUD.
+- [x] Two independent source gems, 13→14→15, genuine cold save p37, reverse p37→p36, true gap fall plus checkpoint rollback to own 9 gems/2 skulls and no double debit.
+- [ ] Next source F10400–10440 and repeat F11575–11625: third lower gem x1899/y856 and next archer bridge. Earlier alternate bridge F2320–2620 still pending.
+- [ ] Complete source route, animation, collision, original audio triggers and results. Whole game WIP, physical hardware untested.
+
 ## v0.61 — lossless cartridge space recovery
 
 - [x] Actual linked foreground bank reduced by storing full-width rows 445–813 only; row boundaries, full occupancy spans, prior cave strip and far banks exactly equal to v0.60.

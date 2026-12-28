@@ -412,3 +412,17 @@ with zipfile.ZipFile(BytesIO(v60delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.60 source elevators, lower wall and sign ledge.')
+
+# v0.62 source lower skull deck, rock island, and native QA.
+v62parts=sorted((base/'checkpoint').glob('v0.62-delta.part-*'))
+assert len(v62parts)==1
+v62delta=b''.join(p.read_bytes() for p in v62parts)
+assert len(v62delta)==255643
+assert hashlib.sha256(v62delta).hexdigest()=='20c10a6c1d392373cff8b7692d0ac148c15f3484a256ccf9b5b4ef7cc604d9f6'
+with zipfile.ZipFile(BytesIO(v62delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.62 source skull deck, lower island and native QA.')

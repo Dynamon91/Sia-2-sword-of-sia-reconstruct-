@@ -1296,3 +1296,22 @@ mountain60_patch_runs: .incbin "level3_data/mountain60_patch_runs.bin"
 .balign 4
 .global mountain60_patch_offs
 mountain60_patch_offs: .incbin "level3_data/mountain60_patch_offs.bin"
+
+.section .rodata.asset.mountain62_near,"a",%progbits
+.balign 4
+.global mountain62_near
+mountain62_near: .incbin "level3_data/mountain62_near.bin", 1025280, 1046016
+
+.section .rodata.asset.mountain62_near_runs,"a",%progbits
+.balign 4
+.global mountain62_near_runs
+mountain62_near_runs: .incbin "level3_data/mountain62_near_runs.bin"
+
+.section .rodata.asset.mountain62_near_offs,"a",%progbits
+.balign 4
+.global mountain62_near_offs
+mountain62_near_offs: .incbin "level3_data/mountain62_near_offs.bin"
+.section .rodata.asset.mountain62_far,"a",%progbits
+.balign 4
+.global mountain62_far
+mountain62_far: .incbin "level3_data/mountain62_far.bin"
