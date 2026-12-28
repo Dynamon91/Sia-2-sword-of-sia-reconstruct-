@@ -1199,3 +1199,98 @@ mountain59_legacy_runs: .incbin "level3_data/mountain59_legacy_runs.bin"
 .balign 4
 .global mountain59_legacy_offs
 mountain59_legacy_offs: .incbin "level3_data/mountain59_legacy_offs.bin"
+
+.section .rodata.asset.mountain60_near,"a",%progbits
+.balign 4
+.global mountain60_near
+mountain60_near: .incbin "level3_data/mountain60_near.bin"
+
+.section .rodata.asset.mountain60_near_runs,"a",%progbits
+.balign 4
+.global mountain60_near_runs
+mountain60_near_runs: .incbin "level3_data/mountain60_near_runs.bin"
+
+.section .rodata.asset.mountain60_near_offs,"a",%progbits
+.balign 4
+.global mountain60_near_offs
+mountain60_near_offs: .incbin "level3_data/mountain60_near_offs.bin"
+
+.section .rodata.asset.mountain60_far,"a",%progbits
+.balign 4
+.global mountain60_far
+mountain60_far: .incbin "level3_data/mountain60_far.bin"
+
+.section .rodata.asset.mountain60_legacy,"a",%progbits
+.balign 4
+.global mountain60_legacy
+mountain60_legacy: .incbin "level3_data/mountain60_legacy.bin"
+
+.section .rodata.asset.mountain60_legacy_runs,"a",%progbits
+.balign 4
+.global mountain60_legacy_runs
+mountain60_legacy_runs: .incbin "level3_data/mountain60_legacy_runs.bin"
+
+.section .rodata.asset.mountain60_legacy_offs,"a",%progbits
+.balign 4
+.global mountain60_legacy_offs
+mountain60_legacy_offs: .incbin "level3_data/mountain60_legacy_offs.bin"
+
+.section .rodata.asset.mountain60_lift,"a",%progbits
+.balign 4
+.global mountain60_lift
+mountain60_lift: .incbin "level3_data/mountain60_lift.bin"
+
+.section .rodata.asset.mountain60_lift_runs,"a",%progbits
+.balign 4
+.global mountain60_lift_runs
+mountain60_lift_runs: .incbin "level3_data/mountain60_lift_runs.bin"
+
+.section .rodata.asset.mountain60_lift_offs,"a",%progbits
+.balign 4
+.global mountain60_lift_offs
+mountain60_lift_offs: .incbin "level3_data/mountain60_lift_offs.bin"
+
+.section .rodata.asset.mountain60_wheel,"a",%progbits
+.balign 4
+.global mountain60_wheel
+mountain60_wheel: .incbin "level3_data/mountain60_wheel.bin"
+
+.section .rodata.asset.mountain60_wheel_runs,"a",%progbits
+.balign 4
+.global mountain60_wheel_runs
+mountain60_wheel_runs: .incbin "level3_data/mountain60_wheel_runs.bin"
+
+.section .rodata.asset.mountain60_wheel_offs,"a",%progbits
+.balign 4
+.global mountain60_wheel_offs
+mountain60_wheel_offs: .incbin "level3_data/mountain60_wheel_offs.bin"
+
+.section .rodata.asset.mountain60_guard,"a",%progbits
+.balign 4
+.global mountain60_guard
+mountain60_guard: .incbin "level3_data/mountain60_guard.bin"
+
+.section .rodata.asset.mountain60_guard_runs,"a",%progbits
+.balign 4
+.global mountain60_guard_runs
+mountain60_guard_runs: .incbin "level3_data/mountain60_guard_runs.bin"
+
+.section .rodata.asset.mountain60_guard_offs,"a",%progbits
+.balign 4
+.global mountain60_guard_offs
+mountain60_guard_offs: .incbin "level3_data/mountain60_guard_offs.bin"
+
+.section .rodata.asset.mountain60_patch,"a",%progbits
+.balign 4
+.global mountain60_patch
+mountain60_patch: .incbin "level3_data/mountain60_patch.bin"
+
+.section .rodata.asset.mountain60_patch_runs,"a",%progbits
+.balign 4
+.global mountain60_patch_runs
+mountain60_patch_runs: .incbin "level3_data/mountain60_patch_runs.bin"
+
+.section .rodata.asset.mountain60_patch_offs,"a",%progbits
+.balign 4
+.global mountain60_patch_offs
+mountain60_patch_offs: .incbin "level3_data/mountain60_patch_offs.bin"
