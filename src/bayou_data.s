@@ -934,3 +934,68 @@ mountain54_perch_runs: .incbin "level3_data/mountain54_perch_runs.bin"
 .balign 4
 .global mountain54_perch_offs
 mountain54_perch_offs: .incbin "level3_data/mountain54_perch_offs.bin"
+
+.section .rodata.asset.mountain55_near,"a",%progbits
+.balign 4
+.global mountain55_near
+mountain55_near: .incbin "level3_data/mountain55_near.bin"
+
+.section .rodata.asset.mountain55_near_runs,"a",%progbits
+.balign 4
+.global mountain55_near_runs
+mountain55_near_runs: .incbin "level3_data/mountain55_near_runs.bin"
+
+.section .rodata.asset.mountain55_near_offs,"a",%progbits
+.balign 4
+.global mountain55_near_offs
+mountain55_near_offs: .incbin "level3_data/mountain55_near_offs.bin"
+
+.section .rodata.asset.mountain55_far,"a",%progbits
+.balign 4
+.global mountain55_far
+mountain55_far: .incbin "level3_data/mountain55_far.bin"
+
+.section .rodata.asset.mountain55_archer,"a",%progbits
+.balign 4
+.global mountain55_archer
+mountain55_archer: .incbin "level3_data/mountain55_archer.bin"
+
+.section .rodata.asset.mountain55_archer_runs,"a",%progbits
+.balign 4
+.global mountain55_archer_runs
+mountain55_archer_runs: .incbin "level3_data/mountain55_archer_runs.bin"
+
+.section .rodata.asset.mountain55_archer_offs,"a",%progbits
+.balign 4
+.global mountain55_archer_offs
+mountain55_archer_offs: .incbin "level3_data/mountain55_archer_offs.bin"
+
+.section .rodata.asset.mountain55_nest,"a",%progbits
+.balign 4
+.global mountain55_nest
+mountain55_nest: .incbin "level3_data/mountain55_nest.bin"
+
+.section .rodata.asset.mountain55_nest_runs,"a",%progbits
+.balign 4
+.global mountain55_nest_runs
+mountain55_nest_runs: .incbin "level3_data/mountain55_nest_runs.bin"
+
+.section .rodata.asset.mountain55_nest_offs,"a",%progbits
+.balign 4
+.global mountain55_nest_offs
+mountain55_nest_offs: .incbin "level3_data/mountain55_nest_offs.bin"
+
+.section .rodata.asset.mountain55_guard,"a",%progbits
+.balign 4
+.global mountain55_guard
+mountain55_guard: .incbin "level3_data/mountain55_guard.bin"
+
+.section .rodata.asset.mountain55_guard_runs,"a",%progbits
+.balign 4
+.global mountain55_guard_runs
+mountain55_guard_runs: .incbin "level3_data/mountain55_guard_runs.bin"
+
+.section .rodata.asset.mountain55_guard_offs,"a",%progbits
+.balign 4
+.global mountain55_guard_offs
+mountain55_guard_offs: .incbin "level3_data/mountain55_guard_offs.bin"

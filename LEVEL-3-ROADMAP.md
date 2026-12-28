@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.55 — right gap, native lower archer, cave nest and fifth ladder
+
+- [x] Actual 74-pixel rope gap and source opposite board, region registered from F8940–9090; successful jumps and reverse crossing; independently reachable lower archer platform actual rim and fitted matching repeated source rock from F11798. Native under-board jump, source-style hang and pull, cold interruption restores perch, source-fitted board/ladder/crest feet.
+- [x] Lower archer F8930/8940 bow cels, F11716/F11726 tumble/fallen; actual body damage, two sword hits, durable independently saved defeat, grounded lethal contact real source collapse/one-life retry. Source cave nest F8990/F9010 raised/restless/flash, matching empty nest repeated source tile, separate actual red flyer wing/fall animation, three fitted sword hits, contact damage, durable defeat. Alternate live bird path and independently animated companion during fifth ladder.
+- [x] Fifth ladder x1433, source top y784/bottom868; reverse, source west gems x1229/y708 and x1234/y758 obtained separately while airborne. Eight implemented gems, two skulls, cold resume verified with earlier save bytes unchanged. Source earlier scene and far atlas preserved exactly up to new cave boundary. Further observed/right guard and upper ledge art still not playable.
+- [ ] Next source F9060–9100 dangling ladder x1288 top about650, upper ledge guard(s), further source route; restore earlier optional bridge F2320–2620 with two gems and in-game guard/archer/perch before completion. Source F12960–13020 actual Level 3 results: 02:12, 18 gems, 15 skull points, 10 HP, 25 energy, rating 68; reconstruct actual ending with normal input. Observed result not proof all optional gems collected. Further original collision, animation, audio triggers and every reachable alternate path remain WIP.
+
 ## v0.54 — source death/retry, diagonal arrow and continuous far scrolling
 
 - [x] Actual source F2020–2028 diagonal arrow and observed lower archer bow cels F8930/F8940; swept shared leading-tip anchor, exact visible shaft overlap near-miss without damage, independent ranged tip contact/HP damage in mGBA.

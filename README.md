@@ -1,6 +1,14 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.54 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.55 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.55 — Mountain Tops cave crossing, lower archer, nest and fifth ladder (work in progress)
+
+- Real 74-pixel unsupported rope gap and opposite source board, native forward/backward jumping. Registered cave cliff and deck from supplied F8940–9090 (five-frame direct near landmarks), actual sloped surfaces, fifth ladder up/down with source-derived climb phases, independent companion flight. The observed lower archer rim is complemented by the matching-type repeated source rock artwork (occluded underside fitted); a real deliberate short jump lands on the lower perch. Source-style hang and pull-up onto the higher board, cold interruption restores the earned perch. Further unobserved wall portions are fitted from actual source rim/cavity colors.
+- Lower archer enters real body and blade collision, separate two-hit source-style tumble/fallen poses and independent durable defeat. Cave bird uses actual raised/restless nest cels, source red flyer wing/defeat frames, three fitted hits, actual contact damage and durable falling defeat. Native alternate route leaves it alive while climbing. New grounded lethal cave contact uses previous source death/collapse/life/retry sequence rather than immediate refill; verified single debit and source-style stage restart.
+- Two actual green gems in the western cave wall (F9060/F9070), both collected during a true airborne route; **eight implemented gems** and two skulls, both new defeated bits and prior saves persist. Actual normal-input mGBA route crosses the gap in both directions, takes damage, earns archer and bird defeat, climbs ladder both ways, grabs/pulls, collects both gems, retries, saves and reloads at the upper deck. Foreground before x1135 and prior far palette indices remain byte-identical.
+- Native ROM 28,726,576 unpadded / 4,827,856 bytes headroom. SHA256 `64d7666979b9ca8a5038ed083b594b33643fb672b831ccadd3bbbeaf1585078f`. [Actual mGBA captures](proof/v0.55). Existing supplied mixed audio remains; original internal physics, hidden art, all sound triggers and physical hardware unverified.
+- **Next:** uppermost ledge and dangling ladder visible in F9060–9100, enemies, remaining source route, alternative earlier bridge, collision/animation/scroll/audio review. Supplied Level 3 ending shows 02:12, 18 gems, 15 skull points, 10 HP points, 25 energy points, rating 68 (observed playthrough result, not a proven maximum). Full Level 3 and game remain WIP.
 
 ## v0.54 — Mountain Tops source death, diagonal projectile and continuous parallax (work in progress)
 

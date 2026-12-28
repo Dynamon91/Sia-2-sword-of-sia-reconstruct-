@@ -7,15 +7,15 @@ extern const u8 mountain_flight[],mountain_flight_runs[];
 extern const u8 mountain49_near[],mountain49_far[],mountain49_guard[],mountain49_guard_runs[],mountain49_skullhud[],mountain49_skullhud_runs[];
 extern const u16 mountain49_near_runs[],mountain49_near_offs[],mountain49_guard_offs[],mountain49_skullhud_offs[],mountain49_marker_offs[];
 extern const u8 mountain49_marker[],mountain49_marker_runs[];
-#define MTN_NEAR_W 1408
+#define MTN_NEAR_W 1728
 #define MTN_NEAR_H 1120
-#define MTN_FAR_W 1152
+#define MTN_FAR_W 1280
 #define MTN_FAR_H 384
-#define MTN_MAX_X 1160
-#define MTN_CAM_X 1076
-#define MTN_CAM_Y 920
+#define MTN_MAX_X 1490
+#define MTN_CAM_X 1404
+#define MTN_CAM_Y 940
 #define MTN_VOID_Y 985
-#define MTN_PLATFORMS 20
+#define MTN_PLATFORMS 24
 _Static_assert(MTN_CAM_X+24+240<=MTN_NEAR_W,"near horizontal extent");
 _Static_assert(MTN_CAM_Y+160<=MTN_NEAR_H,"near row-offset sentinel");
 _Static_assert(MTN_CAM_X*2/3+24+240<=MTN_FAR_W,"far horizontal extent");
@@ -38,7 +38,11 @@ typedef struct {u32 magic,parent,bayou,seq,platform,gems,hp,lives,flags,crc;} Mo
 #define MTN_MACE_DEAD 4096u
 #define MTN_ARCHER2_DEAD 8192u
 #define MTN_RETRY_PENDING 16384u
-#define MTN_FLAG_MASK 32767u
+#define MTN_ARCHER3_DEAD 32768u
+#define MTN_NEST3_DEAD 65536u
+#define MTN_FLAG_MASK 131071u
+extern const u8 mountain55_near[],mountain55_far[],mountain55_archer[],mountain55_archer_runs[],mountain55_nest[],mountain55_nest_runs[],mountain55_guard[],mountain55_guard_runs[];
+extern const u16 mountain55_near_runs[],mountain55_near_offs[],mountain55_archer_offs[],mountain55_nest_offs[],mountain55_guard_offs[];
 extern const u8 mountain54_far[],mountain54_perch[],mountain54_perch_runs[];
 extern const u16 mountain54_perch_offs[];
 extern const u8 mountain54_death[],mountain54_death_runs[],mountain54_arrow[],mountain54_arrow_runs[],mountain54_life[],mountain54_life_runs[],mountain54_archer[],mountain54_archer_runs[];
@@ -56,7 +60,7 @@ static int mtn_load(int slot,u32 parent,u32 bayou,MountainSave*r){
  for(int bank=0;bank<2;bank++){
   MountainSave a;u8*d=(u8*)&a;volatile u8*p=MTN_SRAM+slot*96+bank*48;
   for(unsigned i=0;i<sizeof(a);i++)d[i]=p[i];
-  if(a.magic!=MTN_MAGIC||a.parent!=parent||a.bayou!=bayou||a.platform>=MTN_PLATFORMS||a.gems>63||a.hp>5||a.lives>3||(a.flags&~MTN_FLAG_MASK)||a.crc!=bayou_hash(&a,sizeof(a)-4))continue;
+  if(a.magic!=MTN_MAGIC||a.parent!=parent||a.bayou!=bayou||a.platform>=MTN_PLATFORMS||a.gems>255||a.hp>5||a.lives>3||(a.flags&~MTN_FLAG_MASK)||a.crc!=bayou_hash(&a,sizeof(a)-4))continue;
   if(best<0||(int)(a.seq-r->seq)>0){*r=a;best=bank;}
  }
  if(best<0)*r=(MountainSave){MTN_MAGIC,parent,bayou,0,0,0,5,3,0,0};
@@ -70,8 +74,8 @@ static void mtn_save(int slot,MountainSave*r,int*bank){
  for(unsigned i=0;i<4;i++)p[i]=q[i];
  *bank=dst;
 }
-static const int mtn_lo[MTN_PLATFORMS]={4,48,1,1,205,100,3,3,70,158,3,265,76,356,451,587,659,717,888,1023},mtn_hi[MTN_PLATFORMS]={112,129,94,189,296,151,46,235,123,211,235,312,418,429,551,625,716,887,1022,1128};
-static const int mtn_home[MTN_PLATFORMS]={31,77,70,26,238,126,24,90,104,181,64,285,242,392,480,606,681,722,930,1055};
+static const int mtn_lo[MTN_PLATFORMS]={4,48,1,1,205,100,3,3,70,158,3,265,76,356,451,587,659,717,888,1023,1190,1202,1264,1264},mtn_hi[MTN_PLATFORMS]={112,129,94,189,296,151,46,235,123,211,235,312,418,429,551,625,716,887,1022,1128,1245,1263,1480,1476};
+static const int mtn_home[MTN_PLATFORMS]={31,77,70,26,238,126,24,90,104,181,64,285,242,392,480,606,681,722,930,1055,1196,1233,1392,1433};
 static int mtn_feet(int p,int x){
  if(p==0)return 98+clamp((x-86)/3,0,9);
  if(p==1)return 159+clamp((x-105)/5,0,5);
@@ -106,6 +110,29 @@ static int mtn_feet(int p,int x){
   if(x<=1067)return 890+(x-1040)/27;
   return 891+clamp((x-1067)/9,0,6);
  }
+ if(p==20)return 990;
+ if(p==21){
+  if(x<=1230)return 899+(x-1202)*3/28;
+  if(x<=1250)return 902-(x-1230)*2/20;
+  return 900-(x-1250)*6/13;
+ }
+ if(p==22){
+  // F8970–9015 actual cave deck rises to fifth ladder.
+  if(x<=1282)return 894-(x-1264)*6/18;
+  if(x<=1320)return 888+(x-1282)*7/38;
+  if(x<=1350)return 895-(x-1320)/30;
+  if(x<=1365)return 894-(x-1350)*2/15;
+  if(x<=1400)return 892-(x-1365)*14/35;
+  if(x<=1433)return 878-(x-1400)*10/33;
+  return 868+(x-1433)*11/47;
+ }
+ if(p==23){
+  // Source upper ledge, lip west and actual ladder top.
+  if(x<=1303)return 765+(x-1264)*9/39;
+  if(x<=1345)return 774+(x-1303)*9/42;
+  if(x<=1433)return 783+(x-1345)/88;
+  return 784+(x-1433)*3/43;
+ }
  if(p==12){
   // F1400/F1420 lower left rock crest, F1280/F1270 spike slope.
   if(x<=100)return 883;
@@ -120,8 +147,8 @@ static int mtn_feet(int p,int x){
  if(x<120)return 727+(x-22)*34/98;
  return 761+(x-120)*14/115;
 }
-static const int mtn_ladder_platform[4]={1,2,7,13};
-static const int mtn_ladderx[4]={76,20,105,392},mtn_laddertop[4]={159,252,579,770},mtn_ladderend[4]={252,308,638,852};
+static const int mtn_ladder_platform[5]={1,2,7,13,23};
+static const int mtn_ladderx[5]={76,20,105,392,1433},mtn_laddertop[5]={159,252,579,770,784},mtn_ladderend[5]={252,308,638,852,868};
 static int mtn_select(int enabled){
  int page=0,run=0;unsigned held=(~REG_KEYINPUT)&1023;
  for(;;){
@@ -151,11 +178,11 @@ static void mtn_draw(int cx,int cy,int front){
  volatile u16*dst=(volatile u16*)(front?0x06000000:0x0600A000);
  int sx=cx+24,fx=((cx*2)/3+24)&~1,fy=cy/5;
  for(int y=0;y<160;y++){
-  volatile u16*row=dst+y*120;const u8*far=mountain54_far+(fy+y)*MTN_FAR_W+fx;
+  volatile u16*row=dst+y*120;const u8*far=mountain55_far+(fy+y)*MTN_FAR_W+fx;
   if(fx&2)by_dma16(far,row,120);else by_dma32(far,(volatile u32*)row,60);
-  int wy=cy+y;const u8*n=mountain53_near+wy*MTN_NEAR_W;
-  for(unsigned k=mountain53_near_offs[wy];k<mountain53_near_offs[wy+1];k++){
-   int l=clamp(mountain53_near_runs[k*2],sx,sx+240),r=clamp(mountain53_near_runs[k*2+1],sx,sx+240);
+  int wy=cy+y;const u8*n=mountain55_near+wy*MTN_NEAR_W;
+  for(unsigned k=mountain55_near_offs[wy];k<mountain55_near_offs[wy+1];k++){
+   int l=clamp(mountain55_near_runs[k*2],sx,sx+240),r=clamp(mountain55_near_runs[k*2+1],sx,sx+240);
    if(r>l){
     // sx and source row are even. Only the two edge pixels can need
     // read-modify-write. Then one aligned DMA16 or short paired copy.
@@ -180,7 +207,7 @@ static inline int mtn_body(int px,int py,int ex,int ey,int eh){
 // Reuse the established interactive fallback but label the source-style
 // full-level reset accurately instead of implying Mountain gems persist.
 static int mtn_full_gameover(unsigned gems){
- int num=0;for(int g=0;g<6;g++)num+=(gems>>g)&1;
+ int num=0;for(int g=0;g<8;g++)num+=(gems>>g)&1;
  int pick=0;unsigned held=(~REG_KEYINPUT)&1023;
  mountain_gameover_draw(pick,num);debug->screen=15;debug->mode=pick;debug->gem=num;
  for(;;){
@@ -224,6 +251,9 @@ retry_stage:
  int archer2hp=(saved.flags&MTN_ARCHER2_DEAD)?0:2,archer2phase=0,archer2flash=0,archer2death=0,archer2hits=0,arrow2age=0,arrow2x=0,arrow2y=0,arrow2dir=0,arrow2shots=0,arrow2hits=0,archer2deathdir=1;
  int starage=0,starx=0,stary=0,seams=0,hitcause=0,archer2bodyhits=0,owl53age=0,owl53x=0,owl53y=0,owl53pose=0;
  int diagphase=0,diagage=0,diagx=0,diagy=0,diagprevx=0,diagprevy=0,diagshots=0,diaghits=0,diagmisses=0,deathseq=0,deathpose=0,deathface=1;
+ int arch3hp=(saved.flags&MTN_ARCHER3_DEAD)?0:2,arch3flash=0,arch3death=0,arch3hits=0,arch3wounds=0,arch3face=-1,arch3deathdir=1;
+ int nest3hp=(saved.flags&MTN_NEST3_DEAD)?0:3,nest3phase=0,nest3flash=0,nest3fly=0,nest3death=0,nest3hits=0,nest3wounds=0,nest3x=1347,nest3y=822,nest3dir=1;
+ int grab55=0,pull55=0,grabcount=0,pullcount=0,gem7air=0,gem8air=0,ladder55tops=0;
  unsigned t=0,catches=0,top=0,birdhits=0,releases=0;GameAudio audio={0};audio.level=3;
  wait_vblank();REG_DISPCNT=0x1484;reset_objs();copy_words(mountain_palette,(volatile u16*)0x05000000,128);
  held=(~REG_KEYINPUT)&1023;
@@ -293,13 +323,28 @@ retry_stage:
   // Source diagonal shot anchor is leading point, never the feather.
   // The actual bow is below the short board; shots are independent of
   // both upper archers. Early source gap and existing route unaffected.
-  if((x>>8)>=1070&&(x>>8)<=1128&&(y>>8)>=800){
+  if(arch3flash>0)arch3flash--;
+  if(arch3death>0)arch3death--;
+  if(arch3hp&&(x>>8)>=1070&&(x>>8)<=1128&&(y>>8)>=800){
    diagphase=(diagphase+1)%124;
    if(diagphase==40&&!diagage){diagx=1194*256;diagy=942*256;diagage=66;diagshots++;}
-  }else if(!diagage)diagphase=0;
+  }else if(arch3hp&&(x>>8)>=1180&&(x>>8)<=1255&&(y>>8)>=940)diagphase=(diagphase+1)%124;
+  else if(!diagage)diagphase=0;
   if(diagage){
    diagprevx=diagx;diagprevy=diagy;diagx-=896;diagy-=538;
    if(!--diagage||(diagx>>8)<980)diagage=0;
+  }
+  if(nest3flash>0)nest3flash--;
+  if(nest3death>0){nest3death--;nest3y+=2;}
+  if(nest3hp&&(x>>8)>=1260&&(x>>8)<=1480){
+   nest3phase++;
+   // The supplied bird rises from its nest and traverses the cave.
+   if(nest3fly){
+    nest3fly++;
+    if(nest3x>=1450)nest3dir=-1;else if(nest3x<=1287)nest3dir=1;
+    nest3x+=nest3dir*2;
+    nest3y=810+((nest3fly%80)<40?(nest3fly%80)/2:(80-nest3fly%80)/2);
+   }
   }
   if(guard3hp&&(y>>8)>820&&iabs((x>>8)-guard3x)<100){
    guard3phase=(guard3phase+1)%64;
@@ -324,18 +369,31 @@ retry_stage:
   if(death){k=0;press=0;}
   dir=((k&KRIGHT)!=0)-((k&KLEFT)!=0);px=x>>8;py=y>>8;prev=py;
   if(dir)face=dir;
-  if(!climb && (k&(KUP|KDOWN)))for(int j=0;j<4;j++){
+  if(!grab55&&!climb && (k&(KUP|KDOWN)))for(int j=0;j<5;j++){
    if(iabs(px-mtn_ladderx[j])<=9&&py>=mtn_laddertop[j]-5&&py<=mtn_ladderend[j]+5&&(((k&KDOWN)&&py<mtn_ladderend[j]-1)||((k&KUP)&&py>mtn_laddertop[j]+1))){
     climb=j+1;ground=0;vy=0;x=mtn_ladderx[j]*256;catches++;break;
    }
   }
-  if(climb){
+  if(grab55){
+   dir=0;attack=0;knock=0;face=1;
+   if(!pull55&&(k&KDOWN)){grab55=0;ground=0;vy=96;}
+   else{
+    if(!pull55&&(k&(KUP|KA)))pull55=1;
+    if(pull55){
+     pull55++;
+     y=(mtn_feet(21,1202)+37-(pull55*37/16))*256;
+     x=(1193+pull55*16/16)*256;
+     if(pull55>=16){grab55=pull55=0;platform=21;x=1209*256;y=mtn_feet(21,1209)*256;ground=1;vy=0;pullcount++;}
+    }
+   }
+  }else if(climb){
    int j=climb-1,dy=((k&KDOWN)!=0)-((k&KUP)!=0);
    y+=dy*384;
-   if(y<=mtn_laddertop[j]*256 && dy<0){platform=mtn_ladder_platform[j];y=mtn_feet(platform,mtn_ladderx[j])*256;ground=1;climb=0;top++;}
-   else if(y>=mtn_ladderend[j]*256&&dy>0){y=mtn_ladderend[j]*256;climb=0;if(!j){platform=2;ground=1;}else{ground=0;vy=64;releases++;}}
+   if(y<=mtn_laddertop[j]*256 && dy<0){platform=mtn_ladder_platform[j];y=mtn_feet(platform,mtn_ladderx[j])*256;ground=1;climb=0;top++;if(j==4)ladder55tops++;}
+   else if(y>=mtn_ladderend[j]*256&&dy>0){y=mtn_ladderend[j]*256;climb=0;if(!j){platform=2;ground=1;}else if(j==4){platform=22;ground=1;y=mtn_feet(22,mtn_ladderx[j])*256;}else{ground=0;vy=64;releases++;}}
    else if(press&KA){climb=0;ground=0;vy=-1200;releases++;}
   }else{
+   int edgejump55=ground&&(platform==21||platform==23)&&(press&KA);
    if(knock){x=clamp(x+knock,3*256,MTN_MAX_X*256);knock=approach(knock,0,96);}
    else if(dir)x=clamp(x+dir*448,3*256,MTN_MAX_X*256);
    px=x>>8;
@@ -345,12 +403,17 @@ retry_stage:
     int next=platform+(px>mtn_hi[platform]?1:-1);
     if(platform>=16&&next>=16&&next<MTN_PLATFORMS&&px>=mtn_lo[next]&&px<=mtn_hi[next]&&
        iabs((y>>8)-mtn_feet(next,px))<=4){platform=next;seams++;}
-    else {ground=0;vy=0;}
+    else {ground=0;vy=edgejump55?-1300:0;}
    }
    if(ground){y=mtn_feet(platform,px)*256;if(press&KA){ground=0;vy=-1300;}}
    if(!ground){
     prev=y>>8;vy=clamp(vy+46,-1300,1450);y+=vy;py=y>>8;
-    if(vy>=0)for(int j=0;j<MTN_PLATFORMS;j++)if(px>=mtn_lo[j]&&px<=mtn_hi[j]&&prev<=mtn_feet(j,px)&&py>=mtn_feet(j,px)){
+    // Source-style ledge catch on the underside of the actual right
+    // board. Lower rock to board requires a real jump plus pull-up.
+    if(platform==20&&vy<0&&iabs(px-1202)<=15&&py<=mtn_feet(21,1202)+38&&py>=mtn_feet(21,1202)+17&&(k&KUP)){
+     grab55=1;pull55=0;grabcount++;ground=0;vy=0;x=1193*256;y=(mtn_feet(21,1202)+37)*256;face=1;
+    }
+    if(!grab55&&vy>=0)for(int j=0;j<MTN_PLATFORMS;j++)if(px>=mtn_lo[j]&&px<=mtn_hi[j]&&prev<=mtn_feet(j,px)&&py>=mtn_feet(j,px)){
      platform=j;ground=1;y=mtn_feet(j,px)*256;vy=0;game_audio_effect(&audio,SFX_LAND);
      if(saved.platform!=(u32)j){saved.platform=j;saved.hp=health;saved.lives=lives;mtn_save(slot,&saved,&bank);}
      break;
@@ -425,6 +488,10 @@ retry_stage:
    if(!owl53age){owl53x=px+42;owl53y=py-100;}
    owl53age=105;
   }
+  if(climb==5||(platform==23&&dir)){
+   if(!owl53age){owl53x=px-30;owl53y=py-80;}
+   owl53age=100;
+  }
   if(owl53age){
    owl53age--;owl53pose=(t/6)%3;
    owl53x=approach(owl53x,px+42,3);
@@ -484,6 +551,35 @@ retry_stage:
   }
   // Old upper gap remains a true invalid route. The new descent from
   // third lip engages expanded camera and valid lower supports.
+  // Two actual source green gems at the west of the upper cave deck
+  // (F9060/F9070): distinct ordinary airborne overlap, not auto-awards.
+  if(!(saved.gems&64)&&!ground&&!climb&&!grab55&&iabs(px-1229)<=15&&py>=700&&py-36<=717){saved.gems|=64;gem7air++;game_audio_effect(&audio,SFX_GEM);mtn_save(slot,&saved,&bank);}
+  if(!(saved.gems&128)&&!ground&&!climb&&!grab55&&iabs(px-1234)<=15&&py>=751&&py-36<=766){saved.gems|=128;gem8air++;game_audio_effect(&audio,SFX_GEM);mtn_save(slot,&saved,&bank);}
+  if(arch3hp){arch3face=px<1217?-1:1;
+   if(!arch3flash&&attack==18&&mtn_blade(px,py,face,1217,990)){
+    arch3hp--;arch3hits++;arch3flash=22;starage=22;starx=1217;stary=960;game_audio_effect(&audio,SFX_HIT);
+    if(!arch3hp){arch3death=48;arch3deathdir=face;diagage=0;saved.flags|=MTN_ARCHER3_DEAD;mtn_save(slot,&saved,&bank);}
+   }
+   if(arch3hp&&!arch3flash&&!invuln&&mtn_body(px,py,1217,990,40)){
+    health--;arch3wounds++;hit=21;invuln=60;attack=0;knock=px<1217?-512:512;hitcause=5;game_audio_effect(&audio,SFX_HIT);
+    if(health>0){saved.hp=health;mtn_save(slot,&saved,&bank);}
+   }
+  }
+  if(nest3hp){
+   int nx=nest3fly?nest3x:1347,ny=nest3fly?nest3y+19:829;
+   int blade=mtn_blade(px,py,face,nx,ny);
+   if(!nest3flash&&attack==18&&blade){
+    nest3hp--;nest3hits++;nest3flash=20;starage=22;starx=nx;stary=ny-24;game_audio_effect(&audio,SFX_HIT);
+    if(!nest3hp){nest3death=36;saved.flags|=MTN_NEST3_DEAD;mtn_save(slot,&saved,&bank);}
+    else if(!nest3fly){nest3fly=1;nest3x=1347;nest3y=807;nest3dir=px<1347?1:-1;}
+   }
+   if(nest3hp&&!nest3flash&&!invuln&&mtn_body(px,py,nx,ny,nest3fly?37:30)){
+    health--;nest3wounds++;hit=21;invuln=60;attack=0;knock=px<nx?-512:512;hitcause=6;game_audio_effect(&audio,SFX_HIT);
+    if(health>0){saved.hp=health;mtn_save(slot,&saved,&bank);}
+    if(!nest3fly){nest3fly=1;nest3x=1347;nest3y=807;nest3dir=px<1347?1:-1;}
+   }
+   if(!nest3fly&&nest3phase>=60&&px>=1390){nest3fly=1;nest3x=1347;nest3y=807;nest3dir=1;}
+  }
   if(diagage){
    // Sweep the short previous-to-current leading point segment.
    // Fixed 2-pixel tip radius and three sampled positions at <=2 px
@@ -515,11 +611,19 @@ retry_stage:
     if(overlap)diagmisses++;
    }
   }
-  if((!ground&&!climb&&py>((platform<=7&&px>315)?630:MTN_VOID_Y))||health<=0){falls++;lives=clamp(lives-1,0,3);health=5;death=30;platform=saved.platform;x=mtn_home[platform]*256;y=mtn_feet(platform,x>>8)*256;ground=1;climb=0;vy=0;knock=0;attack=0;saved.hp=health;saved.lives=lives;mtn_save(slot,&saved,&bank);}
+  // The repeated source archer encounters show the same grounded
+  // collapse/life display on an exhausted heart. Apply the established
+  // source retry to new grounded cave contacts, not the legacy void path.
+  if(health<=0&&ground&&platform>=20){
+   lives=clamp(lives-1,0,3);saved.hp=0;saved.lives=lives;saved.flags|=MTN_RETRY_PENDING;
+   mtn_save(slot,&saved,&bank);deathseq=1;deathface=face;hit=0;invuln=0;knock=0;attack=0;dir=0;
+   arrowage=arrow2age=diagage=0;starage=0;owl53age=0;goto render_mountain;
+  }
+  if((!ground&&!climb&&!grab55&&py>((platform<=7&&px>315)?630:(px>=1185&&px<=1263?1040:MTN_VOID_Y)))||health<=0){falls++;lives=clamp(lives-1,0,3);health=5;death=30;grab55=pull55=0;platform=saved.platform;x=mtn_home[platform]*256;y=mtn_feet(platform,x>>8)*256;ground=1;climb=0;vy=0;knock=0;attack=0;saved.hp=health;saved.lives=lives;mtn_save(slot,&saved,&bank);}
   if(death>0)death--;
   if(death==29){arrowage=0;archerphase=0;arrow2age=0;archer2phase=0;macephase=0;starage=0;}
 render_mountain:
-  px=x>>8;py=y>>8;int opening=platform<=3&&px<=189;cx=approach(cx,clamp((px-85)&~1,0,opening?48:((platform>=8||(platform==7&&py>630))?(px>=265||py>=800?MTN_CAM_X:112):252)),4);cy=approach(cy,clamp(py-100,0,opening?314:MTN_CAM_Y),4);
+  px=x>>8;py=y>>8;int opening=platform<=3&&px<=189;cx=approach(cx,clamp((px-85)&~1,0,opening?48:((platform>=8||(platform==7&&py>630))?(px>=265||py>=800?MTN_CAM_X:112):252)),4);cy=approach(cy,clamp(py-100,(px>=1200&&py>=650)?650:0,opening?314:MTN_CAM_Y),4);
   mtn_draw(cx,cy,front);
   volatile u16*target=(volatile u16*)(front?0x06000000:0x0600A000);
   // The recurring source dark glyph remains world-stationary across revisits. Its original function is unconfirmed.
@@ -566,10 +670,21 @@ render_mountain:
    if(archer2death||!archer2flash||((archer2flash>>1)&1))by_sparse_fast(target,mountain53_archer,mountain53_archer_runs,mountain53_archer_offs,80,80,pose,ax-40-cx,ay-64-cy);
   }
   if(arrow2age)by_sparse_fast(target,mountain52_arrow,mountain52_arrow_runs,mountain52_arrow_offs,48,16,arrow2dir>0,(arrow2x>>8)-24-cx,arrow2y-8-cy);
-  if(cx+240>=1182&&cy+160>=926){
-   by_sparse_fast(target,mountain54_perch,mountain54_perch_runs,mountain54_perch_offs,80,24,0,1182-cx,984-cy);
-   by_sparse_fast(target,mountain54_archer,mountain54_archer_runs,mountain54_archer_offs,80,80,diagphase>=16&&diagphase<40?0:1,1217-40-cx,990-64-cy);
+  if((arch3hp||arch3death)&&cx+240>=1182&&cy+160>=926){
+   int pose=arch3death?(arch3death>32?2:3):(diagphase>=16&&diagphase<40?0:1);
+   if(arch3death?arch3deathdir<0:arch3face>0)pose+=4;
+   int ax=1217+(arch3death?arch3deathdir*clamp((48-arch3death)/2,0,16):0);
+   if(arch3death||!arch3flash||((arch3flash>>1)&1))by_sparse_fast(target,mountain55_archer,mountain55_archer_runs,mountain55_archer_offs,80,80,pose,ax-40-cx,990-64-cy-(arch3death>32?4:0));
   }
+  if((nest3hp||nest3death)&&cx+240>=1280&&cy+160>=750){
+   if(nest3fly||nest3death){
+    int pose=nest3death?(nest3death>18?2:3):(((nest3fly/7)&1)+(nest3dir>0?4:0));
+    if(nest3death||!nest3flash||((nest3flash>>1)&1))by_sparse_fast(target,mountain_flight,mountain_flight_runs,mountain_flight_offs,96,96,pose,nest3x-48-cx,nest3y-48-cy);
+   }else by_sparse_fast(target,mountain55_nest,mountain55_nest_runs,mountain55_nest_offs,80,80,nest3flash?2:(nest3phase/18)&1,1347-40-cx,829-64-cy);
+  }
+  // Farther source whip guard, separate actual bow/body cels, visible
+  // but not reachable until the following cave route milestone.
+  if(cx+240>=1530&&cy+160>=800)by_sparse_fast(target,mountain55_guard,mountain55_guard_runs,mountain55_guard_offs,80,80,(t/24)&1,1562-40-cx,850-64-cy);
   if(diagage)by_sparse_fast(target,mountain54_arrow,mountain54_arrow_runs,mountain54_arrow_offs,40,40,0,(diagx>>8)-5-cx,(diagy>>8)-5-cy);
   if(deathseq){
    deathpose=deathseq<8?0:deathseq<16?1:deathseq<20?2:deathseq<28?3:deathseq<36?4:deathseq<44?5:deathseq<52?6:deathseq<58?7:deathseq<64?8:9;
@@ -587,6 +702,7 @@ render_mountain:
   if(deathseq){if(deathseq>=64&&deathseq<202)obj_show(1,by_digit[lives],49,46,0,0,0,0);}
   else if(hit){const ObjPose*const*pose=hit>=15?(((hit>>1)&1)?split_flash_hurta:split_hurta):split_hurtb;obj_quad(0,70,pose,px,py,face<0,cx,cy);}
   else if(invuln&&((invuln>>2)&1))obj_hide(0);
+  else if(grab55){const ObjPose*p=pull55>=8?&pullb_obj:pull55?&pulla_obj:&hang_obj;obj_show(0,p,px,py,0,0,cx,cy);}
   else if(climb){const ObjPose*p=(iabs(py)/5)&1?&climba_obj:&climbb_obj;obj_show(0,p,px,py,0,0,cx,cy);}
   else if(attack>17)obj_quad(0,70,split_swordwind,px,py,face<0,cx,cy);
   else if(attack)obj_quad(0,70,split_attack,px,py,face<0,cx,cy);
@@ -599,7 +715,9 @@ render_mountain:
   if(!(saved.gems&16))obj_show(13,&gem_obj,580,836,0,0,cx,cy);
   if(!(saved.gems&32))obj_show(14,&gem_obj,633,840,0,0,cx,cy);
   if(!(saved.flags&MTN_HEART))obj_show(15,&heartitem_obj,488,704+((t/8)&1),0,0,cx,cy);
-  unsigned ng=0;for(int g=0;g<6;g++)ng+=(saved.gems>>g)&1;
+  if(!(saved.gems&64))obj_show(17,&gem_obj,1229,708,0,0,cx,cy);
+  if(!(saved.gems&128))obj_show(18,&gem_obj,1234,758,0,0,cx,cy);
+  unsigned ng=0;for(int g=0;g<8;g++)ng+=(saved.gems>>g)&1;
   if(ng&&!deathseq){obj_show(2,&hudgem_obj,95,14,0,0,0,0);obj_show(3,by_digit[ng],121,27,0,0,0,0);}
   if(!(saved.flags&MTN_SKULL))obj_show(7,(t/10)&1?&skulla_obj:&skullb_obj,22,500,0,0,cx,cy);
   else if(skullage)obj_show(7,skullage>15?&skulldissolvea_obj:&skulldissolveb_obj,22,500,0,0,cx,cy);
@@ -624,8 +742,8 @@ render_mountain:
 
   front^=1;obj_end(climb,front,0,0,0);if(death){BLDCNT=0x00FF;BLDY=clamp(death/2,0,16);}
   game_audio_flush(&audio);game_audio_debug(&audio);
-  debug->magic=0x53494132;debug->screen=22;debug->x=px;debug->y=py;debug->grounded=ground;debug->gem=ng;debug->mode=climb?4:ground?(dir?1:0):2;debug->face=face;debug->attack=attack;debug->tick=t;
+  debug->magic=0x53494132;debug->screen=22;debug->x=px;debug->y=py;debug->grounded=ground;debug->gem=ng;debug->mode=grab55?5:climb?4:ground?(dir?1:0):2;debug->face=face;debug->attack=attack;debug->tick=t;
   volatile u32*q=(volatile u32*)0x02000480;
-  q[0]=MTN_MAGIC;q[1]=platform;q[2]=saved.platform;q[3]=saved.gems;q[4]=falls;q[5]=saved.seq;q[6]=ground?mtn_feet(platform,px):999;q[7]=cx;q[8]=cy;q[9]=health;q[10]=lives;q[11]=climb;q[12]=catches;q[13]=top;q[14]=birdhp;q[15]=birdhits;q[16]=saved.flags;q[17]=birddeath;q[18]=flyhp;q[19]=flyage;q[20]=flyx;q[21]=flyy;q[22]=flyhits;q[23]=flywounds;q[24]=flydeath;q[25]=guardhp;q[26]=guardhits;q[27]=guardwounds;q[28]=guarddeath;q[29]=skullhits;q[30]=skullage;q[31]=bird2hp;q[32]=ng;q[33]=releases;q[34]=guard2hp;q[35]=guard2hits;q[36]=guard2wounds;q[37]=blueage;q[38]=guard3hp;q[39]=guard3x;q[40]=guard3hits;q[41]=guard3wounds;q[42]=guard3death;q[43]=skull2hits;q[44]=skullcount;q[45]=skull2age;q[46]=gem4air;q[47]=heartheal;q[48]=heartage;q[49]=gem5air;q[50]=gem6air;q[51]=archerhp;q[52]=archerhits;q[53]=archerdeath;q[54]=arrowage;q[55]=arrowx>>8;q[56]=arrowy;q[57]=arrowshots;q[58]=arrowhits;q[59]=macehp;q[60]=macex;q[61]=macehits;q[62]=macewounds;q[63]=macedeath;q[64]=macephase;q[65]=archer2hp;q[66]=archer2hits;q[67]=archer2death;q[68]=arrow2age;q[69]=arrow2x>>8;q[70]=arrow2y;q[71]=arrow2shots;q[72]=arrow2hits;q[73]=seams;q[74]=hitcause;q[75]=starage;q[76]=archer2phase;q[77]=archer2bodyhits;q[78]=owl53age;q[79]=owl53pose;q[80]=arrow2tip;q[81]=((cx&2)!=0);q[82]=diagphase;q[83]=diagage;q[84]=diagx>>8;q[85]=diagy>>8;q[86]=diagshots;q[87]=diaghits;q[88]=diagmisses;q[89]=deathseq;q[90]=deathpose;q[91]=diagprevx>>8;q[92]=diagprevy>>8;
+  q[0]=MTN_MAGIC;q[1]=platform;q[2]=saved.platform;q[3]=saved.gems;q[4]=falls;q[5]=saved.seq;q[6]=ground?mtn_feet(platform,px):999;q[7]=cx;q[8]=cy;q[9]=health;q[10]=lives;q[11]=climb;q[12]=catches;q[13]=top;q[14]=birdhp;q[15]=birdhits;q[16]=saved.flags;q[17]=birddeath;q[18]=flyhp;q[19]=flyage;q[20]=flyx;q[21]=flyy;q[22]=flyhits;q[23]=flywounds;q[24]=flydeath;q[25]=guardhp;q[26]=guardhits;q[27]=guardwounds;q[28]=guarddeath;q[29]=skullhits;q[30]=skullage;q[31]=bird2hp;q[32]=ng;q[33]=releases;q[34]=guard2hp;q[35]=guard2hits;q[36]=guard2wounds;q[37]=blueage;q[38]=guard3hp;q[39]=guard3x;q[40]=guard3hits;q[41]=guard3wounds;q[42]=guard3death;q[43]=skull2hits;q[44]=skullcount;q[45]=skull2age;q[46]=gem4air;q[47]=heartheal;q[48]=heartage;q[49]=gem5air;q[50]=gem6air;q[51]=archerhp;q[52]=archerhits;q[53]=archerdeath;q[54]=arrowage;q[55]=arrowx>>8;q[56]=arrowy;q[57]=arrowshots;q[58]=arrowhits;q[59]=macehp;q[60]=macex;q[61]=macehits;q[62]=macewounds;q[63]=macedeath;q[64]=macephase;q[65]=archer2hp;q[66]=archer2hits;q[67]=archer2death;q[68]=arrow2age;q[69]=arrow2x>>8;q[70]=arrow2y;q[71]=arrow2shots;q[72]=arrow2hits;q[73]=seams;q[74]=hitcause;q[75]=starage;q[76]=archer2phase;q[77]=archer2bodyhits;q[78]=owl53age;q[79]=owl53pose;q[80]=arrow2tip;q[81]=((cx&2)!=0);q[82]=diagphase;q[83]=diagage;q[84]=diagx>>8;q[85]=diagy>>8;q[86]=diagshots;q[87]=diaghits;q[88]=diagmisses;q[89]=deathseq;q[90]=deathpose;q[91]=diagprevx>>8;q[92]=diagprevy>>8;q[93]=arch3hp;q[94]=arch3hits;q[95]=arch3wounds;q[96]=arch3death;q[97]=nest3hp;q[98]=nest3hits;q[99]=nest3wounds;q[100]=nest3fly;q[101]=nest3death;q[102]=nest3x;q[103]=nest3y;q[104]=grab55;q[105]=pull55;q[106]=grabcount;q[107]=pullcount;q[108]=gem7air;q[109]=gem8air;q[110]=ladder55tops;
  }
 }
