@@ -3,6 +3,14 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.63 — lower archer bridge and sixteenth gem
+
+- [x] Actual source near registration F10425–10460 and repeat F11590–11630: true left shelf, sagging bridge, right sign rock/foliage and independent sky/clouds, no actor or recording overlay baked.
+- [x] Actual optional green gem x1897/y856, step-off versus bypass jump, real p38–40 contact and reverse bridge traversal, mirrored right-ledge catch/pull to p37. Updated scoped fall/camera bounds and lossless exterior bank rows445–1004.
+- [x] Actual first lower bow creature ready/tumble/prone cels; one slash defeat and fitted independent aim/shot/body damage. Actual 16-gem cold save, real void and warm/cold retry, checkpoint restores 9 gems/2 skulls and archer.
+- [ ] Next source F10460–10560 and repeat F11650 onward: moving board, upper gem x2068/y834, independent diagonal archer and actual source death/retry. Expand exterior atlas losslessly before further right-facing route.
+- [ ] Earlier alternate bridge F2320–2620, full source result and final animation/audio/collision QA. Whole game remains WIP.
+
 ## v0.62 — source lower skull deck and plain island
 
 - [x] Actual registered wooden deck, source sign, rocky pillar and shrub, next source island; clean independently registered gradient/clouds, no actor/recording overlay baked. Occluded bottom of pillar fitted, non-solid.

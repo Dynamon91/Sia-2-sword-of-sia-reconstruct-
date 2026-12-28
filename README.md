@@ -1,6 +1,13 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.62 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.63 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.63 — Mountain Tops lower archer bridge (work in progress)
+
+- Registered supplied F10425–10460 and repeated F11590–11630, including full exposed rock shelf, sagging wooden bridge, right sign pillar and visible foliage. Source lower deck/rock contacts use measured visible crest and fitted collision. Separately recovered continuous source sky and clean cloud strips. Hidden rock continuation fitted, non-solid; no source recording overlays or baked actors.
+- Actual independent green gem at x1897/y856, with a genuine step-off from p37 onto the lower rock p38, or a full jump bypass to the bridge. Native sixteenth gem, p38–40 connected contour, reverse bridge traversal and actual mirrored right-lip jump/Up grab/pull back onto p37 (source-style reverse mechanic fitted).
+- First lower bridge archer uses actual source ready/tumble/prone cels and previously recovered identical bow aim/loose cels; one slash as observed in the supplied walkthrough, independent optional arrow and body damage, fitted wind-up on a slower approach, durable defeat. Source sword/hit/gem/landing cues reuse supplied runtime audio; no new soundtrack.
+- Native actual p40 cold save, 16 gems and 3 skulls; genuine unsupported fall, 16→9 checkpoint rollback restoring defeated archer, warm/cold retry equivalence. 720 grounded contacts / 3,855 emulator frames in new test. Native ROM 31,858,700 unpadded /1,695,732 free; SHA-256 `76743e7cdca41e2ddb7bf0254caf9d883b8d31532e4b4383b65b973cfd9f32da`. [Actual mGBA captures](proof/v0.63). Still WIP, physical hardware untested; next moving board, next gem and independent diagonal archer.
 
 ## v0.62 — Mountain Tops lower skull deck and next island (work in progress)
 

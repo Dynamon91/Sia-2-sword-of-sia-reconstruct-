@@ -1315,3 +1315,38 @@ mountain62_near_offs: .incbin "level3_data/mountain62_near_offs.bin"
 .balign 4
 .global mountain62_far
 mountain62_far: .incbin "level3_data/mountain62_far.bin"
+
+.section .rodata.asset.mountain63_near,"a",%progbits
+.balign 4
+.global mountain63_near
+mountain63_near: .incbin "level3_data/mountain63_near.bin", 1025280, 1290240
+
+.section .rodata.asset.mountain63_near_runs,"a",%progbits
+.balign 4
+.global mountain63_near_runs
+mountain63_near_runs: .incbin "level3_data/mountain63_near_runs.bin"
+
+.section .rodata.asset.mountain63_near_offs,"a",%progbits
+.balign 4
+.global mountain63_near_offs
+mountain63_near_offs: .incbin "level3_data/mountain63_near_offs.bin"
+
+.section .rodata.asset.mountain63_far,"a",%progbits
+.balign 4
+.global mountain63_far
+mountain63_far: .incbin "level3_data/mountain63_far.bin"
+
+.section .rodata.asset.mountain63_archer,"a",%progbits
+.balign 4
+.global mountain63_archer
+mountain63_archer: .incbin "level3_data/mountain63_archer.bin"
+
+.section .rodata.asset.mountain63_archer_runs,"a",%progbits
+.balign 4
+.global mountain63_archer_runs
+mountain63_archer_runs: .incbin "level3_data/mountain63_archer_runs.bin"
+
+.section .rodata.asset.mountain63_archer_offs,"a",%progbits
+.balign 4
+.global mountain63_archer_offs
+mountain63_archer_offs: .incbin "level3_data/mountain63_archer_offs.bin"

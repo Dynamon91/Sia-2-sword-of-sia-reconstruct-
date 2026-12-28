@@ -426,3 +426,17 @@ with zipfile.ZipFile(BytesIO(v62delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.62 source skull deck, lower island and native QA.')
+
+# v0.63 source lower archer bridge and native QA.
+v63parts=sorted((base/'checkpoint').glob('v0.63-delta.part-*'))
+assert len(v63parts)==1
+v63delta=b''.join(p.read_bytes() for p in v63parts)
+assert len(v63delta)==262446
+assert hashlib.sha256(v63delta).hexdigest()=='c6fda7e5a11345a1e0a8d404c0b570e09634332b460e3c3143df47f0002c683b'
+with zipfile.ZipFile(BytesIO(v63delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.63 source archer bridge, source cels and native QA.')
