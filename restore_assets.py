@@ -343,3 +343,16 @@ with zipfile.ZipFile(BytesIO(v55delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.55 cave, source bridge/ledge, enemies, and native QA.')
+
+v56parts=sorted((base/'checkpoint').glob('v0.56-delta.part-*'))
+assert len(v56parts)==1
+v56delta=b''.join(p.read_bytes() for p in v56parts)
+assert len(v56delta)==220295
+assert hashlib.sha256(v56delta).hexdigest()=='a85a52bf0bcef1b318f03b9de4878dd64d2751a835fa7a5709ff3a1fe7d24f7f'
+with zipfile.ZipFile(BytesIO(v56delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.56 upper source cave, new ladders, enemies and native QA.')

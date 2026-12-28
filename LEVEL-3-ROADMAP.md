@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.56 — upper cave, sixth/seventh ladder, four enemies, ninth gem
+
+- [x] Directly registered F9090–9500 source upper cave, actual suspended ladder ends/y720 and upper platform at y658. Native no ground snap, no-Up jump, deliberate lateral miss, valid jump catch, pause, top-out, reverse down/free drop and cold rollback. Source front-lip F9240–9350 second hang/pull and actual seventh ladder x1395 y582→476; source exact contact samples and both directions. Source far match F2010→F9260 NCC .961 recovers actual upper silhouette, no abrupt rectangular sky patch; earlier colors retained outside observed region.
+- [x] Four actual upper enemy encounters with independent durable bits and separately owned arrows: two-hit green guard, two-hit upper archers, three-hit mace. Source enemy raised/wind-up/crouched/knocked/fallen poses, same-deck body/weapon bounds, arrow leading-tip sweep and interruptible wind-up; actual under-deck jump without phantom mace damage, source lethal ranged shot and active mace weapon collapse/life-debit. Source companion motion follows ladders.
+- [x] Ninth gem x1230/y580 and upper blue orb x1460/y537 through real airborne collection; separate lower and upper orb flags, cold nine gems/source enemy states/saves retained. Generic two-digit HUD ready but ten not yet legitimately earned, spell mechanics still pending.
+- [ ] Next source F9500–9600 upper board/west dangling eighth ladder, then exterior source moving ropes, subsequent gems/skulls/heart, earlier optional bridge F2320–2620, all source animation/terrain/enemy collision and audio refinements then actual 18-gem reference results. Source hidden edge/physics fitted; do not claim physically exact engine or unseen content.
+
 ## v0.55 — right gap, native lower archer, cave nest and fifth ladder
 
 - [x] Actual 74-pixel rope gap and source opposite board, region registered from F8940–9090; successful jumps and reverse crossing; independently reachable lower archer platform actual rim and fitted matching repeated source rock from F11798. Native under-board jump, source-style hang and pull, cold interruption restores perch, source-fitted board/ladder/crest feet.

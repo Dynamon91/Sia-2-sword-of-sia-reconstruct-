@@ -1,6 +1,14 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.55 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.56 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.56 — Mountain Tops upper cave, hanging ladders and ninth gem (work in progress)
+
+- Actual supplied F9090–9500 upper cave rock, two ladders, eastern deck, source companion movement, and upper cliff arch from direct near-landmark registration. Sixth ladder is genuinely hanging: Up on ground, jump without Up and lateral miss do not snap to it; actual aligned jump catches its observed bottom at y720 and can climb to y658 or release into a free drop to the lower deck. Mid-ladder cold resume restores the prior earned platform. Further real ledge hang/pull-up and seventh ladder y582→476 both ways, authentic fitted source feet and source-based bounded camera. Recovered actual upper distant pillar via source F2010→F9260 match (+97,-62, NCC 0.961), preserving a single continuous far atlas; earlier plain slab/sky seam removed. Some occluded wall/edge pixels remain fitted.
+- Four independent source enemies: green guard raised/ready/tumble/fallen F9110–9150, two upper archers with their own arrows and actual F9480/F9490 tumble/fallen, dark mace guard F9260/F9270 wind-up and F9400 fallen animation, clean repeated source poses where appropriate. Source platform-separated body/weapon hits avoid a false hit through the ledge, the mace patrols while Sia hangs, interrupted archer wind-up cannot fire, swing facing stays stable. Actual native two-hit green guard, two independent two-hit archers and three-hit mace defeat, real ranged and mace weapon lethal contacts and source-style collapse/life debit, all four defeated bits durable.
+- Actual ninth source gem at x1230/y580, collected by a real airborne route, nine implemented gems and two skulls. Upper blue orb x1460/y537 is independent of the earlier lower orb and collected through a real return jump; native energy HUD and consumed flag persist. Source spell use remains WIP. Generic multi-digit HUD is prepared but not claimed tested at ten until legitimate source tenth pickup. Actual source earned upper deck cold-reopens with nine gems, both blue flags, four defeated upper actors, prior slots/cleared levels unchanged.
+- Native ROM 28,910,860 unpadded / 4,643,572 bytes headroom. SHA256 `770717dd8f7d7a0e3d7604e31187cb1e280dead6b3db0465aa8498a9ce3defa8`. [Actual mGBA captures](proof/v0.56). Existing supplied mixed audio preserved; exact engine, occluded source art, full source spell and all sound triggers, physical hardware remain unverified.
+- **Next:** upper bridge, dangling eighth ladder and further exterior path (source F9500 onward), original alternate bridge and remaining source locations/animation/collision/audio/results. Level 3 and the full game are still work in progress.
 
 ## v0.55 — Mountain Tops cave crossing, lower archer, nest and fifth ladder (work in progress)
 
