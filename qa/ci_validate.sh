@@ -23,6 +23,15 @@ PY
 # the next genuine save. Then test alternate paths, recovery and Level 1.
 bash qa/run_bayou_v45_chain.sh
 tests=(
+  # Historical red-check regressions on the current native reconstruction.
+  test_intro_full_v45
+  test_menu_save
+  test_bridge
+  test_legacy_save
+  test_energy
+  test_climb
+  test_checkpoint
+  test_summit
   test_bayou_v45_maps
   test_bayou_v45_miss_one
   test_bayou_v45_23_finale
@@ -44,6 +53,8 @@ for t in "${tests[@]}"; do
     tail -100 "build/ci-logs/$t.log"
     exit 1
   fi
+  # Preserve detailed audit metrics in the hosted CI log.
+  grep -E "^(INTRO_PIXELS|LOADING_)" "build/ci-logs/$t.log" || true
   tail -3 "build/ci-logs/$t.log"
 done
 echo "PASS: current native GBA reconstruction and save regressions"

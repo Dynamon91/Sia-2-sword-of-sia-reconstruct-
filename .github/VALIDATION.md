@@ -22,3 +22,13 @@ ARM_TOOLCHAIN=/usr/bin MGBA_LIBRETRO=/usr/lib/x86_64-linux-gnu/libretro/mgba_lib
 As development moves beyond v0.45, extend this suite with the relevant new
 controller tests while retaining earlier regressions. A failure is useful
 evidence, not a workflow status to hide.
+
+## Historical failed-check audit
+
+The [66-run audit](../qa/HISTORICAL-ACTIONS-AUDIT.md) classifies every old
+failure from its actual job logs. To keep relevant issues from recurring,
+the suite now includes the full intro frame/audio comparison, the actual
+source loading-screen duration and pixels, native bridge/crawl and lever
+revisits, checkpoint, summit gate collision, older save migration and
+full options/three-slot cold-restart testing. Historical prototype failures
+remain visible; the current main build is tested on its own merits.

@@ -23,7 +23,7 @@ jobs:
       - name: Install native GBA compiler and emulator dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates git gcc-arm-none-eabi binutils-arm-none-eabi libretro-mgba python3 python3-numpy python3-pil
+          apt-get install -y --no-install-recommends ca-certificates git gcc-arm-none-eabi binutils-arm-none-eabi libretro-mgba python3 python3-numpy python3-pil python3-scipy
           arm-none-eabi-gcc --version
       - uses: actions/checkout@v5
       - name: Restore checkpoints, build and test native GBA

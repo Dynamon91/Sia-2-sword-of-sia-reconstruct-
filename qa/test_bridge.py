@@ -92,8 +92,30 @@ def shot(name):
 q=step(90);print('boot',q,flush=True);assert q and q['screen']==0
 shot('01-title')
 step(2,[3]);step(3);assert telemetry()['screen']==1;shot('02-menu')
+step(12,[8]);step(12);assert telemetry()['screen']==4
 step(2,[8]);q=step(30);assert q['screen']==3 and q['cine_audio']==1
-q=step(4,[3]);q=step(8);assert q['screen']==2 and q['cine_audio']==0
+# The current source-supported frontend includes a file selector and a real
+# 171-refresh loading screen after an early intro skip.
+q=step(1,[3])
+for _ in range(10):
+ if q['screen']==11:break
+ q=step(1)
+assert q['screen']==11 and q['cine_audio']==0
+loading_frames=0
+raw=np.fromfile(P/'menu_data'/'loading.bin',dtype='<u2').reshape(160,240).astype(np.int32)
+expected=np.stack([((raw&31)*255)//31,(((raw>>5)&31)*255)//31,(((raw>>10)&31)*255)//31],axis=2)
+while q['screen']==11 and loading_frames<180:
+ loading_frames+=1
+ if loading_frames==60:
+  error=float(np.abs(np.asarray(last,dtype=np.int16)-expected).mean())
+  print('LOADING_IMAGE_RGB_MAE',error,flush=True)
+  assert error<=2.0 and q['x']==63 and q['gem']==0
+  shot('audit-loading')
+ q=step(1)
+assert 170<=loading_frames<=173,loading_frames
+print('LOADING_REFRESHES',loading_frames,flush=True)
+assert q['screen']==2 and q['cine_audio']==0 and q['cine_finished']==0
+step(8)
 def bridge():
  ptr=(core.retro_get_memory_data(2) or ram_ptr)
  a=struct.unpack('<8I',C.string_at(ptr+64,32))
