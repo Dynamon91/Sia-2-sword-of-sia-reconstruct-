@@ -1,6 +1,6 @@
 # Lady Sia 2: Sword of Sia
 
-**An independent reconstruction of an unreleased Game Boy Advance game.**
+**A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
 **Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.67
@@ -17,11 +17,11 @@
 
 *Sword of Sia* was the planned sequel to *Lady Sia*, developed for the Game Boy Advance by RFX Interactive and intended for publication by TDK Mediactive. It was cancelled in 2003, apparently very close to completion; Papacube's description of the surviving build indicates that the game was finished but never commercially released.
 
-This project is my attempt to recreate that lost experience as faithfully as possible. The aim is a **genuinely playable native GBA game**, not a video player, an official release, or an approximation made only for screenshots. I want the reconstruction to feel like the game that might have reached players at the time, from its introduction and menus to the final boss and ending.
+The goal of this project is to bring that lost experience back as faithfully as possible in the form of a **genuinely playable, native Game Boy Advance game**. Rather than simply recreating a few scenes, I want to reconstruct the complete experience, from the introduction and menus to the final boss and ending, with the attention to detail and polish that a commercial GBA release would have deserved. This is a reconstruction, not the original game binary or a video playback project.
 
 ### The surviving footage
 
-The primary reference is the real gameplay recorded and published on YouTube by **Papacube**. To my knowledge, this is the publicly documented playable copy of the unreleased build known to the project. Its original game binary has not been made available to this reconstruction, so the project does not depend on a release or dump of that copy. The footage is valuable evidence in its own right, and I am grateful that it was shared.
+The primary reference is authentic gameplay footage recorded and published on YouTube by **Papacube**. As far as I know, the footage documents the only known surviving playable copy to have surfaced publicly. No public ROM dump of that copy is known to me, and a public release may never happen. Even so, having genuine footage of this near-finished build is far better than having no record of it at all. It offers an invaluable opportunity to study how the game looked, played and progressed, and I am grateful to Papacube for making that footage available.
 
 - [Papacube — Lady Sia 2 GBA: unreleased game overview](https://www.youtube.com/watch?v=IsTmiTFK1vk)
 - [Papacube — Last boss, ending and credits](https://www.youtube.com/watch?v=17WG19IjmI8)
@@ -29,7 +29,7 @@ The primary reference is the real gameplay recorded and published on YouTube by 
 
 ### Development approach
 
-I direct the project and provide the original gameplay footage and references. An AI agent assists with the technical implementation, source-frame analysis, asset preparation and native emulator testing. This more focused, incremental workflow has made development substantially more consistent: each section is reconstructed, tested with real controller input, and verified before the next checkpoint is published.
+For transparency, I am using an **AI development agent** to help build the reconstruction. My role is to direct the work, supply the authentic gameplay footage, review the results and guide the project toward the original game's quality. This approach has been much smoother and more productive than my earlier attempts: instead of rushing through the entire game, we work through each section carefully, refine its presentation and mechanics, and verify playable milestones with real controller input in mGBA before publishing them.
 
 The priorities are:
 
@@ -88,4 +88,4 @@ See the [GitHub Actions validation workflow](https://github.com/Dynamon91/Sia-2-
 
 This is an unofficial fan reconstruction, not the original unreleased ROM, and is not affiliated with or endorsed by the original developers, publisher, or footage creator. The original game, characters, art and music remain the property of their respective rights holders.
 
-Thanks for taking a look at the project. Development is ongoing, and the repository will continue to receive verified playable milestones as more of the original experience is reconstructed.
+Thank you for taking the time to check out this project. It is still a work in progress, and I hope it will eventually allow fans of *Lady Sia* and the Game Boy Advance to experience what this unreleased sequel could have been. Please explore the screenshots, follow the development history and check back for future verified milestones.
