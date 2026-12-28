@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Validate the actual current reconstruction from a fresh checkout. No source
+# recordings, external asset downloads, save-state shortcuts or skipped tests.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export ARM_TOOLCHAIN="${ARM_TOOLCHAIN:-/usr/bin}"
+export MGBA_LIBRETRO="${MGBA_LIBRETRO:-/usr/lib/x86_64-linux-gnu/libretro/mgba_libretro.so}"
+test -f "$MGBA_LIBRETRO"
+python3 restore_assets.py
+sh build.sh
+python3 - <<'PY'
+from pathlib import Path
+import hashlib
+raw=Path("build/rom-unpadded.gba").read_bytes()
+rom=Path("lady-sia-2-pilot.gba").read_bytes()
+assert 192 <= len(raw) <= 32*1024*1024
+assert len(rom) == 32*1024*1024
+assert rom[0xbd] == (-sum(rom[0xa0:0xbd])-0x19)&255
+assert raw.find(b"SRAM_V113") >= 0 and rom.find(b"SRAM_V113") >= 0
+print("Native ROM SHA-256:", hashlib.sha256(rom).hexdigest())
+PY
+# Link earned gameplay segments in an isolated workspace; each stage produces
+# the next genuine save. Then test alternate paths, recovery and Level 1.
+bash qa/run_bayou_v45_chain.sh
+tests=(
+  test_bayou_v45_maps
+  test_bayou_v45_miss_one
+  test_bayou_v45_23_finale
+  test_bayou_v45_optional
+  test_bayou_v45_25_finale
+  test_bayou_v45_finale
+  test_bayou_v45_journal
+  test_bayou_v42_statue_retry
+  test_bayou_v43_lifecycle
+  test_bayou_v44_lily_retry
+  test_finish_all22_v43
+  test_finish_variant_v26
+  test_finish_slots
+)
+mkdir -p build/ci-logs
+for t in "${tests[@]}"; do
+  echo "=== $t ==="
+  if ! python3 "qa/$t.py" > "build/ci-logs/$t.log" 2>&1; then
+    tail -100 "build/ci-logs/$t.log"
+    exit 1
+  fi
+  tail -3 "build/ci-logs/$t.log"
+done
+echo "PASS: current native GBA reconstruction and save regressions"

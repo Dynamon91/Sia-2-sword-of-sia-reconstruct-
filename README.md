@@ -54,6 +54,8 @@ sha256sum lady-sia-2-pilot.gba
 ```
 Requires Python 3 and GNU ARM bare-metal GCC/binutils (verified GCC 14.2, binutils 2.44); adjust ARM_TOOLCHAIN to their executable directory. Base and incremental verified archives include generated runtime assets and QA. Original reference recordings remain private. QA scripts require NumPy, Pillow and an MGBA_LIBRETRO path.
 
+[GitHub Actions validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml) rebuilds the current native ROM and runs real mGBA save/gameplay regressions. See [validation details](.github/VALIDATION.md). Historical prototype runs are preserved.
+
 ## v0.36 historical milestone: ground stone thrower and drifting raft below ladder
 - Level 1 source-supported route complete; true 22- and 21-gem clears retained. Level 2 **8/24 gems**, through approximately 37.1 seconds of the supplied footage: ground stone thrower, more of the bridge, grass bank, fourth lily and moving raft under the first visible ladder.
 - Actual source stone thrower and fallen sprite, fitted three-hit combat/feedback, preserved corpse coordinate, actual source damage. The raft carries the player as it drifts, with moving collision and safe respawn; source ladder, upper whip guard and heart visible, not yet climbable.

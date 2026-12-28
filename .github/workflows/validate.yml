@@ -1,0 +1,33 @@
+name: Validate GBA reconstruction
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gba-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    container: debian:13
+    timeout-minutes: 25
+    steps:
+      - name: Install native GBA compiler and emulator dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git gcc-arm-none-eabi binutils-arm-none-eabi libretro-mgba python3 python3-numpy python3-pil
+          arm-none-eabi-gcc --version
+      - uses: actions/checkout@v5
+      - name: Restore checkpoints, build and test native GBA
+        env:
+          ARM_TOOLCHAIN: /usr/bin
+          MGBA_LIBRETRO: /usr/lib/x86_64-linux-gnu/libretro/mgba_libretro.so
+        run: bash qa/ci_validate.sh
