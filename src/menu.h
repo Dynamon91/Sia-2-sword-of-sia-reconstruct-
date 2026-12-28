@@ -21,5 +21,6 @@ void bayou_map_draw(int page);
 void bayou_map_audio(int page,int enabled,int*running);
 void bayou_map_audio_tick(int page,int*running);
 void mountain_map_draw(int page);
+void mountain_map_zoom_draw(int phase);
 void mountain_map_audio_start(int page,int enabled,int*running);
 void mountain_map_audio_tick(int page,int*running);

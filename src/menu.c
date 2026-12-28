@@ -263,3 +263,9 @@ void mountain_map_audio_tick(int page,int*running){
  unsigned limit=page?77005u:24576u;
  if(*running&&elapsed()>=limit*16u)menu_audio_stop(running);
 }
+
+extern const u16 mountain_zoom[];
+void mountain_map_zoom_draw(int phase){
+ wait_vblank();REG_DISPCNT=0x0403;copy_words(mountain_zoom+phase*38400,BUF,19200);
+ text(4,4,"MOUNTAIN TOPS",1,CREAM);copy_words(BUF,VRAM,19200);
+}

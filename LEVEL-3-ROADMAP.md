@@ -3,6 +3,14 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.48 — native first airborne encounter and map zoom
+
+- [x] Actual six map zoom phases before source loading, recording overlay removed.
+- [x] Recovered complete red flyer cels from later unobscured encounters; actual diving contact, health/recoil, sword damage, falling defeat, persistent SRAM state and native mGBA proof.
+- [x] Cleaned static hit-star remnants and improved source far cloud/pillar visibility.
+- [ ] Next source lower ledge and second nest: reuse clean repeated exposures around F2830–2900 and F8180+ instead of accepting rough draft camera seams. Guard island, left gem and skull creature, third gem/lower ladder are still unimplemented.
+- [ ] Remaining source route, original sound trigger audit, full actual result/ending. No completion claim.
+
 ## v0.47 native opening checkpoint
 
 - [x] A/Start on genuine earned Bayou result advances through the actual Island/Mountain Tops selectors, source loading, four captured dialogues, controllable original-style Sia and departing companion.

@@ -1,6 +1,13 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.47 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.48 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.48 — Mountain Tops airborne encounter and map zoom (work in progress)
+
+- Real six-phase zoom from supplied footage F172–182, with native confirm/fade/loading. Recorder title bar and corner overlay removed from every phase using registered clean map pixels; original visible map retained. All six phases and native map audio verified.
+- First large red flyer on the lower cliff: recovered original visible cels from later unobscured replays of the same creature, with native diving/return movement, two fitted hits, actual contact damage and hurt flash/recoil, two falling defeat phases and durable defeated flag. Actual normal-input mGBA proof, cold save/reopen, prior slots intact. Existing nest, first gem and both ladders retained.
+- Source-separated near cliff and far cloud/pillar refinements remove static combat-star remnants. Next lower shelf, armed guard and second/third gems remain pending while their source camera registration is refined. No new gameplay area outside the recorded footage.
+- Native ROM 25,965,352 unpadded bytes, 7,589,080 bytes cartridge headroom. SHA256 `cd53b7884e8c35df098d593be7d3c33e2f0ba1930c868496e6fe1882d7916489`. [Actual mGBA captures](proof/v0.48). Physical hardware untested. Exact original mechanics and isolated soundtrack remain unconfirmed.
 
 ## v0.47 — Mountain Tops opening, actual native campaign transition (work in progress)
 

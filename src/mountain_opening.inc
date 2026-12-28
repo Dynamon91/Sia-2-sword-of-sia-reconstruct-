@@ -2,18 +2,20 @@
  * mountain; all movement is native gameplay. Unseen mechanics are fitted. */
 extern const u16 mountain_palette[],mountain_dialogues[];
 extern const u8 mountain_near[],mountain_far[],mountain_nestbird[],mountain_nestbird_runs[];
-extern const u16 mountain_near_runs[],mountain_near_offs[],mountain_nestbird_offs[];
+extern const u16 mountain_near_runs[],mountain_near_offs[],mountain_nestbird_offs[],mountain_flight_offs[];
+extern const u8 mountain_flight[],mountain_flight_runs[];
 typedef struct {u32 magic,parent,bayou,seq,platform,gems,hp,lives,flags,crc;} MountainSave;
 #define MTN_MAGIC 0x4D544E31u
 #define MTN_SRAM ((volatile u8*)0x0E000A00)
 #define MTN_DIALOGUE 1u
 #define MTN_BIRD_DEAD 2u
+#define MTN_FLY_DEAD 4u
 static int mtn_load(int slot,u32 parent,u32 bayou,MountainSave*r){
  int best=-1;
  for(int bank=0;bank<2;bank++){
   MountainSave a;u8*d=(u8*)&a;volatile u8*p=MTN_SRAM+slot*96+bank*48;
   for(unsigned i=0;i<sizeof(a);i++)d[i]=p[i];
-  if(a.magic!=MTN_MAGIC||a.parent!=parent||a.bayou!=bayou||a.platform>3||a.gems>1||a.hp>5||a.lives>3||a.flags>3||a.crc!=bayou_hash(&a,sizeof(a)-4))continue;
+  if(a.magic!=MTN_MAGIC||a.parent!=parent||a.bayou!=bayou||a.platform>3||a.gems>1||a.hp>5||a.lives>3||a.flags>7||a.crc!=bayou_hash(&a,sizeof(a)-4))continue;
   if(best<0||(int)(a.seq-r->seq)>0){*r=a;best=bank;}
  }
  if(best<0)*r=(MountainSave){MTN_MAGIC,parent,bayou,0,0,0,5,3,0,0};
@@ -45,6 +47,15 @@ static int mtn_select(int enabled){
    wait_vblank();mountain_map_audio_tick(page,&run);
    unsigned k=(~REG_KEYINPUT)&1023,press=k&~held;held=k;
    if(press&(KA|KSTART)){page++;break;}if(press&KB){page--;break;}
+  }
+  if(page>=2){
+   debug->screen=23;
+   for(int f=0;f<6;f++){
+    debug->mode=f;mountain_map_zoom_draw(f);
+    for(int j=0;j<3;j++){wait_vblank();mountain_map_audio_tick(1,&run);}
+   }
+   for(int f=0;f<=16;f+=4){wait_vblank();BLDCNT=0x00FF;BLDY=f;mountain_map_audio_tick(1,&run);}
+   menu_audio_stop(&run);BLDCNT=0;BLDY=0;return 1;
   }
   menu_audio_stop(&run);if(page<0)return 0;
   for(int f=0;f<=16;f+=2){wait_vblank();BLDCNT=0x00FF;BLDY=f;}BLDCNT=0;BLDY=0;
@@ -80,6 +91,7 @@ static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
   saved.flags|=MTN_DIALOGUE;mtn_save(slot,&saved,&bank);
  }
  int platform=saved.platform,x=mtn_home[platform]*256,y=mtn_feet(platform,x>>8)*256,vy=0,ground=1,climb=0,face=1,attack=0,front=0;
+ int flyhp=(saved.flags&MTN_FLY_DEAD)?0:2,flyage=0,flydeath=0,flyx=218,flyy=325,flyhits=0,flywounds=0;
  int cx=0,cy=clamp((y>>8)-100,0,314),health=saved.hp,lives=saved.lives,birdhp=(saved.flags&MTN_BIRD_DEAD)?0:2,birddeath=0,hit=0,invuln=0,death=0,falls=0,knock=0;
  unsigned t=0,catches=0,top=0,birdhits=0;GameAudio audio={0};audio.level=3;
  wait_vblank();REG_DISPCNT=0x1484;reset_objs();copy_words(mountain_palette,(volatile u16*)0x05000000,128);
@@ -94,6 +106,17 @@ static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
   }
   game_audio_update(&audio,enabled);
   if(birddeath>0)birddeath--;
+  if(flydeath>0){flydeath--;flyy+=3;}
+  if(flyhp){
+   if(platform==3&&((x>>8)>=149||(flyage&&(x>>8)>=140)))flyage++;
+   else if((x>>8)<140||platform!=3)flyage=0;
+   if(flyage){
+    int phase=flyage%112;
+    flyx=phase<56?225-phase:169+(phase-56);
+    // Source bird follows a shallow dive, then climbs back along the cliff.
+    flyy=phase<28?322+phase:phase<56?350+(phase-28)/2:phase<84?364-(phase-56):336-(phase-84)/2;
+   }
+  }
   if(hit>0)hit--;
   if(invuln>0)invuln--;
   if(attack>0)attack--;
@@ -131,11 +154,23 @@ static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
   if(!(saved.gems&1)&&iabs(px-67)<=16&&iabs(py-328)<=26){saved.gems|=1;game_audio_effect(&audio,SFX_GEM);mtn_save(slot,&saved,&bank);}
   if(birdhp&&attack==18&&iabs(px-124)<45&&iabs(py-338)<45&&((face>0&&px<=124)||(face<0&&px>=124))){birdhp--;birdhits++;game_audio_effect(&audio,SFX_HIT);if(!birdhp){birddeath=26;saved.flags|=MTN_BIRD_DEAD;mtn_save(slot,&saved,&bank);}}
   if(birdhp&&!invuln&&iabs(px-124)<19&&iabs(py-338)<23){health--;hit=21;invuln=60;attack=0;knock=px<124?-512:512;game_audio_effect(&audio,SFX_HIT);if(health>0){saved.hp=health;mtn_save(slot,&saved,&bank);}}
+  if(flyhp&&flyage&&attack==18&&iabs(px-flyx)<44&&iabs(py-27-flyy)<36&&((face>0&&px<=flyx)||(face<0&&px>=flyx))){
+   flyhp--;flyhits++;game_audio_effect(&audio,SFX_HIT);
+   if(!flyhp){flydeath=30;saved.flags|=MTN_FLY_DEAD;mtn_save(slot,&saved,&bank);}
+  }
+  if(flyhp&&flyage&&!invuln&&iabs(px-flyx)<25&&iabs(py-23-flyy)<25){
+   health--;flywounds++;hit=21;invuln=60;attack=0;knock=px<flyx?-512:512;game_audio_effect(&audio,SFX_HIT);
+   if(health>0){saved.hp=health;mtn_save(slot,&saved,&bank);}
+  }
   if(py>483||health<=0){falls++;lives=clamp(lives-1,0,3);health=5;death=30;platform=saved.platform;x=mtn_home[platform]*256;y=mtn_feet(platform,x>>8)*256;ground=1;climb=0;vy=0;knock=0;attack=0;saved.hp=health;saved.lives=lives;mtn_save(slot,&saved,&bank);}
   if(death>0)death--;
   px=x>>8;py=y>>8;cx=approach(cx,clamp((px-85)&~3,0,48),4);cy=approach(cy,clamp(py-100,0,314),4);
   mtn_draw(cx,cy,front);
   volatile u16*target=(volatile u16*)(front?0x06000000:0x0600A000);
+  if((flyhp&&flyage)||flydeath){
+   int pose=flydeath?(flydeath>14?2:3):(((flyage/7)&1)+((flyage%112)>=56?4:0));
+   by_sparse_fast(target,mountain_flight,mountain_flight_runs,mountain_flight_offs,96,96,pose,flyx-48-cx,flyy-48-cy);
+  }
   if(birdhp||birddeath)by_sparse_fast(target,mountain_nestbird,mountain_nestbird_runs,mountain_nestbird_offs,64,64,birddeath?2:(t/15)&1,94-cx,299-cy);
   obj_begin();for(int i=0;i<116;i++)obj_hide(i);
   if(hit){const ObjPose*const*pose=hit>=15?(((hit>>1)&1)?split_flash_hurta:split_hurta):split_hurtb;obj_quad(0,70,pose,px,py,face<0,cx,cy);}
@@ -160,6 +195,6 @@ static void mountain_run(int slot,u32 parent,u32 bayou,int enabled){
   game_audio_flush(&audio);game_audio_debug(&audio);
   debug->magic=0x53494132;debug->screen=22;debug->x=px;debug->y=py;debug->grounded=ground;debug->gem=saved.gems;debug->mode=climb?4:ground?(dir?1:0):2;debug->face=face;debug->attack=attack;debug->tick=t;
   volatile u32*q=(volatile u32*)0x02000480;
-  q[0]=MTN_MAGIC;q[1]=platform;q[2]=saved.platform;q[3]=saved.gems;q[4]=falls;q[5]=saved.seq;q[6]=ground?mtn_feet(platform,px):999;q[7]=cx;q[8]=cy;q[9]=health;q[10]=lives;q[11]=climb;q[12]=catches;q[13]=top;q[14]=birdhp;q[15]=birdhits;q[16]=saved.flags;q[17]=birddeath;
+  q[0]=MTN_MAGIC;q[1]=platform;q[2]=saved.platform;q[3]=saved.gems;q[4]=falls;q[5]=saved.seq;q[6]=ground?mtn_feet(platform,px):999;q[7]=cx;q[8]=cy;q[9]=health;q[10]=lives;q[11]=climb;q[12]=catches;q[13]=top;q[14]=birdhp;q[15]=birdhits;q[16]=saved.flags;q[17]=birddeath;q[18]=flyhp;q[19]=flyage;q[20]=flyx;q[21]=flyy;q[22]=flyhits;q[23]=flywounds;q[24]=flydeath;
  }
 }

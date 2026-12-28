@@ -606,3 +606,19 @@ mountain_map_audio: .incbin "level3_data/mountain_map_audio.bin"
 .balign 4
 .global mountain_bgm_audio
 mountain_bgm_audio: .incbin "level3_data/mountain_bgm_audio.bin"
+.section .rodata.asset.mountain_flight,"a",%progbits
+.balign 4
+.global mountain_flight
+mountain_flight: .incbin "level3_data/mountain_flight.bin"
+.section .rodata.asset.mountain_flight_runs,"a",%progbits
+.balign 4
+.global mountain_flight_runs
+mountain_flight_runs: .incbin "level3_data/mountain_flight_runs.bin"
+.section .rodata.asset.mountain_flight_offs,"a",%progbits
+.balign 4
+.global mountain_flight_offs
+mountain_flight_offs: .incbin "level3_data/mountain_flight_offs.bin"
+.section .rodata.asset.mountain_zoom,"a",%progbits
+.balign 4
+.global mountain_zoom
+mountain_zoom: .incbin "level3_data/mountain_zoom.bin"

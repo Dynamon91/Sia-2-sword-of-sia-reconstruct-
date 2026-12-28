@@ -1,0 +1,6 @@
+# v0.48 native GBA WIP verification
+- Source map zoom: F172,174,176,178,180,182; actual six cels, source-overlap recording header/corner filled using fitted clean native map. Native menu confirms and runs the six phases at four refreshes each, then fades and loads.
+- First large red flyer: actual later unobscured source replays F8180,9710,2885,2900; four contoured original-file cels plus two flipped return poses. Existing palette indices preserved except 18 never-used entries. Two hits, contact damage, hurt/recoil, timed source falling defeat animation, cold persistence. Exact unseen patrol timing and hitboxes are fitted, not original code.
+- Corrected old static combat-star remnants and far cliff/sky separation, restored source lower cloud exposures, no synthetic placeholder art. Lower cliff geometry beyond the current lip is not playable yet: 1 gem remains the current count.
+- Native mGBA: old opening and lifecycle tests pass; new six-frame zoom coverage and airborne encounter test exercise genuine earned prior save, normal controller input, source body contact and two sword hits, native sprite timing and ground alignment, two-bank CRC load and unchanged previous SRAM bytes/slots. No physical hardware test.
+- ROM SHA256 cd53b7884e8c35df098d593be7d3c33e2f0ba1930c868496e6fe1882d7916489; 25,965,352 unpadded / 7,589,080 bytes remaining.

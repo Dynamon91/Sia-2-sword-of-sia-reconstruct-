@@ -233,3 +233,17 @@ with zipfile.ZipFile(BytesIO(v47delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.47 Mountain Tops opening and native QA.')
+
+# v0.48: recovered airborne cels, clean cliff, map zoom and native QA
+v48parts=sorted((base/'checkpoint').glob('v0.48-delta.part-*'))
+assert len(v48parts)==2
+v48delta=b''.join(p.read_bytes() for p in v48parts)
+assert len(v48delta)==964597
+assert hashlib.sha256(v48delta).hexdigest()=='ee3792c019769ee7b05c91f31a97d80d551d2ebb9f57252eb86bcb719176d028'
+with zipfile.ZipFile(BytesIO(v48delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.48 source airborne encounter, clean map zoom and native QA.')
