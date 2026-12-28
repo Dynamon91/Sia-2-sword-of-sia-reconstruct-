@@ -1114,3 +1114,38 @@ mountain57_sparkle_runs: .incbin "level3_data/mountain57_sparkle_runs.bin"
 .balign 4
 .global mountain57_sparkle_offs
 mountain57_sparkle_offs: .incbin "level3_data/mountain57_sparkle_offs.bin"
+
+.section .rodata.asset.mountain58_near,"a",%progbits
+.balign 4
+.global mountain58_near
+mountain58_near: .incbin "level3_data/mountain58_near.bin"
+
+.section .rodata.asset.mountain58_near_runs,"a",%progbits
+.balign 4
+.global mountain58_near_runs
+mountain58_near_runs: .incbin "level3_data/mountain58_near_runs.bin"
+
+.section .rodata.asset.mountain58_near_offs,"a",%progbits
+.balign 4
+.global mountain58_near_offs
+mountain58_near_offs: .incbin "level3_data/mountain58_near_offs.bin"
+
+.section .rodata.asset.mountain58_far,"a",%progbits
+.balign 4
+.global mountain58_far
+mountain58_far: .incbin "level3_data/mountain58_far.bin"
+
+.section .rodata.asset.mountain58_board,"a",%progbits
+.balign 4
+.global mountain58_board
+mountain58_board: .incbin "level3_data/mountain58_board.bin"
+
+.section .rodata.asset.mountain58_board_runs,"a",%progbits
+.balign 4
+.global mountain58_board_runs
+mountain58_board_runs: .incbin "level3_data/mountain58_board_runs.bin"
+
+.section .rodata.asset.mountain58_board_offs,"a",%progbits
+.balign 4
+.global mountain58_board_offs
+mountain58_board_offs: .incbin "level3_data/mountain58_board_offs.bin"

@@ -3,6 +3,14 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.58 — moving rope platform, two exterior gems and authentic tally
+
+- [x] Actual source F9770–9900 board and sloped cable; F9820 clean deck and F9900 pulley, source-colored slings, independent same-world render/collision and carry pose. Native input jump from fixed board, descent, two direction reversals, constant local rider offset and reverse jump, deliberate missed boarding and actual fall. Reversal is fitted because it is not shown directly. F9970 clean right arch visible; next landing not reachable yet.
+- [x] Source exterior heart x1694/y316 heals 4→5, first exterior gem x1751/y389 and second x1824/y414 genuinely collected from board. Native 9→10→11 tally; actual full two-digit glyphs and zero-life glyph, Game Over displays 11. No fake count mutation.
+- [x] Ordinary cold reload while riding uses last static safe anchor p29; eleven gems and independent heart bit persist. Actual life loss, Game Over/Continue and cold pending debit restore checkpoint p28, own 9-gem snapshot and reset later pickups/enemy. Earlier SRAM unchanged.
+- [ ] Next source F9890–9970 right destination board/arch and actual guard combat; third exterior gem below board around F9980, lower rocky islands and spikes F9990–10000 onward. Preserve scroll, movement, collision, actor animations and source event sound triggers.
+- [ ] Earlier alternate bridge F2320–2620 remains unimplemented; finish all source routes and actual Level 3 results. Full game and original hidden internal code not claimed recovered.
+
 ## v0.57 — eighth hanging ladder, exterior checkpoint and nest
 
 - [x] Actual source F9500–9770 upper exterior ledge, eighth hanging ladder (jump+Up, no ground snap, release, actual top and reverse route), bridge and fixed board. Distinct near/far scrolling with source-derived visible far pinnacle, cloud bank, mast and cable; footage-overlaid top edge suppressed. Some occluded terrain/sky and exact parallax remain fitted.

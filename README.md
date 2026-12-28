@@ -1,6 +1,13 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.57 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.58 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.58 — Mountain Tops suspended moving board (work in progress)
+
+- Actual supplied F9770–9900 moving suspended wooden deck, source pulley/rope colors and clean deck silhouette; continuous sloped cable and two independently scrolling source pinnacles. The next far cliff is visible using clean F9970 source arch/deck registration (+14,+45 from F9890, NCC .998 on the rock), with the next reachable floor and guard still pending. No new external music or recording playback. Some hidden pixels and reversal behavior are fitted, not claimed as original engine logic.
+- Native moving-platform support uses a single board pose for rendering, downward swept collision and rider carry. Real controller jump from the fixed board, actual land, two no-input direction reversals with constant local offset, reverse jump back to the fixed board, and a deliberate mistimed jump that falls rather than jumps onto thin rope. Source heart x1694/y316 restores one HP; two exterior gems x1751/y389 and x1824/y414 are independently earned. Eleven implemented gems. Correct complete source-style glyphs for ten and eleven replace the previously untested zero-digit path; actual life-tally zero and Game Over 11 tested.
+- Ordinary cold save while riding resumes at the last static safe board, preserving earned heart/gems; previous slots and levels unchanged. Actual loss/Continue (labeled reconstruction fallback) restores checkpoint snapshot from 11 to 9, makes the exterior heart and two gems available again and restores the later bird. Interrupted cold pending death matches live rollback byte-for-byte, single debit.
+- Native ROM 29,885,736 unpadded / 3,668,696 bytes headroom, SHA-256 `2f315a48394bdd7f419f17ad75750acde8f0e951e34eb939e7ec79a6f363fdff`. [Actual mGBA captures](proof/v0.58). Existing supplied mixed audio preserved. **Next:** source destination board, right arch/guard, third exterior gem and downward island route, earlier alternate bridge, further animation, collision, sound triggers and Level 3 actual results. Full game remains WIP; physical GBA untested.
 
 ## v0.57 — Mountain Tops exterior checkpoint and red nest (work in progress)
 
