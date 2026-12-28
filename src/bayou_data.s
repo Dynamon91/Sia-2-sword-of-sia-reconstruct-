@@ -622,3 +622,55 @@ mountain_flight_offs: .incbin "level3_data/mountain_flight_offs.bin"
 .balign 4
 .global mountain_zoom
 mountain_zoom: .incbin "level3_data/mountain_zoom.bin"
+.section .rodata.asset.mountain49_near,"a",%progbits
+.balign 4
+.global mountain49_near
+mountain49_near: .incbin "level3_data/mountain49_near.bin"
+.section .rodata.asset.mountain49_far,"a",%progbits
+.balign 4
+.global mountain49_far
+mountain49_far: .incbin "level3_data/mountain49_far.bin"
+.section .rodata.asset.mountain49_near_runs,"a",%progbits
+.balign 4
+.global mountain49_near_runs
+mountain49_near_runs: .incbin "level3_data/mountain49_near_runs.bin"
+.section .rodata.asset.mountain49_near_offs,"a",%progbits
+.balign 4
+.global mountain49_near_offs
+mountain49_near_offs: .incbin "level3_data/mountain49_near_offs.bin"
+.section .rodata.asset.mountain49_guard,"a",%progbits
+.balign 4
+.global mountain49_guard
+mountain49_guard: .incbin "level3_data/mountain49_guard.bin"
+.section .rodata.asset.mountain49_guard_runs,"a",%progbits
+.balign 4
+.global mountain49_guard_runs
+mountain49_guard_runs: .incbin "level3_data/mountain49_guard_runs.bin"
+.section .rodata.asset.mountain49_guard_offs,"a",%progbits
+.balign 4
+.global mountain49_guard_offs
+mountain49_guard_offs: .incbin "level3_data/mountain49_guard_offs.bin"
+.section .rodata.asset.mountain49_skullhud,"a",%progbits
+.balign 4
+.global mountain49_skullhud
+mountain49_skullhud: .incbin "level3_data/mountain49_skullhud.bin"
+.section .rodata.asset.mountain49_skullhud_runs,"a",%progbits
+.balign 4
+.global mountain49_skullhud_runs
+mountain49_skullhud_runs: .incbin "level3_data/mountain49_skullhud_runs.bin"
+.section .rodata.asset.mountain49_skullhud_offs,"a",%progbits
+.balign 4
+.global mountain49_skullhud_offs
+mountain49_skullhud_offs: .incbin "level3_data/mountain49_skullhud_offs.bin"
+.section .rodata.asset.mountain49_marker,"a",%progbits
+.balign 4
+.global mountain49_marker
+mountain49_marker: .incbin "level3_data/mountain49_marker.bin"
+.section .rodata.asset.mountain49_marker_runs,"a",%progbits
+.balign 4
+.global mountain49_marker_runs
+mountain49_marker_runs: .incbin "level3_data/mountain49_marker_runs.bin"
+.section .rodata.asset.mountain49_marker_offs,"a",%progbits
+.balign 4
+.global mountain49_marker_offs
+mountain49_marker_offs: .incbin "level3_data/mountain49_marker_offs.bin"

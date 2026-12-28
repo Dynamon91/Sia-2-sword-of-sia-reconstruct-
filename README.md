@@ -1,6 +1,13 @@
-# Lady Sia 2: Sword of Sia — native GBA v0.48 (work in progress)
+# Lady Sia 2: Sword of Sia — native GBA v0.49 (work in progress)
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
+
+## v0.49 — Mountain Tops lower cliff and third gem (work in progress)
+
+- Four additional source-supported playable platforms: lower right shelf, guard island, left ledge and lower ladder/spike floor. Real ordinary-input descent, jumps and reverse guard/left ledge traversal; recovered source guard idle/windup/fallen cels, native combat, actual skull and source dissolution, second/third gem pickups and native HUD. Second nest visible with the same recovered source species art.
+- Source-only clean near/far bank reconstructed from later repeated unobscured footage and precise overlapping rock landmarks. A recurrent source dark symbol restored as a separate graphic; original function unknown. Source recorder and moving actor remnants excluded; obscured cliff and sky portions fitted from adjacent source pixels.
+- The previous opening-only void threshold is replaced by a genuine unsupported drop cap; ordinary input successfully lands below the old cap and cold-resumes there. Guard contact, two sword hits, skull collection, three gems, spike HP depletion with one life debit, true right gap life debit, independent previous saves and frozen result state tested. Existing GBA camera bounds, row pitches, sparse offsets and palette invariants audited. The lower ladder is visible but not playable yet.
+- Native ROM 26,338,164 unpadded / 7,216,268 bytes cartridge headroom. SHA256 `382daff362bd9e5cd71a8b626379130a0f50fa8a7c47ef66da5981594dae3d87`. Real [mGBA proof](proof/v0.49). Physical hardware untested; exact internal combat/physics and isolated original soundtrack are unconfirmed.
 
 ## v0.48 — Mountain Tops airborne encounter and map zoom (work in progress)
 

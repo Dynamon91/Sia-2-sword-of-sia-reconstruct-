@@ -3,6 +3,14 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.49 — lower shelf, guard island, skull and third gem
+
+- [x] Source lower shelf and three additional source ledges; true terrain and reverse guard/left route.
+- [x] Source guard two-hit contact/defeat, adjacent skull, second and third gems, actual HUD, spike damage and real gap life loss.
+- [x] Expanded row bounds, source-registered near/far, stable palette and old save compatibility; native earned lower landing/cold state.
+- [ ] Next: third ladder down to the next platforms, source ropes/lifts and subsequent enemies/gems. Current 3 gems is a deliberate WIP.
+- [ ] Later complete source progression and actual results; review source audio timing and lifecycle, no unseen stages.
+
 ## v0.48 — native first airborne encounter and map zoom
 
 - [x] Actual six map zoom phases before source loading, recording overlay removed.

@@ -247,3 +247,17 @@ with zipfile.ZipFile(BytesIO(v48delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.48 source airborne encounter, clean map zoom and native QA.')
+
+# v0.49 source lower cliff, guard, skull HUD, native QA and proof.
+v49parts=sorted((base/'checkpoint').glob('v0.49-delta.part-*'))
+assert len(v49parts)==2
+v49delta=b''.join(p.read_bytes() for p in v49parts)
+assert len(v49delta)==681175
+assert hashlib.sha256(v49delta).hexdigest()=='2b4cac785c1e2b8148e30e93186a157602892a2461956db19394a3026886bab8'
+with zipfile.ZipFile(BytesIO(v49delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.49 source lower cliff, guard, skull, native renderer and QA.')
