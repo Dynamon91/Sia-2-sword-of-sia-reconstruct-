@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.68 — source upper ladder, flyer and final cable launch
+
+- [x] Actual lower sign deck and source-visible lower rungs, real main ladder catch/pause/reverse and both way landings. Source F12300–12570 upper shelf, right pole, independent far cloud silhouettes and native source spin cel. Unseen lower branch not invented.
+- [x] Actual independent source upper flyer contact wounds, spin and three real blade strikes, falling source defeat; persistent extended flag and cold top safe anchor, reverse ladder and return.
+- [x] Actual unsupported lower deck fall, one life debit and player-owned checkpoint20→9 with restored flyer; warm/cold equivalent. 686 grounded contacts / 3,273 native frames. 100,240 exact projection rows.
+- [ ] Next source F12570–12930 three final moving cables, actual three further gems and landing. Actual F12950 timing, HP/skulls/energy and rating. Earlier alternate bridge F2320–2620 still pending; audio/presentation QA before full source-supported completion.
+
 ## v0.67 — actual cave ledge and durable extended state
 
 - [x] Actual source F12240–12400 cave entry/slope, higher wall, new ladder/deck preview; source lip hang and pull-up, true alternate clean jump, actual gem19/20, slash-only fourth skull. Source idle nest, optional same-species fitted contact/flight/three-hit defeat and durable independent state.

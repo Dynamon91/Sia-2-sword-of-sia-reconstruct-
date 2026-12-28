@@ -1530,3 +1530,38 @@ mountain67_empty_nest_runs: .incbin "level3_data/mountain67_empty_nest_runs.bin"
 .balign 4
 .global mountain67_empty_nest_offs
 mountain67_empty_nest_offs: .incbin "level3_data/mountain67_empty_nest_offs.bin"
+
+.section .rodata.asset.mountain68_near,"a",%progbits
+.balign 4
+.global mountain68_near
+mountain68_near: .incbin "level3_data/mountain68_strip.bin"
+
+.section .rodata.asset.mountain68_near_runs,"a",%progbits
+.balign 4
+.global mountain68_near_runs
+mountain68_near_runs: .incbin "level3_data/mountain68_near_runs.bin"
+
+.section .rodata.asset.mountain68_near_offs,"a",%progbits
+.balign 4
+.global mountain68_near_offs
+mountain68_near_offs: .incbin "level3_data/mountain68_near_offs.bin"
+
+.section .rodata.asset.mountain68_far,"a",%progbits
+.balign 4
+.global mountain68_far
+mountain68_far: .incbin "level3_data/mountain68_far.bin"
+
+.section .rodata.asset.mountain68_spin,"a",%progbits
+.balign 4
+.global mountain68_spin
+mountain68_spin: .incbin "level3_data/mountain68_spin.bin"
+
+.section .rodata.asset.mountain68_spin_runs,"a",%progbits
+.balign 4
+.global mountain68_spin_runs
+mountain68_spin_runs: .incbin "level3_data/mountain68_spin_runs.bin"
+
+.section .rodata.asset.mountain68_spin_offs,"a",%progbits
+.balign 4
+.global mountain68_spin_offs
+mountain68_spin_offs: .incbin "level3_data/mountain68_spin_offs.bin"

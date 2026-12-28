@@ -496,3 +496,17 @@ with zipfile.ZipFile(BytesIO(v67delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.67 cave entry, source wall and native QA.')
+
+# v0.68 source upper main ladder, shelf, right launch pole and spin cel.
+v68parts=sorted((base/'checkpoint').glob('v0.68-delta.part-*'))
+assert len(v68parts)==1
+v68delta=b''.join(p.read_bytes() for p in v68parts)
+assert len(v68delta)==417883
+assert hashlib.sha256(v68delta).hexdigest()=='b3747b0d041222c71a5300dde0b29849a9951e9715bce72e21d768d875b55f08'
+with zipfile.ZipFile(BytesIO(v68delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.68 actual upper shelf, source spin and native QA.')

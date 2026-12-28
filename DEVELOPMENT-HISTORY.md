@@ -2,6 +2,13 @@
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
 
+## v0.68 — main cave ladder, upper flying creature and final launch (work in progress)
+
+- Registered source F12300–12570 lower sign deck, actual main ladder and upper shelf, clean right cliff and source cable pole. Source-visible lower rungs can be traversed down and up; their unseen destination is not invented. Actual source ladder catch, pause, reversal and both upper/lower landings. Native expanded indexed banks retain earlier near/scenery; source sky/cloud silhouettes remove the prior far rectangular seam, 100,240 projection rows exact.
+- Actual source orange spin cel F12390 separated from prior same-species source wing and falling cels. Independent upper flyer with fitted pursuit/spin/body collision; actual contact damage, source spin, three real blade strikes, falling defeat and durable independent state (MTN2 extra flag bit2). Native optional upper path reaches right source cable pole; next suspended board/gem are source previews, not yet reachable.
+- Native cold upper shelf save retains 20 gems, four skulls and actual defeated flyer; full reverse ladder and re-ascent, true unsupported lower-deck drop, warm/cold checkpoint20→9 restores source upper flyer and preserves all old SRAM bytes and other slots. 686 grounded contacts / 3,273 emulator frames. Unpadded 32,062,664 bytes / 1,491,768 headroom, ROM SHA-256 `9bf14675b4907ba6a50fa9db55e2860f527a79ca0956ce78cc7f77d4e6d6f488`. [Actual native proof](proof/v0.68). Existing supplied audio assets unchanged; exact original AI and unseen areas fitted, physical hardware untested.
+- Next source F12570–12930 three final suspended boards/gems/landing and F12950 actual results, earlier alternate bridge F2320–2620, final presentation/audio QA. Full game WIP.
+
 ## v0.67 — Mountain Tops final cave entry and backward-compatible save journal (work in progress)
 
 - Registered F12240–12400 actual cliff lip, sloping cave wall and floor, source main ladder / upper shelf and lower sign deck previews. Actual source two nest cels, independent skull and both gems. Source upper rock is recovered from later clean frames and source-obscured edges fitted; no recording overlays or baked actors. Actual clean alternate controller jump, source-style Up hang and pull-up onto p44, correct floor contact, 19th/20th gems and slash-only fourth skull. The next ladder / upper route remains WIP.
