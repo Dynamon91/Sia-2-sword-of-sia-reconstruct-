@@ -33,3 +33,6 @@ All rows remain subject to visual comparison; no claim that every missing animat
 
 
 **v0.92:** Actual source upper ladder back poses F1244/48/50/54, guard actual isolated ready/raised source cels, source white hit and prone, actual source second lever interaction F1338/1350/1352/1358, source two-state conduit F1350/F1351 and independently animated companion. Source ladder and switch poses use native OBJ hardware, actual source body/weapon and sword collisions, no substitute static source actor. The third ladder and later creature reaction remain WIP.
+
+
+**v0.99:** The native right-dock crossing is interactive and uses real airborne collision, not a scripted jump. The actual source blue orb has independent contact and persistence; its two observed source energy HUD cels transition once into the sustained glow, not an invented repeated animation. Source net, rope and barrel platform are independent layers; the later actual charge/release and falling net cels remain the next implementation. Source high scenery scrolls in separately measured far/mid planes. Earlier controls and native animations retained.

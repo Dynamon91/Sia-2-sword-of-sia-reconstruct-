@@ -911,3 +911,14 @@ with zipfile.ZipFile(BytesIO(v98delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.98 upper board, genuine source pickups/skull/switch and explicit visual source repair.')
+
+# v0.99 native right dock, source energy and exact source high-camera repair.
+v99parts=['v0.99-delta.part-0000', 'v0.99-delta.part-0001', 'v0.99-delta.part-0002', 'v0.99-delta.part-0003', 'v0.99-delta.part-0004', 'v0.99-delta.part-0005', 'v0.99-delta.part-0006', 'v0.99-delta.part-0007', 'v0.99-delta.part-0008']
+v99delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v99parts)
+assert len(v99delta)==1313543 and hashlib.sha256(v99delta).hexdigest()=='a4eaee05f49dcd0ffd2c7003148f221930cef724eac24ef33a9c30c030260769'
+with zipfile.ZipFile(BytesIO(v99delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.99 native right dock, source blue energy, shared dictionaries and high sky correction.')

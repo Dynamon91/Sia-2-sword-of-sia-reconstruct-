@@ -45,3 +45,8 @@ The native hanging-ladder controller regression verifies airborne grip, standing
 ## v0.98 additions
 
 The native upper-left route controller regression tests real airborne eighth/ninth gem acquisition, standing negative controls, actual second skull strike/contact and persistent tally, all seven source skull poses, 14 source particle cels and all four actual source player switch poses, three independent switch poses, source closed/open board and observed beam change, native source HUD tally 2, cold save and reverse return. The linked source masks and actual native foliage comparison test changed and unchanged visible pixels separately. No historical checks are skipped.
+
+
+## v0.99 additions
+
+The native right-dock controller case continues from the genuine prior v0.98 earned save, checks standing/vertical miss, actual airborne source orb contact, landing, source full/glow HUD and independent boat, rope and net source pixels, cold resumption, duplicate prevention, reverse jump, palette restoration and old bank identity. All 70 controller cases retained. Linked audits verify the actual compact overlapping source dictionaries and all exact previously decoded pages, new full and cropped far row banks, explicit sky repair, source native before/after mask and palette usage. No original video or additional external audio needed to build.

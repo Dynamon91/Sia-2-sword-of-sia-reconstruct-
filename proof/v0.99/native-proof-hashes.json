@@ -1,0 +1,19 @@
+{
+  "rom_sha256": "9f0f88a3af2bcf79ae75f85a4260ed82b3560fc6d42832784e839480837f75ee",
+  "rom_unpadded_bytes": 33486220,
+  "earned_save_sha256": "a81db6a0e2a906ea44b0993f58d52dc3a77eb40b642fba0f28ae8c8e9c40d156",
+  "prior_v98_save_sha256": "39f22f5b4ed9d452ab07e3a2cd07ab53b2340aef3997f57ac33e9577fe810896",
+  "prior_v98_trace_sha256": "656f4a195348b2db7670d2a417636795a7227c2a9a9daaa7975c3854097922f5",
+  "native_check_count": 70,
+  "screenshots": {
+    "upper-left-before-v98.png": "5763e2adff10dbafe5e7a10b16c17d8985ab2dabe8b5782183b7dac2794e8fd8",
+    "upper-left-before-jump.png": "b3d3feb61fe5bdc154f6f069a398919e78146ebd9e98bef3b2de2a736058e2c3",
+    "orb-contact.png": "615d647e4af336796416faccf8b40a2a2b6ff9a0c98608a261afe72f0a7ba5fc",
+    "right-board-landed.png": "a69c18f9f30574ad5dc2e68b366d3cbc70c5761e880a41cc4886c48e80200a50",
+    "source-right-platform-net.png": "a69c18f9f30574ad5dc2e68b366d3cbc70c5761e880a41cc4886c48e80200a50",
+    "cold-right-board.png": "65e012715f043304ae18eec144941ab627215cc6caeff1f4aecc36cf13f83713",
+    "energy-hud-0.png": "615d647e4af336796416faccf8b40a2a2b6ff9a0c98608a261afe72f0a7ba5fc",
+    "energy-hud-1.png": "a8b293910a05748889b20bcacf0ab253006fdd24535c50cc08bc6f8238bdf826",
+    "reverse-left-board-retains-energy.png": "ca932e7c59bc1f49e01f61490c81c4a6df05b0a75fd07a8de5f9f9792aba14b3"
+  }
+}
