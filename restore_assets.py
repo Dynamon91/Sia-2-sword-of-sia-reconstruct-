@@ -594,3 +594,17 @@ with zipfile.ZipFile(BytesIO(v74delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.74 source-measured far bank.')
+
+# v0.75: quiet continuous source PCM and repeated source sword cue.
+v75parts=sorted((base/'checkpoint').glob('v0.75-delta.part-*'))
+assert len(v75parts)==1
+v75delta=b''.join(p.read_bytes() for p in v75parts)
+assert len(v75delta)==72656
+assert hashlib.sha256(v75delta).hexdigest()=='738cff3844a2cf2164efef4e1cef2b674f94fd569413c3bcbc3e2022cdaaae7c'
+with zipfile.ZipFile(BytesIO(v75delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.75 source quiet PCM and sword cue.')

@@ -1,3 +1,10 @@
+## v0.75 checkpoint — source-matched Level 3 sound (WIP)
+
+- One continuous 65,948-sample source excerpt from actual quiet lower cave lift F7035–7156; source boundary waveform correlation 0.902. Original mixed source only, not a reconstructed soundtrack.
+- Actual non-contact sword sample from F4806–4811, repeated waveform matched 37 of 41 other candidate slash-event windows; several correlations above 0.94. Native 2,624-sample cue on real button edge, no repeated triggers while held or phantom damage/save changes. Prior source gem/checkpoint cues independently corroborated; other effects not all isolated.
+- ROM SHA-256 `72efd97089f599a5dcd0d4514107111eb253651b67a18bbca3aaf180fea207bd`; unpadded 31,769,420 bytes, 1,785,012 bytes free. [Actual mGBA proof](proof/v0.75/).
+- Remaining final visual transitions and chronological source audit pending.
+
 ## v0.74 checkpoint — source-observed far cloud and cliff layer (WIP)
 
 - 109 registered exterior video poses; 55 training observations, 53 usable held-out poses. 92,215 confidently measured pixels; correction of 23,363 native indexed pixels, weighted RGB MAE 9.874 → 7.514 after original palette quantization. No change outside selected positions.
