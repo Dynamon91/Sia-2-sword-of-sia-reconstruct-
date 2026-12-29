@@ -6,8 +6,7 @@ cd "$(dirname "$0")/.."
 export ARM_TOOLCHAIN="${ARM_TOOLCHAIN:-/usr/bin}"
 export MGBA_LIBRETRO="${MGBA_LIBRETRO:-/usr/lib/x86_64-linux-gnu/libretro/mgba_libretro.so}"
 test -f "$MGBA_LIBRETRO"
-python3 restore_assets.py
-python3 qa/audit_lossless_v46.py
+python3 restore_assets.py --audit-baseline
 python3 qa/audit_mountain_v47.py
 python3 qa/audit_mountain_v48.py
 python3 qa/audit_mountain_v49.py
@@ -26,6 +25,7 @@ sh build.sh
 python3 qa/audit_v78_pack.py
 python3 qa/audit_marine_v79.py
 python3 qa/audit_marine_v80.py
+python3 qa/audit_visual_v81.py
 cc -std=c11 -O2 -Wall -Wextra qa/audit_marine_save_layout.c -o build/audit-marine-save && build/audit-marine-save
 python3 qa/audit_mountain_v71_pack.py
 python3 qa/audit_mountain_v72.py

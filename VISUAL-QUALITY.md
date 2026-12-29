@@ -1,0 +1,15 @@
+# Capture-overlay and native visual quality gate
+
+The aim is an authentic, clean GBA presentation: no recording title, creator stamp, black mask, white fringe, text ghosts, artificial seams, mirrored shapes or unrelated overlay remnants. This applies to every new source video and to earlier levels. Source footage is kept private; credit remains in the project README. In-game HUD, genuine white flash/star/magic effects, text, actor silhouettes, terrain contours and art must remain intact.
+
+## Required before extending a route
+
+1. Sample the full footage and inspect the capture header, corner stamp, dialogue, sprites, scenery and HUD at native 240×160. Distinguish the moving game layers from screen-space overlay pixels. Use held-out camera phases and alternate exposures, especially vertical scrolls, to recover what the recording hid.
+2. Prefer exact registered pixels from the supplied source. Fit only permanently covered regions using adjacent source material of the same layer; no generated or unrelated artwork. Don't present unrecoverable hidden pixels as exact original art.
+3. Inspect each candidate at 1× and 2× nearest-neighbor. Reject black/white outlines, copied actors, rectangular cutouts, reflected trees/buildings, abrupt bands, stretched pixels and artificial-looking water edges. Check both scrolling directions and independent near/far/environmental animation.
+4. Store explicit repair masks; verify untouched source-derived pixels byte-exact outside each mask. Keep authentic HUD, spell flashes, collision and source motion intact. Maintain the existing source audio rather than reconstructing missing tracks.
+5. Capture real emulator before/after proof with matching input, run the current native suite and cold persistence checks, rebuild from a fresh repository checkout, and publish only verified WIP milestones. A green check does not by itself prove subjective image quality.
+
+## Current scope
+
+v0.81 audited all currently implemented stages and fixed specific title/menu, intro, Level 1, Level 2, Level 3 and Level 4 artifacts. Some obscured or fitted textures (including water, forest joins and vertically occluded cliff/sky areas) remain imperfect. Reinspect them before further route extension; visual completion is not claimed. Continue targeted refinements until the actual native captures are convincing, without replacing genuine original detail merely to hide a seam.

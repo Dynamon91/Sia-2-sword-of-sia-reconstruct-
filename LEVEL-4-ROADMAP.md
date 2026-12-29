@@ -2,6 +2,14 @@
 
 The newly supplied reference is 152.137143 seconds / 4,564 frames at 30 fps, SHA-256 `84d90c1d6bd19ca56518a8a2ab4fc6cc7d767190dea0cf45a1db2c292ce1da8b`. The original recording remains private; only runtime reconstruction assets and validation are included.
 
+
+## v0.81 — Cross-level capture-overlay and seam cleanup (work in progress)
+
+- The user requested cleanup before further gameplay reconstruction, including previous stages and all future footage. Reviewed native level/menu/intro captures against all four private supplied recordings. Title/menu dark fringe and a stray glyph, a visibly smeared night-sky sequence (56 intro frames), the one-pixel transparent Level 1 terrace seam (38 pixels), five reflected Bayou far scenery banks, the Mountain Tops opening dialogue header, and the complete 45-page Marine opening header/stamp area were refined. Visible unmasked source pixels and genuine in-game white effects are retained; permanently obscured pixels remain fitted rather than exact originals.
+- Visual-only indexed patch, independent mask/outside-region SHA audit and exact linked runtime asset checks. Intro changes confined to the specified scene, full 3,226-frame native timing and original PCM retained; 23 audio files are byte-identical. Game code, collision, saves and progression unchanged.
+- [Real native before/after proof](proof/v0.81/) and [continuing visual QA checklist](VISUAL-QUALITY.md). ROM SHA-256 `af514d98497ac69355c1873730320c63655ebc2e297694a52e7b338097dcbfee`, 32,919,276 bytes unpadded / 635,156 bytes cartridge headroom. Native mGBA, not physical hardware. Some permanently occluded textures still require further source-led polish. No additional Marine route or boat implemented in this cleanup release.
+
+
 ## v0.79 — Marine Village interactive opening pilot (work in progress)
 
 - The genuine Mountain Tops result now advances with normal controller input into the original-style Marine Village map: previous result values come from the earned native save, followed by 17 recovered source cursor/zoom pages, actual loading timing and the original source entry dialogue. The earlier stage frame is unwound before the new stage begins.

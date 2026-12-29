@@ -3,6 +3,11 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+
+## Visual QA follow-up (v0.81)
+
+The Mountain Tops entry dialogue header received a targeted cleanup without altering gameplay, progression, saves or audio. Continued source-led visual refinement is required wherever fitted occlusions remain. See [visual QA checklist](VISUAL-QUALITY.md) and [actual native proof](proof/v0.81/).
+
 ## v0.77 — Level 3 source-supported route and inherited charge controls
 
 - Fitted inherited charge/release controller behavior from the earlier stages using the existing source-derived charge pose, six orb animation cels and HUD. The Mountain Tops source shows blue energy pickups, not a clear cast; no original Level 3 internal charge rule is claimed.

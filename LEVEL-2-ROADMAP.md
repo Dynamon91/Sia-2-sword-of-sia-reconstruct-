@@ -6,6 +6,11 @@
 - [x] v6 two-bank timer/clear CRC, older journal fallback, separate three slots; HP0, real falls, Game Over/Continue, both Level1 variants, actual native source audio maps/results. Native mGBA screenshots, no video-only playback.
 - [ ] Full game's later levels: await **World 1 Level 3 footage**, preferably map selection through result transition. Cartridge has only 366,868 bytes free; optimize packed source assets before extended stage development. Original-obscured pixels/audio stems and exact internal rules remain uncertain, no claim of perfect original code or physical hardware testing.
 
+
+## Visual QA follow-up (v0.81)
+
+The Bayou reflected far scenery received a targeted cleanup without altering gameplay, progression, saves or audio. Continued source-led visual refinement is required wherever fitted occlusions remain. See [visual QA checklist](VISUAL-QUALITY.md) and [actual native proof](proof/v0.81/).
+
 ## v0.44 checkpoint — WIP
 
 - [x] Actual 21st–24th source-route gems, five lilies and one raft, true world heart, native forward/backtracking and cold saves. Source still shows one green gem above the ledge; 24 is observed finishing count, not confirmed total.

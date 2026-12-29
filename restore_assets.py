@@ -679,3 +679,29 @@ with zipfile.ZipFile(BytesIO(v80delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.80 scrolling Marine dock and independent guard.')
+
+# v0.81: visual-only cleanup across previous stages, title, intro and Marine.
+# Preserve the old lossless check against the actual restored v0.80 baseline
+# before applying the intentional visual-only intro fix.
+import sys, subprocess
+if "--audit-baseline" in sys.argv:
+    subprocess.run([sys.executable,str(base/"qa/audit_lossless_v46.py")],check=True)
+v81parts=sorted((base/'checkpoint').glob('v0.81-delta.part-*'))
+assert len(v81parts)==10
+v81delta=b''.join(p.read_bytes() for p in v81parts)
+assert len(v81delta)==2193226 and hashlib.sha256(v81delta).hexdigest()=='85359fac4b90fc0b76ed5588a3a602c240b767635795483dfe952cf38e009995'
+with zipfile.ZipFile(BytesIO(v81delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+import json
+v81intro=json.loads((base/'visual_qa/intro-stream.json').read_text())
+old=(base/'cinematic/frames.bin').read_bytes()
+patch=(base/'visual_qa/intro-stream.patch').read_bytes()
+assert hashlib.sha256(old).hexdigest()==v81intro['old_sha256']
+assert hashlib.sha256(patch).hexdigest()==v81intro['patch_sha256']
+new=old[:v81intro['start']]+patch+old[v81intro['old_end']:]
+assert hashlib.sha256(new).hexdigest()==v81intro['new_sha256']
+(base/'cinematic/frames.bin').write_bytes(new)
+print('Verified and restored v0.81 cross-level visual cleanup, bounded intro stream patch, unchanged audio.')
