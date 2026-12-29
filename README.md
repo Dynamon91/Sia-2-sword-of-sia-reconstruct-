@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.90
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.91
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -53,9 +53,9 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, upper ladder/crate/archer, five green gems, source heart, fall/retry and cold saves; switch and remaining route pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.90 (Marine Village upper ladder and archer).** Sia can climb the second ladder in both directions, jump onto the source crate and stand below the fifth gem without collecting it, then jump to obtain it. The upper archer uses five source-derived poses, independent launched arrows and swept tip collision, with real damage, a jumping dodge, sword-only defeat and a persistent cold save. The visible high switch and creature frontage are source-based; their later interactions and remaining route are still work in progress. Lossless runtime asset packing recovered additional cartridge space while retaining the original title, map and zoom timing.
+**Latest verified milestone: v0.91 (Marine Village first switch tower).** Sia can jump to the high ledge, hang, release safely, pull up using four source-derived poses, and activate the first lever. The source camera pans upward to show the pink conduit changing from its original off state to its connected state; five source switch poses, the lever handle and independent flying companion animate during the sequence. The first switch and all five gems persist after backtracking and a cold restart. The next tower ladder, higher switches and creature outcome remain work in progress.
 
-- [Actual native emulator proof (v0.90)](proof/v0.90/) · [Previous milestone (v0.89)](proof/v0.89/)
+- [Actual native emulator proof (v0.91)](proof/v0.91/) · [Previous milestone (v0.90)](proof/v0.90/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)

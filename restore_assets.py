@@ -815,3 +815,15 @@ with zipfile.ZipFile(BytesIO(v90delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.90 upper source ladder and archer with exact sparse atlas/menu packing.')
+
+# v0.91: source first switch tower, native ledge and conduit interaction.
+v91parts=sorted((base/'checkpoint').glob('v0.91-delta.part-*'))
+assert len(v91parts)==1
+v91delta=b''.join(p.read_bytes() for p in v91parts)
+assert len(v91delta)==181987 and hashlib.sha256(v91delta).hexdigest()=='ea6f380ec13fc89da882a0043a6d3d95eec004571d4c3d56b804065a7c20f35d'
+with zipfile.ZipFile(BytesIO(v91delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.91 first Marine switch tower and native source ledge/pipe interaction.')

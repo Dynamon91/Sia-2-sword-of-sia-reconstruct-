@@ -32,6 +32,7 @@ python3 qa/audit_marine_shore.py
 python3 qa/audit_marine_tray.py
 python3 qa/audit_marine_upper_v90.py
 python3 qa/audit_marine_span_v90.py
+python3 qa/audit_marine_tower_v91.py
 python3 qa/audit_menu_index_v90.py
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_tray_state.c -o build/audit-marine-tray-state && build/audit-marine-tray-state
 python3 qa/audit_v86_hut.py
@@ -125,6 +126,7 @@ tests=(
   test_marine_v89_tray
   test_map_cadence_v90
   test_marine_v90_upper
+  test_marine_v91_tower
   test_bayou_v83_mist
   test_mountain_v84_flock
 )
