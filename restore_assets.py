@@ -839,3 +839,20 @@ with zipfile.ZipFile(BytesIO(v92delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.92 second tower source ladder, guard, pipe and sixth gem.')
+
+
+# Verified v0.93 third ledge and exact shared source bank checkpoint.
+v93parts=['v0.93-delta.part-0000']
+v93delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v93parts)
+assert len(v93delta)==92969 and hashlib.sha256(v93delta).hexdigest()=='f263b1620996ef07c242cfe9490c77664a5246da6d8d7bf4fd1d119b4aa7baaa'
+with zipfile.ZipFile(BytesIO(v93delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+import subprocess,sys,json
+v93dir=base/'level4_data/safe-bank-v93'
+subprocess.check_call([sys.executable,str(v93dir/'pack_safe_shared_banks.py')])
+for name,h in json.loads((v93dir/'checksums.json').read_text()).items():
+    assert hashlib.sha256((v93dir/name).read_bytes()).hexdigest()==h,name
+print('Verified and restored v0.93 third ledge, source switch, seventh gem and exact shared source banks.')

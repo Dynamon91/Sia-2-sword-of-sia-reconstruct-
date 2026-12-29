@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.92
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.93
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -50,12 +50,12 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 1 | Source-supported walkthrough reconstructed through results |
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
 | World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
-| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, upper ladder/crate/archer, five green gems, source heart, fall/retry and cold saves; switch and remaining route pending |
+| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, upper ladder/crate/archer, seven green gems, source heart, three switch tower tiers, fall/retry and cold saves; creature sequence and remaining route pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.92 (Marine Village second switch tower).** Sia can climb the next source ladder in both directions, encounter the higher mace guard with actual body/weapon damage and a life-loss retry, defeat it, activate the second lever, see the original pink pipe rotate, and jump for the sixth gem. Both switch states, the defeated guard, six gems and health/lives persist after backtracking and a cold restart. Actual source ladder, lever, guard and companion animations appear independently. The third switch and source-supported creature outcome remain work in progress.
+**Latest milestone: v0.93 (Marine Village third switch tower).** Sia can jump, grab and pull onto the third source board, drop back safely, operate the third lever and see its actual angled conduit orientation. The visible upper tank and independently animated small actor return, and the seventh observed green gem is collectible. All three switch flags, seven gems and the prior guard defeat persist through backtracking and cold restart. Exact decoded source dictionary sharing and unreachable far-row cropping recovered cartridge space without changing the prior source visuals. The fourth tier and source-supported water/creature sequence remain work in progress.
 
-- [Actual native emulator proof (v0.92)](proof/v0.92/) · [Previous milestone (v0.91)](proof/v0.91/)
+- [Actual native emulator proof (v0.93)](proof/v0.93/) · [Previous milestone (v0.92)](proof/v0.92/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
