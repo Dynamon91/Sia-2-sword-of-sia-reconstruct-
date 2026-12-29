@@ -127,6 +127,7 @@ tests=(
   test_map_cadence_v90
   test_marine_v90_upper
   test_marine_v91_tower
+  test_marine_v92_second
   test_bayou_v83_mist
   test_mountain_v84_flock
 )

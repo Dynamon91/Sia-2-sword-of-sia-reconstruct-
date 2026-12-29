@@ -30,3 +30,6 @@ All rows remain subject to visual comparison; no claim that every missing animat
 
 
 **v0.91:** Source first tower ledge hanging/pull (four native poses), switch interaction (five native source poses), lever handle (three source states), source two-state pink conduit, companion independently animated in the pan. Actual linked off/on connector pixels both match. Higher ladder and source creature event remain next, not replaced with static gameplay.
+
+
+**v0.92:** Actual source upper ladder back poses F1244/48/50/54, guard actual isolated ready/raised source cels, source white hit and prone, actual source second lever interaction F1338/1350/1352/1358, source two-state conduit F1350/F1351 and independently animated companion. Source ladder and switch poses use native OBJ hardware, actual source body/weapon and sword collisions, no substitute static source actor. The third ladder and later creature reaction remain WIP.

@@ -827,3 +827,15 @@ with zipfile.ZipFile(BytesIO(v91delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.91 first Marine switch tower and native source ledge/pipe interaction.')
+
+# v0.92 source second ladder, guard, conduit and sixth gem.
+v92parts=sorted((base/'checkpoint').glob('v0.92-delta.part-*'))
+assert len(v92parts)==2
+v92delta=b''.join(p.read_bytes() for p in v92parts)
+assert len(v92delta)==243351 and hashlib.sha256(v92delta).hexdigest()=='79ad1033e7409b0393053265e3140e161658586b56534ef427c0a424a72b06dc'
+with zipfile.ZipFile(BytesIO(v92delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.92 second tower source ladder, guard, pipe and sixth gem.')
