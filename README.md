@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.75
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.76
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -51,9 +51,9 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 3 — Mountain Tops | **In progress:** main recorded route reaches native results; early alternate bridge, original Continue screen and lower cave branch playable; final source audit pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.75.** Mountain Tops' sound has been refined using the supplied gameplay recording. The native sword cue now matches repeated actual sword events, and the continuous source music excerpt comes from a quiet lower lift passage rather than the earlier bird combat. Earlier cue banks, independent scrolling, lower cave fog, terrain collision and alternate paths remain intact. Actual mGBA controller tests verify the cue begins once per button press with no false damage or save changes. The final source visual and audio fidelity audit remains in progress; physical GBA hardware testing is still pending.
+**Latest verified milestone: v0.76.** Mountain Tops' sky now scrolls independently of the cliffs, using the gradient measured across the supplied gameplay recording. The native palette corrects the former rectangular color bands while preserving the original cliff, actor and terrain colors. The recorded main route, alternate paths, final landing, results and cold-save recovery remain playable. Final source and gameplay-continuity verification is still in progress; physical GBA hardware testing is pending.
 
-- [Latest actual emulator proof](proof/v0.75/)
+- [Latest actual emulator proof](proof/v0.76/)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
 - [Project roadmap](LADY-SIA-2-ROADMAP.md) · [Level 2 roadmap](LEVEL-2-ROADMAP.md) · [Level 3 roadmap](LEVEL-3-ROADMAP.md)
 
