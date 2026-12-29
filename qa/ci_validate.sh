@@ -27,6 +27,7 @@ python3 qa/audit_marine_v79.py
 python3 qa/audit_marine_v80.py
 python3 qa/audit_visual_v81.py
 python3 qa/audit_marine_v82.py
+python3 qa/audit_marine_v85.py
 python3 qa/audit_bayou_v83.py
 cc -std=c11 -O2 -Wall -Wextra qa/audit_marine_save_layout.c -o build/audit-marine-save && build/audit-marine-save
 python3 qa/audit_mountain_v71_pack.py
@@ -128,6 +129,7 @@ for t in "${tests[@]}"; do
   tail -3 "build/ci-logs/$t.log"
 done
 python3 qa/audit_mountain_v77_chain.py finish
+python3 qa/audit_marine_v85_native.py
 python3 qa/audit_mountain_v74_native.py build/ci-logs/test_mountain_v69_final_cables.log
 python3 qa/audit_mountain_v76_native.py build/ci-logs/test_mountain_v69_final_cables.log
 echo "PASS: current native GBA reconstruction and save regressions"

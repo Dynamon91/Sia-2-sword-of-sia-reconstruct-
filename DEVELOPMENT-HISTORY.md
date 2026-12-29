@@ -975,3 +975,9 @@ Use the existing Level 1 results -> A/Start. A jumps, D-pad moves, B swings; Sta
 - Source pillar repair changes 584 far bank palette pixels only; five held-out source views improved, surrounding sky gradient and existing actor palettes unchanged.
 - Native mGBA idle, reverse and cable-riding tests compare actual palette pixels with 17 horizontal and 71 vertical camera phases; contact checks remain exact.
 - A busy checkpoint timing regression was caught in the full native suite; source-view scope, clipped X-sorted point stream and exact conservative near-camera lookup preserve the original checkpoint timing while retaining all observed flock phases.
+
+## v0.85 — Marine source sky refinement; lossless cartridge optimization (WIP)
+
+- Source sky registration 0.2× near camera against independently measured footage (mid tree/wreck 0.5×; dock 1×). Bounded source-only repair of permanently hidden top and source badge region; five held-out source exposures improved.
+- Actual 2×8 ARM IWRAM viewport renderer: 45 pages exactly decoded, 297,360-byte packed viewport saving relative to v84. Reuse identical generic Bayou v41 renderer; source assets and gameplay behavior retained.
+- Fifteen actual native captures unchanged outside explicit repair; 44 native phase sky comparisons, guard/near/far/water/collision checks and cold saves. First boat sprite and path investigated but gameplay route not yet extended.
