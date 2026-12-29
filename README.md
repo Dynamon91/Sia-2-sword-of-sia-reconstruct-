@@ -5,13 +5,29 @@
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
 **Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.93
 
+## Latest gameplay — Marine Village (v0.93)
+
+| Third ledge and climbing animation | Third switch and rotated conduit |
+| :---: | :---: |
+| ![Sia pulls onto the third ledge in mGBA](proof/v0.93/third-pull-pose-2.png) | ![Source-based third conduit orientation in mGBA](proof/v0.93/third-connector-on.png) |
+| **Seventh collectible** | **Cold-save gameplay** |
+| ![Seventh green gem collected through an actual jump](proof/v0.93/seventh-gem-collected.png) | ![Third tower after a cold restart in mGBA](proof/v0.93/third-cold-reopen.png) |
+
+*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [View the full v0.93 emulator proof gallery](proof/v0.93/).
+
+**Verified build:** 64 native regression tests passed locally and in a fresh GitHub checkout. The rebuilt ROM matches byte-for-byte; all 15 gameplay proof frames match the fresh run. [GitHub Actions #245 — passed](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/52581177075).
+
+Next: the water-triggered creature sequence and remaining observed Marine Village gameplay. This is still a work in progress.
+
+## Earlier gameplay
+
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
 | ![Native GBA title screen](proof/readme/title.png) | ![Level 1 platforming and scenery running on mGBA](proof/readme/level-1.png) |
 | **World 1, Level 2 — Bayou** | **World 1, Level 3 — Mountain Tops** |
 | ![Bayou ledge traversal running on mGBA](proof/readme/level-2.png) | ![Mountain Tops optional upper bridge running on mGBA](proof/readme/level-3.png) |
 
-*Actual screenshots from the reconstruction running in mGBA, displayed at 2× native resolution. These are not concept images or frames from the reference video.*
+*Earlier actual screenshots from the reconstruction running in mGBA, displayed at 2× native resolution.*
 
 ## About the project
 
@@ -65,7 +81,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 
 The reconstruction is implemented in C and ARM assembly for the Game Boy Advance. The packed runtime assets and verified checkpoints in this repository are sufficient to build the current reconstruction; the original recordings are not included.
 
-With Python 3 and the ARM bare-metal GCC/binutils toolchain installed:
+With Python 3, NumPy and the ARM bare-metal GCC/binutils toolchain installed:
 
 ```sh
 python3 restore_assets.py
