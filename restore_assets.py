@@ -622,3 +622,17 @@ with zipfile.ZipFile(BytesIO(v76delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.76 independent source sky.')
+
+# v0.77: fitted source-supported inherited cast controls and native save-chain audit.
+v77parts=sorted((base/'checkpoint').glob('v0.77-delta.part-*'))
+assert len(v77parts)==1
+v77delta=b''.join(p.read_bytes() for p in v77parts)
+assert len(v77delta)==48518
+assert hashlib.sha256(v77delta).hexdigest()=='ceae6da8631f48e6b176f99fe454d0e600ca590d8273e26d5e4198c1654b0b7b'
+with zipfile.ZipFile(BytesIO(v77delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.77 inherited source magic and native handoff audit.')

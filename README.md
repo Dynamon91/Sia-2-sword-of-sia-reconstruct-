@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.76
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.77
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -25,6 +25,7 @@ The primary reference is authentic gameplay footage recorded and published on Yo
 
 - [Papacube — Lady Sia 2 GBA: unreleased game overview](https://www.youtube.com/watch?v=IsTmiTFK1vk)
 - [Papacube — Last boss, ending and credits](https://www.youtube.com/watch?v=17WG19IjmI8)
+- [ESRB — original Game Boy Advance title and publisher record](https://www.esrb.org/ratings/8712/sword-of-sia-lady-sia-2/)
 - [Unseen64 — historical information on the cancelled sequel](https://www.unseen64.net/2010/05/13/sword-of-sia-lady-sia-2-gba-cancelled/)
 
 ### Development approach
@@ -48,12 +49,13 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | Title, introduction and interactive menus | Implemented and playable |
 | World 1, Level 1 | Source-supported walkthrough reconstructed through results |
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
-| World 1, Level 3 — Mountain Tops | **In progress:** main recorded route reaches native results; early alternate bridge, original Continue screen and lower cave branch playable; final source audit pending |
+| World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.76.** Mountain Tops' sky now scrolls independently of the cliffs, using the gradient measured across the supplied gameplay recording. The native palette corrects the former rectangular color bands while preserving the original cliff, actor and terrain colors. The recorded main route, alternate paths, final landing, results and cold-save recovery remain playable. Final source and gameplay-continuity verification is still in progress; physical GBA hardware testing is pending.
+**Latest verified milestone: v0.77.** The supplied Mountain Tops walkthrough is reconstructed through its results, including the early optional bridge, lower cave detour, deaths and retries, independent scrolling, and final cable crossings. The source-derived charge control and orb visuals from earlier stages are available as fitted gameplay continuity; no cast is clearly observed in the Mountain Tops recording. Native tests link actual controller saves from Bayou through the end of Level 3. The next level requires its own reference video. Exact original internals and isolated soundtrack are unavailable; physical GBA hardware testing is still pending. The overall game is a work in progress.
 
-- [Latest actual emulator proof](proof/v0.76/)
+- [Latest actual emulator proof](proof/v0.77/)
+- [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
 - [Project roadmap](LADY-SIA-2-ROADMAP.md) · [Level 2 roadmap](LEVEL-2-ROADMAP.md) · [Level 3 roadmap](LEVEL-3-ROADMAP.md)
 

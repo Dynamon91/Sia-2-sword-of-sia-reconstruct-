@@ -3,6 +3,14 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.77 — Level 3 source-supported route and inherited charge controls
+
+- Fitted inherited charge/release controller behavior from the earlier stages using the existing source-derived charge pose, six orb animation cels and HUD. The Mountain Tops source shows blue energy pickups, not a clear cast; no original Level 3 internal charge rule is claimed.
+- Native actual B-edge sword, held charge and directional release, weak/medium/full shot, swept one-contact projectile collision, persistent guard defeat and spent energy. Cold save, medium ranged attack, spent weak-cast fallback and checkpoint rollback are tested. The actual spent-energy final cable route yields a dynamic score of 48; the standard unspent route remains 73.
+- Final chronological source review covers all supplied 13,053 frames at sampled landmarks and earlier dense source registration, including the early optional bridge, deaths, retries, lower fog branch, final cable route and results. The 22 Mountain Tops controller save handoffs are audited from the fresh 15-segment Bayou clear to genuine native results; these are linked segments, not uninterrupted playback. [Level 3 final audit](LEVEL-3-FINAL-AUDIT.md).
+- ROM SHA-256 `6b2a8467d5afe1d31fae1c75a444f6d38e7fed3496f860c59cb5d590e2022866`; unpadded 32,364,396 bytes, 1,190,036 bytes free. [Actual mGBA proof](proof/v0.77/).
+- The supplied Level 3 route is reconstructed through the original-style results, including observed alternate paths. Exact hidden original code, full isolated soundtrack and physical GBA hardware remain unverified. The overall game remains **work in progress**, with Level 4 and later content pending its reference footage.
+
 ## v0.76 — independent source-measured sky scrolling (work in progress)
 
 - The original Mountain Tops sky shifts vertically at approximately one tenth of the camera movement, independently of the distant cliffs (one fifth). The native palette now follows that observed gradient rather than baking different sky colors into rectangular terrain patches.

@@ -45,6 +45,7 @@ PY
 # Link earned gameplay segments in an isolated workspace; each stage produces
 # the next genuine save. Then test alternate paths, recovery and Level 1.
 bash qa/run_bayou_v45_chain.sh
+python3 qa/audit_mountain_v77_chain.py start
 tests=(
   # Historical red-check regressions on the current native reconstruction.
   test_intro_full_v45
@@ -95,18 +96,23 @@ tests=(
   test_mountain_v70_continue
   test_mountain_v71_lower
   test_mountain_v72_pursuit
+  test_mountain_v77_magic
+  test_mountain_v77_magic_results
 )
 mkdir -p build/ci-logs
 for t in "${tests[@]}"; do
   echo "=== $t ==="
+  python3 qa/audit_mountain_v77_chain.py before "$t"
   if ! python3 "qa/$t.py" > "build/ci-logs/$t.log" 2>&1; then
     tail -100 "build/ci-logs/$t.log"
     exit 1
   fi
+  python3 qa/audit_mountain_v77_chain.py after "$t"
   # Preserve detailed audit metrics in the hosted CI log.
   grep -E "^(INTRO_PIXELS|LOADING_)" "build/ci-logs/$t.log" || true
   tail -3 "build/ci-logs/$t.log"
 done
+python3 qa/audit_mountain_v77_chain.py finish
 python3 qa/audit_mountain_v74_native.py build/ci-logs/test_mountain_v69_final_cables.log
 python3 qa/audit_mountain_v76_native.py build/ci-logs/test_mountain_v69_final_cables.log
 echo "PASS: current native GBA reconstruction and save regressions"

@@ -1,0 +1,171 @@
+{
+  "rom_sha256": "6b2a8467d5afe1d31fae1c75a444f6d38e7fed3496f860c59cb5d590e2022866",
+  "bayou_sha256": "2e246c87598450cd4534f99d55c1213b318c5777d0e2ab5cc1e071bb56487941",
+  "steps": [
+    {
+      "test": "test_mountain_v47",
+      "input": "v45-chain/full-clear.srm",
+      "input_sha256": "2e246c87598450cd4534f99d55c1213b318c5777d0e2ab5cc1e071bb56487941",
+      "output": "mountain-v47-earned.srm",
+      "output_sha256": "b5d400f1b481f71f736d71a27d69b7b11f85dde9996fb81b3dbe620093df7135"
+    },
+    {
+      "test": "test_mountain_v47_lifecycle",
+      "input": "mountain-v47-earned.srm",
+      "input_sha256": "b5d400f1b481f71f736d71a27d69b7b11f85dde9996fb81b3dbe620093df7135",
+      "output": "mountain-v47-nest-earned.srm",
+      "output_sha256": "d74f8a35873bd12de46f873eb1755b3e36312ce7afde394357123cef697e7752"
+    },
+    {
+      "test": "test_mountain_v48_flight",
+      "input": "mountain-v47-nest-earned.srm",
+      "input_sha256": "d74f8a35873bd12de46f873eb1755b3e36312ce7afde394357123cef697e7752",
+      "output": "mountain-v48-fly-earned.srm",
+      "output_sha256": "889c4f710f2471f7244049676e3ccdc2e1957e1305cc33782498f2e7a750a808"
+    },
+    {
+      "test": "test_mountain_v49_lower",
+      "input": "mountain-v48-fly-earned.srm",
+      "input_sha256": "889c4f710f2471f7244049676e3ccdc2e1957e1305cc33782498f2e7a750a808",
+      "output": "mountain-v49-earned.srm",
+      "output_sha256": "4b8aeed55fe696723828b501c5321e597c36e51aaf250e8f4bc00277c3c76810"
+    },
+    {
+      "test": "test_mountain_v50_ladder",
+      "input": "mountain-v49-earned.srm",
+      "input_sha256": "4b8aeed55fe696723828b501c5321e597c36e51aaf250e8f4bc00277c3c76810",
+      "output": "mountain-v50-earned.srm",
+      "output_sha256": "f3e94eace2e26fcb0368636eed8e593afefc81c5d1a5baf6f921cb39bc98ab31"
+    },
+    {
+      "test": "test_mountain_v51_arch",
+      "input": "mountain-v50-earned.srm",
+      "input_sha256": "f3e94eace2e26fcb0368636eed8e593afefc81c5d1a5baf6f921cb39bc98ab31",
+      "output": "mountain-v51-earned.srm",
+      "output_sha256": "18091ae1497b9cbacf7d3e617ccc697e343eed99ef50deb477f121aa006066a7"
+    },
+    {
+      "test": "test_mountain_v52_bridge",
+      "input": "mountain-v51-earned.srm",
+      "input_sha256": "18091ae1497b9cbacf7d3e617ccc697e343eed99ef50deb477f121aa006066a7",
+      "output": "mountain-v52-earned.srm",
+      "output_sha256": "a2ea77564eec7863d41916887e89f0feae1c2cb48637976a728c939bfb7af663"
+    },
+    {
+      "test": "test_mountain_v53_slope",
+      "input": "mountain-v52-earned.srm",
+      "input_sha256": "a2ea77564eec7863d41916887e89f0feae1c2cb48637976a728c939bfb7af663",
+      "output": "mountain-v53-earned.srm",
+      "output_sha256": "7740e3983256d0048e79ba29066f74422cd79bc5d4d5259f97e677c9029fad57"
+    },
+    {
+      "test": "test_mountain_v55_cave",
+      "input": "mountain-v53-earned.srm",
+      "input_sha256": "7740e3983256d0048e79ba29066f74422cd79bc5d4d5259f97e677c9029fad57",
+      "output": "mountain-v55-earned.srm",
+      "output_sha256": "9087ceb8b79aaffca35b043bd3e28e3f5fb87a05d1c183a4fc3d85d08618f78e"
+    },
+    {
+      "test": "test_mountain_v56_upper",
+      "input": "mountain-v55-earned.srm",
+      "input_sha256": "9087ceb8b79aaffca35b043bd3e28e3f5fb87a05d1c183a4fc3d85d08618f78e",
+      "output": "mountain-v56-earned.srm",
+      "output_sha256": "239f9e6eb97c6bb77842c0747ee03bfbaf1d0f8ca4bd363263d41b69cff70a62"
+    },
+    {
+      "test": "test_mountain_v57_checkpoint",
+      "input": "mountain-v56-earned.srm",
+      "input_sha256": "239f9e6eb97c6bb77842c0747ee03bfbaf1d0f8ca4bd363263d41b69cff70a62",
+      "output": "mountain-v57-earned.srm",
+      "output_sha256": "f9e8c3c2d52b693a1e8053d4c4ce35010f8633aed9ed0e62d931875dcb505af7"
+    },
+    {
+      "test": "test_mountain_v58_board",
+      "input": "mountain-v57-earned.srm",
+      "input_sha256": "f9e8c3c2d52b693a1e8053d4c4ce35010f8633aed9ed0e62d931875dcb505af7",
+      "output": "mountain-v58-earned.srm",
+      "output_sha256": "e64942699c583f89108dde24d1d5fe03b3774a0199d9be51d7436129068fe508"
+    },
+    {
+      "test": "test_mountain_v59_arch",
+      "input": "mountain-v58-earned.srm",
+      "input_sha256": "e64942699c583f89108dde24d1d5fe03b3774a0199d9be51d7436129068fe508",
+      "output": "mountain-v59-earned.srm",
+      "output_sha256": "9f6ef4d9cb54516af4492d4b2c644dc374b064a9f5534957ae1154da487e03e7"
+    },
+    {
+      "test": "test_mountain_v60_lifts",
+      "input": "mountain-v59-earned.srm",
+      "input_sha256": "9f6ef4d9cb54516af4492d4b2c644dc374b064a9f5534957ae1154da487e03e7",
+      "output": "mountain-v60-earned.srm",
+      "output_sha256": "8a573c962954c588d65741d95d0a689609aa04bad2d6e4994b9d7e20441481ca"
+    },
+    {
+      "test": "test_mountain_v62_skull",
+      "input": "mountain-v60-earned.srm",
+      "input_sha256": "8a573c962954c588d65741d95d0a689609aa04bad2d6e4994b9d7e20441481ca",
+      "output": "mountain-v62-earned.srm",
+      "output_sha256": "ec3766d4de9d73da8d3f94ff60536b4d87ad529967636915327ad12b732ce0b5"
+    },
+    {
+      "test": "test_mountain_v63_bridge",
+      "input": "mountain-v62-earned.srm",
+      "input_sha256": "ec3766d4de9d73da8d3f94ff60536b4d87ad529967636915327ad12b732ce0b5",
+      "output": "mountain-v63-earned.srm",
+      "output_sha256": "f297de749164348448c0a13f46f8e6897f0785e680e0a3aabbabb76611904a34"
+    },
+    {
+      "test": "test_mountain_v64_lift",
+      "input": "mountain-v63-earned.srm",
+      "input_sha256": "f297de749164348448c0a13f46f8e6897f0785e680e0a3aabbabb76611904a34",
+      "output": "mountain-v64-earned.srm",
+      "output_sha256": "0ac26d627c39ddda1eb4de89c6cc6a5cda7e92de77acdc0f46d82af6d208c8d9"
+    },
+    {
+      "test": "test_mountain_v65_anchor",
+      "input": "mountain-v64-earned.srm",
+      "input_sha256": "0ac26d627c39ddda1eb4de89c6cc6a5cda7e92de77acdc0f46d82af6d208c8d9",
+      "output": "mountain-v65-earned.srm",
+      "output_sha256": "2dfc6eca95bd0eccb1d2955cc1aa5efed6a3297d83bf187b8f35a6ec188e5847"
+    },
+    {
+      "test": "test_mountain_v66_cable",
+      "input": "mountain-v65-earned.srm",
+      "input_sha256": "2dfc6eca95bd0eccb1d2955cc1aa5efed6a3297d83bf187b8f35a6ec188e5847",
+      "output": "mountain-v66-earned.srm",
+      "output_sha256": "037494d9de80a6ca3e2a82d8595fae94ddd24d415f819946b87e5821ecf96695"
+    },
+    {
+      "test": "test_mountain_v67_cave",
+      "input": "mountain-v66-earned.srm",
+      "input_sha256": "037494d9de80a6ca3e2a82d8595fae94ddd24d415f819946b87e5821ecf96695",
+      "output": "mountain-v67-earned.srm",
+      "output_sha256": "fac72313e4a6124ba7fd3446ef400c96adc6879dca229d9870f50eb04244c3d1"
+    },
+    {
+      "test": "test_mountain_v68_upper",
+      "input": "mountain-v67-earned.srm",
+      "input_sha256": "fac72313e4a6124ba7fd3446ef400c96adc6879dca229d9870f50eb04244c3d1",
+      "output": "mountain-v68-earned.srm",
+      "output_sha256": "eba71f3f8b8d77382602de83023f0ae3ad3737788e150ccfb0933343fc1c90e7"
+    },
+    {
+      "test": "test_mountain_v69_final_cables",
+      "input": "mountain-v68-earned.srm",
+      "input_sha256": "eba71f3f8b8d77382602de83023f0ae3ad3737788e150ccfb0933343fc1c90e7",
+      "output": "mountain-v69-earned.srm",
+      "output_sha256": "0dceee0b89fe4e4ec53691784fcbd5444335c45703ff3ec830c0ebe4eacf1076"
+    }
+  ],
+  "result": {
+    "seconds": 30,
+    "gems": 23,
+    "skulls": 20,
+    "health": 5,
+    "energy": 25,
+    "rating": 73,
+    "ticks": 1809,
+    "seq": 160,
+    "clear": 1
+  }
+}
