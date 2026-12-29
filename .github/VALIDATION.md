@@ -40,3 +40,8 @@ remain visible; the current main build is tested on its own merits.
 ## v0.97 additions
 
 The native hanging-ladder controller regression verifies airborne grip, standing and off-center negative controls, all eight source sprite masks, hold, reverse descent, cold upper crest and reverse gap. It rejects missed native VBlank planning and verifies all previous save bytes. Exact linked row-bank and near-composite audits verify the source pixels without changing earlier renderer timings.
+
+
+## v0.98 additions
+
+The native upper-left route controller regression tests real airborne eighth/ninth gem acquisition, standing negative controls, actual second skull strike/contact and persistent tally, all seven source skull poses, 14 source particle cels and all four actual source player switch poses, three independent switch poses, source closed/open board and observed beam change, native source HUD tally 2, cold save and reverse return. The linked source masks and actual native foliage comparison test changed and unchanged visible pixels separately. No historical checks are skipped.

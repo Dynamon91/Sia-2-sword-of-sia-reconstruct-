@@ -900,3 +900,14 @@ with zipfile.ZipFile(BytesIO(v97delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.97 source hanging ladder, lossless native near compositing and Marine row banks.')
+
+# v0.98 source upper-left board, real pickups, skull, lever and visual masks.
+v98parts=['v0.98-delta.part-0000', 'v0.98-delta.part-0001']
+v98delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v98parts)
+assert len(v98delta)==214258 and hashlib.sha256(v98delta).hexdigest()=='165f403efa2c82874df75731ed0a44f148695624b9145d0fd12deedbd3c6c400'
+with zipfile.ZipFile(BytesIO(v98delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.98 upper board, genuine source pickups/skull/switch and explicit visual source repair.')

@@ -1,0 +1,218 @@
+[
+  {
+    "frame": 398,
+    "age": 1,
+    "pose": 0,
+    "player_pose": 0,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 399,
+    "age": 1,
+    "pose": 0,
+    "player_pose": 0,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 400,
+    "age": 3,
+    "pose": 0,
+    "player_pose": 0,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 401,
+    "age": 3,
+    "pose": 0,
+    "player_pose": 0,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 402,
+    "age": 5,
+    "pose": 0,
+    "player_pose": 0,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 403,
+    "age": 5,
+    "pose": 0,
+    "player_pose": 0,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 404,
+    "age": 7,
+    "pose": 0,
+    "player_pose": 0,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 405,
+    "age": 7,
+    "pose": 0,
+    "player_pose": 0,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 406,
+    "age": 9,
+    "pose": 1,
+    "player_pose": 1,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 407,
+    "age": 9,
+    "pose": 1,
+    "player_pose": 1,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 408,
+    "age": 11,
+    "pose": 1,
+    "player_pose": 1,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 409,
+    "age": 11,
+    "pose": 1,
+    "player_pose": 1,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 410,
+    "age": 13,
+    "pose": 2,
+    "player_pose": 2,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 411,
+    "age": 13,
+    "pose": 2,
+    "player_pose": 2,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 412,
+    "age": 15,
+    "pose": 2,
+    "player_pose": 2,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 413,
+    "age": 15,
+    "pose": 2,
+    "player_pose": 2,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 414,
+    "age": 17,
+    "pose": 2,
+    "player_pose": 2,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 415,
+    "age": 17,
+    "pose": 2,
+    "player_pose": 2,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 416,
+    "age": 19,
+    "pose": 2,
+    "player_pose": 2,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 417,
+    "age": 19,
+    "pose": 2,
+    "player_pose": 2,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 418,
+    "age": 21,
+    "pose": 2,
+    "player_pose": 3,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 419,
+    "age": 21,
+    "pose": 2,
+    "player_pose": 3,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 420,
+    "age": 23,
+    "pose": 2,
+    "player_pose": 3,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  },
+  {
+    "frame": 421,
+    "age": 23,
+    "pose": 2,
+    "player_pose": 3,
+    "player_fraction": 1.0,
+    "x": 1616,
+    "y": -76
+  }
+]

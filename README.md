@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.97
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.98
 
-## Latest gameplay — Marine Village (v0.97)
+## Latest gameplay — Marine Village (v0.98)
 
-| Native jump over the lower gap | Source resting creature and dock |
+| Actual upper board landing | Original source skull and collection |
 | :---: | :---: |
-| ![Native source gap start](proof/v0.97/source-gap-start.png) | ![Native creature and dock](proof/v0.97/resting-creature-contact.png) |
-| **Source hanging ladder climb** | **Native upper-board crest** |
-| ![Actual native climb pose](proof/v0.97/source-climb-pose-4.png) | ![Actual native upper landing](proof/v0.97/source-upper-crest.png) |
+| ![Native upper source board](proof/v0.98/source-left-board-landing.png) | ![Actual native source skull](proof/v0.98/source-skull-pose-4.png) |
+| **Source lever and player pose** | **Native ninth gem and cold save** |
+| ![Actual native switch animation](proof/v0.98/source-player-switch-1.png) | ![Actual native cold save tally](proof/v0.98/cold-left-deck-no-duplicate.png) |
 
-*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [Full v0.97 emulator proof gallery](proof/v0.97/).
+*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [Full v0.98 emulator proof gallery](proof/v0.98/).
 
-**Current build:** the source lower gap, next deck beside the resting creature and hanging ladder are playable. Eight actual source climb poses, airborne-only ladder capture, reverse climbing, camera motion, crest contact, backtracking and cold saves are tested. The native regression suite now contains 68 controller test cases. The source skull, lever, green gem and cargo visible above the crest are not yet interactive. [Previous GitHub Actions #249 — passed](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/52611221934).
+**Current build:** the source upper-left board is genuinely playable after the hanging ladder crest. The eighth and ninth green gems use airborne contact; the second skull has independently animated source poses, white collection effect and persistent tally. The source lever manipulates real player and switch poses and visibly withdraws the neighboring beam, and the route can be traversed in reverse or cold resumed. The lower/right foliage and high beam/sky are refined using actual source-only exposures; [before/after native proof](proof/v0.98/). The native regression suite now contains 69 controller test cases. [Previous GitHub Actions #250 — passed](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/52619039456).
 
-Next: the source upper jumps, skull and lever, eighth/ninth green gems, blue energy, cargo release and the following creature sequence. This is still a work in progress.
+Next: the source blue energy orb, right board, later projectile-triggered cargo release and following creature sequence. This is still a work in progress.
 
 ## Earlier gameplay
 
@@ -66,12 +66,12 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 1 | Source-supported walkthrough reconstructed through results |
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
 | World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
-| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, upper ladder/crate/archer, seven green gems, source heart, three switch tower tiers, fall/retry and cold saves; water-triggered creature sequence, fourth ladder and first skull, revealed bridge and lower hut guard, heart and net walkway; next gap, resting creature and hanging ladder crest; upper source interactions and remaining route pending |
+| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, upper ladder/crate/archer, seven green gems, source heart, three switch tower tiers, fall/retry and cold saves; water-triggered creature sequence, fourth ladder and first skull, revealed bridge and lower hut guard, heart and net walkway; next gap, resting creature and hanging ladder crest; upper-left source board, eighth/ninth green gems, second skull, actual sparkle, lever and beam withdrawal; blue energy and remaining route pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest milestone: v0.97 (Marine Village hanging ladder).** Sia can genuinely jump to the higher board beside the resting creature, catch the suspended ladder only in the air, climb or hold the rungs, descend and return to the hut. Eight isolated source poses are displayed as native sprites; the upper-board floor and saved checkpoint are independently tested. Moving companion, flag and scenery continue updating. Lossless Marine row dictionaries and static near-layer compositing retain prior source data while allowing native frame timing.
+**Latest milestone: v0.98 (Marine Village upper-left board).** Sia can genuinely jump from the hanging ladder crest to the next higher board, collect the eighth/ninth green gems, strike and contact the second skull, activate the actual source lever, see the beam withdraw as in the recording, and backtrack. Source skull, sparkle and player/switch poses remain independent and native; the new upper board and all collected states survive a cold restart. Actual registered foliage and high source beam exposures improve the visible scenery without erasing authentic white effects.
 
-- [Actual native emulator proof (v0.97)](proof/v0.97/) · [Previous milestone (v0.96)](proof/v0.96/)
+- [Actual native emulator proof (v0.98)](proof/v0.98/) · [Previous milestone (v0.97)](proof/v0.97/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
