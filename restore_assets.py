@@ -524,3 +524,17 @@ with zipfile.ZipFile(BytesIO(v69delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.69 source final cables, results and native QA.')
+
+# v0.70 source early alternate bridge and actual original Continue? scene.
+v70parts=sorted((base/'checkpoint').glob('v0.70-delta.part-*'))
+assert len(v70parts)==1
+v70delta=b''.join(p.read_bytes() for p in v70parts)
+assert len(v70delta)==580017
+assert hashlib.sha256(v70delta).hexdigest()=='a6b3687483bf3a3e1e75b4f42a8b0b91976d1c3b7160f1cb26c97a34ec6510d2'
+with zipfile.ZipFile(BytesIO(v70delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.70 source alternate branch, Continue? art/audio, and native QA.')

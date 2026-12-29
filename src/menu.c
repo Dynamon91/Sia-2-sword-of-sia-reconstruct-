@@ -216,7 +216,7 @@ void bayou_results_audio_update(int enabled,int*running,int*started){
  TM0D=0xFC00;TM0CNT=0x80;*running=1;
 }
 
-/* The supplied source does not show Game Over. This new interactive screen
+/* The supplied Bayou source does not show Game Over. This fallback screen
  * uses the established source-derived menu backdrop and existing font. */
 static void stage_gameover_draw(int pick,int gems,int reset){
  copy_words(submenu_pixels,BUF,19200);
@@ -235,7 +235,35 @@ static void stage_gameover_draw(int pick,int gems,int reset){
 }
 
 void bayou_gameover_draw(int pick,int gems){stage_gameover_draw(pick,gems,0);}
-void mountain_gameover_draw(int pick,int gems,int checkpoint){stage_gameover_draw(pick,gems,checkpoint?2:1);}
+// Actual source Mountain Tops Continue? scene F7435–7510. Only recorded
+// countdown numerals 10/9/8 are direct; further digits use the existing
+// source result glyphs in the sampled source gold color. The actual menu
+// has native selectable input and a countdown, not sequence playback.
+extern const u16 mountain70_continue_base[],mountain70_continue_counts[],mountain70_continue_words[],mountain70_continue_confirm[];
+extern const u32 mountain70_continue_idle_audio[],mountain70_continue_accept_audio[];
+static void continue_patch(const u16*src,int x,int y,int w,int h){for(int j=0;j<h;j++){for(int i=0;i<w;i++)BUF[(y+j)*240+x+i]=*src++;}}
+void mountain_continue_draw(int count,int phase,int pick){
+ copy_words(mountain70_continue_base,BUF,19200);
+ if(phase){continue_patch(mountain70_continue_confirm+(phase>4?3:phase-1)*197*111,23,49,197,111);}
+ else{
+  if(count>=8)continue_patch(mountain70_continue_counts+(10-(count>10?10:count))*29*17,101,107,29,17);
+  else{const u16*g=results_digit_pixels+(count<0?0:count>7?7:count)*160;for(int y=0;y<16;y++)for(int x=0;x<10;x++)if(g[y*10+x])pixel(111+x,108+y,0x02DF);}
+  if(count&1)continue_patch(mountain70_continue_words+98*22,68,131,98,22);
+  if(pick){for(int y=132;y<153;y++)for(int x=70;x<166;x++)pixel(x,y,0x0C6A);text(96,139,"QUIT?",1,0x02DF);}
+ }
+ wait_vblank();for(int i=0;i<128;i++)OAM[i*4]=0x0200;
+ REG_DISPCNT=0x0403;*(volatile u16*)0x04000050=0;*(volatile u16*)0x04000054=0;copy_words(BUF,VRAM,19200);
+}
+void mountain_gameover_draw(int pick,int gems,int checkpoint){(void)gems;(void)checkpoint;mountain_continue_draw(10,0,pick);}
+void mountain_continue_audio(int accept,int enabled,int*running){
+ menu_audio_stop(running);if(!enabled)return;
+ SOUNDCNT_X=0x80;SOUNDBIAS=0x0200;SOUNDCNT_L=0;SOUNDCNT_H=0x0B04;
+ DMA1SAD=(u32)(accept?mountain70_continue_accept_audio:mountain70_continue_idle_audio);DMA1DAD=0x040000A0;DMA1CNT=0xB6400004;
+ TM2CNT=0;TM3CNT=0;TM2D=0;TM3D=0;TM3CNT=0x0084;TM2CNT=0x0081;
+ TM0D=0xFC00;TM0CNT=0x80;*running=1;
+}
+void mountain_continue_audio_tick(int accept,int*running){unsigned n=accept?29491u:28672u;if(*running&&elapsed()>=n*16u)menu_audio_stop(running);}
+
 
 extern const u16 bayou_map_world[],bayou_map_level[];
 extern const u32 bayou_map_world_audio[],bayou_map_level_audio[];

@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.70 — early alternate branch and original animated Continue? scene
+
+- [x] Actual F2300–2670 upper bridge route, two extra source gems, source whip guard and lower archer, actual arrow wound/evade, independent defeat flags, source hang/pull-up and native return to first ladder. Cold save, true fall/one-life debit and warm/cold retry equivalence; 799 contacts / 3,459 frames, source audio capture.
+- [x] Original F7420–7520 illustrated Continue? scene, observed countdown10/9/8 and source acceptance cels, exact supplied idle/accept audio, actual source map/zoom before retry, native quit/timeout and identical cold restoration. 153 contacts / 2,261 frames. Old source fallback retained only for Bayou and established legacy safe-resume behavior.
+- [x] Cleaned actual early far pillar shapes and false rectangular/baked foreground fragments, source indexed projection audit.
+- [ ] Full-footage audit found lower cave option F6620–7360: source lower ladder continues to visible deck, lower moving board(s), archer/guard/heart, actual lift return and source zero-life fall. Reconstruct that observed path before claiming Level3 source-supported complete. Optimize native packed banks losslessly; 538,084 bytes currently free. No later level invented.
+
 ## v0.69 — three final cable boards, source victory and native results
 
 - [x] Actual F12570–12930 three independently timed decks, source near cable anchors and background pillars, proper swept landings, horizontal/vertical rider carry and reverse traversal, source gems 21–23 and final rock contact.

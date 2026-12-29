@@ -1,3 +1,9 @@
+## v0.70 checkpoint — Mountain Tops alternate branch and original Continue (WIP)
+
+- [x] Early source upper board/whip/archer route, two independent gems, native reverse ledge catch and first ladder return, real combat and cold retry.
+- [x] Original illustrated Continue? source countdown, four actual acceptance cels, supplied source audio and map/zoom. Previous clears and native Mountain Tops main route results retained.
+- [ ] Full-footage review found additional visible lower cave branch F6620–7360. Reconstruct before declaring Level3 source-supported complete. [Level 3 roadmap](LEVEL-3-ROADMAP.md).
+
 ## v0.69 checkpoint — Mountain Tops main source route reaches results (WIP)
 
 - [x] All three ending moving cables, all three remaining observed source gems, source final landing/victory and native variable results with frozen cold save.

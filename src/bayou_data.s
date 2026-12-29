@@ -1590,3 +1590,68 @@ mountain69_far: .incbin "level3_data/mountain69_far.bin"
 .balign 4
 .global mountain69_results_base
 mountain69_results_base: .incbin "level3_data/mountain69_results_base.bin"
+
+.section .rodata.asset.mountain70_base_near,"a",%progbits
+.balign 4
+.global mountain70_base_near
+mountain70_base_near: .incbin "level3_data/mountain70_base_near.bin"
+
+.section .rodata.asset.mountain70_base_near_runs,"a",%progbits
+.balign 4
+.global mountain70_base_near_runs
+mountain70_base_near_runs: .incbin "level3_data/mountain70_base_near_runs.bin"
+
+.section .rodata.asset.mountain70_base_near_offs,"a",%progbits
+.balign 4
+.global mountain70_base_near_offs
+mountain70_base_near_offs: .incbin "level3_data/mountain70_base_near_offs.bin"
+
+.section .rodata.asset.mountain70_whip,"a",%progbits
+.balign 4
+.global mountain70_whip
+mountain70_whip: .incbin "level3_data/mountain70_whip.bin"
+
+.section .rodata.asset.mountain70_whip_runs,"a",%progbits
+.balign 4
+.global mountain70_whip_runs
+mountain70_whip_runs: .incbin "level3_data/mountain70_whip_runs.bin"
+
+.section .rodata.asset.mountain70_whip_offs,"a",%progbits
+.balign 4
+.global mountain70_whip_offs
+mountain70_whip_offs: .incbin "level3_data/mountain70_whip_offs.bin"
+
+.section .rodata.asset.mountain70_base_far,"a",%progbits
+.balign 4
+.global mountain70_base_far
+mountain70_base_far: .incbin "level3_data/mountain70_base_far.bin"
+
+.section .rodata.asset.mountain70_continue_base,"a",%progbits
+.balign 4
+.global mountain70_continue_base
+mountain70_continue_base: .incbin "level3_data/mountain70_continue_base.bin"
+
+.section .rodata.asset.mountain70_continue_counts,"a",%progbits
+.balign 4
+.global mountain70_continue_counts
+mountain70_continue_counts: .incbin "level3_data/mountain70_continue_counts.bin"
+
+.section .rodata.asset.mountain70_continue_words,"a",%progbits
+.balign 4
+.global mountain70_continue_words
+mountain70_continue_words: .incbin "level3_data/mountain70_continue_words.bin"
+
+.section .rodata.asset.mountain70_continue_confirm,"a",%progbits
+.balign 4
+.global mountain70_continue_confirm
+mountain70_continue_confirm: .incbin "level3_data/mountain70_continue_confirm.bin"
+
+.section .rodata.asset.mountain70_continue_idle_audio,"a",%progbits
+.balign 4
+.global mountain70_continue_idle_audio
+mountain70_continue_idle_audio: .incbin "level3_data/mountain70_continue_idle_audio.bin"
+
+.section .rodata.asset.mountain70_continue_accept_audio,"a",%progbits
+.balign 4
+.global mountain70_continue_accept_audio
+mountain70_continue_accept_audio: .incbin "level3_data/mountain70_continue_accept_audio.bin"

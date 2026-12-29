@@ -14,6 +14,9 @@ void results_audio_update(int enabled,int*running,int*started);
 
 void bayou_gameover_draw(int pick,int gems);
 void mountain_gameover_draw(int pick,int gems,int checkpoint);
+void mountain_continue_draw(int count,int phase,int pick);
+void mountain_continue_audio(int accept,int enabled,int*running);
+void mountain_continue_audio_tick(int accept,int*running);
 
 void bayou_results_draw(const LevelResult*v);
 void mountain_results_draw(const LevelResult*v);
