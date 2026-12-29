@@ -1,3 +1,11 @@
+## v0.72 checkpoint — Mountain Tops final source-detail audit (WIP)
+
+- [x] Lower cave, two moving boards, independent sword guard and archer, heart, reverse ledge, source Continue and checkpoint recovery from v0.71.
+- [x] Same source nest bird follows the tenth ladder and dives at the lower lift; real contact, hit flash, retreat and separate controller evasion.
+- [x] Actual distinct lower sword guard gait, ready/white hit, settling/prone and source-timed disappearance; persistent enemy defeat.
+- [x] Longer exact supplied source audio passage, native wrap and event timing; source mixed stems limitations documented.
+- [ ] Complete remaining spatial fog and environmental presentation audit, full source audio/event review, native QA and final Level 3 source-supported sign-off before requesting Level 4.
+
 ## v0.70 checkpoint — Mountain Tops alternate branch and original Continue (WIP)
 
 - [x] Early source upper board/whip/archer route, two independent gems, native reverse ledge catch and first ladder return, real combat and cold retry.

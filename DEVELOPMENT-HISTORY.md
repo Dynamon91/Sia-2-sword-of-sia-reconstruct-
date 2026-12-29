@@ -2,6 +2,13 @@
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
 
+## v0.72 — source descending bird, distinct sword guard and source audio (work in progress)
+
+- Actual same red nest bird F6580–6740 launches beside the tenth ladder and dives at the first moving lower platform. Flight path is fitted to the observed behavior; actual body overlap, one HP debit, hurt flash, retreat and normal controller evasion. Previous bird's defeat flag is shared; no additional enemy spawned. Companion is not shown on the source lower route, and the reconstruction now respects that.
+- Actual lower olive sword guard source cels from F6860/65/75 and F6891/93 provide a distinct costume, walking pose, ready, white hit, settling and prone cels, with both orientations and exact sparse-span verification. Corpse disappears after the source-observed defeat interval; two real sword hits and cold persistent defeat verified. Source frames with Sia's green arc obscuring the guard were not used for hidden pixels.
+- Continuous source-provided PCM passage at 359.115s, 131,896 samples at 16,384 Hz (8.0503s), boundary waveform correlation 0.9664. Exact supplied source conversion to signed 8-bit PCM; no external music or generated replacement. Native timer/mixer wrap and gameplay hit/landing triggers verified (251,270 stereo sample values, RMS ~1,300). This remains a mixed source passage, not a verified full isolated soundtrack.
+- ROM SHA-256 `16f0a3af031a03ae40176a048106c82339b187ba894138824eae790cfda5c319`, unpadded 31,437,888 bytes, 2,116,544 bytes free, IWRAM 26,940 bytes. [Actual native proof](proof/v0.72). Remaining spatial fog/presentation and source audio fidelity audit before Level 3 completion; physical GBA hardware untested.
+
 ## v0.71 — source lower cave branch (work in progress)
 
 - Actual F6620–7360 lower ladder extends to measured source rung end, original fixed deck/sign, source registered dark wall and fog-obscured edges, lower archer board, two independent actual source vertical boards. Lossless span-packing of legacy terrain frees 1,953,597 raw bytes before linked changes. New lower strip extends through world y1100 with disjoint compositing; no old source art is discarded. Source fog wash fitted using native BG2 brightness.

@@ -552,3 +552,17 @@ with zipfile.ZipFile(BytesIO(v71delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.71 source lower cave, lossless base packing and native QA.')
+
+# v0.72 source lower nest pursuit, source PCM passage and native QA.
+v72parts=sorted((base/'checkpoint').glob('v0.72-delta.part-*'))
+assert len(v72parts)==1
+v72delta=b''.join(p.read_bytes() for p in v72parts)
+assert len(v72delta)==140261
+assert hashlib.sha256(v72delta).hexdigest()=='84c359eba212c0301dce9949f3ddff82637ba91340cd0a634470f9a36ec1e201'
+with zipfile.ZipFile(BytesIO(v72delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.72 source lower nest pursuit and native sound.')

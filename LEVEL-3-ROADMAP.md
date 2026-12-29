@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.72 — lower source pursuit, sword-guard animation and longer supplied audio (WIP)
+
+- [x] Actual same nest bird F6580–6740 launches near tenth ladder, follows from above, dives at the first lower platform, wounds only on real contact, then exits. Independent controller evasion and source-specific absence of the companion on this lower route. No additional invented enemy.
+- [x] Lower sword guard now uses its actual olive costume and weapon, walking, ready, hit-flash, settling and prone cels (F6860/65/75, F6891/93). Source-observed corpse removal at F6905; native two-hit defeat and cold persistent state retained.
+- [x] Source-only signed 8-bit PCM: continuous 131,896-sample passage at 16,384 Hz (8.0503 seconds), measured return-boundary correlation 0.9664. Native timer and mixer output verified, no external or generated music. Source is a mixed recording and the full independent music stems are unverified.
+- [ ] Final source presentation audit: lower spatial translucent cloud/fog profile and exact visible environment, complete audio/event timing limitations and full chronological coverage before requesting the next video.
+
 ## v0.71 — lower cave source branch (WIP)
 
 - [x] Losslessly packed legacy near bank, recover cartridge space without changing its original indexed pixels.
