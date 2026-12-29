@@ -13,3 +13,9 @@ The aim is an authentic, clean GBA presentation: no recording title, creator sta
 ## Current scope
 
 v0.81 audited all currently implemented stages and fixed specific title/menu, intro, Level 1, Level 2, Level 3 and Level 4 artifacts. Some obscured or fitted textures (including water, forest joins and vertically occluded cliff/sky areas) remain imperfect. Reinspect them before further route extension; visual completion is not claimed. Continue targeted refinements until the actual native captures are convincing, without replacing genuine original detail merely to hide a seam.
+
+## Animation quality gate (all levels and all future footage)
+
+The user clarified that clean visuals must not become static scenery. Inspect supplied source footage in stationary-camera intervals before deciding which elements move independently; separate real sprite changes from camera parallax and video compression. Keep genuine static objects static, but recover every observed meaningful animation wherever the source exposes it. Verify at native 1× and 2×: ground/air/land/climb/hang/pull/crawl/attack/hurt/prone/victory transitions; enemy idle, anticipation, weapon extension, recoil and defeat; companion motion; trees/clouds/fog/water/lilies/rafts/ropes/moving platforms/checkpoint/spell/UI effects. Test independent environmental movement with no controller input and capture real native multi-frame clips where useful. Do not claim hidden or unseen frames are recovered originals. All stages must undergo this audit before final completion.
+
+v0.82 specifically fixes Marine lower-water shadow registration and adds the actual source guard wind-up, extended strike, and white hit-flash poses; the prior levels' existing proven animation systems remain unchanged, and the remaining cross-level refinements are still WIP.

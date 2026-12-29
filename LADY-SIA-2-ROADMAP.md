@@ -8,6 +8,14 @@
 - Next: extend the real horizontal scrolling, actual adjacent hut/mace guard and moving rowboat, first source gem and plant/rope/environmental animation. Only the initial visible fixed-camera dock is currently playable; no later Marine route or unseen boss/results are claimed. Physical GBA verification pending.
 
 
+
+## v0.82 — Source water registration and guard animation (work in progress)
+
+- The lower 12 native water rows now use a 328-pixel near-world atlas, so source dock shadows follow full-speed near scenery rather than the old half-speed repeated strip. Four independent actual source phases retain the exact original first 240 indexed pixels and recover the newly visible hut region from stationary-camera source F542/F546/F550/F552. All seven held-out source poses improve (mean RGB MAE about 6.03 → 3.14). No fake motion is added to static source props.
+- Added source-cropped guard anticipation F526, extended weapon pose F542, and actual white hit form F550. Native animation uses the existing combat timing and independent damage/defeat states, and a previously unused duplicate palette slot supplies true white without changing prior scenery or sprite pixels. All three native cels match their expected visible pixels; water reaches native median RGB MAE 0.97, with 43/43 near and far scroll steps and 857 grounded contacts. Existing collision/save/audio unchanged.
+- The user requested animation accuracy across all stages, including living backgrounds rather than static scenes. [Cross-level animation checklist](ANIMATION-QUALITY.md), [continuing visual QA](VISUAL-QUALITY.md) and [actual native motion proof](proof/v0.82/) record the current scope and remaining work. ROM SHA-256 `9774ede6fff5eaef764f56b3e49ff9fe0edb11fb8858c16d54de140646e06e22`, 32,943,540 bytes unpadded / 610,892 bytes headroom. The real moving boat and remaining route are not implemented yet; continue visible artifact and missing animation refinement. Physical GBA verification pending.
+
+
 ## v0.81 — Cross-level capture-overlay and seam cleanup (work in progress)
 
 - The user requested cleanup before further gameplay reconstruction, including previous stages and all future footage. Reviewed native level/menu/intro captures against all four private supplied recordings. Title/menu dark fringe and a stray glyph, a visibly smeared night-sky sequence (56 intro frames), the one-pixel transparent Level 1 terrace seam (38 pixels), five reflected Bayou far scenery banks, the Mountain Tops opening dialogue header, and the complete 45-page Marine opening header/stamp area were refined. Visible unmasked source pixels and genuine in-game white effects are retained; permanently obscured pixels remain fitted rather than exact originals.

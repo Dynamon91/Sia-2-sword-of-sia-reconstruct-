@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.81
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.82
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -53,10 +53,10 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 4 — The Marine Village | **In progress:** native map and entry, scrolling dock and first hut, two independent enemies; moving boat and later route pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.81 (visual cleanup).** Before extending Marine Village, the existing reconstruction was reviewed for remnants of the recording overlay and previous scenery repairs. The title/menu sky, 56 intro sky frames, a Level 1 transparent rock seam, five Bayou far-background banks, Mountain Tops entry dialogue and all 45 Marine camera pages were refined. No gameplay logic, save layout, original source audio, or progression was changed. The full game and further visual refinements are still work in progress.
+**Latest verified milestone: v0.82 (visual and animation refinement).** Marine Village's lower water now follows the actual near-world dock shadow registration, with independent source water phases, rather than a repeated strip shifted at half speed. Three additional source guard cels make anticipation, the extended attack and the genuine white hit flash independently visible in normal native combat. The earlier completed routes and the v0.81 visual repairs remain intact. The game and further cross-level visual/animation refinements are still work in progress.
 
-- [Actual native emulator before/after proof (v0.81)](proof/v0.81/)
-- [Visual quality gate for present and future footage](VISUAL-QUALITY.md)
+- [Actual native emulator proof (v0.82)](proof/v0.82/)
+- [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
 - [Project roadmap](LADY-SIA-2-ROADMAP.md) · [Level 2 roadmap](LEVEL-2-ROADMAP.md) · [Level 3 roadmap](LEVEL-3-ROADMAP.md) · [Level 4 roadmap](LEVEL-4-ROADMAP.md)

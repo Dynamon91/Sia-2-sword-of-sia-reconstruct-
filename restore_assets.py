@@ -705,3 +705,15 @@ new=old[:v81intro['start']]+patch+old[v81intro['old_end']:]
 assert hashlib.sha256(new).hexdigest()==v81intro['new_sha256']
 (base/'cinematic/frames.bin').write_bytes(new)
 print('Verified and restored v0.81 cross-level visual cleanup, bounded intro stream patch, unchanged audio.')
+
+# v0.82: full-speed dock-shadow registration and independent source guard cels.
+v82parts=sorted((base/'checkpoint').glob('v0.82-delta.part-*'))
+assert len(v82parts)==1
+v82delta=b''.join(p.read_bytes() for p in v82parts)
+assert len(v82delta)==31135 and hashlib.sha256(v82delta).hexdigest()=='2d2da52daa7ab08aae45bd9f0d1fa36f18bb9794aca9ca5fb6d689bf0c455a30'
+with zipfile.ZipFile(BytesIO(v82delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.82 source water shadow registration and additional guard animations.')
