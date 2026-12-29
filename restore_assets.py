@@ -867,3 +867,14 @@ with zipfile.ZipFile(BytesIO(v94delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.94 water puzzle, source creature consequence and exact sparse source banks.')
+
+# v0.95 fourth source ladder, upper gem and skull checkpoint.
+v95parts=['v0.95-delta.part-0000']
+v95delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v95parts)
+assert len(v95delta)==84236 and hashlib.sha256(v95delta).hexdigest()=='88f236eb8afa0539e7affde2fe2d58ad64c312d397674a316412ed094c3d8039'
+with zipfile.ZipFile(BytesIO(v95delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.95 fourth source ladder, upper gem and skull actor/HUD.')
