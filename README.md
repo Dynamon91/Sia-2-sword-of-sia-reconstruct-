@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.88
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.89
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -50,12 +50,12 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 1 | Source-supported walkthrough reconstructed through results |
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
 | World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
-| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, scrolling dock, source first moving boat, first green gem, fall/retry and safe cold saves; next shore and remaining route pending |
+| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, four green gems, source heart, fall/retry and safe cold saves; upper dock and remaining route pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.88 (Marine Village opposite dock and ladder).** The first source boat now completes its full 157-pixel crossing, continues moving when Sia jumps off, and reaches the source opposite berth. The lower and upper docks are playable with two additional source guards, authentic ladder poses, real contact/damage, independently scrolling horizontal and vertical layers, the second green gem, animated companion and water, full return traversal and safe cold saves. Source-derived ropes, suspended tray, high mast and net are visible; the later tray release and next platform remain to be implemented. Work in progress.
+**Latest verified milestone: v0.89 (Marine Village rope-cut tray and next dock).** Sia can slash the suspension rope, land on the descending tray, ride it across the water, jump to collect the third green gem and heart, follow the independently reversing tray and reach the next dock with the fourth green gem. The full return route, a cold save at the new dock, and a missed jump with safe retry have been verified with real controller input. The source water and companion move independently. Hidden texture repairs and collision are fitted to surviving evidence; the upper ladder, remaining encounters and later route are still work in progress.
 
-- [Actual native emulator proof (v0.88)](proof/v0.88/) · [Previous milestone (v0.87)](proof/v0.87/)
+- [Actual native emulator proof (v0.89)](proof/v0.89/) · [Previous milestone (v0.88)](proof/v0.88/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
@@ -88,7 +88,7 @@ See the [GitHub Actions validation workflow](https://github.com/Dynamon91/Sia-2-
 
 - **Original game:** RFX Interactive and TDK Mediactive.
 - **Original gameplay reference:** Papacube, whose publicly shared footage made this reconstruction possible.
-- **Reconstruction project:** Dynamon91, with AI-assisted implementation and emulator verification.
+- **Reconstruction project and preservation brief:** Dynamon91, with AI-assisted implementation and emulator verification. See [the project’s preservation prompt](preserve%20prompt).
 
 This is an unofficial fan reconstruction, not the original unreleased ROM, and is not affiliated with or endorsed by the original developers, publisher, or footage creator. The original game, characters, art and music remain the property of their respective rights holders.
 

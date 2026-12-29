@@ -791,3 +791,15 @@ with zipfile.ZipFile(BytesIO(v88delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.88 source opposite dock, signed crop layers, ladder, guards and second gem.')
+
+# v0.89: actual source rope-cut tray, source next lower dock, true reversal.
+v89parts=sorted((base/'checkpoint').glob('v0.89-delta.part-*'))
+assert len(v89parts)==1
+v89delta=b''.join(p.read_bytes() for p in v89parts)
+assert len(v89delta)==118702 and hashlib.sha256(v89delta).hexdigest()=='30e890a8dc5067b5ba148e5b3c7adf972742be1b78046ec4fb5ab3b1b05f4326'
+with zipfile.ZipFile(BytesIO(v89delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.89 source rope-cut tray, reversal, gems, heart and next dock.')
