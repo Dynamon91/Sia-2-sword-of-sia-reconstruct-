@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.95
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.96
 
-## Latest gameplay — Marine Village (v0.95)
+## Latest gameplay — Marine Village (v0.96)
 
-| Actual fourth ladder pose | Source crest and upper board |
+| Actual bridge jump | Native lower hut landing |
 | :---: | :---: |
-| ![Native fourth ladder climbing pose](proof/v0.95/fourth-climb-pose-2.png) | ![Native fourth ladder crest pose](proof/v0.95/fourth-climb-pose-7.png) |
-| **Source skull response** | **Skull collected and persistent HUD** |
-| ![Native source skull actor sword response](proof/v0.95/skull-sword-response.png) | ![Native skull residue and count](proof/v0.95/skull-residue-hud.png) |
+| ![Native source bridge air pose](proof/v0.96/source-first-jump-airborne.png) | ![Native lower hut landing](proof/v0.96/hut-landing.png) |
+| **Source guard weapon pose** | **Native net crossing and heart** |
+| ![Native guard weapon animation](proof/v0.96/source-guard-pose-7.png) | ![Native net walkway and heart](proof/v0.96/heart-net.png) |
 
-*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [View the full v0.95 emulator proof gallery](proof/v0.95/).
+*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [Full v0.96 emulator proof gallery](proof/v0.96/).
 
-**Current build:** nine source fourth-ladder poses, reverse climbing and source-style jump/drop, upper gem contact with cold no-duplicate verification from both earned and missed saves, fitted source skull strike/contact and persistent HUD. 66 native test cases passed locally and in a fresh checkout. The previous creature sequence is unchanged, including all 25 actual proof frames and its frame timing trace. [Previous GitHub Actions #247 — passed](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/52594496259).
+**Current build:** the fourth-board descent, newly exposed bridge, source-timed jump, lower hut guard, healing heart and shaped net walkway are playable with reverse traversal, cold saves and ordinary fall/retry. Source guard poses, independent far wreck/green tree/flag/water, and real native contact are verified. The native regression suite now contains 67 controller test cases. The pale creature is visible farther east but its next encounter is not yet playable. [Previous GitHub Actions #248 — passed](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/52601136610).
 
-Next: the playable newly exposed bridge route and the remaining observed Marine Village gameplay. This is still a work in progress.
+Next: the next bridge/rope, renewed creature interaction and remaining observed Marine Village gameplay. This is still a work in progress.
 
 ## Earlier gameplay
 
@@ -66,12 +66,12 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 1 | Source-supported walkthrough reconstructed through results |
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
 | World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
-| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, upper ladder/crate/archer, seven green gems, source heart, three switch tower tiers, fall/retry and cold saves; water-triggered creature sequence, fourth ladder and first skull; exposed bridge traversal and remaining route pending |
+| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, upper ladder/crate/archer, seven green gems, source heart, three switch tower tiers, fall/retry and cold saves; water-triggered creature sequence, fourth ladder and first skull, revealed bridge and lower hut guard, heart and net walkway; renewed creature encounter and remaining route pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest milestone: v0.95 (Marine Village fourth tower and source skull).** Sia can climb the fourth source ladder, hold on a rung, crest onto the top board, descend, or jump back to the third board. The actual upper gem can be collected while climbing if missed earlier. The source skull actor responds to sword contact and the fitted pickup records an independent first skull, visible in the actual native skull HUD and retained on cold restart. Actual source residue and sparkle cels remain after collection. The v0.94 water/creature sequence is preserved byte-for-byte in emulator proof. Next: playable exposed bridge and hut route.
+**Latest milestone: v0.96 (Marine Village revealed bridge and hut).** Sia can descend the fourth board into the now-open bridge, jump and land at the right lip, cross to the lower hut, reverse-jump back to the higher board, fight the source guard, collect the source heart if injured, and traverse the actual dip and hump. The first source jump measures 52 native display refreshes, the source guard's tested poses match the linked source palettes, and cold saves retain every prior gem, skull and switch flag. Normal fall and revival debit a life without duplicating pickups. The next source creature is visible beyond the current route, not defeated by the earlier switch sequence.
 
-- [Actual native emulator proof (v0.95)](proof/v0.95/) · [Previous milestone (v0.94)](proof/v0.94/)
+- [Actual native emulator proof (v0.96)](proof/v0.96/) · [Previous milestone (v0.95)](proof/v0.95/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)

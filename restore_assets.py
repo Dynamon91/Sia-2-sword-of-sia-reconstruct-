@@ -878,3 +878,14 @@ with zipfile.ZipFile(BytesIO(v95delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.95 fourth source ladder, upper gem and skull actor/HUD.')
+
+# v0.96 actual source bridge and lower hut route.
+v96parts=['v0.96-delta.part-0000', 'v0.96-delta.part-0001']
+v96delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v96parts)
+assert len(v96delta)==261688 and hashlib.sha256(v96delta).hexdigest()=='3ae21f36b533c11e59f92e8fd25036527e78f12eb8ed254dd68fbb739080b2a8'
+with zipfile.ZipFile(BytesIO(v96delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.96 revealed source bridge, lower hut guard, heart, reverse route and native QA.')
