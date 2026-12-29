@@ -55,7 +55,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 
 **Latest verified milestone: v0.79.** The Marine Village is now reachable from a genuine Mountain Tops clear. The source map and dialogue lead to a playable initial dock, with original-style movement, jump and sword, a recovered archer and independent arrow, damage, death/retry, source water animation, audio and separate cold-persistent save state. The remaining scrolling village and moving boats are under reconstruction; the complete game is still work in progress.
 
-- [Latest actual emulator proof](proof/v0.79/
+- [Latest actual emulator proof — Marine Village (v0.79)](proof/v0.79/)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
 - [Project roadmap](LADY-SIA-2-ROADMAP.md) · [Level 2 roadmap](LEVEL-2-ROADMAP.md) · [Level 3 roadmap](LEVEL-3-ROADMAP.md) · [Level 4 roadmap](LEVEL-4-ROADMAP.md)
