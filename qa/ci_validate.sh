@@ -35,6 +35,7 @@ python3 qa/audit_marine_span_v90.py
 python3 qa/audit_marine_tower_v91.py
 python3 qa/audit_safe_banks_v93.py
 python3 qa/audit_marine_tower_v93.py
+python3 qa/audit_marine_cutaway_v94.py
 python3 qa/audit_menu_index_v90.py
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_tray_state.c -o build/audit-marine-tray-state && build/audit-marine-tray-state
 python3 qa/audit_v86_hut.py
@@ -131,6 +132,7 @@ tests=(
   test_marine_v91_tower
   test_marine_v92_second
   test_marine_v93_third
+  test_marine_v94_creature
   test_bayou_v83_mist
   test_mountain_v84_flock
 )

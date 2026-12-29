@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.93
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.94
 
-## Latest gameplay — Marine Village (v0.93)
+## Latest gameplay — Marine Village (v0.94)
 
-| Third ledge and climbing animation | Third switch and rotated conduit |
+| Source water shower | Creature reaction |
 | :---: | :---: |
-| ![Sia pulls onto the third ledge in mGBA](proof/v0.93/third-pull-pose-2.png) | ![Source-based third conduit orientation in mGBA](proof/v0.93/third-connector-on.png) |
-| **Seventh collectible** | **Cold-save gameplay** |
-| ![Seventh green gem collected through an actual jump](proof/v0.93/seventh-gem-collected.png) | ![Third tower after a cold restart in mGBA](proof/v0.93/third-cold-reopen.png) |
+| ![Native source water spray](proof/v0.94/water-4.png) | ![Native creature face](proof/v0.94/creature-0.png) |
+| **Creature departure** | **Cleared bridge** |
+| ![Native source leap](proof/v0.94/creature-1.png) | ![Native source bridge after creature departure](proof/v0.94/clear-bridge.png) |
 
-*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [View the full v0.93 emulator proof gallery](proof/v0.93/).
+*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference video.* [View the full v0.94 emulator proof gallery](proof/v0.94/).
 
-**Verified build:** 64 native regression tests passed locally and in a fresh GitHub checkout. The rebuilt ROM matches byte-for-byte; all 15 gameplay proof frames match the fresh run. [GitHub Actions #245 — passed](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/52581177075).
+**Current build:** fitted source pan and return, 9 actual water cels, 8 source creature departure cels, independently animated flag, exposed bridge/hut and mid-layer rock/tree. 65 native regression tests passed locally and in a fresh checkout; actual page, palette and cold-save persistence verified. Previous build [GitHub Actions #246 — passed](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/52590336544).
 
-Next: the water-triggered creature sequence and remaining observed Marine Village gameplay. This is still a work in progress.
+Next: fourth-tier traversal and the remaining observed Marine Village gameplay. This is still a work in progress.
 
 ## Earlier gameplay
 
@@ -66,12 +66,12 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 1 | Source-supported walkthrough reconstructed through results |
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
 | World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
-| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, upper ladder/crate/archer, seven green gems, source heart, three switch tower tiers, fall/retry and cold saves; creature sequence and remaining route pending |
+| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, upper ladder/crate/archer, seven green gems, source heart, three switch tower tiers, fall/retry and cold saves; water-triggered creature sequence, fourth tier and remaining route pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest milestone: v0.93 (Marine Village third switch tower).** Sia can jump, grab and pull onto the third source board, drop back safely, operate the third lever and see its actual angled conduit orientation. The visible upper tank and independently animated small actor return, and the seventh observed green gem is collectible. All three switch flags, seven gems and the prior guard defeat persist through backtracking and cold restart. Exact decoded source dictionary sharing and unreachable far-row cropping recovered cartridge space without changing the prior source visuals. The fourth tier and source-supported water/creature sequence remain work in progress.
+**Latest milestone: v0.94 (Marine Village water puzzle and creature departure).** All three connected switch states trigger the source water/creature consequence; the independently rendered shower, actual creature departure and source camera return take about 248 native display refreshes. Actual cold interruption replays only the pending event, and completed saves never replay it. The source-exposed bridge, hut, moving red flag and middle tree/rock return without recording overlays. Actual native palette restoration and old EWRAM source planes are verified. Next: fourth tier and the remaining observed route.
 
-- [Actual native emulator proof (v0.93)](proof/v0.93/) · [Previous milestone (v0.92)](proof/v0.92/)
+- [Actual native emulator proof (v0.94)](proof/v0.94/) · [Previous milestone (v0.93)](proof/v0.93/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)

@@ -856,3 +856,14 @@ subprocess.check_call([sys.executable,str(v93dir/'pack_safe_shared_banks.py')])
 for name,h in json.loads((v93dir/'checksums.json').read_text()).items():
     assert hashlib.sha256((v93dir/name).read_bytes()).hexdigest()==h,name
 print('Verified and restored v0.93 third ledge, source switch, seventh gem and exact shared source banks.')
+
+# v0.94 actual source water-puzzle cutaway checkpoint.
+v94parts=['v0.94-delta.part-0000']
+v94delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v94parts)
+assert len(v94delta)==139438 and hashlib.sha256(v94delta).hexdigest()=='f0be9ed7f09d74effac5ebb6ca9b961d3e93e5b968ff03233bd88f85f7b3b19b'
+with zipfile.ZipFile(BytesIO(v94delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.94 water puzzle, source creature consequence and exact sparse source banks.')
