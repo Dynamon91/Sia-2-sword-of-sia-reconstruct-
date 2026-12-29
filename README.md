@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.87
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.88
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -53,9 +53,9 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 4 — The Marine Village | **In progress:** native map and entry, scrolling dock, source first moving boat, first green gem, fall/retry and safe cold saves; next shore and remaining route pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.87 (first moving boat and green gem).** The native Marine Village route now includes a genuine controller-driven jump aboard the source boat, measured horizontal travel with Sia carried on its deck, the first green gem, return to the dock, water falls and retry, and safe cold saves retaining the collected gem. The reconstruction adds 90 source-registered viewport phases and independent water animation. Exact bounded intro packing saves 920,608 cartridge bytes without changing its original frame data, presentation timing or source audio. The next shore, flying creature and later route are still pending. Work in progress.
+**Latest verified milestone: v0.88 (Marine Village opposite dock and ladder).** The first source boat now completes its full 157-pixel crossing, continues moving when Sia jumps off, and reaches the source opposite berth. The lower and upper docks are playable with two additional source guards, authentic ladder poses, real contact/damage, independently scrolling horizontal and vertical layers, the second green gem, animated companion and water, full return traversal and safe cold saves. Source-derived ropes, suspended tray, high mast and net are visible; the later tray release and next platform remain to be implemented. Work in progress.
 
-- [Actual native emulator proof (v0.87)](proof/v0.87/) · [Previous milestone (v0.86)](proof/v0.86/)
+- [Actual native emulator proof (v0.88)](proof/v0.88/) · [Previous milestone (v0.87)](proof/v0.87/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
