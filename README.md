@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.70
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.71
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -48,12 +48,12 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | Title, introduction and interactive menus | Implemented and playable |
 | World 1, Level 1 | Source-supported walkthrough reconstructed through results |
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
-| World 1, Level 3 — Mountain Tops | **In progress:** main recorded route reaches native results; early alternate branch and original Continue screen playable; lower cave branch pending |
+| World 1, Level 3 — Mountain Tops | **In progress:** main recorded route reaches native results; early alternate bridge, original Continue screen and lower cave branch playable; final source audit pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.70.** Mountain Tops' early alternate bridge, two independent additional source gems, actual guard/arrow combat, reverse hang/pull-up, cold state and original first-ladder return are playable. The original illustrated animated Continue? screen and source countdown/cues are now reconstructed with real input and map/zoom retry. The main route still reaches native victory and dynamic results. 46 native mGBA tests and 15 linked gameplay segments pass, including earlier levels, full intro validation and save-file regressions. The ROM rebuilds byte-for-byte from a fresh checkout. The full footage audit located an additional lower cave route from the earlier failed attempt; this remains pending. Physical GBA hardware testing is still pending.
+**Latest verified milestone: v0.71.** Mountain Tops' lower cave route from the earlier failed attempt now includes the full lower ladder, fixed deck, both moving platforms, sword guard, archer and arrow damage, optional world heart, reverse ledge climb, and actual fall/Continue recovery. The main route still reaches native victory and dynamic results; earlier alternate bridge and source Continue presentation remain playable. Lossless terrain packing recovers cartridge space while retaining the earlier assets. The final source fidelity and presentation audit is still in progress. 47 native mGBA tests and 15 linked gameplay segments verify the reconstruction, including previous levels, full intro and save-file regressions. Physical GBA hardware testing is still pending.
 
-- [Latest actual emulator proof](proof/v0.70/)
+- [Latest actual emulator proof](proof/v0.71/)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
 - [Project roadmap](LADY-SIA-2-ROADMAP.md) · [Level 2 roadmap](LEVEL-2-ROADMAP.md) · [Level 3 roadmap](LEVEL-3-ROADMAP.md)
 

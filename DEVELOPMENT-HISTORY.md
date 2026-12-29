@@ -2,6 +2,13 @@
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
 
+## v0.71 — source lower cave branch (work in progress)
+
+- Actual F6620–7360 lower ladder extends to measured source rung end, original fixed deck/sign, source registered dark wall and fog-obscured edges, lower archer board, two independent actual source vertical boards. Lossless span-packing of legacy terrain frees 1,953,597 raw bytes before linked changes. New lower strip extends through world y1100 with disjoint compositing; no old source art is discarded. Source fog wash fitted using native BG2 brightness.
+- Source guard and archer use independent body/sword/arrow-tip collisions and genuine source sprites; actual lower world heart is distinct from HUD. Reverse source lip hang/pull, real unsupported fall/debit, original Continue? map, checkpoint, and warm/cold equality. Source timings and occluded pixels fitted; no recovered original binary claim.
+- Earlier cable and cave regressions now assert newly restored lower terrain catches their formerly unsupported drops, then test genuine lower voids and identical checkpoint rollback. Native lower route captures 993,012 mixed audio samples (RMS 1,194), gameplay event requests gem/hit/landing/sword 1/5/4/3. Existing exact supplied source audio retained; no isolated stems claimed.
+- ROM SHA-256 `02ed8acd7b9c16e53dda4055f46b72ec8f09fcaff000a09cb6ee8e48b6402990`, unpadded 31,303,444 bytes, 2,250,988 free. [Actual native proof](proof/v0.71). Final source fidelity audit remains before Level 3 completion. Physical GBA untested.
+
 ## v0.70 — source early alternate route and original Continue? scene (work in progress)
 
 - Source F2300–2670 actual upper cliff/wood brace and two static boards, decorative skull sign, separate source whip guard and lower rock archer. Source actual near textures registered directly, earlier baked far rectangular preview replaced with source-registered continuous pillars and cloud gradient; occluded segments fitted only from supplied scene texture. Actual two additional green pickups, not a second skull or a world heart (the source red heart in this sequence is HUD). Independent high gem bits 23/24 and enemy flags beyond the existing clear flag preserve old saves.

@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.71 — lower cave source branch (WIP)
+
+- [x] Losslessly packed legacy near bank, recover cartridge space without changing its original indexed pixels.
+- [x] Recovered lower ladder, source fixed decking, two actual vertical boards, lower wall and source fog wash; fitted hidden source regions documented.
+- [x] Native guard/archer, swept arrow injury, genuinely collectable world heart, backtracking and source reverse hang/pull; persistent independent bits, real fall and original Continue? checkpoint recovery.
+- [ ] Final full-footage audit for subtle presentation, environmental motion and source audio timing before Level 3 completion; never invent unseen levels.
+
 ## v0.70 — early alternate branch and original animated Continue? scene
 
 - [x] Actual F2300–2670 upper bridge route, two extra source gems, source whip guard and lower archer, actual arrow wound/evade, independent defeat flags, source hang/pull-up and native return to first ladder. Cold save, true fall/one-life debit and warm/cold retry equivalence; 799 contacts / 3,459 frames, source audio capture.

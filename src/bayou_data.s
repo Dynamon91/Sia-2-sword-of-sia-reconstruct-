@@ -1569,17 +1569,17 @@ mountain68_spin_offs: .incbin "level3_data/mountain68_spin_offs.bin"
 .section .rodata.asset.mountain69_near,"a",%progbits
 .balign 4
 .global mountain69_near
-mountain69_near: .incbin "level3_data/mountain69_strip.bin"
+mountain69_near: .incbin "level3_data/mountain71_exterior_strip.bin"
 
 .section .rodata.asset.mountain69_near_runs,"a",%progbits
 .balign 4
 .global mountain69_near_runs
-mountain69_near_runs: .incbin "level3_data/mountain69_near_runs.bin"
+mountain69_near_runs: .incbin "level3_data/mountain71_exterior_near_runs.bin"
 
 .section .rodata.asset.mountain69_near_offs,"a",%progbits
 .balign 4
 .global mountain69_near_offs
-mountain69_near_offs: .incbin "level3_data/mountain69_near_offs.bin"
+mountain69_near_offs: .incbin "level3_data/mountain71_exterior_near_offs.bin"
 
 .section .rodata.asset.mountain69_far,"a",%progbits
 .balign 4
@@ -1655,3 +1655,43 @@ mountain70_continue_idle_audio: .incbin "level3_data/mountain70_continue_idle_au
 .balign 4
 .global mountain70_continue_accept_audio
 mountain70_continue_accept_audio: .incbin "level3_data/mountain70_continue_accept_audio.bin"
+
+.section .rodata.asset.mountain71_base_packed,"a",%progbits
+.balign 4
+.global mountain71_base_packed
+mountain71_base_packed: .incbin "level3_data/mountain71_base_packed.bin"
+
+.section .rodata.asset.mountain71_base_addr,"a",%progbits
+.balign 4
+.global mountain71_base_addr
+mountain71_base_addr: .incbin "level3_data/mountain71_base_addr.bin"
+
+.section .rodata.asset.mountain71_lower_near,"a",%progbits
+.balign 4
+.global mountain71_lower_near
+mountain71_lower_near: .incbin "level3_data/mountain71_lower_near.bin"
+
+.section .rodata.asset.mountain71_lower_near_runs,"a",%progbits
+.balign 4
+.global mountain71_lower_near_runs
+mountain71_lower_near_runs: .incbin "level3_data/mountain71_lower_near_runs.bin"
+
+.section .rodata.asset.mountain71_lower_near_offs,"a",%progbits
+.balign 4
+.global mountain71_lower_near_offs
+mountain71_lower_near_offs: .incbin "level3_data/mountain71_lower_near_offs.bin"
+
+.section .rodata.asset.mountain71_lift,"a",%progbits
+.balign 4
+.global mountain71_lift
+mountain71_lift: .incbin "level3_data/mountain71_lift.bin"
+
+.section .rodata.asset.mountain71_lift_runs,"a",%progbits
+.balign 4
+.global mountain71_lift_runs
+mountain71_lift_runs: .incbin "level3_data/mountain71_lift_runs.bin"
+
+.section .rodata.asset.mountain71_lift_offs,"a",%progbits
+.balign 4
+.global mountain71_lift_offs
+mountain71_lift_offs: .incbin "level3_data/mountain71_lift_offs.bin"

@@ -23,7 +23,7 @@ python3 qa/audit_mountain_v58.py
 python3 qa/audit_mountain_v59.py
 python3 qa/audit_mountain_v60.py
 sh build.sh
-python3 qa/audit_mountain_v70.py
+python3 qa/audit_mountain_v71_pack.py
 python3 - <<'PY'
 from pathlib import Path
 import hashlib
@@ -88,6 +88,7 @@ tests=(
   test_mountain_v69_final_cables
   test_mountain_v70_early
   test_mountain_v70_continue
+  test_mountain_v71_lower
 )
 mkdir -p build/ci-logs
 for t in "${tests[@]}"; do

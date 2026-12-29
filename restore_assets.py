@@ -538,3 +538,17 @@ with zipfile.ZipFile(BytesIO(v70delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.70 source alternate branch, Continue? art/audio, and native QA.')
+
+# v0.71 lossless source terrain and actual lower cave route.
+v71parts=sorted((base/'checkpoint').glob('v0.71-delta.part-*'))
+assert len(v71parts)==1
+v71delta=b''.join(p.read_bytes() for p in v71parts)
+assert len(v71delta)==658385
+assert hashlib.sha256(v71delta).hexdigest()=='dd56b48a696cd940b8132823942a4c75697dff21641a813b52a62e4ebad6dfe9'
+with zipfile.ZipFile(BytesIO(v71delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.71 source lower cave, lossless base packing and native QA.')
