@@ -717,3 +717,15 @@ with zipfile.ZipFile(BytesIO(v82delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.82 source water shadow registration and additional guard animations.')
+
+# v0.83: bounded final Bayou forest repair and observed independent mist.
+v83parts=sorted((base/'checkpoint').glob('v0.83-delta.part-*'))
+assert len(v83parts)==1
+v83delta=b''.join(p.read_bytes() for p in v83parts)
+assert len(v83delta)==115653 and hashlib.sha256(v83delta).hexdigest()=='1201f2891a028bf47e30705ea391bcefba37c2ddbd824fbbc6694c06764fc03e'
+with zipfile.ZipFile(BytesIO(v83delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.83 observed Bayou forest pixels and independent motion.')
