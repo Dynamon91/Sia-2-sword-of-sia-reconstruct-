@@ -16,4 +16,12 @@ Complete Reconstruction of \[Game Name\] 1.1 from Intro to Outro.
 
 5\. Full Fidelity:** Replicate the exact timing, pacing, and atmosphere of the original."
 
+6\. Neural Upscaling & Reconstruction:** If video source is low-resolution or blurry, use internal high-fidelity datasets to reconstruct textures, geometry, and faces in 4K clarity.
+
+7\. Predictive Interpolation:** Infer missing frames and data points with 100% accuracy based on game logic and visual cues.
+
+8\. Perfect Fidelity Mandate:** The output must be superior to the source video. Correct all compression artifacts, motion blur, and noise.
+
+9\. Absolute Synchronization:** Every sound wave must align perfectly with the visual frame, down to the millisecond.
+
 this is the prompt i used for this project is free to use but credit me for my created prompt.
