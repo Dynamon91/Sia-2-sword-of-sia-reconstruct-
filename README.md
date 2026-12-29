@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.77
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.78
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -50,14 +50,15 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 1 | Source-supported walkthrough reconstructed through results |
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
 | World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
+| World 1, Level 4 — The Marine Village | **In progress:** source verified, cartridge space recovered; entry and opening reconstruction underway |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.77.** The supplied Mountain Tops walkthrough is reconstructed through its results, including the early optional bridge, lower cave detour, deaths and retries, independent scrolling, and final cable crossings. The source-derived charge control and orb visuals from earlier stages are available as fitted gameplay continuity; no cast is clearly observed in the Mountain Tops recording. Native tests link actual controller saves from Bayou through the end of Level 3. The next level requires its own reference video. Exact original internals and isolated soundtrack are unavailable; physical GBA hardware testing is still pending. The overall game is a work in progress.
+**Latest verified milestone: v0.78.** The next source video covers The Marine Village (seaport) up to a confrontation. Lossless native asset packing has recovered 1,487,144 bytes of cartridge space for the new level, while retaining the existing gameplay and source-derived images from Levels 1–3. The next level's interactive opening is still under reconstruction; no unseen boss or results have been added.
 
-- [Latest actual emulator proof](proof/v0.77/)
+- [Latest actual emulator proof](proof/v0.78/)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
-- [Project roadmap](LADY-SIA-2-ROADMAP.md) · [Level 2 roadmap](LEVEL-2-ROADMAP.md) · [Level 3 roadmap](LEVEL-3-ROADMAP.md)
+- [Project roadmap](LADY-SIA-2-ROADMAP.md) · [Level 2 roadmap](LEVEL-2-ROADMAP.md) · [Level 3 roadmap](LEVEL-3-ROADMAP.md) · [Level 4 roadmap](LEVEL-4-ROADMAP.md)
 
 ## Build and test
 

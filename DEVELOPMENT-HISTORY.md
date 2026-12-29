@@ -2,6 +2,13 @@
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
 
+## v0.78 — Marine Village source received and lossless cartridge preparation (WIP)
+
+- New World 1 Level 4 source is verified: 4,564 frames, 152.137143 seconds. The source shows the seaport opening through a final confrontation and fade; no resolved boss fight or Level 4 results are shown.
+- Lossless 12-byte native dictionary packing reconstructs all 26 previously stored title, Mountain Tops map-zoom and Mountain/Bayou dialogue pages byte-for-byte. The 655 exterior terrain rows are cropped to occupied source ranges, with guard bands and native DMA parity preserved. No previous visual/audio material discarded. Actual title refresh intervals remain 9/17 and all six zoom cels retain six-refresh intervals, matching the prior native build.
+- ROM SHA-256 `370ed38cce99fa4eb7c298ba61c7b80890ffea95f3bedabe5d852d3229a84074`; unpadded 30,877,252 bytes. Net 1,487,144 bytes recovered, 2,677,180 bytes free; existing Levels 1–3 remain intact. [Actual mGBA proof](proof/v0.78/).
+- Next: reconstruct the real Marine Village map/entry and opening dock using the new reference; [Level 4 roadmap](LEVEL-4-ROADMAP.md). No playable Level 4 section is claimed yet. Physical GBA testing pending.
+
 ## v0.77 — Level 3 source-supported route and inherited charge controls
 
 - Fitted inherited charge/release controller behavior from the earlier stages using the existing source-derived charge pose, six orb animation cels and HUD. The Mountain Tops source shows blue energy pickups, not a clear cast; no original Level 3 internal charge rule is claimed.

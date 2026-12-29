@@ -636,3 +636,17 @@ with zipfile.ZipFile(BytesIO(v77delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.77 inherited source magic and native handoff audit.')
+
+# v0.78: native lossless packing for Marine Village cartridge headroom.
+v78parts=sorted((base/'checkpoint').glob('v0.78-delta.part-*'))
+assert len(v78parts)==4
+v78delta=b''.join(p.read_bytes() for p in v78parts)
+assert len(v78delta)==826569
+assert hashlib.sha256(v78delta).hexdigest()=='bfeaa2123bd95e6503359a8734b7ebfbe5fef56be86ba50e8492fa3202cc0da9'
+with zipfile.ZipFile(BytesIO(v78delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.78 lossless Marine Village cartridge preparation.')
