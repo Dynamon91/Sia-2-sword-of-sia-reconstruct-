@@ -729,3 +729,15 @@ with zipfile.ZipFile(BytesIO(v83delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.83 observed Bayou forest pixels and independent motion.')
+
+# v0.84: bounded Mountain Tops pillar repair and source distant flock.
+v84parts=sorted((base/'checkpoint').glob('v0.84-delta.part-*'))
+assert len(v84parts)==1
+v84delta=b''.join(p.read_bytes() for p in v84parts)
+assert len(v84delta)==93097 and hashlib.sha256(v84delta).hexdigest()=='1224e9172c92c88ead73d83725170998592eb4184ce7f2803eeaebaf716b2bf8'
+with zipfile.ZipFile(BytesIO(v84delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.84 bounded source Mountain Tops pillar and distant flock.')

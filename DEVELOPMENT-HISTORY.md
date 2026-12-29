@@ -968,3 +968,10 @@ Use the existing Level 1 results -> A/Start. A jumps, D-pad moves, B swings; Sta
 - Source F3920–3974, stationary c4622: eight native palette motion cels, world-registered before actors, held 16 native ticks per cel; forward/reverse cadence is a fitted loop because the full period is not visible. Four-pixel boundary taper; original board, collision, saves and audio intact.
 - Additional actual far-bank observations from 172 registered source frames, with separated camera and consensus checks, repair 1,249 previously unobserved far-bank pixels. No broad speculative periodic donor fill accepted.
 - Native mGBA checks all eight distinct fog phases with idle controller, fixed camera/position and real foot contact; earlier 24-gem ending still passes.
+
+## v0.84 — Mountain Tops distant flock and bounded source pillar repair (WIP)
+
+- Source fixed-camera F5476–5524: six actual distinct flock cels, source-observed dwell counts, fitted forward repeat, world-positioned far parallax, native stable palette and near-span occlusion.
+- Source pillar repair changes 584 far bank palette pixels only; five held-out source views improved, surrounding sky gradient and existing actor palettes unchanged.
+- Native mGBA idle, reverse and cable-riding tests compare actual palette pixels with 17 horizontal and 71 vertical camera phases; contact checks remain exact.
+- A busy checkpoint timing regression was caught in the full native suite; source-view scope, clipped X-sorted point stream and exact conservative near-camera lookup preserve the original checkpoint timing while retaining all observed flock phases.

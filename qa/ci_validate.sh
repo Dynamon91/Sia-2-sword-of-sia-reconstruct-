@@ -34,6 +34,7 @@ python3 qa/audit_mountain_v72.py
 python3 qa/audit_mountain_v73_fog.py
 python3 qa/audit_mountain_v74_far.py
 python3 qa/audit_mountain_v76_sky.py
+python3 qa/audit_mountain_v84.py
 python3 qa/audit_mountain_v75_audio.py
 python3 - <<'PY'
 from pathlib import Path
@@ -111,6 +112,7 @@ tests=(
   test_marine_v79_retry
   test_marine_v80_scroll
   test_bayou_v83_mist
+  test_mountain_v84_flock
 )
 mkdir -p build/ci-logs
 for t in "${tests[@]}"; do

@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.83
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.84
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -53,9 +53,9 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 4 — The Marine Village | **In progress:** native map and entry, scrolling dock and first hut, two independent enemies; moving boat and later route pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.83 (Bayou animation and visual refinement).** The final Bayou walkway now has eight independent source-observed motion cels for its drifting ground mist, visible even with the controller idle. Additional consensus source exposures correct 1,249 previously fitted forest pixels. Earlier gameplay, save journals, audio and v0.82 Marine animation repairs remain intact. Continued cross-level visual and animation cleanup is work in progress.
+**Latest verified milestone: v0.84 (Mountain Tops animation and visual refinement).** Six source-observed small distant bird phases now animate independently in the far layer around the first cable pillar. The game uses stable bird colors with the changing sky gradient, and a bounded 584-pixel pillar repair improves the clean source match without a rectangular sky patch. Earlier game routes, Bayou motion, saves and audio remain intact. Continued cross-level visual and animation cleanup is work in progress.
 
-- [Actual native emulator proof (v0.83)](proof/v0.83/)
+- [Actual native emulator proof (v0.84)](proof/v0.84/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
