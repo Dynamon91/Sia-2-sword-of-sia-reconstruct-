@@ -1,0 +1,19 @@
+"Task: Reconstruct [Game Name] Version 1.1 based strictly on the provided video footage. 
+Constraints: 
+1. Visual Fidelity: Replicate every texture, lighting effect, and asset exactly as seen. No placeholders.
+2" Zero Tolerance: Do not include watermarks, UI overlays from the recording software, or any non-game elements.
+3. Frame-by-Frame Accuracy: Analyze the movement, physics, and environmental details. If it is in the video, it must be in the output.
+4. Technical Specification: Output the exact [Engine/Language] code required to render these specific visuals. Do not summarize. Provide the raw implementation."
+Complete Reconstruction of \[Game Name\] 1.1 from Intro to Outro.
+
+1\. Audio Extraction:** Identify and replicate all background music tracks, environmental foley, and character-specific sound effects. Map the audio triggers to specific visual events.
+
+2\. Chronological Flow:** Reconstruct the game's progression frame-by-frame. The output must follow the exact timeline of the video provided.
+
+3\. Asset Integrity:** No placeholders. Every prop, NPC, and environmental detail must be rendered as seen.
+
+4\. Zero Artifacts:** Ensure no watermarks, recording UI, or external noise are included in the final output.
+
+5\. Full Fidelity:** Replicate the exact timing, pacing, and atmosphere of the original."
+
+this is the prompt i used for this project is free to use but credit me for my created prompt.
