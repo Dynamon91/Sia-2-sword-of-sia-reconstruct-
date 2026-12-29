@@ -650,3 +650,17 @@ with zipfile.ZipFile(BytesIO(v78delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.78 lossless Marine Village cartridge preparation.')
+
+# v0.79: native Marine Village source entry and first playable fixed-camera dock.
+v79parts=sorted((base/'checkpoint').glob('v0.79-delta.part-*'))
+assert len(v79parts)==3
+v79delta=b''.join(p.read_bytes() for p in v79parts)
+assert len(v79delta)==531828
+assert hashlib.sha256(v79delta).hexdigest()=='14a000f64aa2ce12f67972bab6b8541d76ebc7150c230d25e2ce6b639fc40cac'
+with zipfile.ZipFile(BytesIO(v79delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.79 source-supported Marine initial playable dock.')

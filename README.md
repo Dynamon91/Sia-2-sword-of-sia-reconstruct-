@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.78
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.79
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -50,12 +50,12 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 1 | Source-supported walkthrough reconstructed through results |
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
 | World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
-| World 1, Level 4 — The Marine Village | **In progress:** source verified, cartridge space recovered; entry and opening reconstruction underway |
+| World 1, Level 4 — The Marine Village | **In progress:** native map, entry dialogue and first playable fixed-camera dock with archer; scrolling route and boat pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.78.** The next source video covers The Marine Village (seaport) up to a confrontation. Lossless native asset packing has recovered 1,487,144 bytes of cartridge space for the new level, while retaining the existing gameplay and source-derived images from Levels 1–3. The next level's interactive opening is still under reconstruction; no unseen boss or results have been added.
+**Latest verified milestone: v0.79.** The Marine Village is now reachable from a genuine Mountain Tops clear. The source map and dialogue lead to a playable initial dock, with original-style movement, jump and sword, a recovered archer and independent arrow, damage, death/retry, source water animation, audio and separate cold-persistent save state. The remaining scrolling village and moving boats are under reconstruction; the complete game is still work in progress.
 
-- [Latest actual emulator proof](proof/v0.78/)
+- [Latest actual emulator proof](proof/v0.79/
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
 - [Project roadmap](LADY-SIA-2-ROADMAP.md) · [Level 2 roadmap](LEVEL-2-ROADMAP.md) · [Level 3 roadmap](LEVEL-3-ROADMAP.md) · [Level 4 roadmap](LEVEL-4-ROADMAP.md)

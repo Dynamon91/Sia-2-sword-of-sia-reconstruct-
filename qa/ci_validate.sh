@@ -24,6 +24,8 @@ python3 qa/audit_mountain_v59.py
 python3 qa/audit_mountain_v60.py
 sh build.sh
 python3 qa/audit_v78_pack.py
+python3 qa/audit_marine_v79.py
+cc -std=c11 -O2 -Wall -Wextra qa/audit_marine_save_layout.c -o build/audit-marine-save && build/audit-marine-save
 python3 qa/audit_mountain_v71_pack.py
 python3 qa/audit_mountain_v72.py
 python3 qa/audit_mountain_v73_fog.py
@@ -101,6 +103,9 @@ tests=(
   test_mountain_v77_magic_results
   test_v78_title
   test_v78_zoom
+  test_marine_v79_opening
+  test_marine_v79_slot3
+  test_marine_v79_retry
 )
 mkdir -p build/ci-logs
 for t in "${tests[@]}"; do
