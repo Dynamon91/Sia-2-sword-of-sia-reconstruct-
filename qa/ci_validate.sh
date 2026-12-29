@@ -26,6 +26,7 @@ sh build.sh
 python3 qa/audit_mountain_v71_pack.py
 python3 qa/audit_mountain_v72.py
 python3 qa/audit_mountain_v73_fog.py
+python3 qa/audit_mountain_v74_far.py
 python3 - <<'PY'
 from pathlib import Path
 import hashlib
@@ -104,4 +105,5 @@ for t in "${tests[@]}"; do
   grep -E "^(INTRO_PIXELS|LOADING_)" "build/ci-logs/$t.log" || true
   tail -3 "build/ci-logs/$t.log"
 done
+python3 qa/audit_mountain_v74_native.py build/ci-logs/test_mountain_v69_final_cables.log
 echo "PASS: current native GBA reconstruction and save regressions"

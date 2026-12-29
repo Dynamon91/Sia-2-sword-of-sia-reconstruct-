@@ -1,3 +1,10 @@
+## v0.74 checkpoint — source-observed far cloud and cliff layer (WIP)
+
+- 109 registered exterior video poses; 55 training observations, 53 usable held-out poses. 92,215 confidently measured pixels; correction of 23,363 native indexed pixels, weighted RGB MAE 9.874 → 7.514 after original palette quantization. No change outside selected positions.
+- Actual 16 native cable route captures show corrected camera-relative far layer; final landing, results, reverse traversal, fall, retry and cold save remain intact. The original source frames and mixed recording remain private.
+- ROM SHA-256 `9753066c514d70b79a3f8e39c68c8185e1cd186b3fc85403b37a4cff3c9c39bc`; unpadded 31,832,620 bytes, 1,721,812 bytes free. [Actual mGBA proof](proof/v0.74/).
+- Final chronological animation and audio trigger audit remains pending; no claim of completion or original internal code.
+
 ## v0.73 checkpoint — native source spatial fog (WIP)
 
 - [x] Independent lower cloud scroll with source alpha fit, smooth local 15-bit background palette and preserved terrain.

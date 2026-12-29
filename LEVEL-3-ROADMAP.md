@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.74 — source-observed far cloud and cliff layer (WIP)
+
+- 109 registered exterior video poses; 55 training observations, 53 usable held-out poses. 92,215 confidently measured pixels; correction of 23,363 native indexed pixels, weighted RGB MAE 9.874 → 7.514 after original palette quantization. No change outside selected positions.
+- Actual 16 native cable route captures show corrected camera-relative far layer; final landing, results, reverse traversal, fall, retry and cold save remain intact. The original source frames and mixed recording remain private.
+- ROM SHA-256 `9753066c514d70b79a3f8e39c68c8185e1cd186b3fc85403b37a4cff3c9c39bc`; unpadded 31,832,620 bytes, 1,721,812 bytes free. [Actual mGBA proof](proof/v0.74/).
+- Final chronological animation and audio trigger audit remains pending; no claim of completion or original internal code.
+
 ## v0.73 — source-measured foreground fog (WIP)
 
 - [x] Lower cave spatial cloud measured from actual F6860–7160 footage with independent 1.45× X / 1.20× Y camera parallax. Six held-out frames alpha MAE 0.020–0.027. 63,633 measured source samples; fitted unsampled cloud field.

@@ -580,3 +580,17 @@ with zipfile.ZipFile(BytesIO(v73delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.73 source-measured foreground fog.')
+
+# v0.74 source-observed cloud and distant rock correction.
+v74parts=sorted((base/'checkpoint').glob('v0.74-delta.part-*'))
+assert len(v74parts)==1
+v74delta=b''.join(p.read_bytes() for p in v74parts)
+assert len(v74delta)==55220
+assert hashlib.sha256(v74delta).hexdigest()=='07af30c4ba913ad1106ba110223772c85170b0e85255044c09b34b21cac1309a'
+with zipfile.ZipFile(BytesIO(v74delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.74 source-measured far bank.')
