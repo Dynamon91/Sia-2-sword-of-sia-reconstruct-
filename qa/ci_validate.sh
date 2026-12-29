@@ -25,6 +25,7 @@ python3 qa/audit_mountain_v60.py
 sh build.sh
 python3 qa/audit_v78_pack.py
 python3 qa/audit_marine_v79.py
+python3 qa/audit_marine_v80.py
 cc -std=c11 -O2 -Wall -Wextra qa/audit_marine_save_layout.c -o build/audit-marine-save && build/audit-marine-save
 python3 qa/audit_mountain_v71_pack.py
 python3 qa/audit_mountain_v72.py
@@ -106,6 +107,7 @@ tests=(
   test_marine_v79_opening
   test_marine_v79_slot3
   test_marine_v79_retry
+  test_marine_v80_scroll
 )
 mkdir -p build/ci-logs
 for t in "${tests[@]}"; do

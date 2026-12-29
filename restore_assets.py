@@ -664,3 +664,18 @@ with zipfile.ZipFile(BytesIO(v79delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.79 source-supported Marine initial playable dock.')
+
+
+# v0.80: independently scrolling native Marine dock and second guard.
+v80parts=sorted((base/'checkpoint').glob('v0.80-delta.part-*'))
+assert len(v80parts)==3
+v80delta=b''.join(p.read_bytes() for p in v80parts)
+assert len(v80delta)==576090
+assert hashlib.sha256(v80delta).hexdigest()=='52f83a116aaea13e167d24c8902f59f0dc53d59fa37f8b72ac8a267b17236222'
+with zipfile.ZipFile(BytesIO(v80delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.80 scrolling Marine dock and independent guard.')
