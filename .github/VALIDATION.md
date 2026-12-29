@@ -1,7 +1,7 @@
 # Native reconstruction validation
 
-The current main branch is the v0.45 reconstruction, not the superseded
-November/December sampled-route prototype. Historical Actions runs belong to
+The current main branch is the continuously verified native reconstruction,
+not the superseded November/December sampled-route prototype. Historical Actions runs belong to
 their original commits and branches, and are left intact. For example, the
 last old run (#190) failed the shared-world scrolling bank assertion in
 `tools/prepare_scroll_assets.py`; that tool and pipeline are not part of the
@@ -9,8 +9,11 @@ current reconstruction.
 
 The active workflow restores all checksummed checkpoint parts, builds the
 native 32 MiB cartridge using ARM GCC and binutils, verifies the GBA header
-and SRAM marker, and runs real mGBA/libretro controller tests for the linked
-Bayou campaign, alternate endings, maps, death/retry, and Level 1/save slots.
+and SRAM marker, verifies source-derived packed banks, and runs real
+mGBA/libretro controller tests covering the linked Level 1, Bayou, Mountain Tops
+and current Marine Village route, actual menus and map handoffs, source timing,
+terrain/enemy/collectible collision, alternate routes, death/retry, and independent
+cold save slots. Native proof galleries are captured from actual controller input.
 It does not copy the original reference recordings, suppress failures, or
 modify gameplay. Run the same command locally if the dependencies are
 installed:
@@ -19,8 +22,8 @@ installed:
 ARM_TOOLCHAIN=/usr/bin MGBA_LIBRETRO=/usr/lib/x86_64-linux-gnu/libretro/mgba_libretro.so bash qa/ci_validate.sh
 ```
 
-As development moves beyond v0.45, extend this suite with the relevant new
-controller tests while retaining earlier regressions. A failure is useful
+As reconstruction advances, extend this suite with the relevant new
+controller tests while retaining all earlier regressions. A failure is useful
 evidence, not a workflow status to hide.
 
 ## Historical failed-check audit
@@ -32,3 +35,8 @@ source loading-screen duration and pixels, native bridge/crawl and lever
 revisits, checkpoint, summit gate collision, older save migration and
 full options/three-slot cold-restart testing. Historical prototype failures
 remain visible; the current main build is tested on its own merits.
+
+
+## v0.97 additions
+
+The native hanging-ladder controller regression verifies airborne grip, standing and off-center negative controls, all eight source sprite masks, hold, reverse descent, cold upper crest and reverse gap. It rejects missed native VBlank planning and verifies all previous save bytes. Exact linked row-bank and near-composite audits verify the source pixels without changing earlier renderer timings.

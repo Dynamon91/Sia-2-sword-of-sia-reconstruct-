@@ -889,3 +889,14 @@ with zipfile.ZipFile(BytesIO(v96delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.96 revealed source bridge, lower hut guard, heart, reverse route and native QA.')
+
+# v0.97 native hanging ladder and exact Marine row banks.
+v97parts=['v0.97-delta.part-0000', 'v0.97-delta.part-0001']
+v97delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v97parts)
+assert len(v97delta)==200852 and hashlib.sha256(v97delta).hexdigest()=='fc8f95ef38a70efc38d92eef315bcf283cea953d038cfc8aca88fffc4c072423'
+with zipfile.ZipFile(BytesIO(v97delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.97 source hanging ladder, lossless native near compositing and Marine row banks.')

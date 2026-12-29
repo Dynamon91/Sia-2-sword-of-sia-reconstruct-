@@ -146,3 +146,12 @@ Start with the genuinely earned v0.77 Mountain Tops cleared save, preserve prior
 - Actual F1740–2108 source registration, including distinct 0.18x distant wreck, 0.5x tree, 0.2x sky, foreground bridge/board and source support rope/ladder. Current source-only clean masks remove stale capture/actor fringes, preserve unchanged pixels outside masks, and restore independently animated source water and flag. Fitted source hidden texture remains documented.
 - Actual fourth-board descent, first bridge jump (52 native refreshes, source F1910–1936; apex y−3), lower hut landing and reverse jump, source guard ready/extension/recovery/hurt/prone, independent body and weapon collision, real healing heart, net dip/hump, backtracking and cold save. Source lifebar loss and ordinary fall debit one life. Guard and heart flags persist without duplicates; seven earlier gems and source skull/switch flags unchanged. Actual next source creature visible, not defeated; next encounter remains WIP.
 - ROM SHA-256 `e4d90516654317d7ba5c328db9edc3253a26d24366e0347effad5dbdc3e2ae00`, 33,503,920 bytes unpadded / 50,512 bytes free. [Actual native proof](proof/v0.96/). Physical GBA verification pending. Next: recover cartridge space losslessly, then source rope/bridge and renewed creature encounter.
+
+
+## v0.97 — Next gap and hanging ladder (work in progress)
+
+- Actual supplied F2100–2164: source lower hump jump, raised board y60 beside the resting creature, airborne grip at x1676, eight source rung/crest poses, upper board y−13. Standing Up and off-center airborne Up cannot snap to the ladder. Hold, down-release, cold crest, and reverse gap traversal verified with ordinary controller input.
+- Source resting body is stationary in the supplied interval and is not made into an invented combat encounter. Original active companion still animates independently; the new upper cargo, skull and lever remain only visible until their source sequence is implemented.
+- Previous 480 far columns are byte-exact. New far columns have 1,005 observed cells; obscured exposures are fitted. Three exact Marine row banks reclaim 155,008 raw bytes; exact static near compositing preserves native VBlank timing without degrading moving layers.
+- Next observed F2180–2370: actual jumps to eighth gem and skull/lever board, skull tally two, ninth gem, blue energy and source cargo release. F2370–2400 source camera pan and creature action; implement separately, not as invented progression.
+- [Actual native emulator proof](proof/v0.97/). Physical GBA verification pending. Full game WIP.
