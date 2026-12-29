@@ -30,6 +30,9 @@ python3 qa/audit_marine_v82.py
 python3 qa/audit_marine_v85.py
 python3 qa/audit_marine_shore.py
 python3 qa/audit_marine_tray.py
+python3 qa/audit_marine_upper_v90.py
+python3 qa/audit_marine_span_v90.py
+python3 qa/audit_menu_index_v90.py
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_tray_state.c -o build/audit-marine-tray-state && build/audit-marine-tray-state
 python3 qa/audit_v86_hut.py
 python3 qa/audit_v87_boat.py
@@ -120,6 +123,8 @@ tests=(
   test_marine_v79_retry
   test_marine_v80_scroll
   test_marine_v89_tray
+  test_map_cadence_v90
+  test_marine_v90_upper
   test_bayou_v83_mist
   test_mountain_v84_flock
 )

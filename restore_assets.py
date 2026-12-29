@@ -803,3 +803,15 @@ with zipfile.ZipFile(BytesIO(v89delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.89 source rope-cut tray, reversal, gems, heart and next dock.')
+
+# v0.90: upper Marine ladder, crate, fifth gem, archer and lossless packed source layers.
+v90parts=sorted((base/'checkpoint').glob('v0.90-delta.part-*'))
+assert len(v90parts)==2
+v90delta=b''.join(p.read_bytes() for p in v90parts)
+assert len(v90delta)==435908 and hashlib.sha256(v90delta).hexdigest()=='95f61bca1cbefc8a1622d3eda6b36c92dbf0225b1efe3d45fec34c3188073748'
+with zipfile.ZipFile(BytesIO(v90delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.90 upper source ladder and archer with exact sparse atlas/menu packing.')

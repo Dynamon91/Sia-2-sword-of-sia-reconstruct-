@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.89
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.90
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -50,12 +50,12 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 1 | Source-supported walkthrough reconstructed through results |
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
 | World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
-| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, four green gems, source heart, fall/retry and safe cold saves; upper dock and remaining route pending |
+| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, upper ladder/crate/archer, five green gems, source heart, fall/retry and cold saves; switch and remaining route pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.89 (Marine Village rope-cut tray and next dock).** Sia can slash the suspension rope, land on the descending tray, ride it across the water, jump to collect the third green gem and heart, follow the independently reversing tray and reach the next dock with the fourth green gem. The full return route, a cold save at the new dock, and a missed jump with safe retry have been verified with real controller input. The source water and companion move independently. Hidden texture repairs and collision are fitted to surviving evidence; the upper ladder, remaining encounters and later route are still work in progress.
+**Latest verified milestone: v0.90 (Marine Village upper ladder and archer).** Sia can climb the second ladder in both directions, jump onto the source crate and stand below the fifth gem without collecting it, then jump to obtain it. The upper archer uses five source-derived poses, independent launched arrows and swept tip collision, with real damage, a jumping dodge, sword-only defeat and a persistent cold save. The visible high switch and creature frontage are source-based; their later interactions and remaining route are still work in progress. Lossless runtime asset packing recovered additional cartridge space while retaining the original title, map and zoom timing.
 
-- [Actual native emulator proof (v0.89)](proof/v0.89/) · [Previous milestone (v0.88)](proof/v0.88/)
+- [Actual native emulator proof (v0.90)](proof/v0.90/) · [Previous milestone (v0.89)](proof/v0.89/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
