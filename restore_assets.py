@@ -566,3 +566,17 @@ with zipfile.ZipFile(BytesIO(v72delta)) as z:
         assert dest.is_relative_to(base), member.filename
     z.extractall(base)
 print('Verified and restored v0.72 source lower nest pursuit and native sound.')
+
+# v0.73 source-measured lower fog and verified native palette/scroll QA.
+v73parts=sorted((base/'checkpoint').glob('v0.73-delta.part-*'))
+assert len(v73parts)==1
+v73delta=b''.join(p.read_bytes() for p in v73parts)
+assert len(v73delta)==103203
+assert hashlib.sha256(v73delta).hexdigest()=='a0a279d8b36e592f9a41d345d946ec71a85c04ea24ea58c538322d995e721200'
+with zipfile.ZipFile(BytesIO(v73delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        dest=(base/member.filename).resolve()
+        assert dest.is_relative_to(base), member.filename
+    z.extractall(base)
+print('Verified and restored v0.73 source-measured foreground fog.')

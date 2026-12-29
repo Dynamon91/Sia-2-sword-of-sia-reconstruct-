@@ -1,3 +1,9 @@
+## v0.73 checkpoint — native source spatial fog (WIP)
+
+- [x] Independent lower cloud scroll with source alpha fit, smooth local 15-bit background palette and preserved terrain.
+- [x] Real mGBA lower ladder, moving boards, enemies, backtracking and cold save; original routes remain available.
+- [ ] Final source audiovisual and chronological coverage audit before inviting Level 4 footage.
+
 ## v0.72 checkpoint — Mountain Tops final source-detail audit (WIP)
 
 - [x] Lower cave, two moving boards, independent sword guard and archer, heart, reverse ledge, source Continue and checkpoint recovery from v0.71.

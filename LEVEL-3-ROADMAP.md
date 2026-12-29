@@ -3,6 +3,13 @@ Source received as three lossless parts with manifest, all verified:
 41,732,263 bytes; SHA256 d219613580e0fd194c40a66420ec2bffc235cad0facbc1dfdb2ab660024998ef.
 435.188390 seconds, 13,053 frames at 30 fps. The original source remains private.
 
+## v0.73 — source-measured foreground fog (WIP)
+
+- [x] Lower cave spatial cloud measured from actual F6860–7160 footage with independent 1.45× X / 1.20× Y camera parallax. Six held-out frames alpha MAE 0.020–0.027. 63,633 measured source samples; fitted unsampled cloud field.
+- [x] Native disjoint row renderer preserves 61,868 wall material pixels, terrain occupancy and edge textures. 28 unused duplicate BG palette slots provide near-neutral gradient; verified all 40 linked indexed actor cels and all reachable lower terrain/far pixels cannot use those slots. VBlank palette change/restoration leaves the other scenes intact.
+- [x] Real controller mGBA lower route, actual five camera positions (93.8–100% RGB match to positioned field), guard/archer contact, moving boards, heart, cold save and fall/Continue. Existing fog wash remains for deeper boards; translucent cloud over characters/textured details remains fitted rather than isolated.
+- [ ] Final chronological and animation/audio event presentation audit before Level 3 source-supported completion; later levels remain pending.
+
 ## v0.72 — lower source pursuit, sword-guard animation and longer supplied audio (WIP)
 
 - [x] Actual same nest bird F6580–6740 launches near tenth ladder, follows from above, dives at the first lower platform, wounds only on real contact, then exits. Independent controller evasion and source-specific absence of the companion on this lower route. No additional invented enemy.

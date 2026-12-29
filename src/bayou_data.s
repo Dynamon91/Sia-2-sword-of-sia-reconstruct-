@@ -1695,3 +1695,38 @@ mountain71_lift_runs: .incbin "level3_data/mountain71_lift_runs.bin"
 .balign 4
 .global mountain71_lift_offs
 mountain71_lift_offs: .incbin "level3_data/mountain71_lift_offs.bin"
+
+.section .rodata.asset.mountain72_guard,"a",%progbits
+.balign 4
+.global mountain72_guard
+mountain72_guard: .incbin "level3_data/mountain72_guard.bin"
+
+.section .rodata.asset.mountain72_guard_runs,"a",%progbits
+.balign 4
+.global mountain72_guard_runs
+mountain72_guard_runs: .incbin "level3_data/mountain72_guard_runs.bin"
+
+.section .rodata.asset.mountain72_guard_offs,"a",%progbits
+.balign 4
+.global mountain72_guard_offs
+mountain72_guard_offs: .incbin "level3_data/mountain72_guard_offs.bin"
+
+.section .rodata.asset.mountain73_fog,"a",%progbits
+.balign 4
+.global mountain73_fog
+mountain73_fog: .incbin "level3_data/mountain73_fog.bin"
+
+.section .rodata.asset.mountain73_fog_runs,"a",%progbits
+.balign 4
+.global mountain73_fog_runs
+mountain73_fog_runs: .incbin "level3_data/mountain73_fog_runs.bin"
+
+.section .rodata.asset.mountain73_fog_offs,"a",%progbits
+.balign 4
+.global mountain73_fog_offs
+mountain73_fog_offs: .incbin "level3_data/mountain73_fog_offs.bin"
+
+.section .rodata.asset.mountain73_fog_palette,"a",%progbits
+.balign 4
+.global mountain73_fog_palette
+mountain73_fog_palette: .incbin "level3_data/mountain73_fog_palette.bin"

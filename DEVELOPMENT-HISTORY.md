@@ -2,6 +2,13 @@
 
 Independent reconstruction of the unreleased original for native Game Boy Advance. Source-supported gameplay, art, animation, collision, supplied audio and progression are reconstructed interactively. This is not a recovered original ROM or engine.
 
+## v0.73 — source-measured spatial fog and smooth native palette (work in progress)
+
+- F6860–7160 source wall cloud fit from 63,633 measured pixels. Independent foreground camera shift approximately 1.45× horizontal and 1.20× vertical; six held-out alpha MAEs 0.020–0.027.
+- Native disjoint far/near/cloud spans preserve original occupancy; 61,868 selected wall pixels, no added pass over the full framebuffer. Local 28-entry GBA palette ramp uses duplicate slots absent from every linked indexed actor and reachable lower background; switches at VBlank, no other palette changed.
+- Actual lower native playback checks 5 camera positions and pixel matches, 988 grounded contacts, 2,955 frames, cold fixture byte-identical to v0.72. No original recording included. Fog over detailed textures and actors remains fitted; comprehensive presentation and sound audit continues.
+- ROM SHA-256 `5f104bfc77c3f8b99b43a17bc4ebbddafc5c545cace50f2d29ea572fe4f64ba4`, unpadded 31,832,620 bytes, 1,721,812 bytes free, IWRAM 27,356 bytes. [Actual native proof](proof/v0.73).
+
 ## v0.72 — source descending bird, distinct sword guard and source audio (work in progress)
 
 - Actual same red nest bird F6580–6740 launches beside the tenth ladder and dives at the first moving lower platform. Flight path is fitted to the observed behavior; actual body overlap, one HP debit, hurt flash, retreat and normal controller evasion. Previous bird's defeat flag is shared; no additional enemy spawned. Companion is not shown on the source lower route, and the reconstruction now respects that.

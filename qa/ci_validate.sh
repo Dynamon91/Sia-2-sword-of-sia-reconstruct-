@@ -25,6 +25,7 @@ python3 qa/audit_mountain_v60.py
 sh build.sh
 python3 qa/audit_mountain_v71_pack.py
 python3 qa/audit_mountain_v72.py
+python3 qa/audit_mountain_v73_fog.py
 python3 - <<'PY'
 from pathlib import Path
 import hashlib

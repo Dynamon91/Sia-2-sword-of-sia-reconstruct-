@@ -176,6 +176,7 @@ static int checkpoint_brightness(int countdown){
  static const u8 level[20]={3,11,11,16,16,16,16,16,15,15,13,13,11,9,9,7,5,3,3,1};
  int index=(40-countdown)/2;return countdown>0?level[clamp(index,0,19)]:0;
 }
+static const u16*bg_palette_pending;
 static void obj_end(int climb_pose,int front,int flash,int spell_age,int dialogue_window){
  // All culling and allocation decisions execute before VBlank. Only the
  // dirty tile DMA and one shadow-OAM transfer occupy the blanking window.
@@ -183,9 +184,10 @@ static void obj_end(int climb_pose,int front,int flash,int spell_age,int dialogu
  // VBlank rather than needlessly waiting an entire extra frame.
  if(!pool->immediate){int line=REG_VCOUNT;
  if(line<160){while(REG_VCOUNT<160){}}
- else if((228-line)*1232 < pool->words*8+2800){
+ else if((228-line)*1232 < pool->words*8+2800+(bg_palette_pending?128*8:0)){
     pool->plan_late++;pool->late_line=line;pool->late_words=pool->words;wait_vblank();
    }}
+ if(bg_palette_pending){copy_words(bg_palette_pending,(volatile u16*)0x05000000,128);bg_palette_pending=0;}
  REG_WINOUT=0x2434;
  REG_DISPCNT=0x1444|(front?0x10:0)|(dialogue_window?0x8000:0);
  BLDCNT=flash?0x00BF:spell_age?0x00C4:0;BLDY=flash?clamp(flash,0,16):spell_age?7:0;

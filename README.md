@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.72
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.73
 
 | Title screen | World 1, Level 1 |
 | :---: | :---: |
@@ -51,9 +51,9 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 3 — Mountain Tops | **In progress:** main recorded route reaches native results; early alternate bridge, original Continue screen and lower cave branch playable; final source audit pending |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest verified milestone: v0.72.** Mountain Tops' lower cave now includes the source red nest bird's launch, descent beside the ladder, dive at the moving platform, genuine player contact and retreat. The lower sword guard uses its own source-derived olive costume, walking, hit and defeat poses instead of the earlier generic same-species cels. The original source music passage now loops for 8.0503 seconds at a measured matching boundary. The main route, alternate bridge, lower cave, original Continue scene and dynamic results remain playable. Final visual and audio fidelity verification is still in progress. 48 native mGBA tests and 15 linked gameplay segments verify this build, including the previous levels, full intro and save-file regressions. Physical GBA hardware testing is still pending.
+**Latest verified milestone: v0.73.** Mountain Tops' lower cave now has an independently scrolling, source-measured foreground fog layer with a smooth native GBA palette gradient. The existing scenery, guard and bird behavior, genuine terrain contact, alternate paths, original Continue scene and dynamic results remain playable. Actual mGBA screenshots verify the fog moves relative to the terrain. The full regression suite covers the previous levels, intro, save files and all reconstructed routes. Final visual and audio fidelity verification is still in progress; physical GBA hardware testing is still pending.
 
-- [Latest actual emulator proof](proof/v0.72/)
+- [Latest actual emulator proof](proof/v0.73/)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
 - [Project roadmap](LADY-SIA-2-ROADMAP.md) · [Level 2 roadmap](LEVEL-2-ROADMAP.md) · [Level 3 roadmap](LEVEL-3-ROADMAP.md)
 
