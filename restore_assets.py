@@ -765,3 +765,17 @@ with zipfile.ZipFile(BytesIO(v86delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.86 lossless UI and source Marine dock extension.')
+
+# v0.87: first native rowboat, green gem and bounded original intro compression.
+v87parts=sorted((base/'checkpoint').glob('v0.87-delta.part-*'))
+assert len(v87parts)==4
+v87delta=b''.join(p.read_bytes() for p in v87parts)
+assert len(v87delta)==709893 and hashlib.sha256(v87delta).hexdigest()=='f3f697b56a34d8ef2508139575bc86e46a79dd2c6df06ceff25b85a810733af3'
+with zipfile.ZipFile(BytesIO(v87delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+import runpy
+runpy.run_path(str(base/'cinematic/packed_v87/prepare.py'))
+print('Verified and restored v0.87 source first boat/gem and exact bounded intro record packing.')

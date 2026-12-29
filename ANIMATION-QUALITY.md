@@ -19,3 +19,5 @@ All rows remain subject to visual comparison; no claim that every missing animat
 **v0.85:** The Marine upper sky uses source-registered background motion at one fifth of the near camera, separate from the half-speed tree/wreck and the full-speed dock. The existing independent water and guard cels remain unchanged. The actual first boat sprite and measured path are prepared from F570–698, but not integrated.
 
 **v0.86:** Four actual independent source water phases extend to the new dock lip. Native guard poses, damage and falls remain controller-driven; source camera reaches x140 and x348 dock save resumes independently. The boat and next gem are still pending.
+
+**v0.87:** The source rowboat now moves independently at measured .75px per GBA refresh, passenger carried by the exact fixed-point hull displacement and real swept downward landing. It responds to controller jump/return and preserves the first collectible on cold static dock resume. Four independent water phases remain source-derived. Fitted departure/return rules are documented as fitted. Flying pale source creature and next dock/ladder still pending.
