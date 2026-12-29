@@ -28,6 +28,7 @@ python3 qa/audit_marine_v80.py
 python3 qa/audit_visual_v81.py
 python3 qa/audit_marine_v82.py
 python3 qa/audit_marine_v85.py
+python3 qa/audit_v86_hut.py
 python3 qa/audit_bayou_v83.py
 cc -std=c11 -O2 -Wall -Wextra qa/audit_marine_save_layout.c -o build/audit-marine-save && build/audit-marine-save
 python3 qa/audit_mountain_v71_pack.py

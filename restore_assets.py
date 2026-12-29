@@ -753,3 +753,15 @@ with zipfile.ZipFile(BytesIO(v85delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.85 native viewport packing and bounded source sky refinement.')
+
+# v0.86: lossless Level 1 UI runs and Marine dock extension.
+v86parts=sorted((base/'checkpoint').glob('v0.86-delta.part-*'))
+assert len(v86parts)==7
+v86delta=b''.join(p.read_bytes() for p in v86parts)
+assert len(v86delta)==1335657 and hashlib.sha256(v86delta).hexdigest()=='7d0c4d7be09b9b850033592ca3eb269c1f309897bc1923446c0ebf1acae71acd'
+with zipfile.ZipFile(BytesIO(v86delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.86 lossless UI and source Marine dock extension.')
