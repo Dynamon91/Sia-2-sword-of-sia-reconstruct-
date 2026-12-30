@@ -14,9 +14,14 @@ mGBA/libretro controller tests covering the linked Level 1, Bayou, Mountain Tops
 and current Marine Village route, actual menus and map handoffs, source timing,
 terrain/enemy/collectible collision, alternate routes, death/retry, and independent
 cold save slots. Native proof galleries are captured from actual controller input.
-It does not copy the original reference recordings, suppress failures, or
-modify gameplay. Run the same command locally if the dependencies are
-installed:
+Native host C compilation and execution are mandatory for the five additional
+Marine geometry, tray state, boat state, boat save, and save-layout audits.
+The workflow installs host GCC and C library headers separately from the ARM
+toolchain. Each audit must compile, execute successfully, and print its own
+PASS marker. A missing compiler, compile failure, or failed assertion fails CI.
+
+It does not copy the original reference recordings or modify gameplay. Run the same command locally if the dependencies are
+installed (including host GCC and standard C library development headers):
 
 ```sh
 ARM_TOOLCHAIN=/usr/bin MGBA_LIBRETRO=/usr/lib/x86_64-linux-gnu/libretro/mgba_libretro.so bash qa/ci_validate.sh

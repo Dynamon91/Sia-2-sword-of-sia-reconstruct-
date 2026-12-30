@@ -40,6 +40,7 @@ The goal of this project is to bring that lost experience back as faithfully as 
 The primary reference is authentic gameplay footage recorded and published on YouTube by **Papacube**. As far as I know, the footage documents the only known surviving playable copy to have surfaced publicly. No public ROM dump of that copy is known to me, and a public release may never happen. Even so, having genuine footage of this near-finished build is far better than having no record of it at all. It offers an invaluable opportunity to study how the game looked, played and progressed, and I am grateful to Papacube for making that footage available.
 
 - [Papacube — Lady Sia 2 GBA: unreleased game overview](https://www.youtube.com/watch?v=IsTmiTFK1vk)
+- [Papacube — World 1, Level 4: The Marine Village gameplay reference](https://www.youtube.com/watch?v=J6Ew1h0FXJU)
 - [Papacube — Last boss, ending and credits](https://www.youtube.com/watch?v=17WG19IjmI8)
 - [ESRB — original Game Boy Advance title and publisher record](https://www.esrb.org/ratings/8712/sword-of-sia-lady-sia-2/)
 - [Unseen64 — historical information on the cancelled sequel](https://www.unseen64.net/2010/05/13/sword-of-sia-lady-sia-2-gba-cancelled/)
@@ -88,7 +89,7 @@ python3 restore_assets.py
 ARM_TOOLCHAIN=/usr/bin sh build.sh
 ```
 
-Open the resulting `lady-sia-2-pilot.gba` in mGBA. To run the native regression suite, install NumPy, Pillow, SciPy and the mGBA libretro core, then run:
+Open the resulting `lady-sia-2-pilot.gba` in mGBA. To run the native regression suite, install a native C compiler and C standard-library headers, NumPy, Pillow, SciPy and the mGBA libretro core, then run:
 
 ```sh
 ARM_TOOLCHAIN=/usr/bin \

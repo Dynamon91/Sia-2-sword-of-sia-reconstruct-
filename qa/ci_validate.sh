@@ -6,6 +6,10 @@ cd "$(dirname "$0")/.."
 export ARM_TOOLCHAIN="${ARM_TOOLCHAIN:-/usr/bin}"
 export MGBA_LIBRETRO="${MGBA_LIBRETRO:-/usr/lib/x86_64-linux-gnu/libretro/mgba_libretro.so}"
 test -f "$MGBA_LIBRETRO"
+# Host-side C audits are required, not optional. Fail before restoration if
+# a native compiler is absent (ARM GCC is a separate toolchain).
+command -v cc >/dev/null || { echo "ERROR: host C compiler (cc) is required" >&2; exit 1; }
+cc --version
 python3 restore_assets.py --audit-baseline
 python3 qa/audit_mountain_v47.py
 python3 qa/audit_mountain_v48.py
@@ -55,15 +59,25 @@ python3 qa/audit_marine_v111.py
 python3 qa/audit_marine_v112.py
 python3 qa/audit_marine_v113.py
 python3 qa/audit_marine_v114.py
-cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_v104_geometry.c -o build/audit-marine-v104-geometry && build/audit-marine-v104-geometry
+cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_v104_geometry.c -o build/audit-marine-v104-geometry
+build/audit-marine-v104-geometry
+echo "PASS: host C audit audit-marine-v104-geometry"
 python3 qa/audit_menu_index_v90.py
-cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_tray_state.c -o build/audit-marine-tray-state && build/audit-marine-tray-state
+cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_tray_state.c -o build/audit-marine-tray-state
+build/audit-marine-tray-state
+echo "PASS: host C audit audit-marine-tray-state"
 python3 qa/audit_v86_hut.py
 python3 qa/audit_v87_boat.py
-cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_boat_state.c -o build/audit-marine-boat-state && build/audit-marine-boat-state
-cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_boat_save.c -o build/audit-marine-boat-save && build/audit-marine-boat-save
+cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_boat_state.c -o build/audit-marine-boat-state
+build/audit-marine-boat-state
+echo "PASS: host C audit audit-marine-boat-state"
+cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_boat_save.c -o build/audit-marine-boat-save
+build/audit-marine-boat-save
+echo "PASS: host C audit audit-marine-boat-save"
 python3 qa/audit_bayou_v83.py
-cc -std=c11 -O2 -Wall -Wextra qa/audit_marine_save_layout.c -o build/audit-marine-save && build/audit-marine-save
+cc -std=c11 -O2 -Wall -Wextra qa/audit_marine_save_layout.c -o build/audit-marine-save
+build/audit-marine-save
+echo "PASS: host C audit audit-marine-save"
 python3 qa/audit_mountain_v71_pack.py
 python3 qa/audit_mountain_v72.py
 python3 qa/audit_mountain_v73_fog.py
