@@ -955,3 +955,14 @@ with zipfile.ZipFile(BytesIO(v102delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.102 source barrel walkway, tenth gem, birds and lower dock.')
+
+# v0.103 exact independent Bayou index page encoding.
+v103parts=['v0.103-delta.part-0000', 'v0.103-delta.part-0001']
+v103delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v103parts)
+assert len(v103delta)==272292 and hashlib.sha256(v103delta).hexdigest()=='0e9ef99926bd185df7c98dd15898fdf5f363283022042d46fc5b215d1c8c6874'
+with zipfile.ZipFile(BytesIO(v103delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.103 lossless independently keyed Bayou camera pages.')

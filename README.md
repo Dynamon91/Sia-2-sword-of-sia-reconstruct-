@@ -3,9 +3,9 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.102
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.103
 
-## Latest gameplay — Marine Village (v0.102)
+## Latest gameplay — Marine Village (v0.102 route, preserved in v0.103)
 
 | Source barrel walkway | Tenth gem collected in the air |
 | :---: | :---: |
@@ -16,6 +16,8 @@
 *Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [Full v0.102 emulator proof gallery](proof/v0.102/). [Previous cargo and creature gameplay](proof/v0.100/).
 
 **Current build:** The cleared dock extends past the source barrel to an independently rendered tenth green gem and lower platform. Distinct upper/lower terrain, actual airborne collection, source slope contact, two separately animated birds, smooth camera travel, cold save and reverse jump are playable. A deliberate walk-off does not award the tenth gem. Prior cargo release, creature dive and three skulls remain intact. Source-only scenery is reconstructed with measured moving layers; occluded pixels and original physics remain fitted. Full game remains work in progress.
+
+**v0.103 technical milestone:** lossless Bayou camera-page encoding recovers 411,084 cartridge bytes (475,576 bytes available). All 202 newly captured native Bayou screenshots and the earned full-clear save match v0.102 exactly. [Native comparison proof](proof/v0.103/). No route, art or sound was changed in this optimization.
 
 Next: the source crate hang/pull and following suspended cargo. No invented ending.
 

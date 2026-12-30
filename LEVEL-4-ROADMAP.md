@@ -193,3 +193,10 @@ Start with the genuinely earned v0.77 Mountain Tops cleared save, preserve prior
 - Source registered near, medium (measured 0.5x horizontal and ~0.7x vertical) and far are independently staged when the camera travels beyond the prior dock. Previously reachable near overlap and upper support are exact; same original source palette and earlier bank restored on reversal. Repeated actual exposures repair missing foliage, wreck, mast rigging, near net, ramp, crate and post; direct clear blue sea is distinguished from source wood. All six held-out source views improve (masked RGB MAE from 11.77–19.58 to 7.86–10.80). Hidden source areas are fitted, not claimed exact.
 - Cold save anchors 22/23 store the actual ten-gem mask and retain all three skulls/cargo state; earlier stage/other slot SRAM remains untouched. Next crate wall is visible; source hang/pull and following elevated cargo remain WIP.
 - ROM SHA-256 `ded66f46005fc477ca6d4b8219857319f09e5d6fec7b3ce275092ae7f27cb5c0`, 33,489,940 bytes unpadded / 64,492 bytes headroom. [Actual native proof](proof/v0.102/). Physical GBA verification pending.
+
+
+## v0.103 — Exact Bayou camera index banks (work in progress)
+
+- Two original native camera page-index banks (305 + 103 pages) are reconstructed independently from a literal key every 12 pages and per-row shifts/literal runs. All 979,200 original index bytes decode exactly from 567,826 packed bytes. Native net cartridge savings: 411,084 bytes, ROM unpadded 33,078,856, headroom 475,576. The shared source block dictionary stays identical.
+- Actual 15-stage linked Bayou native input chain reproduces 202 freshly captured 240×160 framebuffers and the earned full-clear SRAM byte-for-byte against v0.102; CI checks the frozen native RGB hashes. No changes to player state, collision, source graphics, music/sound or earlier progression. [Real mGBA proof](proof/v0.103/).
+- Marine crate hang/pull and following cargo are still WIP; source-derived cels, geometry and measured camera registration are being prepared, not yet playable. ROM SHA-256 `9c327efe605cff86d9aa328600c5d692f90e7c3b9f17cca7b7a833fde80f8bb7`. Physical GBA verification pending.
