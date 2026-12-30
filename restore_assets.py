@@ -1218,3 +1218,14 @@ with zipfile.ZipFile(BytesIO(v124delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.124 original source combat sequence cels.')
+
+# v0.125 source Chief rising kick and lossless menu/Continue bank.
+v125parts=['v0.125-delta.part-0000', 'v0.125-delta.part-0001']
+v125delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v125parts)
+assert len(v125delta)==171765 and hashlib.sha256(v125delta).hexdigest()=='986a5220f599eacc9bda03e6b5d400c18d7a152a4ad5cf2c841a3a14a1b48f6b'
+with zipfile.ZipFile(BytesIO(v125delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.125 source rising kick and menu bank.')
