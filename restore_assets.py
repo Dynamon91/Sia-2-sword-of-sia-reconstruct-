@@ -1021,3 +1021,14 @@ with zipfile.ZipFile(BytesIO(v108delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.108 source next pursuit boards and island.')
+
+# v0.109 lossless reachable-area crop of original Mountain far banks.
+v109parts=['v0.109-delta.part-0000']
+v109delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v109parts)
+assert len(v109delta)==103308 and hashlib.sha256(v109delta).hexdigest()=='fd6a3b249f8b96ba6a859d91026acf7d6d1a0bfecd0cc6f3327c4c2566a8878d'
+with zipfile.ZipFile(BytesIO(v109delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.109 lossless Mountain far-bank crop.')

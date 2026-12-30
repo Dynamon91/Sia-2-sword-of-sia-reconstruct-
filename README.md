@@ -3,7 +3,11 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.108
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.109
+
+## Latest build — v0.109 lossless headroom
+
+No changes to the playable route. We recovered **153,644 cartridge bytes** by clipping only unreachable Mountain Tops far-background regions. Contiguous native rendering preserves all original visible pixels, live sky animation, collisions, source audio and saves. [Actual native proof gallery and exact screenshot hashes](proof/v0.109/). More cartridge capacity is available for the remaining Marine Village pursuit.
 
 ## Latest gameplay — Marine Village (v0.108)
 
