@@ -3,25 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.109
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.110
 
-## Latest build — v0.109 lossless headroom
+## Latest gameplay — Marine Village (v0.110)
 
-No changes to the playable route. We recovered **153,644 cartridge bytes** by clipping only unreachable Mountain Tops far-background regions. Contiguous native rendering preserves all original visible pixels, live sky animation, collisions, source audio and saves. [Actual native proof gallery and exact screenshot hashes](proof/v0.109/). More cartridge capacity is available for the remaining Marine Village pursuit.
-
-## Latest gameplay — Marine Village (v0.108)
-
-| Fourteenth green gem | Third pursuit board |
+| Fifth pursuit board | Raised platform |
 | :---: | :---: |
-| ![Fourteenth green gem](proof/v0.108/green-gem14-air.png) | ![Third board landing](proof/v0.108/third-board.png) |
-| **Fifteenth green gem** | **Fourth pursuit board** |
-| ![Fifteenth green gem](proof/v0.108/green-gem15-air.png) | ![Fourth board cold resume](proof/v0.108/cold-fourth-board.png) |
+| ![Fifth board](proof/v0.110/fifth-board.png) | ![Raised board](proof/v0.110/raised-board.png) |
+| **Original net pursuit** | **Blue orb and source ramp** |
+| ![Original net deck](proof/v0.110/recorded-route-sixteenth.png) | ![Source ramp cold resume](proof/v0.110/cold-ramp.png) |
 
-*Actual native 240×160 mGBA captures.* [Full v0.108 native proof gallery](proof/v0.108/). [Previous original conversation and first gap](proof/v0.107/).
+*Actual native 240×160 mGBA captures.* [Full v0.110 native proof gallery](proof/v0.110/). [Previous lossless space recovery](proof/v0.109/), which preserved all compared native graphics, and [previous boards and gems](proof/v0.108/).
 
-**Current build:** The Marine Village pursuit now includes two additional source gaps, the fourteenth and fifteenth green gems, source third and fourth board contacts, independently recovered leafy island, original mooring posts and far-layer cleanup. Both reverse jumps, persistent pickups, deliberate water fall and warm/cold checkpoint restoration have been verified with real controller input. The following original board and raised deck are visible; their traversal remains work in progress.
+**Current build:** The Marine Village pursuit reaches the fifth board, raised platform, original rope net bridge and its sloped end. Both green gems and the optional animated source blue orb are native pickups; the recorded sixteen-gem route is also possible by missing the first optional green. All three reverse jumps, cold persistence and genuine checkpoint rollback have been tested. Source foliage/wreck, fine original nets and exact source-derived blue sky are independently layered; source-only repair masks remove the prior sky stripe and recover the continuous wreck. The next original crate dock is visible; traversal remains work in progress.
 
-Next: the source fifth board, elevated rope bridge and subsequent pursuit. No later level-clear or ending is claimed.
+Next: the source cargo crate route, further pursuit and the actual recorded confrontation. No unseen boss outcome or level-clear is claimed.
 
 ## Earlier gameplay
 
