@@ -1,4 +1,6 @@
-# World 1, Level 4 — The Marine Village (Seaport) (WIP)
+# World 1, Level 4 — The Marine Village (Seaport)
+
+**Current status v0.114: supplied-source walkthrough reconstructed through actual results; entire game remains WIP.** The current native build includes the original final hut, both dialogue pages, source victory, dynamic results and six actual ground-death cels with life tally and checkpoint recovery. Source 23/93 and optional 25/95 routes both playable; physical hardware remains untested. [Current native emulator proof](proof/v0.114/). Earlier milestone entries below retain their historical status.
 
 The newly supplied reference is 152.137143 seconds / 4,564 frames at 30 fps, SHA-256 `84d90c1d6bd19ca56518a8a2ab4fc6cc7d767190dea0cf45a1db2c292ce1da8b`. The original recording remains private; only runtime reconstruction assets and validation are included.
 
@@ -34,7 +36,7 @@ The newly supplied reference is 152.137143 seconds / 4,564 frames at 30 fps, SHA
 - [x] Native title poses and prior animation interval verified in mGBA (9/17 native refreshes), exact source frame data at the GBA's original stored RGB555 precision. Previous maps, dialogue pages and Level 3 terrain retained. All earlier content remains playable.
 - [ ] Next: actual Mountain Tops result → island map → The Marine Village selection, map zoom/loading and authentic entry dialogue, followed by independent controller-driven opening dock, archer and guard. Register near terrain and independently moving far background from clean source exposures, not blurred panoramas or baked actors.
 
-## Source chronological coverage (observed, not yet implemented)
+## Source chronological coverage (observed; now implemented in v0.114)
 
 | Source frame range | Reference content |
 |---|---|
@@ -44,10 +46,13 @@ The newly supplied reference is 152.137143 seconds / 4,564 frames at 30 fps, SHA
 | 1080–1920 | Independent ladder platforms, lever mechanisms, pink pipes, large pale creature, upper route and skull pickups |
 | 1920–2880 | Lower/upper dock routes, guards and moving platforms, more collectibles, blue orb/HUD, source checkpoint |
 | 2880–3480 | Checkpoint statue, orange jumping creatures, crates and gem route; actual death/life tally and checkpoint return |
-| 3480–4280 | Successful repeat crossing, blue orb, additional gems through the recorded 22-gem tally |
-| 4320–4563 | Confrontation dialogue, two characters at dock/hut, fade to black |
+| 3480–4258 | Successful repeat crossing, blue orb, original optional misses, additional gems through the recorded 23-gem tally |
+| 4260–4392 | Original NPC and Sia dialogue pages at the hut |
+| 4394–4468 | Original approach and victory pose; NPC remains standing |
+| 4480–4550 | Actual results: recorded timing 01:46, gems 23, skull points 20, health 25, energy 25, rating 93. Native values reflect actual player state and timing. |
+| 4555–4563 | Black fade; following area is not present |
 
-The clip ends at the confrontation; a resolved boss encounter, Level 4 results screen or subsequent level is not present. Do not invent these. Continue the recorded route, then request the continuation if required. As always, exact original code, hidden source details and isolated soundtrack are unavailable. Physical GBA testing remains pending.
+Direct dense review corrects the initial sparse-sampling interpretation: the source **does show the actual Level 4 results** after the confrontation and victory, but no boss fight or subsequent level. v0.114 uses the supplied source result artwork and calculates genuine player statistics. Do not invent later events. Exact original code, hidden source details and isolated soundtrack remain unavailable. Physical GBA testing remains pending.
 
 ## Verification
 
@@ -69,7 +74,7 @@ Start with the genuinely earned v0.77 Mountain Tops cleared save, preserve prior
 - Controller-driven terrain now reaches x369, with the dock lip and real fall/life-debit/retry beyond it. Both guard defeats remain independent. New fifth save location resumes at x348; previous campaign saves preserved. Actual four-phase water extends to the new viewport using source F574–580, retaining all original water indices.
 - Lossless UI run pixels save 1,023,069 bytes; all 31 source indexed UI frames round-trip exactly and current native code uses aligned DMA. No music/audio changes.
 - Actual emulator proof: [v0.86](proof/v0.86/). Native original camera phase checks and all 26 new forward/reverse views, collision and cold persistence. ROM SHA-256 `2df0c66ba83a5e1e6ab011064286328f0071118ff02af800ccdcd744a40b5c54`, unpadded 32,190,948 bytes, 1,363,484 bytes remaining.
-- Next: actual first boat sprite, water platform carry, first green gem, and next dock. Later confrontation/boss and results remain unsupported beyond the supplied footage; do not invent them. Physical GBA verification pending.
+- Next: actual first boat sprite, water platform carry, first green gem, and next dock. At v0.78 the later footage was not yet implemented; the dense v0.114 review subsequently confirmed the source confrontation, victory and results. No boss fight is shown. Physical GBA verification pending.
 
 ## v0.87 — Source first moving boat and green gem (work in progress)
 
@@ -92,7 +97,7 @@ Start with the genuinely earned v0.77 Mountain Tops cleared save, preserve prior
 - Actual F834 source sword intersects suspension rope; F836 detached, F856 reaches water. State x703/y63 drops to y143, actual native source fit gravity 27/256 per display refresh, 39-refresh host proof; exact actual F840 detached golden tray and cut stub, previous hanging alpha split. F984 source registration x862 confirms true far reversal, F1004 x838 return; 160/256 px/native refresh. Left recovery turn is explicitly fitted for reversible gameplay, not claimed observed original.
 - Relative old/new moving-deck foot crossing with interpolated horizontal overlap, safe retry when a cut is missed, no auto-cut timer. Real inputs carry Sia, jump for third green gem and optional heart, reach next lower dock at y116 x946–1085; fourth gem, safe anchor x963. Native cold save and full return to lower dock via tray, actual life debit on deliberate fall, earlier journal bytes unchanged.
 - Near/mid/far source layers use signed crop y−94..0 and x322..912 (14,208 combinations), actual new source mast, dock, ladder, crate, net and far-sky samples plus hidden fits from genuine source material. New independently measured F942–948 water cels verified in stationary native camera. Source companion arrives ahead of tray and exits. Prior level source art/audio remain. [Actual native emulator screenshots](proof/v0.89/).
-- ROM SHA-256 `e939576fdefa734dc101d81edc8971244cea838031f1f0a26a4baed61585b411`; unpadded 33,343,676 bytes, 210,756 free. Next: optimize cartridge space losslessly, next upper ladder and crate/archer, source fifth gem and higher switch route. Source footage ends at confrontation; no unrecorded boss outcome invented. Physical hardware not tested.
+- ROM SHA-256 `e939576fdefa734dc101d81edc8971244cea838031f1f0a26a4baed61585b411`; unpadded 33,343,676 bytes, 210,756 free. Next: optimize cartridge space losslessly, next upper ladder and crate/archer, source fifth gem and higher switch route. Historical milestone; dense v0.114 review later confirmed the source victory and results. No unrecorded boss outcome invented. Physical hardware not tested.
 
 ## v0.90 — Upper dock, source crate, fifth green gem and upper archer (work in progress)
 

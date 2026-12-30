@@ -1,5 +1,7 @@
 ## v0.79 — Marine Village interactive opening pilot (work in progress)
 
+**Current verified coverage (v0.114):** title, introduction and supplied World 1 Levels 1–4 are reconstructed through their source-supported results in native GBA gameplay. The entire game remains WIP; the following level requires its footage and further lossless cartridge-space recovery. [Current native proof](proof/v0.114/). Earlier milestones below retain historical scope.
+
 - The genuine Mountain Tops result now advances with normal controller input into the original-style Marine Village map: previous result values come from the earned native save, followed by 17 recovered source cursor/zoom pages, actual loading timing and the original source entry dialogue. The earlier stage frame is unwound before the new stage begins.
 - The observed first fixed-camera shore/dock is now playable with the original source-derived Sia poses, companion movement, source archer and bow cels, actual independent arrow flight, sloping board collision, jump/sword, health damage, defeat/prone animation and life/retry. Four water frames use the actual stationary-camera source exposures; no actors are baked into the background. Hidden actor/recording-overlay pixels are fitted from nearby source exposures.
 - A continuous 77,184-sample / 4.71-second mixed excerpt was converted from the supplied entry footage, with earlier same-game source sword/hit/landing cues reused. No missing music was reconstructed. Original independent audio stems remain unavailable.
@@ -25,7 +27,7 @@
 
 ## v0.78 — Marine Village source received and lossless cartridge preparation (WIP)
 
-- New World 1 Level 4 source is verified: 4,564 frames, 152.137143 seconds. The source shows the seaport opening through a final confrontation and fade; no resolved boss fight or Level 4 results are shown.
+- New World 1 Level 4 source is verified: 4,564 frames, 152.137143 seconds. Initial sparse review found the final confrontation and fade; dense v0.114 review later confirmed the two dialogue pages, original victory and actual Level 4 results. No actual boss fight or next level is shown.
 - Lossless 12-byte native dictionary packing reconstructs all 26 previously stored title, Mountain Tops map-zoom and Mountain/Bayou dialogue pages byte-for-byte. The 655 exterior terrain rows are cropped to occupied source ranges, with guard bands and native DMA parity preserved. No previous visual/audio material discarded. Actual title refresh intervals remain 9/17 and all six zoom cels retain six-refresh intervals, matching the prior native build.
 - ROM SHA-256 `370ed38cce99fa4eb7c298ba61c7b80890ffea95f3bedabe5d852d3229a84074`; unpadded 30,877,252 bytes. Net 1,487,144 bytes recovered, 2,677,180 bytes free; existing Levels 1–3 remain intact. [Actual mGBA proof](proof/v0.78/).
 - Next: reconstruct the real Marine Village map/entry and opening dock using the new reference; [Level 4 roadmap](LEVEL-4-ROADMAP.md). No playable Level 4 section is claimed yet. Physical GBA testing pending.

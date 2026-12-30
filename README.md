@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.113
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.114
 
-## Latest gameplay — Marine Village (v0.113)
+## Latest gameplay — Marine Village (v0.114)
 
-| Optional source pickup | Original double-rope dock |
+| Original final crate | Source confrontation |
 | :---: | :---: |
-| ![Third platform](proof/v0.113/third-platform-optional.png) | ![Double-rope dock](proof/v0.113/double-rope-deck.png) |
-| **Source recorded twenty-first green gem** | **Cold resume at sixth platform** |
-| ![Source route count](proof/v0.113/source-recorded-twenty-first.png) | ![Cold resume](proof/v0.113/cold-sixth-platform.png) |
+| ![Final crate](proof/v0.114/final-crate.png) | ![NPC dialogue](proof/v0.114/recorded-npc-dialogue.png) |
+| **Source victory pose** | **Native recorded-route results** |
+| ![Victory](proof/v0.114/recorded-actual-victory.png) | ![Results](proof/v0.114/recorded-source-recorded-results.png) |
 
-*Actual native 240×160 mGBA captures.* [Full v0.113 emulator proof](proof/v0.113/), [previous curved dock pursuit](proof/v0.112/).
+*Actual native 240×160 mGBA captures.* [Full v0.114 emulator proof](proof/v0.114/), [previous pursuit boards](proof/v0.113/).
 
-**Current build:** Third–sixth isolated platforms, the double-rope dock and two source green gems now support genuine traversal, reverse jumps, cold saves and actual fall/checkpoint recovery. Both original optional misses reproduce the recorded twenty-one-gem route; the complete optional route reaches twenty-three. An inherited sky stripe was removed using independently registered actual source exposures.
+**Current build:** The supplied Marine Village footage is playable through its actual source-supported conclusion: final crate and hut, both dialogue pages, victory and dynamic results. The source route reaches 23 gems and a 93 rating; both optional source pickups make 25 and 95 possible. Native time is player-driven and cold results persist. Six original ground-death cels, authentic life tally, genuine damage/fall, checkpoint and retry are independently tested. The results artwork is directly recovered from the supplied video with actual numeric values drawn at runtime. No boss fight is shown in this source and none has been invented.
 
-Next: the final source crate, hut, both recorded dialogue pages, source victory and observed results. Direct review confirms those results are present at the end of the video; no unseen boss fight or later level is claimed.
+**Next:** additional footage of the following level is required. The entire game is not finished; the native cartridge is nearly full and further lossless storage recovery will be needed before expansion.
 
 ## Earlier gameplay
 
@@ -66,12 +66,12 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 1 | Source-supported walkthrough reconstructed through results |
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
 | World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
-| World 1, Level 4 — The Marine Village | **In progress:** native map and entry, moving boats, rope-cut tray, next dock, upper ladder/crate/archer, seven green gems, source heart, three switch tower tiers, fall/retry and cold saves; water-triggered creature sequence, fourth ladder and first skull, revealed bridge and lower hut guard, heart and net walkway; next gap, resting creature and hanging ladder crest; upper-left source board, eighth/ninth green gems, second skull, actual sparkle, lever and beam withdrawal; upper-right source board and true blue-energy pickup, original HUD and source cargo visible; projectile/cargo interaction and remaining route pending |
+| World 1, Level 4 — The Marine Village | **Source-supported walkthrough reconstructed through results:** moving boats, rope tray, ladders, switches, creature sequence, guards, checkpoint/retry, pursuit bridges and cargo, both final dialogue pages, source victory and native results. Recorded 23-gem/93-rating and optional 25-gem/95-rating routes verified. |
 | Remaining stages and ending | Pending reconstruction |
 
-**Latest milestone: v0.99 (Marine Village upper-right board and blue energy).** Sia can reach the source right board through an actual jump, acquire the source blue orb only by real contact, retain the energy in the independent save journal, and return across the gap. The source full/glowing energy HUD is rendered in native palette colors. Registered source cloud/sky and tree pixels replace visible earlier concealment remnants; original game white effects are retained.
+**Latest milestone: v0.114 (Marine Village source finale).** The supplied Level 4 footage is playable through its recorded results, with both dialogue pages, victory, grounded death/retry, actual collectible scoring and persistent clear state. The original source result cue matches an earlier supplied excerpt. No boss fight is present in this source; the next level requires its own reference. The full game remains work in progress.
 
-- [Actual native emulator proof (v0.99)](proof/v0.99/) · [Previous milestone (v0.98)](proof/v0.98/)
+- [Actual native emulator proof (v0.114)](proof/v0.114/) · [Previous milestone (v0.113)](proof/v0.113/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)

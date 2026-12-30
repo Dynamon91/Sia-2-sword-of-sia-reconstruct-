@@ -1076,3 +1076,14 @@ with zipfile.ZipFile(BytesIO(v113delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.113 original final pursuit boards.')
+
+# v0.114 source Marine Village finale and grounded death.
+v114parts=['v0.114-delta.part-0000', 'v0.114-delta.part-0001', 'v0.114-delta.part-0002']
+v114delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v114parts)
+assert len(v114delta)==227702 and hashlib.sha256(v114delta).hexdigest()=='3dce47411f544b7853f014a345e871c53507b3adb2fbf83ea834de023a2fb203'
+with zipfile.ZipFile(BytesIO(v114delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.114 original Marine Village finale.')
