@@ -1,0 +1,2 @@
+# v0.112 — Marine Village elevated plank and curved pursuit bridge
+Actual native 240×160 screenshots from normal mGBA controller gameplay. The source ringed barrel, lower dock, curved bridge and two isolated platforms are playable, with the original green gem, recorded twenty-gem and optional twenty-one-gem routes, cold saves, reverse jumps and actual fall/checkpoint rollback. Original source plane exposures and sparse indexed cels are linked into a native GBA bank; hidden cells are fitted, not claimed exactly recovered. The next deck is visible but incomplete.

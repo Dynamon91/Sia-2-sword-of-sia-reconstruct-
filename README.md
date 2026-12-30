@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.111
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.112
 
-## Latest gameplay — Marine Village (v0.111)
+## Latest gameplay — Marine Village (v0.112)
 
-| Original first crate | Lower cargo deck |
+| Original elevated plank | Ringed barrel |
 | :---: | :---: |
-| ![First crate](proof/v0.111/crate1.png) | ![Lower deck](proof/v0.111/lower-deck.png) |
-| **Source recorded nineteenth green gem** | **Cold resume at fourth crate** |
-| ![Source route count](proof/v0.111/source-recorded-nineteenth.png) | ![Cold resume](proof/v0.111/cold-crate4.png) |
+| ![Upper board](proof/v0.112/upper-board.png) | ![Ringed barrel](proof/v0.112/ringed-barrel.png) |
+| **Source recorded twentieth green gem** | **Cold resume at second platform** |
+| ![Source route count](proof/v0.112/source-recorded-twentieth.png) | ![Cold resume](proof/v0.112/cold-second-platform.png) |
 
-*Actual native 240×160 mGBA captures.* [Full v0.111 native proof gallery](proof/v0.111/). [Previous net bridge pursuit](proof/v0.110/) and [lossless space recovery](proof/v0.109/).
+*Actual native 240×160 mGBA captures.* [Full v0.112 emulator proof](proof/v0.112/), [previous cargo pursuit](proof/v0.111/).
 
-**Current build:** The Marine Village pursuit reaches the four source cargo crates and barrel, with solid sides, genuine top landings, lower deck drops, the three original green gems and optional heart. The recorded nineteen-gem route and optional twenty-gem route are both playable; reverse traversal, cold persistence and genuine checkpoint rollback have been tested. Source canopy, derelict hull, rope and wooden decks use independently registered footage observations. Hidden cells remain fitted rather than falsely claimed recovered exact.
+**Current build:** Original elevated plank, ringed barrel, curved dock and two isolated platforms now support native traversal, solid prop collision and reverse jumps, with the source green gem, source twenty-gem and optional twenty-one-gem routes. Actual fall and warm/cold checkpoint restoration are independently tested. Source upright wreck and blue hull exposures are registered on their own scrolling layer.
 
-Next: the elevated original platform and further pursuit, followed by the recorded confrontation. No unseen boss outcome or level-clear is claimed.
+Next: further isolated platforms and remaining source gems, then the actual recorded confrontation. No unseen boss outcome or level clear is claimed.
 
 ## Earlier gameplay
 
