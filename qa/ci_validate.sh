@@ -10,7 +10,10 @@ test -f "$MGBA_LIBRETRO"
 # a native compiler is absent (ARM GCC is a separate toolchain).
 command -v cc >/dev/null || { echo "ERROR: host C compiler (cc) is required" >&2; exit 1; }
 cc --version
+ci_script_sha=$(sha256sum qa/ci_validate.sh)
 python3 restore_assets.py --audit-baseline
+printf '%s\n' "$ci_script_sha" | sha256sum --check
+
 python3 qa/audit_mountain_v47.py
 python3 qa/audit_mountain_v48.py
 python3 qa/audit_mountain_v49.py

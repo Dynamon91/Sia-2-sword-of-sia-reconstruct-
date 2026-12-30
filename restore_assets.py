@@ -4,6 +4,15 @@ from pathlib import Path
 from io import BytesIO
 import hashlib, zipfile
 base=Path(__file__).resolve().parent
+
+# This script materializes historical checkpoint data. The tracked current
+# CI entrypoint is authoritative, and may be running while restoration occurs.
+# Never overwrite it with an archived copy (Bash reads scripts incrementally).
+current_ci_script=(base/'qa/ci_validate.sh').resolve()
+def extract_checkpoint(z):
+    z.extractall(base, members=(m for m in z.infolist()
+                               if (base/m.filename).resolve()!=current_ci_script))
+
 parts=sorted((base/'checkpoint').glob('assets-v0.29.part-*'))
 assert len(parts)==42, f'Expected 42 parts, found {len(parts)}'
 packed=b''.join(p.read_bytes() for p in parts)
@@ -42,7 +51,7 @@ for data in (packed,fixtures,delta,v31delta,v32delta,v33delta,v34delta,v35delta)
         for member in z.infolist():
             dest=(base/member.filename).resolve()
             assert dest.is_relative_to(base), member.filename
-        z.extractall(base)
+        extract_checkpoint(z)
 # v0.35 archive intentionally stores only the 70 new camera phases.
 # The chronological earlier archives have recreated the v0.34 prefix.
 camera=base/'level2_data/scroll_camera_cache.bin'
@@ -69,7 +78,7 @@ with zipfile.ZipFile(BytesIO(v36delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 camera=base/'level2_data/scroll_camera_cache.bin'
 old=camera.read_bytes()
 assert hashlib.sha256(old).hexdigest()=='cbb64ae4c6c962ff9013ceda85899819fc4973fd05684d2fe1a61aeb130c6501'
@@ -93,7 +102,7 @@ with zipfile.ZipFile(BytesIO(v37delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.37 local vertical source atlas and actual ladder QA.')
 
@@ -109,7 +118,7 @@ with zipfile.ZipFile(BytesIO(v38delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.38 source rope, branch, and native QA.')
 
@@ -125,7 +134,7 @@ with zipfile.ZipFile(BytesIO(v39delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.39 charged magic, source second rope, and native QA.')
 
@@ -141,7 +150,7 @@ with zipfile.ZipFile(BytesIO(v40delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.40 source statue, slope, lower perch and ground.')
 
@@ -156,7 +165,7 @@ with zipfile.ZipFile(BytesIO(v41delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.41 source ground, boat cels and v5 journal.')
 
@@ -171,7 +180,7 @@ with zipfile.ZipFile(BytesIO(v42delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.42 source retry, moving raft, heart and lily.')
 
@@ -186,7 +195,7 @@ with zipfile.ZipFile(BytesIO(v43delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.43 source plank, hut, skull, orb and native lifecycle QA.')
 
@@ -201,7 +210,7 @@ with zipfile.ZipFile(BytesIO(v44delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.44 source lily chain, heart, HUD and native QA.')
 
@@ -216,7 +225,7 @@ with zipfile.ZipFile(BytesIO(v45delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 assert hashlib.sha256((base/'level2_data/scroll_camera_cache.bin').read_bytes()).hexdigest()=='134175a494bac2f30a6f3ad9cf7d9b5f644c60509e8805b4b9edfed983eebd5e'
 print('Verified and restored v0.45 source maps, finale, results, QA.')
 
@@ -231,7 +240,7 @@ with zipfile.ZipFile(BytesIO(v47delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.47 Mountain Tops opening and native QA.')
 
 # v0.48: recovered airborne cels, clean cliff, map zoom and native QA
@@ -245,7 +254,7 @@ with zipfile.ZipFile(BytesIO(v48delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.48 source airborne encounter, clean map zoom and native QA.')
 
 # v0.49 source lower cliff, guard, skull HUD, native QA and proof.
@@ -259,7 +268,7 @@ with zipfile.ZipFile(BytesIO(v49delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.49 source lower cliff, guard, skull, native renderer and QA.')
 
 # v0.50 source third ladder, floating islands, lower cave and native QA.
@@ -273,7 +282,7 @@ with zipfile.ZipFile(BytesIO(v50delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.50 native ladder, floating platforms, lower guard and source QA.')
 
 # v0.51 source rock arch, fourth ladder and lower skull route.
@@ -287,7 +296,7 @@ with zipfile.ZipFile(BytesIO(v51delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.51 source arch, fourth gem, lower guard/skull and native QA.')
 
 # v0.52 registered optional heart, real suspended bridge, source archer and native QA.
@@ -301,7 +310,7 @@ with zipfile.ZipFile(BytesIO(v52delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.52 source heart, suspended bridge, archer, and native QA.')
 
 # v0.53 source right slope, mace, second archer, sign and native QA.
@@ -315,7 +324,7 @@ with zipfile.ZipFile(BytesIO(v53delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.53 source slope, mace/archer, fine scroll and native QA.')
 
 v54parts=sorted((base/'checkpoint').glob('v0.54-delta.part-*'))
@@ -328,7 +337,7 @@ with zipfile.ZipFile(BytesIO(v54delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.54 source death, diagonal arrow and continuous far atlas.')
 
 v55parts=sorted((base/'checkpoint').glob('v0.55-delta.part-*'))
@@ -341,7 +350,7 @@ with zipfile.ZipFile(BytesIO(v55delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.55 cave, source bridge/ledge, enemies, and native QA.')
 
 v56parts=sorted((base/'checkpoint').glob('v0.56-delta.part-*'))
@@ -354,7 +363,7 @@ with zipfile.ZipFile(BytesIO(v56delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.56 upper source cave, new ladders, enemies and native QA.')
 
 # v0.57 source exterior bridge, eighth ladder, checkpoint and native QA.
@@ -368,7 +377,7 @@ with zipfile.ZipFile(BytesIO(v57delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.57 exterior checkpoint, bridge, bird and native QA.')
 
 # v0.58 actual source moving suspended board and QA.
@@ -382,7 +391,7 @@ with zipfile.ZipFile(BytesIO(v58delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.58 moving cable platform, source scenery, pickups and native QA.')
 
 # v0.59 actual source arch, guard and lower island route.
@@ -396,7 +405,7 @@ with zipfile.ZipFile(BytesIO(v59delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.59 source arch, guard and lower island route.')
 
 # v0.60 two independent source elevators, left wall and lower guard.
@@ -410,7 +419,7 @@ with zipfile.ZipFile(BytesIO(v60delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.60 source elevators, lower wall and sign ledge.')
 
 # v0.62 source lower skull deck, rock island, and native QA.
@@ -424,7 +433,7 @@ with zipfile.ZipFile(BytesIO(v62delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.62 source skull deck, lower island and native QA.')
 
 # v0.63 source lower archer bridge and native QA.
@@ -438,7 +447,7 @@ with zipfile.ZipFile(BytesIO(v63delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.63 source archer bridge, source cels and native QA.')
 
 # v0.64 source moving board, independent archer and native QA.
@@ -452,7 +461,7 @@ with zipfile.ZipFile(BytesIO(v64delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.64 source moving board, diagonal archer, source cels and native QA.')
 
 # v0.65 source upper island, spike rock, lossless strip and native QA.
@@ -466,7 +475,7 @@ with zipfile.ZipFile(BytesIO(v65delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.65 source upper anchor, source cels, strip, and native QA.')
 
 # v0.66 source second cable, source far pillar and independent board.
@@ -480,7 +489,7 @@ with zipfile.ZipFile(BytesIO(v66delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.66 source second cable, far pillar, moving board and native QA.')
 
 # v0.67 source final cave entry, source upper wall and native QA.
@@ -494,7 +503,7 @@ with zipfile.ZipFile(BytesIO(v67delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.67 cave entry, source wall and native QA.')
 
 # v0.68 source upper main ladder, shelf, right launch pole and spin cel.
@@ -508,7 +517,7 @@ with zipfile.ZipFile(BytesIO(v68delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.68 actual upper shelf, source spin and native QA.')
 
 # v0.69 source ending cables, native results and verified earned fixture.
@@ -522,7 +531,7 @@ with zipfile.ZipFile(BytesIO(v69delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.69 source final cables, results and native QA.')
 
 # v0.70 source early alternate bridge and actual original Continue? scene.
@@ -536,7 +545,7 @@ with zipfile.ZipFile(BytesIO(v70delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.70 source alternate branch, Continue? art/audio, and native QA.')
 
 # v0.71 lossless source terrain and actual lower cave route.
@@ -550,7 +559,7 @@ with zipfile.ZipFile(BytesIO(v71delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.71 source lower cave, lossless base packing and native QA.')
 
 # v0.72 source lower nest pursuit, source PCM passage and native QA.
@@ -564,7 +573,7 @@ with zipfile.ZipFile(BytesIO(v72delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.72 source lower nest pursuit and native sound.')
 
 # v0.73 source-measured lower fog and verified native palette/scroll QA.
@@ -578,7 +587,7 @@ with zipfile.ZipFile(BytesIO(v73delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.73 source-measured foreground fog.')
 
 # v0.74 source-observed cloud and distant rock correction.
@@ -592,7 +601,7 @@ with zipfile.ZipFile(BytesIO(v74delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.74 source-measured far bank.')
 
 # v0.75: quiet continuous source PCM and repeated source sword cue.
@@ -606,7 +615,7 @@ with zipfile.ZipFile(BytesIO(v75delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.75 source quiet PCM and sword cue.')
 
 # v0.76: source-measured independently scrolling Mountain Tops sky.
@@ -620,7 +629,7 @@ with zipfile.ZipFile(BytesIO(v76delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.76 independent source sky.')
 
 # v0.77: fitted source-supported inherited cast controls and native save-chain audit.
@@ -634,7 +643,7 @@ with zipfile.ZipFile(BytesIO(v77delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.77 inherited source magic and native handoff audit.')
 
 # v0.78: native lossless packing for Marine Village cartridge headroom.
@@ -648,7 +657,7 @@ with zipfile.ZipFile(BytesIO(v78delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.78 lossless Marine Village cartridge preparation.')
 
 # v0.79: native Marine Village source entry and first playable fixed-camera dock.
@@ -662,7 +671,7 @@ with zipfile.ZipFile(BytesIO(v79delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.79 source-supported Marine initial playable dock.')
 
 
@@ -677,7 +686,7 @@ with zipfile.ZipFile(BytesIO(v80delta)) as z:
     for member in z.infolist():
         dest=(base/member.filename).resolve()
         assert dest.is_relative_to(base), member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.80 scrolling Marine dock and independent guard.')
 
 # v0.81: visual-only cleanup across previous stages, title, intro and Marine.
@@ -694,7 +703,7 @@ with zipfile.ZipFile(BytesIO(v81delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 import json
 v81intro=json.loads((base/'visual_qa/intro-stream.json').read_text())
 old=(base/'cinematic/frames.bin').read_bytes()
@@ -715,7 +724,7 @@ with zipfile.ZipFile(BytesIO(v82delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.82 source water shadow registration and additional guard animations.')
 
 # v0.83: bounded final Bayou forest repair and observed independent mist.
@@ -727,7 +736,7 @@ with zipfile.ZipFile(BytesIO(v83delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.83 observed Bayou forest pixels and independent motion.')
 
 # v0.84: bounded Mountain Tops pillar repair and source distant flock.
@@ -739,7 +748,7 @@ with zipfile.ZipFile(BytesIO(v84delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.84 bounded source Mountain Tops pillar and distant flock.')
 
 # v0.85: exact native viewport packing and bounded Marine sky refinement.
@@ -751,7 +760,7 @@ with zipfile.ZipFile(BytesIO(v85delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.85 native viewport packing and bounded source sky refinement.')
 
 # v0.86: lossless Level 1 UI runs and Marine dock extension.
@@ -763,7 +772,7 @@ with zipfile.ZipFile(BytesIO(v86delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.86 lossless UI and source Marine dock extension.')
 
 # v0.87: first native rowboat, green gem and bounded original intro compression.
@@ -775,7 +784,7 @@ with zipfile.ZipFile(BytesIO(v87delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 import runpy
 runpy.run_path(str(base/'cinematic/packed_v87/prepare.py'))
 print('Verified and restored v0.87 source first boat/gem and exact bounded intro record packing.')
@@ -789,7 +798,7 @@ with zipfile.ZipFile(BytesIO(v88delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.88 source opposite dock, signed crop layers, ladder, guards and second gem.')
 
 # v0.89: actual source rope-cut tray, source next lower dock, true reversal.
@@ -801,7 +810,7 @@ with zipfile.ZipFile(BytesIO(v89delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.89 source rope-cut tray, reversal, gems, heart and next dock.')
 
 # v0.90: upper Marine ladder, crate, fifth gem, archer and lossless packed source layers.
@@ -813,7 +822,7 @@ with zipfile.ZipFile(BytesIO(v90delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.90 upper source ladder and archer with exact sparse atlas/menu packing.')
 
 # v0.91: source first switch tower, native ledge and conduit interaction.
@@ -825,7 +834,7 @@ with zipfile.ZipFile(BytesIO(v91delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.91 first Marine switch tower and native source ledge/pipe interaction.')
 
 # v0.92 source second ladder, guard, conduit and sixth gem.
@@ -837,7 +846,7 @@ with zipfile.ZipFile(BytesIO(v92delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.92 second tower source ladder, guard, pipe and sixth gem.')
 
 
@@ -849,7 +858,7 @@ with zipfile.ZipFile(BytesIO(v93delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 import subprocess,sys,json
 v93dir=base/'level4_data/safe-bank-v93'
 subprocess.check_call([sys.executable,str(v93dir/'pack_safe_shared_banks.py')])
@@ -865,7 +874,7 @@ with zipfile.ZipFile(BytesIO(v94delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.94 water puzzle, source creature consequence and exact sparse source banks.')
 
 # v0.95 fourth source ladder, upper gem and skull checkpoint.
@@ -876,7 +885,7 @@ with zipfile.ZipFile(BytesIO(v95delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.95 fourth source ladder, upper gem and skull actor/HUD.')
 
 # v0.96 actual source bridge and lower hut route.
@@ -887,7 +896,7 @@ with zipfile.ZipFile(BytesIO(v96delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.96 revealed source bridge, lower hut guard, heart, reverse route and native QA.')
 
 # v0.97 native hanging ladder and exact Marine row banks.
@@ -898,7 +907,7 @@ with zipfile.ZipFile(BytesIO(v97delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.97 source hanging ladder, lossless native near compositing and Marine row banks.')
 
 # v0.98 source upper-left board, real pickups, skull, lever and visual masks.
@@ -909,7 +918,7 @@ with zipfile.ZipFile(BytesIO(v98delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.98 upper board, genuine source pickups/skull/switch and explicit visual source repair.')
 
 # v0.99 native right dock, source energy and exact source high-camera repair.
@@ -920,7 +929,7 @@ with zipfile.ZipFile(BytesIO(v99delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.99 native right dock, source blue energy, shared dictionaries and high sky correction.')
 
 # v0.100 cargo, source creature consequence and actual lower dock.
@@ -931,7 +940,7 @@ with zipfile.ZipFile(BytesIO(v100delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.100 cargo, native camera and creature sequence, lower dock and saved third skull.')
 
 # v0.101 lossless exact Marine opening phase packing.
@@ -942,7 +951,7 @@ with zipfile.ZipFile(BytesIO(v101delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.101 exact Marine opening page packing and native phase cadence regression.')
 
 # v0.102 source lower dock, tenth gem and ambient birds.
@@ -953,7 +962,7 @@ with zipfile.ZipFile(BytesIO(v102delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.102 source barrel walkway, tenth gem, birds and lower dock.')
 
 # v0.103 exact independent Bayou index page encoding.
@@ -964,7 +973,7 @@ with zipfile.ZipFile(BytesIO(v103delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.103 lossless independently keyed Bayou camera pages.')
 
 # v0.104 source crate, upper guard, fourth skull and eleventh green gem.
@@ -975,7 +984,7 @@ with zipfile.ZipFile(BytesIO(v104delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.104 source crate and upper guard route.')
 
 # v0.105 source high ledge and blue orb.
@@ -986,7 +995,7 @@ with zipfile.ZipFile(BytesIO(v105delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.105 source high ledge and blue orb.')
 
 # v0.106 source cargo dock and checkpoint.
@@ -997,7 +1006,7 @@ with zipfile.ZipFile(BytesIO(v106delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.106 source cargo dock and checkpoint.')
 
 # v0.107 authentic dialogue and first pursuit.
@@ -1008,7 +1017,7 @@ with zipfile.ZipFile(BytesIO(v107delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.107 source dialogue and first pursuit.')
 
 # v0.108 source next pursuit boards and middle island.
@@ -1019,7 +1028,7 @@ with zipfile.ZipFile(BytesIO(v108delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.108 source next pursuit boards and island.')
 
 # v0.109 lossless reachable-area crop of original Mountain far banks.
@@ -1030,7 +1039,7 @@ with zipfile.ZipFile(BytesIO(v109delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.109 lossless Mountain far-bank crop.')
 
 # v0.110 source fifth, raised and net pursuit; original orb and optional pickups.
@@ -1041,7 +1050,7 @@ with zipfile.ZipFile(BytesIO(v110delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.110 source original net pursuit.')
 
 # v0.111 source cargo pursuit.
@@ -1052,7 +1061,7 @@ with zipfile.ZipFile(BytesIO(v111delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.111 source cargo pursuit.')
 
 # v0.112 source curved dock pursuit.
@@ -1063,7 +1072,7 @@ with zipfile.ZipFile(BytesIO(v112delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.112 source curved dock pursuit.')
 
 # v0.113 source final pursuit boards and sky repair.
@@ -1074,7 +1083,7 @@ with zipfile.ZipFile(BytesIO(v113delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.113 original final pursuit boards.')
 
 # v0.114 source Marine Village finale and grounded death.
@@ -1085,5 +1094,5 @@ with zipfile.ZipFile(BytesIO(v114delta)) as z:
     assert z.testzip() is None
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
-    z.extractall(base)
+    extract_checkpoint(z)
 print('Verified and restored v0.114 original Marine Village finale.')
