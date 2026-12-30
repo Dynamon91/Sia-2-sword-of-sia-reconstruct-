@@ -1053,3 +1053,11 @@ Lossless common contiguous 16-byte dictionaries save exactly 52,704 bytes with t
 - Actual supplied F2326–2434: held directional charge, projectile/rope contact, distinct falling net, camera down to the actual anchored creature, separately animated dive, water, and skull creature. B tap and wrong-direction cast do not release cargo. Source energy is fitted; no artificial cost prevents retry.
 - Source F2448–2528: actual reverse jump and hanging ladder descent, measured lower dock contact plane (y60 to y70), strike/contact for the third skull, genuine tally, reverse walk and cold save. The creature remains gone, rope remains cut, and prior campaign save bytes remain unchanged.
 - Source exact native bank staging and transparent OBJ crops were audited; ROM 33,551,808 bytes unpadded / 2,624 bytes free. [Actual native proof](proof/v0.100/). Physical GBA verification pending. Next: source barrel walkway, next gem and remaining footage. The game is not finished.
+
+
+## v0.101 — Lossless Marine opening packing (work in progress)
+
+- Four source-derived 240×160 opening pages now share one exact base plus 797 aligned halfword modifications. The original 153,600 bytes are reconstructed byte-for-byte from 41,598 bytes; the linked ROM is 111,616 bytes smaller overall (33,440,192 bytes unpadded / 114,240 bytes available).
+- Actual controller-driven entry from the earned Mountain Tops save compares all 60 complete native framebuffer hashes and four water phases against v0.100. No alteration to sprites, audio, collision, saves, level progression or water cadence.
+- Next-source registration F2552–2580: 15 measured foreground camera samples (two/three independently agreeing anchors, mean NCC 0.938–0.989). The source tenth gem is at world x1960/y49; the original footage shows contact before landing on the lower board. The lower board, ramp, net and cargo remain future runtime work; no unverified content is passed off as complete.
+- ROM SHA-256 `7cb7ace3fe6c03dc5aa7447d55592fac34776443c6c048174d90866ab452f236`. [Actual native proof](proof/v0.101/). Physical GBA verification pending.

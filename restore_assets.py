@@ -933,3 +933,14 @@ with zipfile.ZipFile(BytesIO(v100delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.100 cargo, native camera and creature sequence, lower dock and saved third skull.')
+
+# v0.101 lossless exact Marine opening phase packing.
+v101parts=['v0.101-delta.part-0000']
+v101delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v101parts)
+assert len(v101delta)==64522 and hashlib.sha256(v101delta).hexdigest()=='37f5380ece7d5b9be2b5cc6a359c7cf8b8bcd77f7ba17f8eb991151376c6e8e4'
+with zipfile.ZipFile(BytesIO(v101delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.101 exact Marine opening page packing and native phase cadence regression.')

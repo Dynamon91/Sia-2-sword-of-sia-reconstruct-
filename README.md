@@ -3,9 +3,9 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.100
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.101
 
-## Latest gameplay — Marine Village (v0.100)
+## Latest gameplay — Marine Village (v0.100 route; v0.101 runtime)
 
 | Source charged magic and suspended cargo | Native cargo-triggered creature dive |
 | :---: | :---: |
@@ -15,7 +15,7 @@
 
 *Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [Full v0.100 emulator proof gallery](proof/v0.100/).
 
-**Current build:** A held directional charge and released projectile cut the source cargo rope; a sword tap or missed cast does not. The camera follows the real falling net, the creature dives, and Sia can return by the hanging ladder to cross the opened dock, earn the third skull through strike/contact, backtrack and cold reopen the save. Actual source actors and water remain independently animated. The cartridge space budget is tight; the next dock sections require another lossless packing pass. Full game remains work in progress.
+**Current build:** A held directional charge and released projectile cut the source cargo rope; a sword tap or missed cast does not. The camera follows the real falling net, the creature dives, and Sia can return by the hanging ladder to cross the opened dock, earn the third skull through strike/contact, backtrack and cold reopen the save. Actual source actors and water remain independently animated. v0.101 recovers 111,616 net cartridge bytes with exact four-phase water reconstruction; the entire native 60-frame opening sequence is unchanged. [Current native animation proof](proof/v0.101/). Full game remains work in progress.
 
 Next: the source barrel walkway, next gem and subsequent cargo platforms. No invented ending.
 

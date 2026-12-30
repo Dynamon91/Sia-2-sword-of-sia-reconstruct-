@@ -53,3 +53,7 @@ The native right-dock controller case continues from the genuine prior v0.98 ear
 
 
 v0.100 adds an exact linked pan/fixed bank audit and controller-driven magic/rope/creature sequence, third skull contact, reverse descent, opened dock and cold-save regression.
+
+## v0.101 exact opening packing
+
+The linked opening base, index/value halfwords and phase offsets decode to all four historical source pages exactly. Palette usage audits still count the original decoded phases rather than index data. Native controller-driven entry compares 60 full screen hashes and four individual water phase hashes to v0.100 from the same earned save. No test is skipped.

@@ -147,6 +147,7 @@ tests=(
   test_marine_v98_upper
   test_marine_v99_right
   test_marine_v100_cargo
+  test_marine_v101_opening
   test_bayou_v83_mist
   test_mountain_v84_flock
 )
