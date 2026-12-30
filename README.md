@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.115
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.116
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -18,6 +18,8 @@
 **Current build:** The supplied Marine Village footage is playable through its actual source-supported conclusion: final crate and hut, both dialogue pages, victory and dynamic results. The source route reaches 23 gems and a 93 rating; both optional source pickups make 25 and 95 possible. Native time is player-driven and cold results persist. Six original ground-death cels, authentic life tally, genuine damage/fall, checkpoint and retry are independently tested. The results artwork is directly recovered from the supplied video with actual numeric values drawn at runtime. No boss fight is shown in this source and none has been invented.
 
 **v0.115 visual contact refinement:** Source-measured grounded rider placement on Marine Village’s rowboat and Mountain Tops’ moving decks. The original sprites now meet the visible deck interior instead of floating above the rim, preserving all logical terrain/landing, airborne, save and carry behavior. [Actual native before/after gallery](proof/v0.115/Lady-Sia-2-v0.115-native-contact-proof.png) · [Contact audit](proof/v0.115/).
+
+**v0.116 sprite matte cleanup:** 26 source-confirmed stray background pixels removed from four grounded Marine death poses, without changing any other native frame pixel. [Actual mGBA before/after details](proof/v0.116/Lady-Sia-2-v0.116-native-fringe-proof.png).
 
 **Next:** additional footage of the following level is required. The entire game is not finished; the native cartridge is nearly full and further lossless storage recovery will be needed before expansion.
 

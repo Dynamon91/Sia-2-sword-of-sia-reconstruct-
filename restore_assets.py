@@ -1107,3 +1107,14 @@ with zipfile.ZipFile(BytesIO(v115delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.115 source-measured visual carrier contact.')
+
+# v0.116 source-supported ground-death matte cleanup.
+v116parts=['v0.116-delta.part-0000']
+v116delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v116parts)
+assert len(v116delta)==19444 and hashlib.sha256(v116delta).hexdigest()=='3cd49a53c6ac927b44ad3cfa6f7049696746f3e1c4ce3fcb91136772c11d838b'
+with zipfile.ZipFile(BytesIO(v116delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.116 source-backed sprite matte cleanup.')
