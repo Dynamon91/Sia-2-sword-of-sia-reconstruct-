@@ -1129,3 +1129,14 @@ with zipfile.ZipFile(BytesIO(v117delta)) as z:
     extract_checkpoint(z)
 runpy.run_path(str(base/'cinematic/packed_v117/prepare.py'))
 print('Verified and restored v0.117 exact native intro cartridge storage recovery.')
+
+# v0.118 native campaign handoff, source Village Chief entry and actual transform audio.
+v118parts=['v0.118-delta.part-0000', 'v0.118-delta.part-0001', 'v0.118-delta.part-0002', 'v0.118-delta.part-0003', 'v0.118-delta.part-0004']
+v118delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v118parts)
+assert len(v118delta)==433730 and hashlib.sha256(v118delta).hexdigest()=='036415c2b9af5663eafa4f207fc110479c6a625462541f8f2f553417fb2ce52f'
+with zipfile.ZipFile(BytesIO(v118delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.118 source World 1 boss entry.')

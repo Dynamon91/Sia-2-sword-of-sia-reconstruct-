@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.117
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.118
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -23,7 +23,9 @@
 
 **v0.117 cartridge expansion preparation:** 672,528 more bytes recovered without altering source artwork, audio, animation timing or the game engine. Native intro validation compared all 6,426 rendered refreshes and the complete audio callback stream against v0.116, byte-for-byte; all 3,226 source frames retain their exact presentation refresh. [Actual mGBA captures and verification](proof/v0.117/).
 
-**Next:** additional footage of the following level is required. The entire game is not finished; 677,540 bytes of native cartridge space are available for the next source-supported expansion.
+**v0.118 — World 1 boss, The Village Chief (entry milestone):** Native progression from a genuine Marine Village result now reaches the Island selector, source boss map and VS marker, loading, five source dialogue pages and the source-timed transformation, including the actual supplied transformation audio. Both live and cold-clear campaign handoffs preserve earned ratings and save slots. [Actual mGBA proof](proof/v0.118/). The recording obscures part of the HUD; the concealed portions are explicitly fitted from the visible source ornaments and Chief portrait, not claimed as recovered original pixels.
+
+**Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. The Village Chief's full playable combat, arena scrolling and reward/unlock dialogue are next; the boss is not yet marked complete. 213,152 native cartridge bytes remain before further lossless storage recovery.
 
 ## Earlier gameplay
 
@@ -43,7 +45,7 @@ The goal of this project is to bring that lost experience back as faithfully as 
 
 ### The surviving footage
 
-The primary reference is authentic gameplay footage recorded and published on YouTube by **Papacube**. As far as I know, the footage documents the only known surviving playable copy to have surfaced publicly. No public ROM dump of that copy is known to me, and a public release may never happen. Even so, having genuine footage of this near-finished build is far better than having no record of it at all. It offers an invaluable opportunity to study how the game looked, played and progressed, and I am grateful to Papacube for making that footage available.
+The primary reference is authentic gameplay footage recorded and published on YouTube by **Papacube**. As far as I know, the footage documents the only known surviving playable copy to have surfaced publicly. No public ROM dump of that copy is known to me, and a public release may never happen. Even so, having genuine footage of this near-finished build is far better than having no record of it at all. It offers an invaluable opportunity to study how the game looked, played and progressed, and I am grateful to Papacube for making that footage available. Papacube (Michaël Garcini) also lists graphics work on the GBA sequel in his [public RFX professional profile](https://viadeo.journaldunet.com/p/michael-garcini-4537278). This does not imply endorsement or direct provision of the reconstruction.
 
 - [Papacube — Lady Sia 2 GBA: unreleased game overview](https://www.youtube.com/watch?v=IsTmiTFK1vk)
 - [Papacube — World 1, Level 4: The Marine Village gameplay reference](https://www.youtube.com/watch?v=J6Ew1h0FXJU)
