@@ -1096,3 +1096,14 @@ with zipfile.ZipFile(BytesIO(v114delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.114 original Marine Village finale.')
+
+# v0.115 source-measured carrier foot-contact and native isolated mask audit.
+v115parts=['v0.115-delta.part-0000', 'v0.115-delta.part-0001', 'v0.115-delta.part-0002', 'v0.115-delta.part-0003', 'v0.115-delta.part-0004', 'v0.115-delta.part-0005', 'v0.115-delta.part-0006', 'v0.115-delta.part-0007', 'v0.115-delta.part-0008', 'v0.115-delta.part-0009']
+v115delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v115parts)
+assert len(v115delta)==987621 and hashlib.sha256(v115delta).hexdigest()=='18f363e716834c12bd633ae8f9407ab17d37b33039a1fd3bb833e5e42cc886ce'
+with zipfile.ZipFile(BytesIO(v115delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.115 source-measured visual carrier contact.')
