@@ -50,3 +50,6 @@ The native upper-left route controller regression tests real airborne eighth/nin
 ## v0.99 additions
 
 The native right-dock controller case continues from the genuine prior v0.98 earned save, checks standing/vertical miss, actual airborne source orb contact, landing, source full/glow HUD and independent boat, rope and net source pixels, cold resumption, duplicate prevention, reverse jump, palette restoration and old bank identity. All 70 controller cases retained. Linked audits verify the actual compact overlapping source dictionaries and all exact previously decoded pages, new full and cropped far row banks, explicit sky repair, source native before/after mask and palette usage. No original video or additional external audio needed to build.
+
+
+v0.100 adds an exact linked pan/fixed bank audit and controller-driven magic/rope/creature sequence, third skull contact, reverse descent, opened dock and cold-save regression.

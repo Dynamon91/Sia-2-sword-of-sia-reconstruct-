@@ -170,3 +170,10 @@ Start with the genuinely earned v0.77 Mountain Tops cleared save, preserve prior
 - Real controller jump from source upper-left board to right board y−76, source orb F2276 and actual overlap, independent persisted energy and cold board anchor 19. Source full/glow HUD from F2294/F2306; exact original numeric cost unknown, fitted energy units documented. Normal backtracking preserves energy and old palette; native visuals verified.
 - F2362 actual barrel platform, F2306 source net and rope independent of static background; no automatic release or invented puzzle outcome. Source sky/cloud remnant removal across upper-left and upper-right source areas and actual moving tree registration; seven held-out source exposures improved. 52,704 bytes exact dictionary overlap without decoder or old page changes.
 - Next: actual sword swing negative, held charge F2326–2346, release F2350, projectile F2352–2356 and cargo falls F2358 onward, independent rope remains. Later source creature consequence and remaining route still WIP. No fabricated ending. [Native proof](proof/v0.99/).
+
+
+## v0.100 — Cargo consequence and newly opened lower dock (work in progress)
+
+- Actual supplied F2326–2434: held directional charge, projectile/rope contact, distinct falling net, camera down to the actual anchored creature, separately animated dive, water, and skull creature. B tap and wrong-direction cast do not release cargo. Source energy is fitted; no artificial cost prevents retry.
+- Source F2448–2528: actual reverse jump and hanging ladder descent, measured lower dock contact plane (y60 to y70), strike/contact for the third skull, genuine tally, reverse walk and cold save. The creature remains gone, rope remains cut, and prior campaign save bytes remain unchanged.
+- Source exact native bank staging and transparent OBJ crops were audited; ROM 33,551,808 bytes unpadded / 2,624 bytes free. [Actual native proof](proof/v0.100/). Physical GBA verification pending. Next: source barrel walkway, next gem and remaining footage. The game is not finished.

@@ -52,3 +52,7 @@ The observed F2256→2258 beam withdrawal is no longer a static prop: actual clo
 
 
 **v0.99:** Repeated genuine source F2186–2374 sky/cloud exposures repair upper-left and right high-camera artifacts; seven held-out source views have lower masked error (right dock source F2306: 10.17→2.69 RGB MAE). Known high flat sky rows use the actual observed source sky color where hidden, explicitly fitted; other changed pixels use repeated registered source samples. 6,273 actual same-view native changed pixels all fall inside the declared far repair/blue orb mask, and 19,164 pixels outside remain exactly identical. Corrected far suffix retains lossless native row packing and earlier low-route atlas. The actual tree patch registers to source F2306/F2362/F2374 with NCC >0.99 and independent medium-layer scrolling. No source UI/capture badge used as game art; original in-game glow retained. The source-bearing barrel platform, cargo and rope are real independent cels, not a baked frame or generated artwork.
+
+
+### v0.100 — Cargo cutaway and lower dock
+Source-registered camera, independent creature and skull actors, corrected overlay-free sky and water, and source-matched transparent OBJ crops. Actual native screenshots are preserved in [proof/v0.100](proof/v0.100/). Hidden sky/sea samples are fitted only from supplied source exposures; no claim of recovered original source code.

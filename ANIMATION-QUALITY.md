@@ -36,3 +36,7 @@ All rows remain subject to visual comparison; no claim that every missing animat
 
 
 **v0.99:** The native right-dock crossing is interactive and uses real airborne collision, not a scripted jump. The actual source blue orb has independent contact and persistence; its two observed source energy HUD cels transition once into the sustained glow, not an invented repeated animation. Source net, rope and barrel platform are independent layers; the later actual charge/release and falling net cels remain the next implementation. Source high scenery scrolls in separately measured far/mid planes. Earlier controls and native animations retained.
+
+
+### v0.100 — Cargo and source creature
+Native held/released magic, moving projectile, independent falling cargo positions, source camera and creature dive. Actual source lower encounter has strike, contact, sparkle and saved tally.

@@ -37,6 +37,13 @@ python3 qa/audit_safe_banks_v93.py
 python3 qa/audit_marine_tower_v93.py
 python3 qa/audit_marine_cutaway_v94.py
 python3 qa/audit_marine_fourth_v95.py
+python3 qa/audit_marine_bridge_v96.py
+python3 qa/audit_far_v97.py
+python3 qa/audit_marine_hanging_v97.py
+python3 qa/audit_marine_upper_v98.py
+python3 qa/audit_marine_right_v99.py
+python3 qa/audit_marine_cargo_v100.py
+python3 qa/audit_marine_pan_v100.py
 python3 qa/audit_menu_index_v90.py
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_tray_state.c -o build/audit-marine-tray-state && build/audit-marine-tray-state
 python3 qa/audit_v86_hut.py
@@ -135,6 +142,11 @@ tests=(
   test_marine_v93_third
   test_marine_v94_creature
   test_marine_v95_fourth
+  test_marine_v96_route
+  test_marine_v97_hanging
+  test_marine_v98_upper
+  test_marine_v99_right
+  test_marine_v100_cargo
   test_bayou_v83_mist
   test_mountain_v84_flock
 )
@@ -153,6 +165,8 @@ for t in "${tests[@]}"; do
 done
 python3 qa/audit_mountain_v77_chain.py finish
 python3 qa/audit_marine_v85_native.py
+python3 qa/audit_foliage_v98_native.py
+python3 qa/audit_cloud_v99_native.py
 python3 qa/audit_mountain_v74_native.py build/ci-logs/test_mountain_v69_final_cables.log
 python3 qa/audit_mountain_v76_native.py build/ci-logs/test_mountain_v69_final_cables.log
 echo "PASS: current native GBA reconstruction and save regressions"

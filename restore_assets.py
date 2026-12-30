@@ -922,3 +922,14 @@ with zipfile.ZipFile(BytesIO(v99delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.99 native right dock, source blue energy, shared dictionaries and high sky correction.')
+
+# v0.100 cargo, source creature consequence and actual lower dock.
+v100parts=['v0.100-delta.part-0000', 'v0.100-delta.part-0001', 'v0.100-delta.part-0002']
+v100delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v100parts)
+assert len(v100delta)==309938 and hashlib.sha256(v100delta).hexdigest()=='32207f6ab792ef8a91c283130668f7ce37beabbeacf6795145d410b88b968b4a'
+with zipfile.ZipFile(BytesIO(v100delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.100 cargo, native camera and creature sequence, lower dock and saved third skull.')

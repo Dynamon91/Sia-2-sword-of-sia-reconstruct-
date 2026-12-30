@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.99
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.100
 
-## Latest gameplay — Marine Village (v0.99)
+## Latest gameplay — Marine Village (v0.100)
 
-| Actual blue energy pickup | Real upper-right dock |
+| Source charged magic and suspended cargo | Native cargo-triggered creature dive |
 | :---: | :---: |
-| ![Native blue orb acquired in midair](proof/v0.99/orb-contact.png) | ![Actual native right dock and source cargo](proof/v0.99/right-board-landed.png) |
-| **Source sky before correction (v0.98)** | **Same native view after correction (v0.99)** |
-| ![Actual previous mGBA high dock](proof/v0.99/upper-left-before-v98.png) | ![Actual native repaired sky and blue orb](proof/v0.99/upper-left-before-jump.png) |
+| ![Native charge pose and rope](proof/v0.100/actual-source-right-charge.png) | ![Actual native animated creature dive](proof/v0.100/fixed-creature-dive.png) |
+| **Newly opened lower dock** | **Third source skull collected** |
+| ![Native cleared dock and third skull encounter](proof/v0.100/third-skull-before-strike.png) | ![Real native third skull collection](proof/v0.100/third-skull-source-contact.png) |
 
-*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [Full v0.99 emulator proof gallery](proof/v0.99/).
+*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [Full v0.100 emulator proof gallery](proof/v0.100/).
 
-**Current build:** Sia can genuinely jump across the upper dock and collect the source blue energy orb in midair, land on the right board, save and return in either direction. The original source full/glowing energy UI is independently rendered and the source barrel platform, suspension rope and cargo are visible. Repeated original source exposures correct high sky/cloud leftovers and register the actual tree to its own scrolling layer. Shared source dictionaries recover 52,704 bytes with all decoded pages identical. The native regression suite now contains 70 controller test cases. [Previous GitHub Actions #251 — passed](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/52631011528).
+**Current build:** A held directional charge and released projectile cut the source cargo rope; a sword tap or missed cast does not. The camera follows the real falling net, the creature dives, and Sia can return by the hanging ladder to cross the opened dock, earn the third skull through strike/contact, backtrack and cold reopen the save. Actual source actors and water remain independently animated. The cartridge space budget is tight; the next dock sections require another lossless packing pass. Full game remains work in progress.
 
-Next: the source charge/release, projectile-triggered cargo release, and following creature sequence. This is still a work in progress.
+Next: the source barrel walkway, next gem and subsequent cargo platforms. No invented ending.
 
 ## Earlier gameplay
 
