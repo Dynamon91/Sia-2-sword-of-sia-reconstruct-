@@ -65,6 +65,7 @@ python3 qa/audit_marine_v114.py
 python3 qa/audit_boss_v118.py
 python3 qa/audit_boss_v119.py
 python3 qa/audit_boss_v120.py
+python3 qa/audit_boss_v121.py
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_boss_v120_save.c -o build/audit-boss-v120-save
 build/audit-boss-v120-save
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_v104_geometry.c -o build/audit-marine-v104-geometry
@@ -196,6 +197,7 @@ tests=(
   test_boss_v118_entry
   test_boss_v119_fight
   test_boss_v120_reward
+  test_boss_v121_chief
   test_bayou_v83_mist
   test_mountain_v84_flock
 )

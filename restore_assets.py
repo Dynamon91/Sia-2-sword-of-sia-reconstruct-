@@ -1173,3 +1173,14 @@ with zipfile.ZipFile(BytesIO(v120delta)) as z:
     extract_checkpoint(z)
 runpy.run_path(str(base/'cinematic/packed_v120/prepare.py'))
 print('Verified and restored v0.120 native Village Chief reward and unlock.')
+
+# v0.121 source-supported Chief low sweep/recovery and exact packed arena assets.
+v121parts=['v0.121-delta.part-0000', 'v0.121-delta.part-0001', 'v0.121-delta.part-0002', 'v0.121-delta.part-0003', 'v0.121-delta.part-0004', 'v0.121-delta.part-0005', 'v0.121-delta.part-0006']
+v121delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v121parts)
+assert len(v121delta)==620030 and hashlib.sha256(v121delta).hexdigest()=='9f317ded4d742652596f46ef86adc655f31064bd330571044bb5e10197b0b15e'
+with zipfile.ZipFile(BytesIO(v121delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.121 source Chief sweep and recovery cels.')
