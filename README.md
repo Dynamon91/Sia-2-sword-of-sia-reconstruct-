@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.106
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.107
 
-## Latest gameplay — Marine Village (v0.106)
+## Latest gameplay — Marine Village (v0.107)
 
-| Airborne twelfth gem | Original barrel landing |
+| Sia's conversation | Orange runner's response |
 | :---: | :---: |
-| ![Twelfth gem collected](proof/v0.106/gem12-air.png) | ![Barrel landing](proof/v0.106/barrel-landing.png) |
-| **Cargo hut** | **Checkpoint restored** |
-| ![Cargo hut](proof/v0.106/hut-approach.png) | ![Checkpoint cold restart](proof/v0.106/checkpoint-cold.png) |
+| ![Sia's original dialogue](proof/v0.107/sia-dialogue.png) | ![Runner's original response](proof/v0.107/runner-dialogue.png) |
+| **First pursuit gap** | **Thirteenth gem and first board** |
+| ![First pursuit gap](proof/v0.107/first-gap-edge.png) | ![First board landing](proof/v0.107/board-landing.png) |
 
-*Actual native 240×160 mGBA captures.* [Full v0.106 native proof gallery](proof/v0.106/). [Previous high ledge and orb](proof/v0.105/).
+*Actual native 240×160 mGBA captures.* [Full v0.107 native proof gallery](proof/v0.107/). [Previous lower cargo checkpoint](proof/v0.106/).
 
-**Current build:** Marine Village now continues from the upper barrel to the lower cargo dock, airborne twelfth gem, optional heart and first verified checkpoint. The flag animates independently, the source brightness flash is timed to the recording, and the checkpoint survives an actual water fall, life loss, warm retry and cold restart. Later registered source views recover exposed sky behind recording overlays without carrying the overlay into gameplay.
+**Current build:** The Marine Village now continues through the original conversation, source orange runner chase, cargo barrel and first pursuit gap. Two source portrait/text pages use native sprites; the runner uses six independently recovered source cels. The thirteenth green gem is obtained in mid-air before landing on the source board. A genuine reverse jump, deliberate gap fall, life loss, and warm/cold checkpoint rollback have been verified. The next board and green gem are visible from the genuine source footage; their traversal remains work in progress.
 
-Next: the source conversation with the orange runner and the ensuing chase. The reconstruction remains work in progress.
+Next: continue the source pursuit through the following gap and boards, with further source-backed animation, collision and scenery refinement.
 
 ## Earlier gameplay
 

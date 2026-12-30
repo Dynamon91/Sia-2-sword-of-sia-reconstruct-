@@ -999,3 +999,14 @@ with zipfile.ZipFile(BytesIO(v106delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.106 source cargo dock and checkpoint.')
+
+# v0.107 authentic dialogue and first pursuit.
+v107parts=['v0.107-delta.part-0000']
+v107delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v107parts)
+assert len(v107delta)==137609 and hashlib.sha256(v107delta).hexdigest()=='7eb9e47493a810fbdefc7aa370a606a86d701cc2643846028dcf6b962c954fe8'
+with zipfile.ZipFile(BytesIO(v107delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.107 source dialogue and first pursuit.')
