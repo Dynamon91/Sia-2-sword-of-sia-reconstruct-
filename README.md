@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.112
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.113
 
-## Latest gameplay — Marine Village (v0.112)
+## Latest gameplay — Marine Village (v0.113)
 
-| Original elevated plank | Ringed barrel |
+| Optional source pickup | Original double-rope dock |
 | :---: | :---: |
-| ![Upper board](proof/v0.112/upper-board.png) | ![Ringed barrel](proof/v0.112/ringed-barrel.png) |
-| **Source recorded twentieth green gem** | **Cold resume at second platform** |
-| ![Source route count](proof/v0.112/source-recorded-twentieth.png) | ![Cold resume](proof/v0.112/cold-second-platform.png) |
+| ![Third platform](proof/v0.113/third-platform-optional.png) | ![Double-rope dock](proof/v0.113/double-rope-deck.png) |
+| **Source recorded twenty-first green gem** | **Cold resume at sixth platform** |
+| ![Source route count](proof/v0.113/source-recorded-twenty-first.png) | ![Cold resume](proof/v0.113/cold-sixth-platform.png) |
 
-*Actual native 240×160 mGBA captures.* [Full v0.112 emulator proof](proof/v0.112/), [previous cargo pursuit](proof/v0.111/).
+*Actual native 240×160 mGBA captures.* [Full v0.113 emulator proof](proof/v0.113/), [previous curved dock pursuit](proof/v0.112/).
 
-**Current build:** Original elevated plank, ringed barrel, curved dock and two isolated platforms now support native traversal, solid prop collision and reverse jumps, with the source green gem, source twenty-gem and optional twenty-one-gem routes. Actual fall and warm/cold checkpoint restoration are independently tested. Source upright wreck and blue hull exposures are registered on their own scrolling layer.
+**Current build:** Third–sixth isolated platforms, the double-rope dock and two source green gems now support genuine traversal, reverse jumps, cold saves and actual fall/checkpoint recovery. Both original optional misses reproduce the recorded twenty-one-gem route; the complete optional route reaches twenty-three. An inherited sky stripe was removed using independently registered actual source exposures.
 
-Next: further isolated platforms and remaining source gems, then the actual recorded confrontation. No unseen boss outcome or level clear is claimed.
+Next: the final source crate, hut, both recorded dialogue pages, source victory and observed results. Direct review confirms those results are present at the end of the video; no unseen boss fight or later level is claimed.
 
 ## Earlier gameplay
 

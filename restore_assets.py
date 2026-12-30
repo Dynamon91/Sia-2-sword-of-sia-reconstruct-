@@ -1065,3 +1065,14 @@ with zipfile.ZipFile(BytesIO(v112delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.112 source curved dock pursuit.')
+
+# v0.113 source final pursuit boards and sky repair.
+v113parts=['v0.113-delta.part-0000', 'v0.113-delta.part-0001']
+v113delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v113parts)
+assert len(v113delta)==158193 and hashlib.sha256(v113delta).hexdigest()=='aeaf391b1c98988fa4970ceaf699d4d453517177065f258e922bade51ee1d6a2'
+with zipfile.ZipFile(BytesIO(v113delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.113 original final pursuit boards.')
