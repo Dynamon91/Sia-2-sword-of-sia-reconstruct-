@@ -66,6 +66,7 @@ python3 qa/audit_boss_v118.py
 python3 qa/audit_boss_v119.py
 python3 qa/audit_boss_v120.py
 python3 qa/audit_boss_v121.py
+python3 qa/audit_static_cards_v122.py
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_boss_v120_save.c -o build/audit-boss-v120-save
 build/audit-boss-v120-save
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_v104_geometry.c -o build/audit-marine-v104-geometry
@@ -224,4 +225,5 @@ python3 qa/audit_mountain_v109_native.py
 python3 qa/audit_contact_v115.py
 python3 qa/audit_visual_v116.py
 python3 qa/audit_boss_v118_hud_native.py
+python3 qa/audit_static_cards_v122_native.py
 echo "PASS: current native GBA reconstruction and save regressions"

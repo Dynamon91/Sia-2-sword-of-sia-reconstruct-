@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.121
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.122
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -38,6 +38,12 @@
 | Original-style low kick | Grounded recovery |
 | :---: | :---: |
 | ![Chief low sweep](proof/v0.121/right-sweep.png) | ![Chief recovery](proof/v0.121/right-recovery.png) |
+
+**v0.122 — lossless cartridge recovery:** Seven static loading, map and results cards now use the existing native dictionary and BIOS LZ77 renderers. They preserve all original RGB555 source pixels, dynamic result digits, and the measured loading display duration. 366,776 net bytes were recovered, leaving 378,548 free bytes for further boss content. [Actual native emulator verification](proof/v0.122/). This storage-only milestone adds no new music or speculative content.
+
+| Source loading | Source results |
+| :---: | :---: |
+| ![Loading](proof/v0.122/audit-loading.png) | ![Mountain Tops results](proof/v0.122/mountain-v69-source-native-results.png) |
 
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
@@ -93,7 +99,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1 boss — The Village Chief | Playable through original reward and persistent Super Sia unlock; additional fight animation and battle music remain WIP |
 | Worlds 2–4 and ending | Pending reconstruction |
 
-**Latest gameplay milestone: v0.121 (World 1 boss source combat animation refinement).** The four regular stages of World 1 are playable through their source-supported results, and the Chief encounter now supports genuine loss/retry, victory, original dialogue and a durable unlock. Further source animation and audio refinements are planned before calling the fight finished. The full game remains work in progress.
+**Latest gameplay milestone: v0.121 (World 1 boss source combat animation refinement); v0.122 recovers cartridge space losslessly.** The four regular stages of World 1 are playable through their source-supported results, and the Chief encounter now supports genuine loss/retry, victory, original dialogue and a durable unlock. Further source animation and audio refinements are planned before calling the fight finished. The full game remains work in progress.
 
 - [Actual native emulator proof (v0.114)](proof/v0.114/) · [Previous milestone (v0.113)](proof/v0.113/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)

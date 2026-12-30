@@ -1184,3 +1184,15 @@ with zipfile.ZipFile(BytesIO(v121delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.121 source Chief sweep and recovery cels.')
+
+# v0.122 lossless packing of seven static original source cards.
+v122parts=['v0.122-delta.part-0000', 'v0.122-delta.part-0001']
+v122delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v122parts)
+assert len(v122delta)==149337 and hashlib.sha256(v122delta).hexdigest()=='52e9611bba7a6668d03f873c67d879d58a334ea4bf909ab132dd4b90ee593015'
+with zipfile.ZipFile(BytesIO(v122delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+runpy.run_path(str(base/'level4_data/static-v122/prepare.py'))
+print('Verified and restored v0.122 lossless static source cards.')
