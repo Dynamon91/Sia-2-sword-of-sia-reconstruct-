@@ -25,7 +25,7 @@
 
 **v0.118 — World 1 boss, The Village Chief (entry milestone):** Native progression from a genuine Marine Village result now reaches the Island selector, source boss map and VS marker, loading, five source dialogue pages and the source-timed transformation, including the actual supplied transformation audio. Both live and cold-clear campaign handoffs preserve earned ratings and save slots. [Actual mGBA proof](proof/v0.118/). The recording obscures part of the HUD; the concealed portions are explicitly fitted from the visible source ornaments and Chief portrait, not claimed as recovered original pixels.
 
-**Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. The Village Chief's full playable combat, arena scrolling and reward/unlock dialogue are next; the boss is not yet marked complete. 213,152 native cartridge bytes remain before further lossless storage recovery.
+**Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. The Village Chief's full playable combat, arena scrolling and reward/unlock dialogue are next; the boss is not yet marked complete. 214,368 native cartridge bytes remain before further lossless storage recovery.
 
 ## Earlier gameplay
 

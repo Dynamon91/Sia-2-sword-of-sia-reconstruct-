@@ -1,0 +1,66 @@
+{
+  "boss-v118-back-to-marine.png": {
+    "changed": 0,
+    "outside_sha256": "b2731cbf40f4f8ba9a49f425fc81b3c3078140de4dc08383d1fc66b5f457b8f1"
+  },
+  "boss-v118-chief-selection.png": {
+    "changed": 0,
+    "outside_sha256": "2cce1ae2b1a4d9fb61d9c7a26720d247ac46cfb74bec2bf5cf260a6fe8d8d8f5"
+  },
+  "boss-v118-dialogue-0.png": {
+    "changed": 1736,
+    "outside_sha256": "d16497eb8e61be15419f23e9f20f39e58053ae1dd4baa39b38ff421201d59a01"
+  },
+  "boss-v118-dialogue-1.png": {
+    "changed": 1736,
+    "outside_sha256": "8f3c04d67a906ac15065731fbd0d3d666240850006d9b67789f4727c671e9515"
+  },
+  "boss-v118-dialogue-2.png": {
+    "changed": 1736,
+    "outside_sha256": "dfa438f86a7552935c4238b775bb251b2b15cc115af6255df03d440a5cc5d6d8"
+  },
+  "boss-v118-dialogue-3.png": {
+    "changed": 1736,
+    "outside_sha256": "34b7f926e769ae35979dd1d628a6a57e1212141d3ad54f00546e60b297ef3525"
+  },
+  "boss-v118-dialogue-4.png": {
+    "changed": 1736,
+    "outside_sha256": "96c41ecc36a9790501e6825b58f0866d3a46f98d9557cad886913360f71ffe17"
+  },
+  "boss-v118-island.png": {
+    "changed": 0,
+    "outside_sha256": "1eb7955292f69190800697eaca5fa85018461255bb60ca374200a7a33ddb494d"
+  },
+  "boss-v118-loading.png": {
+    "changed": 0,
+    "outside_sha256": "f404b61e2380fe714f1f81b39cd64de54e5845898b7c79f8753dfbd3fb86376a"
+  },
+  "boss-v118-marine-earned-map.png": {
+    "changed": 0,
+    "outside_sha256": "b2731cbf40f4f8ba9a49f425fc81b3c3078140de4dc08383d1fc66b5f457b8f1"
+  },
+  "boss-v118-transform-13.png": {
+    "changed": 1736,
+    "outside_sha256": "0cab30f1bd5a4ce8e592d623a916e8896809d70993c6f6d81d17a979304ad9fd"
+  },
+  "boss-v118-transform-17.png": {
+    "changed": 1736,
+    "outside_sha256": "d6381912cc06bba7a71b2143a647baf168242cb3fba021124edfc7596e2b7993"
+  },
+  "boss-v118-transform-4.png": {
+    "changed": 1736,
+    "outside_sha256": "92aaf74b517c4f1d8e2b873d88b4cf0a1ca6cbb6db44f87a4916776a5d9685a9"
+  },
+  "boss-v118-transform-8.png": {
+    "changed": 1736,
+    "outside_sha256": "3bbb5f8c7eb85a8b1ce3de79a967a901fedb81fb50b75d46ec71677fc75c1843"
+  },
+  "boss-v118-transformed-confrontation.png": {
+    "changed": 1736,
+    "outside_sha256": "d6381912cc06bba7a71b2143a647baf168242cb3fba021124edfc7596e2b7993"
+  },
+  "boss-v118-zoom-start.png": {
+    "changed": 0,
+    "outside_sha256": "dce0e3b7edc1e15d623a4063f2bb3016806001a5b0842222135a3dfde3737a4a"
+  }
+}

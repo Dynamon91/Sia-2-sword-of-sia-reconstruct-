@@ -215,4 +215,5 @@ python3 qa/audit_mountain_v76_native.py build/ci-logs/test_mountain_v69_final_ca
 python3 qa/audit_mountain_v109_native.py
 python3 qa/audit_contact_v115.py
 python3 qa/audit_visual_v116.py
+python3 qa/audit_boss_v118_hud_native.py
 echo "PASS: current native GBA reconstruction and save regressions"

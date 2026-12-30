@@ -1140,3 +1140,13 @@ with zipfile.ZipFile(BytesIO(v118delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.118 source World 1 boss entry.')
+
+# v0.118 HUD refinement: source-bounded concealed ornament repair.
+v118hud=(base/'checkpoint'/'v0.118-hud-delta.part-0000').read_bytes()
+assert len(v118hud)==45489 and hashlib.sha256(v118hud).hexdigest()=='7e0e0100884f2beb69ec96affedabbff717344d366d9feefe2c561f43645eeb3'
+with zipfile.ZipFile(BytesIO(v118hud)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.118 refined source-bounded HUD.')

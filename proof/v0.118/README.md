@@ -22,7 +22,7 @@ earned result, rather than substituting the recorded 93 rating or 01:46.
   timing are audited.
 * The recording obscures part of the top HUD. The visible original artwork
   is preserved below the bounded repair mask; concealed pixels are fitted
-  using the visible source HUD ornaments and actual Chief dialogue portrait.
+  using the visible source HUD ornaments and actual Chief dialogue portrait. The refined HUD avoids duplicate reflected shapes; 10 real native captures change only 1,736 pixels each inside the bounded recording-obscured region, and six other captures remain byte-identical. All 16 retain identical pixels outside the repair mask.
 
 The boss battle controls, approach scrolling, complete combat animation,
 boss health/damage/retry, and the post-battle reward dialogue are **not yet
