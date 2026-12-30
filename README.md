@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.110
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.111
 
-## Latest gameplay — Marine Village (v0.110)
+## Latest gameplay — Marine Village (v0.111)
 
-| Fifth pursuit board | Raised platform |
+| Original first crate | Lower cargo deck |
 | :---: | :---: |
-| ![Fifth board](proof/v0.110/fifth-board.png) | ![Raised board](proof/v0.110/raised-board.png) |
-| **Original net pursuit** | **Blue orb and source ramp** |
-| ![Original net deck](proof/v0.110/recorded-route-sixteenth.png) | ![Source ramp cold resume](proof/v0.110/cold-ramp.png) |
+| ![First crate](proof/v0.111/crate1.png) | ![Lower deck](proof/v0.111/lower-deck.png) |
+| **Source recorded nineteenth green gem** | **Cold resume at fourth crate** |
+| ![Source route count](proof/v0.111/source-recorded-nineteenth.png) | ![Cold resume](proof/v0.111/cold-crate4.png) |
 
-*Actual native 240×160 mGBA captures.* [Full v0.110 native proof gallery](proof/v0.110/). [Previous lossless space recovery](proof/v0.109/), which preserved all compared native graphics, and [previous boards and gems](proof/v0.108/).
+*Actual native 240×160 mGBA captures.* [Full v0.111 native proof gallery](proof/v0.111/). [Previous net bridge pursuit](proof/v0.110/) and [lossless space recovery](proof/v0.109/).
 
-**Current build:** The Marine Village pursuit reaches the fifth board, raised platform, original rope net bridge and its sloped end. Both green gems and the optional animated source blue orb are native pickups; the recorded sixteen-gem route is also possible by missing the first optional green. All three reverse jumps, cold persistence and genuine checkpoint rollback have been tested. Source foliage/wreck, fine original nets and exact source-derived blue sky are independently layered; source-only repair masks remove the prior sky stripe and recover the continuous wreck. The next original crate dock is visible; traversal remains work in progress.
+**Current build:** The Marine Village pursuit reaches the four source cargo crates and barrel, with solid sides, genuine top landings, lower deck drops, the three original green gems and optional heart. The recorded nineteen-gem route and optional twenty-gem route are both playable; reverse traversal, cold persistence and genuine checkpoint rollback have been tested. Source canopy, derelict hull, rope and wooden decks use independently registered footage observations. Hidden cells remain fitted rather than falsely claimed recovered exact.
 
-Next: the source cargo crate route, further pursuit and the actual recorded confrontation. No unseen boss outcome or level-clear is claimed.
+Next: the elevated original platform and further pursuit, followed by the recorded confrontation. No unseen boss outcome or level-clear is claimed.
 
 ## Earlier gameplay
 

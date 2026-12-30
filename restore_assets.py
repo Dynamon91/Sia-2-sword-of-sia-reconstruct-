@@ -1043,3 +1043,14 @@ with zipfile.ZipFile(BytesIO(v110delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.110 source original net pursuit.')
+
+# v0.111 source cargo pursuit.
+v111parts=['v0.111-delta.part-0000', 'v0.111-delta.part-0001']
+v111delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v111parts)
+assert len(v111delta)==165773 and hashlib.sha256(v111delta).hexdigest()=='32332cc9e19eeb65367f5a46e6fe70c5ce0ebae65401af6cde18350154f98e84'
+with zipfile.ZipFile(BytesIO(v111delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.111 source cargo pursuit.')
