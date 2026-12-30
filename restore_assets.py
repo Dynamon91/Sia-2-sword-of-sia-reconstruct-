@@ -1010,3 +1010,14 @@ with zipfile.ZipFile(BytesIO(v107delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.107 source dialogue and first pursuit.')
+
+# v0.108 source next pursuit boards and middle island.
+v108parts=['v0.108-delta.part-0000']
+v108delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v108parts)
+assert len(v108delta)==117583 and hashlib.sha256(v108delta).hexdigest()=='88ecf6bd38fc4de9415c069a27460c3b19739516994b29b01e537ed2a51ed9bb'
+with zipfile.ZipFile(BytesIO(v108delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.108 source next pursuit boards and island.')

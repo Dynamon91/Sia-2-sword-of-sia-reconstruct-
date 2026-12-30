@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.107
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.108
 
-## Latest gameplay — Marine Village (v0.107)
+## Latest gameplay — Marine Village (v0.108)
 
-| Sia's conversation | Orange runner's response |
+| Fourteenth green gem | Third pursuit board |
 | :---: | :---: |
-| ![Sia's original dialogue](proof/v0.107/sia-dialogue.png) | ![Runner's original response](proof/v0.107/runner-dialogue.png) |
-| **First pursuit gap** | **Thirteenth gem and first board** |
-| ![First pursuit gap](proof/v0.107/first-gap-edge.png) | ![First board landing](proof/v0.107/board-landing.png) |
+| ![Fourteenth green gem](proof/v0.108/green-gem14-air.png) | ![Third board landing](proof/v0.108/third-board.png) |
+| **Fifteenth green gem** | **Fourth pursuit board** |
+| ![Fifteenth green gem](proof/v0.108/green-gem15-air.png) | ![Fourth board cold resume](proof/v0.108/cold-fourth-board.png) |
 
-*Actual native 240×160 mGBA captures.* [Full v0.107 native proof gallery](proof/v0.107/). [Previous lower cargo checkpoint](proof/v0.106/).
+*Actual native 240×160 mGBA captures.* [Full v0.108 native proof gallery](proof/v0.108/). [Previous original conversation and first gap](proof/v0.107/).
 
-**Current build:** The Marine Village now continues through the original conversation, source orange runner chase, cargo barrel and first pursuit gap. Two source portrait/text pages use native sprites; the runner uses six independently recovered source cels. The thirteenth green gem is obtained in mid-air before landing on the source board. A genuine reverse jump, deliberate gap fall, life loss, and warm/cold checkpoint rollback have been verified. The next board and green gem are visible from the genuine source footage; their traversal remains work in progress.
+**Current build:** The Marine Village pursuit now includes two additional source gaps, the fourteenth and fifteenth green gems, source third and fourth board contacts, independently recovered leafy island, original mooring posts and far-layer cleanup. Both reverse jumps, persistent pickups, deliberate water fall and warm/cold checkpoint restoration have been verified with real controller input. The following original board and raised deck are visible; their traversal remains work in progress.
 
-Next: continue the source pursuit through the following gap and boards, with further source-backed animation, collision and scenery refinement.
+Next: the source fifth board, elevated rope bridge and subsequent pursuit. No later level-clear or ending is claimed.
 
 ## Earlier gameplay
 
