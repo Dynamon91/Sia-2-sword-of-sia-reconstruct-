@@ -1207,3 +1207,14 @@ with zipfile.ZipFile(BytesIO(v123delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.123 source boss audio loop and native event mixer.')
+
+# v0.124 actual source kick/spin and distinct Chief diagonal strike.
+v124parts=['v0.124-delta.part-0000']
+v124delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v124parts)
+assert len(v124delta)==29287 and hashlib.sha256(v124delta).hexdigest()=='117e429509523d26796c6c865f5293893642af1d27e815f0843e4cf10a5044e7'
+with zipfile.ZipFile(BytesIO(v124delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.124 original source combat sequence cels.')
