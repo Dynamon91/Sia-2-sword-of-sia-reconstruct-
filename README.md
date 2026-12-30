@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.104
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.105
 
-## Latest gameplay — Marine Village (v0.104)
+## Latest gameplay — Marine Village (v0.105)
 
-| Actual crate hang and pull-up | Upper guard deck landing |
+| High ledge hang | Source pull-up |
 | :---: | :---: |
-| ![Native crate climb](proof/v0.104/pull-2.png) | ![Native upper board](proof/v0.104/upper-board-land.png) |
-| **Fourth skull collected** | **Eleventh gem acquired in the air** |
-| ![Native fourth skull](proof/v0.104/fourth-skull.png) | ![Actual airborne eleventh gem](proof/v0.104/eleventh-gem-airborne.png) |
+| ![High ledge hang](proof/v0.105/hang.png) | ![Source pull-up](proof/v0.105/pull-2.png) |
+| **Blue orb collected** | **Upper barrel deck** |
+| ![Actual blue orb](proof/v0.105/blue-orb.png) | ![Upper barrel deck](proof/v0.105/high-barrel-right.png) |
 
-*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [Full v0.104 native proof gallery](proof/v0.104/). [Previous lower dock gameplay](proof/v0.102/). [Lossless cartridge optimization](proof/v0.103/).
+*Actual native 240×160 mGBA captures.* [Full v0.105 native proof gallery](proof/v0.105/). [Previous guard deck](proof/v0.104/).
 
-**Current build:** The Marine Village extends through the observed source crate hang, pull-up, upper guard platform, independent archer combat and fourth skull, followed by the elevated eleventh green gem. The player can release/regrab, jump, reverse, save and reopen the new contact tiers. The source companion, near cargo and separately scrolling scenery remain independent. Actual projectile and body collision, HP damage, hurt animation, and jumping near-miss are verified. Fitted hidden source regions are documented; the original game's code remains unavailable.
+**Current build:** The Marine Village now extends through the observed high ledge, four source pull poses, blue orb and upper barrel deck. The player can hang, release, regrab, climb, reverse and resume from a genuine saved crest. Walking underneath does not grant the orb; genuine contact grants energy without duplicate awards. The higher camera preserves the preceding far atlas and sparse source layers.
 
-Next: the actual upper barrel ledge, blue orb and remaining source cargo route. The project is still work in progress. No invented ending.
+Next: the source departure from the upper barrel, lower cargo route and checkpoint. The reconstruction remains work in progress.
 
 ## Earlier gameplay
 
