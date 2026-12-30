@@ -1,0 +1,14 @@
+{
+  "barrel-landing.png": "75563d952c9779b7a2fa8d5c70afcbfee688d598cff030037b1731929cf96369",
+  "barrel-return.png": "f9162d7b3b72fbbfb1aa7fc655da4737658842ab3d513bb3d707eb9ac2bbe0c9",
+  "checkpoint-cold-retry.png": "a938f216d6eb3be7a7bfa1077d6655528a9b85c104c3f12eb2a8769dc4db9603",
+  "checkpoint-cold.png": "a90403780f7783dca8f3198ef8ef907033aab3b4acd04da498a4cf1ef6c8562d",
+  "checkpoint-set.png": "236793d33548fa5022b22d502ae8b147c6b2229b05d2f135bf79bae22153de50",
+  "checkpoint-warm-retry.png": "a938f216d6eb3be7a7bfa1077d6655528a9b85c104c3f12eb2a8769dc4db9603",
+  "gem12-air.png": "721caf19207b37fcec91166e779adc1e292806f2b1c16056b0521ec1a1f320a1",
+  "hut-approach.png": "e7334e183f364066b4b9c799a95f9e3f64dc110ce01f7b84eeb16899b0c89394",
+  "left-heart.png": "96f0f6a12bf627ceacf8ca2fba2ebb400baa7c1bf61804404fe75aa904fdcfec",
+  "left-water-fall.png": "b19d55e6b296d895a8e097085ad7487926191591259893a103104d48604e6c44",
+  "source-checkpoint-flash.png": "743acb1d86ba719db64202fff9c49bfe7d4daebee14cf41a1bc374640fc2e40a",
+  "upper-edge.png": "fed3c42c5b6217d361a6cee0303f3e1c9fcb0add16ebe87eee00016e4d1feeb2"
+}

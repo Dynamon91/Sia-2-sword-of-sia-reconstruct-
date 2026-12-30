@@ -1,0 +1,85 @@
+"""Private actual native upper barrel departure, lower hut and checkpoint."""
+from pathlib import Path
+import struct,hashlib
+P=Path(__file__).resolve().parent.parent
+s=(P/'qa/test_marine_v100_cargo.py').read_text();s=s.split('def planes():')[0].replace("data=(P/'qa/marine-v99-earned.srm').read_bytes()","data=(P/'qa/marine-v105-earned.srm').read_bytes()")
+exec(compile(s,str(P/'qa/test_marine_v100_cargo.py'),'exec'))
+assert hashlib.sha256(data).hexdigest()=='3219cd756334aa26bbe15a8948cb60429ee7478a5abea2d6572139a99eb36dc6'
+def st106():
+ ptr=core.retro_get_memory_data(2) or ram_ptr
+ return dict(zip(['departure','barrel','dock','barrellands','docklands','gemgets','heartgets','checkpointuses','flash','bank','flags','cp','cpgems'],struct.unpack('<13I',C.string_at(ptr+0x480+185*4,52))))
+orig_run1=run1
+camera_steps=[];last_camera=None
+def run1(keys=()):
+ global last_camera
+ orig_run1(keys);q=telemetry()
+ if q['screen']!=29:last_camera=None;return
+ c=state80()['cx'];cy=state88()['cy'];cy=cy if cy<2**31 else cy-2**32
+ if last_camera is not None:
+  oldtick,ox,oy=last_camera;dt=q['tick']-oldtick
+  if 0<dt<=12:
+   assert abs(c-ox)<=6*dt and abs(cy-oy)<=12*dt,(last_camera,q,c,cy)
+   camera_steps.append((abs(c-ox),abs(cy-oy),dt))
+ last_camera=(q['tick'],c,cy)
+def snap(n):
+ shot('marine-v106-'+n);print(n,telemetry(),st106(),marine(),state80(),state88(),flush=True)
+enter();assert marine()['platform']==26 and telemetry()['gem']==2047 and yy()==-52
+go(2278);snap('upper-edge');assert telemetry()['gem']==2047
+# Natural jump arc and horizontal release to land on observed barrel.
+for j in range(160):
+ q=telemetry();run1(([7,8] if j<4 else [7]) if q['x']<2317 else [])
+ if telemetry()['gem']==4095 and st106()['gemgets'] and not telemetry()['grounded'] and 'airproof' not in globals():
+  airproof=True;snap('gem12-air')
+ if st106()['barrel'] and telemetry()['grounded']:break
+snap('barrel-landing')
+assert st106()['barrel'] and telemetry()['grounded'] and yy()==69 and telemetry()['gem']==4095
+assert marine()['platform']==27
+cy=state88()['cy'];cy=cy if cy<2**31 else cy-2**32;assert 90<=yy()-cy<=125,(yy(),cy)
+# Optional real heart left of the barrel. Drop, not a forced award.
+before=marine()['hp']
+for j in range(150):
+ q=telemetry();run1([6] if q['x']>2287 else [])
+ if st106()['dock'] and telemetry()['grounded']:break
+snap('left-heart');assert st106()['dock'] and telemetry()['grounded'] and st106()['heartgets']==1 and marine()['hp']==before+1
+# Jump from deck around the barrel again then walk right off.
+for j in range(180):
+ q=telemetry();run1(([7,8] if j<4 else [7]) if q['x']<2318 else [])
+ if st106()['barrel'] and telemetry()['grounded']:break
+snap('barrel-return');assert st106()['barrel'] and yy()==69
+for j in range(180):
+ q=telemetry();run1([7] if q['x']<2380 else [])
+ if st106()['dock'] and telemetry()['grounded'] and q['x']>=2378:break
+snap('hut-approach');assert st106()['dock'] and telemetry()['grounded'] and marine()['platform']==28
+for j in range(160):
+ q=telemetry();run1([7] if q['x']<2430 else [])
+ if st106()['flash'] and 'flashproof' not in globals():
+  flashproof=True;snap('source-checkpoint-flash')
+ if st106()['checkpointuses'] and not st106()['flash'] and q['x']>=2428:break
+snap('checkpoint-set');assert st106()['checkpointuses']==1 and st106()['flags']&2 and st106()['cp']==29 and st106()['cpgems']==4095
+step(4,[3]);step(12);assert telemetry()['screen']==4
+saved=C.string_at(core.retro_get_memory_data(0),size)
+assert saved[:0xE00]==data[:0xE00] and saved[0xEA0:]==data[0xEA0:]
+(P/'qa/marine-v106-earned.srm').write_bytes(saved)
+core.retro_reset();enter();snap('checkpoint-cold');assert marine()['platform']==29 and telemetry()['gem']==4095 and st106()['flags']&2
+for j in range(400):
+ q=telemetry();run1([6,8] if j%35<4 else [6])
+ if telemetry()['screen']!=29:break
+snap('left-water-fall');assert telemetry()['screen']==11
+dead=C.string_at(core.retro_get_memory_data(0),size)
+for j in range(180):
+ step(1,[])
+ if telemetry()['screen']==29:break
+snap('checkpoint-warm-retry');assert marine()['platform']==29 and telemetry()['gem']==4095 and marine()['hp']==5 and marine()['lives']==1
+# Cold restart on actual saved retry record follows the same checkpoint.
+C.memmove(core.retro_get_memory_data(0),dead,size);core.retro_reset();enter();snap('checkpoint-cold-retry')
+assert marine()['platform']==29 and telemetry()['gem']==4095 and marine()['hp']==5 and marine()['lives']==1
+assert len(camera_steps)>50
+print('SOURCE106_CAMERA',len(camera_steps),max(x/dt for x,y,dt in camera_steps),max(y/dt for x,y,dt in camera_steps))
+print('PASS: actual upper departure, gem12, heart, barrel/hut and checkpoint verified.')
+
+# Independently regenerated actual native captures, all earlier proof exact.
+for v in ('102','104','105','106'):
+ for p in (P/('proof/v0.'+v)).glob('*.png'):
+  q=P/'qa'/('marine-v'+v+'-'+p.name)
+  assert q.exists() and q.read_bytes()==p.read_bytes(),(v,p.name)
+print('PASS: all v0.102/v0.104/v0.105/v0.106 native proof PNGs regenerated byte-identically.')

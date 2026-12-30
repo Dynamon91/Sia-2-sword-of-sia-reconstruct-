@@ -988,3 +988,14 @@ with zipfile.ZipFile(BytesIO(v105delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.105 source high ledge and blue orb.')
+
+# v0.106 source cargo dock and checkpoint.
+v106parts=['v0.106-delta.part-0000']
+v106delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v106parts)
+assert len(v106delta)==120015 and hashlib.sha256(v106delta).hexdigest()=='9ab3be45de871fb81c79be18e845e0080588600d4b80333055beebc883a6bfa8'
+with zipfile.ZipFile(BytesIO(v106delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.106 source cargo dock and checkpoint.')

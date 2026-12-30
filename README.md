@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.105
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.106
 
-## Latest gameplay — Marine Village (v0.105)
+## Latest gameplay — Marine Village (v0.106)
 
-| High ledge hang | Source pull-up |
+| Airborne twelfth gem | Original barrel landing |
 | :---: | :---: |
-| ![High ledge hang](proof/v0.105/hang.png) | ![Source pull-up](proof/v0.105/pull-2.png) |
-| **Blue orb collected** | **Upper barrel deck** |
-| ![Actual blue orb](proof/v0.105/blue-orb.png) | ![Upper barrel deck](proof/v0.105/high-barrel-right.png) |
+| ![Twelfth gem collected](proof/v0.106/gem12-air.png) | ![Barrel landing](proof/v0.106/barrel-landing.png) |
+| **Cargo hut** | **Checkpoint restored** |
+| ![Cargo hut](proof/v0.106/hut-approach.png) | ![Checkpoint cold restart](proof/v0.106/checkpoint-cold.png) |
 
-*Actual native 240×160 mGBA captures.* [Full v0.105 native proof gallery](proof/v0.105/). [Previous guard deck](proof/v0.104/).
+*Actual native 240×160 mGBA captures.* [Full v0.106 native proof gallery](proof/v0.106/). [Previous high ledge and orb](proof/v0.105/).
 
-**Current build:** The Marine Village now extends through the observed high ledge, four source pull poses, blue orb and upper barrel deck. The player can hang, release, regrab, climb, reverse and resume from a genuine saved crest. Walking underneath does not grant the orb; genuine contact grants energy without duplicate awards. The higher camera preserves the preceding far atlas and sparse source layers.
+**Current build:** Marine Village now continues from the upper barrel to the lower cargo dock, airborne twelfth gem, optional heart and first verified checkpoint. The flag animates independently, the source brightness flash is timed to the recording, and the checkpoint survives an actual water fall, life loss, warm retry and cold restart. Later registered source views recover exposed sky behind recording overlays without carrying the overlay into gameplay.
 
-Next: the source departure from the upper barrel, lower cargo route and checkpoint. The reconstruction remains work in progress.
+Next: the source conversation with the orange runner and the ensuing chase. The reconstruction remains work in progress.
 
 ## Earlier gameplay
 

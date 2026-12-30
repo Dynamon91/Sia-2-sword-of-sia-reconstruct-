@@ -32,7 +32,7 @@ pal=np.frombuffer(linked('marine_tower_palette',D/'palette.bin'),'<u2')
 old=np.frombuffer(linked('marine_palette_v82',P/'level4_data/visual-v82/palette.bin'),'<u2')
 freq=np.zeros(256,'i8')
 for name,fp in re.findall(r'^(marine_\w+):\s*\.incbin\s*"([^"]+)"',(P/'src/bayou_data.s').read_text(),re.M):
- if name not in syms or name.startswith('marine_background') or name.startswith(('marine_tower_','marine_tower3_','marine_cutaway_','marine_fourth_','marine_route_','marine_next97_','marine_next98_','marine_next99_','marine_next100_','marine_next102_','marine_next104_','marine_next105_','marine_pan100_')) or any(x in name for x in ['offs','runs','idx','indices','_ptr','palette','audio','_pal']):continue
+ if name not in syms or name.startswith('marine_background') or name.startswith(('marine_tower_','marine_tower3_','marine_cutaway_','marine_fourth_','marine_route_','marine_next97_','marine_next98_','marine_next99_','marine_next100_','marine_next102_','marine_next104_','marine_next105_','marine_next106_','marine_pan100_')) or any(x in name for x in ['offs','runs','idx','indices','_ptr','palette','audio','_pal']):continue
  freq+=np.bincount(np.fromfile(P/fp,'u1'),minlength=256)
 # Count the exact reconstructed opening pages, not packed halfword indices.
 from marine_opening_v101 import decode_opening
