@@ -1196,3 +1196,14 @@ with zipfile.ZipFile(BytesIO(v122delta)) as z:
     extract_checkpoint(z)
 runpy.run_path(str(base/'level4_data/static-v122/prepare.py'))
 print('Verified and restored v0.122 lossless static source cards.')
+
+# v0.123 direct user-provided boss audio interval, native loop and event cues.
+v123parts=['v0.123-delta.part-0000', 'v0.123-delta.part-0001', 'v0.123-delta.part-0002']
+v123delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v123parts)
+assert len(v123delta)==264396 and hashlib.sha256(v123delta).hexdigest()=='528ddf4e53bfba583d26ddede08626f6d801aa91eaa4ff2e9e5b8163f3156434'
+with zipfile.ZipFile(BytesIO(v123delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.123 source boss audio loop and native event mixer.')

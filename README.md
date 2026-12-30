@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.122
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.123
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -25,9 +25,9 @@
 
 **v0.118 — World 1 boss, The Village Chief (entry milestone):** Native progression from a genuine Marine Village result now reaches the Island selector, source boss map and VS marker, loading, five source dialogue pages and the source-timed transformation, including the actual supplied transformation audio. Both live and cold-clear campaign handoffs preserve earned ratings and save slots. [Actual mGBA proof](proof/v0.118/). The recording obscures part of the HUD; the concealed portions are explicitly fitted from the visible source ornaments and Chief portrait, not claimed as recovered original pixels.
 
-**v0.119 — First playable Village Chief combat:** Source-derived Super Sia and Chief sprites now move, jump, crouch, attack, block, take real damage and update the native health bars. Independent parallax follows the measured 99/154-pixel source shifts. Eleven source-matted cels/effects, source impact audio triggered only by actual hits, native foot contact, full scroll and reverse traversal are verified. [Actual mGBA fight screenshots](proof/v0.119/). Battle music and additional source attack/recoil animations remain WIP; defeat, reward and save/retry are now implemented in v0.120.
+**v0.119 — First playable Village Chief combat:** Source-derived Super Sia and Chief sprites now move, jump, crouch, attack, block, take real damage and update the native health bars. Independent parallax follows the measured 99/154-pixel source shifts. Eleven source-matted cels/effects, source impact audio triggered only by actual hits, native foot contact, full scroll and reverse traversal are verified. [Actual mGBA fight screenshots](proof/v0.119/). Additional source attack/recoil animations remain WIP; defeat, reward and save/retry are implemented in v0.120, and original-source mixed battle audio is now playable in v0.123.
 
-**v0.120 — Village Chief defeat and original reward:** Real player loss/Continue/retry, ten-hit native victory, all 18 original reward pages and the source Super Sia instruction. The earned unlock and pending dialogue persist across cold resets in a separate CRC-validated save journal. The actual recorded final-strike audio is triggered only by victory. [Native mGBA reward proof](proof/v0.120/). The battle remains work in progress, including the source music and further animation polish; no World 2 content is invented.
+**v0.120 — Village Chief defeat and original reward:** Real player loss/Continue/retry, ten-hit native victory, all 18 original reward pages and the source Super Sia instruction. The earned unlock and pending dialogue persist across cold resets in a separate CRC-validated save journal. The actual recorded final-strike audio is triggered only by victory. [Native mGBA reward proof](proof/v0.120/). The battle remains work in progress, including further animation polish; source mixed audio playback was added in v0.123. No World 2 content is invented.
 
 | Actual native boss defeat | Original reward instruction |
 | :---: | :---: |
@@ -44,6 +44,12 @@
 | Source loading | Source results |
 | :---: | :---: |
 | ![Loading](proof/v0.122/audit-loading.png) | ![Mountain Tops results](proof/v0.122/mountain-v69-source-native-results.png) |
+
+**v0.123 — original-source boss audio:** The Chief fight and reward now play a directly extracted 21.564697-second repeating interval of the supplied recording (native 16,384 Hz PCM). Actual hit cues replace the mixed background briefly, music resumes at its clock-derived phase, and the saved mute option works through a cold restart. Actual native music wrap, reward decode and sound callback correlation are verified. No recreated music or isolated-stem claim. [Native proof](proof/v0.123/).
+
+| Actual native source music loop | Native mute setting |
+| :---: | :---: |
+| ![Boss music wrap](proof/v0.123/wrap-native.png) | ![Audio off](proof/v0.123/native-mute-setting.png) |
 
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
@@ -96,10 +102,10 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
 | World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
 | World 1, Level 4 — The Marine Village | **Source-supported walkthrough reconstructed through results:** moving boats, rope tray, ladders, switches, creature sequence, guards, checkpoint/retry, pursuit bridges and cargo, both final dialogue pages, source victory and native results. Recorded 23-gem/93-rating and optional 25-gem/95-rating routes verified. |
-| World 1 boss — The Village Chief | Playable through original reward and persistent Super Sia unlock; additional fight animation and battle music remain WIP |
+| World 1 boss — The Village Chief | Playable through original reward and persistent Super Sia unlock, with original-source mixed audio loop; further animation and audio refinement WIP |
 | Worlds 2–4 and ending | Pending reconstruction |
 
-**Latest gameplay milestone: v0.121 (World 1 boss source combat animation refinement); v0.122 recovers cartridge space losslessly.** The four regular stages of World 1 are playable through their source-supported results, and the Chief encounter now supports genuine loss/retry, victory, original dialogue and a durable unlock. Further source animation and audio refinements are planned before calling the fight finished. The full game remains work in progress.
+**Latest gameplay milestone: v0.123 (World 1 boss source audio integration).** The four regular stages of World 1 are playable through their source-supported results, and the Chief encounter now supports genuine loss/retry, victory, original dialogue and a durable unlock. Further source animation and audio refinements are planned before calling the fight finished. The full game remains work in progress.
 
 - [Actual native emulator proof (v0.114)](proof/v0.114/) · [Previous milestone (v0.113)](proof/v0.113/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
