@@ -966,3 +966,14 @@ with zipfile.ZipFile(BytesIO(v103delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.103 lossless independently keyed Bayou camera pages.')
+
+# v0.104 source crate, upper guard, fourth skull and eleventh green gem.
+v104parts=['v0.104-delta.part-0000']
+v104delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v104parts)
+assert len(v104delta)==139889 and hashlib.sha256(v104delta).hexdigest()=='41287c19f50a635cbbef8f524e6d513b200a1356cbd750814da0ac26a0dfd43c'
+with zipfile.ZipFile(BytesIO(v104delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.104 source crate and upper guard route.')

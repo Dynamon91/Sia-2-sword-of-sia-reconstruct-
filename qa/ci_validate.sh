@@ -45,6 +45,8 @@ python3 qa/audit_marine_right_v99.py
 python3 qa/audit_marine_cargo_v100.py
 python3 qa/audit_marine_pan_v100.py
 python3 qa/audit_marine_v102.py
+python3 qa/audit_marine_v104.py
+cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_v104_geometry.c -o build/audit-marine-v104-geometry && build/audit-marine-v104-geometry
 python3 qa/audit_menu_index_v90.py
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_tray_state.c -o build/audit-marine-tray-state && build/audit-marine-tray-state
 python3 qa/audit_v86_hut.py
@@ -150,6 +152,7 @@ tests=(
   test_marine_v100_cargo
   test_marine_v101_opening
   test_marine_v102_dock
+  test_marine_v104_guard
   test_bayou_v83_mist
   test_mountain_v84_flock
 )

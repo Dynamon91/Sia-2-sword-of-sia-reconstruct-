@@ -3,23 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.103
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.104
 
-## Latest gameplay — Marine Village (v0.102 route, preserved in v0.103)
+## Latest gameplay — Marine Village (v0.104)
 
-| Source barrel walkway | Tenth gem collected in the air |
+| Actual crate hang and pull-up | Upper guard deck landing |
 | :---: | :---: |
-| ![Native barrel walkway](proof/v0.102/barrel-walkway.png) | ![Actual airborne tenth gem](proof/v0.102/tenth-gem-airborne.png) |
-| **New lower dock and slope** | **Native crate approach and cold save** |
-| ![Native lower dock landing](proof/v0.102/lower-landing.png) | ![Native source crate approach](proof/v0.102/cold-lower-ramp.png) |
+| ![Native crate climb](proof/v0.104/pull-2.png) | ![Native upper board](proof/v0.104/upper-board-land.png) |
+| **Fourth skull collected** | **Eleventh gem acquired in the air** |
+| ![Native fourth skull](proof/v0.104/fourth-skull.png) | ![Actual airborne eleventh gem](proof/v0.104/eleventh-gem-airborne.png) |
 
-*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [Full v0.102 emulator proof gallery](proof/v0.102/). [Previous cargo and creature gameplay](proof/v0.100/).
+*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [Full v0.104 native proof gallery](proof/v0.104/). [Previous lower dock gameplay](proof/v0.102/). [Lossless cartridge optimization](proof/v0.103/).
 
-**Current build:** The cleared dock extends past the source barrel to an independently rendered tenth green gem and lower platform. Distinct upper/lower terrain, actual airborne collection, source slope contact, two separately animated birds, smooth camera travel, cold save and reverse jump are playable. A deliberate walk-off does not award the tenth gem. Prior cargo release, creature dive and three skulls remain intact. Source-only scenery is reconstructed with measured moving layers; occluded pixels and original physics remain fitted. Full game remains work in progress.
+**Current build:** The Marine Village extends through the observed source crate hang, pull-up, upper guard platform, independent archer combat and fourth skull, followed by the elevated eleventh green gem. The player can release/regrab, jump, reverse, save and reopen the new contact tiers. The source companion, near cargo and separately scrolling scenery remain independent. Actual projectile and body collision, HP damage, hurt animation, and jumping near-miss are verified. Fitted hidden source regions are documented; the original game's code remains unavailable.
 
-**v0.103 technical milestone:** lossless Bayou camera-page encoding recovers 411,084 cartridge bytes (475,576 bytes available). All 202 newly captured native Bayou screenshots and the earned full-clear save match v0.102 exactly. [Native comparison proof](proof/v0.103/). No route, art or sound was changed in this optimization.
-
-Next: the source crate hang/pull and following suspended cargo. No invented ending.
+Next: the actual upper barrel ledge, blue orb and remaining source cargo route. The project is still work in progress. No invented ending.
 
 ## Earlier gameplay
 
