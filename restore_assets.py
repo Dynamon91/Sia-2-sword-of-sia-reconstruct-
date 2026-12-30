@@ -1118,3 +1118,14 @@ with zipfile.ZipFile(BytesIO(v116delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.116 source-backed sprite matte cleanup.')
+
+# v0.117: exact bounded intro storage recovery; no graphics, audio or gameplay changes.
+v117delta=(base/'checkpoint'/'v0.117-delta.part-0000').read_bytes()
+assert len(v117delta)==9683 and hashlib.sha256(v117delta).hexdigest()=='fa5cf9974d092028304829854730c5870ed4bd0631613b44e5ec7577c947c8c2'
+with zipfile.ZipFile(BytesIO(v117delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+runpy.run_path(str(base/'cinematic/packed_v117/prepare.py'))
+print('Verified and restored v0.117 exact native intro cartridge storage recovery.')

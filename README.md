@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.116
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.117
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -21,7 +21,9 @@
 
 **v0.116 sprite matte cleanup:** 26 source-confirmed stray background pixels removed from four grounded Marine death poses, without changing any other native frame pixel. [Actual mGBA before/after details](proof/v0.116/Lady-Sia-2-v0.116-native-fringe-proof.png).
 
-**Next:** additional footage of the following level is required. The entire game is not finished; the native cartridge is nearly full and further lossless storage recovery will be needed before expansion.
+**v0.117 cartridge expansion preparation:** 672,528 more bytes recovered without altering source artwork, audio, animation timing or the game engine. Native intro validation compared all 6,426 rendered refreshes and the complete audio callback stream against v0.116, byte-for-byte; all 3,226 source frames retain their exact presentation refresh. [Actual mGBA captures and verification](proof/v0.117/).
+
+**Next:** additional footage of the following level is required. The entire game is not finished; 677,540 bytes of native cartridge space are available for the next source-supported expansion.
 
 ## Earlier gameplay
 
