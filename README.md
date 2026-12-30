@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.119
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.120
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -25,9 +25,15 @@
 
 **v0.118 — World 1 boss, The Village Chief (entry milestone):** Native progression from a genuine Marine Village result now reaches the Island selector, source boss map and VS marker, loading, five source dialogue pages and the source-timed transformation, including the actual supplied transformation audio. Both live and cold-clear campaign handoffs preserve earned ratings and save slots. [Actual mGBA proof](proof/v0.118/). The recording obscures part of the HUD; the concealed portions are explicitly fitted from the visible source ornaments and Chief portrait, not claimed as recovered original pixels.
 
-**v0.119 — First playable Village Chief combat:** Source-derived Super Sia and Chief sprites now move, jump, crouch, attack, block, take real damage and update the native health bars. Independent parallax follows the measured 99/154-pixel source shifts. Eleven source-matted cels/effects, source impact audio triggered only by actual hits, native foot contact, full scroll and reverse traversal are verified. [Actual mGBA fight screenshots](proof/v0.119/). Battle music, more source attack/recoil animations, defeat/reward and save/retry are still WIP; this build does not falsely mark the boss complete.
+**v0.119 — First playable Village Chief combat:** Source-derived Super Sia and Chief sprites now move, jump, crouch, attack, block, take real damage and update the native health bars. Independent parallax follows the measured 99/154-pixel source shifts. Eleven source-matted cels/effects, source impact audio triggered only by actual hits, native foot contact, full scroll and reverse traversal are verified. [Actual mGBA fight screenshots](proof/v0.119/). Battle music and additional source attack/recoil animations remain WIP; defeat, reward and save/retry are now implemented in v0.120.
 
-**Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. 93,716 native cartridge bytes remain before further lossless storage recovery.
+**v0.120 — Village Chief defeat and original reward:** Real player loss/Continue/retry, ten-hit native victory, all 18 original reward pages and the source Super Sia instruction. The earned unlock and pending dialogue persist across cold resets in a separate CRC-validated save journal. The actual recorded final-strike audio is triggered only by victory. [Native mGBA reward proof](proof/v0.120/). The battle remains work in progress, including the source music and further animation polish; no World 2 content is invented.
+
+| Actual native boss defeat | Original reward instruction |
+| :---: | :---: |
+| ![Chief defeat](proof/v0.120/source-defeat.png) | ![Super Sia](proof/v0.120/reward-17.png) |
+
+**Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
 ## Earlier gameplay
 
@@ -78,9 +84,10 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
 | World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
 | World 1, Level 4 — The Marine Village | **Source-supported walkthrough reconstructed through results:** moving boats, rope tray, ladders, switches, creature sequence, guards, checkpoint/retry, pursuit bridges and cargo, both final dialogue pages, source victory and native results. Recorded 23-gem/93-rating and optional 25-gem/95-rating routes verified. |
-| Remaining stages and ending | Pending reconstruction |
+| World 1 boss — The Village Chief | Playable through original reward and persistent Super Sia unlock; additional fight animation and battle music remain WIP |
+| Worlds 2–4 and ending | Pending reconstruction |
 
-**Latest gameplay milestone: v0.114 (Marine Village source finale); v0.115 refines visual deck contact.** The supplied Level 4 footage is playable through its recorded results, with both dialogue pages, victory, grounded death/retry, actual collectible scoring and persistent clear state. The original source result cue matches an earlier supplied excerpt. No boss fight is present in this source; the next level requires its own reference. The full game remains work in progress.
+**Latest gameplay milestone: v0.120 (World 1 boss reward and continuation).** The four regular stages of World 1 are playable through their source-supported results, and the Chief encounter now supports genuine loss/retry, victory, original dialogue and a durable unlock. Further source animation and audio refinements are planned before calling the fight finished. The full game remains work in progress.
 
 - [Actual native emulator proof (v0.114)](proof/v0.114/) · [Previous milestone (v0.113)](proof/v0.113/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)

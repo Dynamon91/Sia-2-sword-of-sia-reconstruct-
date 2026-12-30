@@ -1161,3 +1161,15 @@ with zipfile.ZipFile(BytesIO(v119delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.119 native Village Chief combat.')
+
+# v0.120 genuine native boss defeat, reward and durable unlock; lossless storage recovery.
+v120parts=['v0.120-delta.part-0000', 'v0.120-delta.part-0001', 'v0.120-delta.part-0002', 'v0.120-delta.part-0003']
+v120delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v120parts)
+assert len(v120delta)==311080 and hashlib.sha256(v120delta).hexdigest()=='397c9bd68e4d44864ce7499e6ac046ebc838f8f1b08e62d05323572900fcf61a'
+with zipfile.ZipFile(BytesIO(v120delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+runpy.run_path(str(base/'cinematic/packed_v120/prepare.py'))
+print('Verified and restored v0.120 native Village Chief reward and unlock.')
