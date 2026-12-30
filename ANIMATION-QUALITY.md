@@ -40,3 +40,5 @@ All rows remain subject to visual comparison; no claim that every missing animat
 
 ### v0.100 — Cargo and source creature
 Native held/released magic, moving projectile, independent falling cargo positions, source camera and creature dive. Actual source lower encounter has strike, contact, sparkle and saved tally.
+
+**v0.102:** Two separate source ambient shore birds now use the observed perched/turn and wing-up/down cels, with native departure on proximity. Seven source cels reconstructed exactly in the linked staged atlas; 1,886 visible bird pixels matched in actual controller-driven mGBA at both horizontal parities. The tenth source gem remains a true airborne collectible, and native player jump/landing and reverse jump are tested. Source next crate hang/pull remains to implement.

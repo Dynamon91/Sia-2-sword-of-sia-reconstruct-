@@ -944,3 +944,14 @@ with zipfile.ZipFile(BytesIO(v101delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     z.extractall(base)
 print('Verified and restored v0.101 exact Marine opening page packing and native phase cadence regression.')
+
+# v0.102 source lower dock, tenth gem and ambient birds.
+v102parts=['v0.102-delta.part-0000']
+v102delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v102parts)
+assert len(v102delta)==121806 and hashlib.sha256(v102delta).hexdigest()=='4d9da5af8dfb0738175bc1a9cae0bfc6d67bd92a7229c128500b6f1bb38db350'
+with zipfile.ZipFile(BytesIO(v102delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    z.extractall(base)
+print('Verified and restored v0.102 source barrel walkway, tenth gem, birds and lower dock.')

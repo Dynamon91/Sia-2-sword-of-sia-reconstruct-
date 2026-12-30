@@ -57,3 +57,9 @@ v0.100 adds an exact linked pan/fixed bank audit and controller-driven magic/rop
 ## v0.101 exact opening packing
 
 The linked opening base, index/value halfwords and phase offsets decode to all four historical source pages exactly. Palette usage audits still count the original decoded phases rather than index data. Native controller-driven entry compares 60 full screen hashes and four individual water phase hashes to v0.100 from the same earned save. No test is skipped.
+
+## v0.102 source lower dock
+
+The staged bank is audited against linked ROM bytes, exact decoded sparse planes, original overlap and upper support. Six source held-out views improve relative to the earlier private reconstruction. Actual controller entry from the earned v100 cleared-dock save verifies upper barrel walkway, airborne tenth gem, lower dock landing, native source bird cels at both x parities, source ramp, two new save anchors, cold restart and reverse jump/old bank restoration. No raw reference footage or external music is included.
+
+The actual old/new bank seam is bounded to six pixels per native step in both directions. An independent walk-off without jumping reaches the lower board with nine gems, while the jump earns ten.

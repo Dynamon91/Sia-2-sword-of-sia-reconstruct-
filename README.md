@@ -3,21 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.101
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.102
 
-## Latest gameplay — Marine Village (v0.100 route; v0.101 runtime)
+## Latest gameplay — Marine Village (v0.102)
 
-| Source charged magic and suspended cargo | Native cargo-triggered creature dive |
+| Source barrel walkway | Tenth gem collected in the air |
 | :---: | :---: |
-| ![Native charge pose and rope](proof/v0.100/actual-source-right-charge.png) | ![Actual native animated creature dive](proof/v0.100/fixed-creature-dive.png) |
-| **Newly opened lower dock** | **Third source skull collected** |
-| ![Native cleared dock and third skull encounter](proof/v0.100/third-skull-before-strike.png) | ![Real native third skull collection](proof/v0.100/third-skull-source-contact.png) |
+| ![Native barrel walkway](proof/v0.102/barrel-walkway.png) | ![Actual airborne tenth gem](proof/v0.102/tenth-gem-airborne.png) |
+| **New lower dock and slope** | **Native crate approach and cold save** |
+| ![Native lower dock landing](proof/v0.102/lower-landing.png) | ![Native source crate approach](proof/v0.102/cold-lower-ramp.png) |
 
-*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [Full v0.100 emulator proof gallery](proof/v0.100/).
+*Actual native 240×160 mGBA captures, not concept art or screenshots from the reference recording.* [Full v0.102 emulator proof gallery](proof/v0.102/). [Previous cargo and creature gameplay](proof/v0.100/).
 
-**Current build:** A held directional charge and released projectile cut the source cargo rope; a sword tap or missed cast does not. The camera follows the real falling net, the creature dives, and Sia can return by the hanging ladder to cross the opened dock, earn the third skull through strike/contact, backtrack and cold reopen the save. Actual source actors and water remain independently animated. v0.101 recovers 111,616 net cartridge bytes with exact four-phase water reconstruction; the entire native 60-frame opening sequence is unchanged. [Current native animation proof](proof/v0.101/). Full game remains work in progress.
+**Current build:** The cleared dock extends past the source barrel to an independently rendered tenth green gem and lower platform. Distinct upper/lower terrain, actual airborne collection, source slope contact, two separately animated birds, smooth camera travel, cold save and reverse jump are playable. A deliberate walk-off does not award the tenth gem. Prior cargo release, creature dive and three skulls remain intact. Source-only scenery is reconstructed with measured moving layers; occluded pixels and original physics remain fitted. Full game remains work in progress.
 
-Next: the source barrel walkway, next gem and subsequent cargo platforms. No invented ending.
+Next: the source crate hang/pull and following suspended cargo. No invented ending.
 
 ## Earlier gameplay
 
