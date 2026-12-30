@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.118
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.119
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -25,7 +25,9 @@
 
 **v0.118 — World 1 boss, The Village Chief (entry milestone):** Native progression from a genuine Marine Village result now reaches the Island selector, source boss map and VS marker, loading, five source dialogue pages and the source-timed transformation, including the actual supplied transformation audio. Both live and cold-clear campaign handoffs preserve earned ratings and save slots. [Actual mGBA proof](proof/v0.118/). The recording obscures part of the HUD; the concealed portions are explicitly fitted from the visible source ornaments and Chief portrait, not claimed as recovered original pixels.
 
-**Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. The Village Chief's full playable combat, arena scrolling and reward/unlock dialogue are next; the boss is not yet marked complete. 214,368 native cartridge bytes remain before further lossless storage recovery.
+**v0.119 — First playable Village Chief combat:** Source-derived Super Sia and Chief sprites now move, jump, crouch, attack, block, take real damage and update the native health bars. Independent parallax follows the measured 99/154-pixel source shifts. Eleven source-matted cels/effects, source impact audio triggered only by actual hits, native foot contact, full scroll and reverse traversal are verified. [Actual mGBA fight screenshots](proof/v0.119/). Battle music, more source attack/recoil animations, defeat/reward and save/retry are still WIP; this build does not falsely mark the boss complete.
+
+**Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. 93,716 native cartridge bytes remain before further lossless storage recovery.
 
 ## Earlier gameplay
 

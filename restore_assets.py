@@ -1150,3 +1150,14 @@ with zipfile.ZipFile(BytesIO(v118hud)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.118 refined source-bounded HUD.')
+
+# v0.119 first playable source-supported Village Chief combat.
+v119parts=['v0.119-delta.part-0000', 'v0.119-delta.part-0001']
+v119delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v119parts)
+assert len(v119delta)==112881 and hashlib.sha256(v119delta).hexdigest()=='a1c99056f86a76516f3b45850079a8bb4ff8710483e1402b00b089f002c3f9c8'
+with zipfile.ZipFile(BytesIO(v119delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.119 native Village Chief combat.')
