@@ -1504,3 +1504,14 @@ with zipfile.ZipFile(BytesIO(v150delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.150 original source sword phases and native proof.')
+
+# v0.151: source-registered horizontal sword roots and exact native proof.
+v151parts=['v0.151-delta.part-0000', 'v0.151-delta.part-0001', 'v0.151-delta.part-0002', 'v0.151-delta.part-0003', 'v0.151-delta.part-0004', 'v0.151-delta.part-0005', 'v0.151-delta.part-0006', 'v0.151-delta.part-0007', 'v0.151-delta.part-0008', 'v0.151-delta.part-0009', 'v0.151-delta.part-0010', 'v0.151-delta.part-0011', 'v0.151-delta.part-0012', 'v0.151-delta.part-0013', 'v0.151-delta.part-0014', 'v0.151-delta.part-0015', 'v0.151-delta.part-0016', 'v0.151-delta.part-0017', 'v0.151-delta.part-0018', 'v0.151-delta.part-0019', 'v0.151-delta.part-0020', 'v0.151-delta.part-0021', 'v0.151-delta.part-0022', 'v0.151-delta.part-0023', 'v0.151-delta.part-0024', 'v0.151-delta.part-0025', 'v0.151-delta.part-0026', 'v0.151-delta.part-0027', 'v0.151-delta.part-0028', 'v0.151-delta.part-0029', 'v0.151-delta.part-0030', 'v0.151-delta.part-0031', 'v0.151-delta.part-0032', 'v0.151-delta.part-0033']
+v151delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v151parts)
+assert len(v151delta)==2799594 and hashlib.sha256(v151delta).hexdigest()=='6058608943c2931b80bde0d7614d211d528ac6a0ca34fdb6c885c02ce785bee1'
+with zipfile.ZipFile(BytesIO(v151delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.151 original source sword root movement and native proof.')

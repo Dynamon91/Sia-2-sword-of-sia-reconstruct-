@@ -249,6 +249,7 @@ tests=(
   test_boss_v148_ground_alignment
   test_boss_v149_kick_anchor
   test_boss_v150_sword_chronology
+  test_boss_v151_sword_root
   test_overlay_warm_v143
   test_bayou_v83_mist
   test_mountain_v84_flock
@@ -307,4 +308,6 @@ python3 qa/audit_boss_v149_kick_anchor.py
 python3 qa/audit_boss_v149_native.py
 python3 qa/audit_boss_v150_sword.py
 python3 qa/audit_boss_v150_native.py
+python3 qa/audit_boss_v151_sword_root.py
+python3 qa/audit_boss_v151_native.py
 echo "PASS: current native GBA reconstruction and save regressions"
