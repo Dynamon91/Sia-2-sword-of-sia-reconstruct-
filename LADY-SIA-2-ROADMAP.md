@@ -1,14 +1,15 @@
 # Lady Sia 2: Sword of Sia — reconstruction roadmap
 
-## Current scope — World 1 boss and Continue polish, v0.140 (work in progress)
+## Current scope — World 1 boss and Continue polish, v0.141 (work in progress)
 
 - **Verified baseline (v0.136):** all four supplied World 1 stages, the playable Village Chief encounter, its 18 reward pages and the earned, cold-save Super Sia unlock. [Native proof](proof/v0.136/) and 101 native mGBA tests (Actions #292). Original executable and exact opponent AI are unavailable; behavior is fitted to the supplied footage.
 - **v0.137:** sustained source recoil, input lock, planted recovery, real lethal hit and Continue/retry. [Native damage proof](proof/v0.137/).
 - **v0.138:** corrected full-health neutral in both facings using F1290, which differs from the actual hurt stance; source HP evidence reclassifies F606 as a damaged pose. [Native proof](proof/v0.138/). Continue source-specific Sia animation and Chief combat polish; no new World 2 areas without the next source clip.
 - **v0.139:** source-backed shared Continue countdown and full acceptance in Bayou, Marine and the Chief; no wrong stage map on return. Genuine native defeats and persistent saves tested. [Native proof](proof/v0.139/).
-- **Current milestone (v0.140):** backwards-compatible persistent Level 1 lives and genuine Continue with warm/cold native retry; earned progress remains intact. [Native proof](proof/v0.140/).
+- **v0.140:** backwards-compatible persistent Level 1 lives and genuine Continue with warm/cold native retry; earned progress remains intact. [Native proof](proof/v0.140/).
 - **Next World 1 polish:** continue source-specific Sia animation and HUD/damage refinements. No World 2 until supplied footage and boss/Continue polish satisfactory.
-- **Next:** index World 2 Level 1 footage (including the transition, if supplied), recover lossless cartridge headroom (v0.140: 11,024 bytes remaining), and verify entry from the earned v0.136 save.
+- **Current milestone (v0.141):** retained source damage-cell fragments on both bars; five-health red warning; exact native 4/6/2 final Chief-cell drain; actual ten-hit loss and mixed ground/air victory verified. [Native proof](proof/v0.141/).
+- **Next:** continue source-supported character/Chief animation polish; then index World 2 Level 1 footage when the user is satisfied, recover lossless cartridge headroom (v0.141: 8,824 bytes remaining), and verify entry from the earned World 1 save.
 - **Audio:** the existing native Chief encounter repeats a 21.564697-second passage of the supplied mixed recording with separately triggered hit cues. This is not an isolated or complete soundtrack. Later source-supported audio, environmental effects and event triggers remain to be verified; missing protected music is not reconstructed or sourced independently.
 - **Remaining:** later stages and final ending, source-specific animation/collision refinements, soundtrack coverage and physical GBA testing. This is an unofficial AI-assisted reconstruction, not the recovered original ROM.
 

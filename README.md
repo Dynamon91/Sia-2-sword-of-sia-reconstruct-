@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.140
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.141
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -161,6 +161,13 @@
 | :---: | :---: | :---: |
 | ![Two lives](proof/v0.140/level1-v140-life-2.png) | ![Continue](proof/v0.140/level1-v140-continue-ten.png) | ![Three lives](proof/v0.140/level1-v140-warm-continue-three.png) |
 
+**v0.141 — Authentic damage-bar animation:** The real hit deducts exactly one health cell and now presents the retained two-phase source green cell, low-red damage fragments, and the original warning transition at five health after about 24 native refreshes. The Chief's final cell visibly drains in the three observed source phases (4, 6, 2 refreshes) before the defeat screen, instead of freezing a partially lost cell during reward preparation. Genuine damage, attacks, audio triggers and retry remain intact, as do the unlock and earned saves. [Actual native proof and source evidence](proof/v0.141/).
+
+| Sia hurt: green retained cell | Five health: red warning | Chief final cell disappearing |
+| :---: | :---: | :---: |
+| ![Real wound](proof/v0.141/boss-v141-sia_green_a.png) | ![Warning](proof/v0.141/boss-v141-sia-five-red.png) | ![Final drain](proof/v0.141/boss-v141-chief_final_b.png) |
+
+
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
 ## Earlier gameplay
@@ -215,7 +222,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1 boss — The Village Chief | Source-supported encounter reconstructed through native defeat, retry, victory and persistent Super Sia unlock, including distinct source attack preparations and active contact; original-source mixed audio preserved. |
 | Worlds 2–4 and ending | Pending reconstruction |
 
-**Latest gameplay milestone: v0.140 (World 1 shared Continue plus Level 1 lives).** World 1 is playable through its source-supported results and Chief reward, but the boss remains under animation and combat refinement. World 2 awaits further supplied gameplay footage after this polish. The entire game remains work in progress.
+**Latest gameplay milestone: v0.141 (World 1 source-based damage animation and Continue).** World 1 is playable through its source-supported results and Chief reward, but the boss remains under animation and combat refinement. World 2 awaits further supplied gameplay footage after this polish. The entire game remains work in progress.
 
 - [Actual native emulator proof (v0.114)](proof/v0.114/) · [Previous milestone (v0.113)](proof/v0.113/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)

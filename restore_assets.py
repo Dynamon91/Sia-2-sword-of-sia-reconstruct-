@@ -1394,3 +1394,14 @@ with zipfile.ZipFile(BytesIO(v140delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.140 Level 1 lives and source Continue.')
+
+# v0.141 retained source health cells and final damage animation.
+v141parts=['v0.141-delta.part-0000', 'v0.141-delta.part-0001', 'v0.141-delta.part-0002', 'v0.141-delta.part-0003', 'v0.141-delta.part-0004', 'v0.141-delta.part-0005', 'v0.141-delta.part-0006', 'v0.141-delta.part-0007', 'v0.141-delta.part-0008', 'v0.141-delta.part-0009', 'v0.141-delta.part-0010', 'v0.141-delta.part-0011', 'v0.141-delta.part-0012', 'v0.141-delta.part-0013', 'v0.141-delta.part-0014', 'v0.141-delta.part-0015', 'v0.141-delta.part-0016', 'v0.141-delta.part-0017', 'v0.141-delta.part-0018', 'v0.141-delta.part-0019', 'v0.141-delta.part-0020', 'v0.141-delta.part-0021', 'v0.141-delta.part-0022']
+v141delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v141parts)
+assert len(v141delta)==1879498 and hashlib.sha256(v141delta).hexdigest()=='22a4526c803107fd0733cae879c23ea9cd46128da532b2a0e57f6706c5cf4108'
+with zipfile.ZipFile(BytesIO(v141delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.141 source health fragments and native proof.')
