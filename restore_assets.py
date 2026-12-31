@@ -1339,3 +1339,14 @@ with zipfile.ZipFile(BytesIO(v135delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.135 Chief offensive contact and native proof.')
+
+# v0.136 source Chief attack preparations and complete native encounter.
+v136parts=['v0.136-delta.part-0000', 'v0.136-delta.part-0001', 'v0.136-delta.part-0002', 'v0.136-delta.part-0003']
+v136delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v136parts)
+assert len(v136delta)==312699 and hashlib.sha256(v136delta).hexdigest()=='9df1c8001da150cac8490d1ea101c7739cf5f325a94d3ec1d75a3976527a6b08'
+with zipfile.ZipFile(BytesIO(v136delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.136 Chief preparation cels and final native encounter proof.')

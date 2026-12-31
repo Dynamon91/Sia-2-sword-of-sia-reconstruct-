@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.135
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.136
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -131,6 +131,12 @@
 | :---: | :---: | :---: |
 | ![Horizontal sweep](proof/v0.135/boss-v135-left-horizontal.png) | ![Actual low dodge](proof/v0.135/boss-v135-right-low-dodge.png) | ![Airborne uppercut impact](proof/v0.135/boss-v135-left-uppercut.png) |
 
+**v0.136 — World 1 boss footage milestone:** The Chief's source raised-elbow uppercut preparation (F873) and retracted two-fist horizontal preparation (F886) now precede their active strikes, with both facings verified from native controller input. A complete independent native encounter uses a real low-sweep jump dodge, genuine ground sword and kick plus aerial kick and sword hits, and wins with ten hits and nine HP. The actual 18-page reward and durable Super Sia unlock are checked after a cold reset; the separate native loss/retry and earlier campaign regressions remain intact. This is a source-supported reconstruction milestone, not a claim of original engine code or a finished full game. [Native mGBA screenshots and verification](proof/v0.136/).
+
+| Horizontal windup | Uppercut windup | Actual boss victory | Cold unlock |
+| :---: | :---: | :---: | :---: |
+| ![Horizontal windup](proof/v0.136/boss-v136-right-horizontal-windup.png) | ![Uppercut windup](proof/v0.136/boss-v136-right-uppercut-windup.png) | ![Boss victory](proof/v0.136/boss-v136-master-victory.png) | ![Cold saved reward](proof/v0.136/boss-v136-master-cold-unlock.png) |
+
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
 ## Earlier gameplay
@@ -182,10 +188,10 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1, Level 2 — Bayou | Source-supported walkthrough reconstructed through results |
 | World 1, Level 3 — Mountain Tops | Source-supported walkthrough reconstructed through results, with observed alternate routes and core gameplay continuity |
 | World 1, Level 4 — The Marine Village | **Source-supported walkthrough reconstructed through results:** moving boats, rope tray, ladders, switches, creature sequence, guards, checkpoint/retry, pursuit bridges and cargo, both final dialogue pages, source victory and native results. Recorded 23-gem/93-rating and optional 25-gem/95-rating routes verified. |
-| World 1 boss — The Village Chief | Playable through original reward and persistent Super Sia unlock, with original-source mixed audio loop; further animation and audio refinement WIP |
+| World 1 boss — The Village Chief | Source-supported encounter reconstructed through native defeat, retry, victory and persistent Super Sia unlock, including distinct source attack preparations and active contact; original-source mixed audio preserved. |
 | Worlds 2–4 and ending | Pending reconstruction |
 
-**Latest gameplay milestone: v0.134 (source-matched grounded contact).** The four regular stages of World 1 are playable through their source-supported results, and the Chief encounter now supports genuine loss/retry, victory, original dialogue and a durable unlock. Further source animation and audio refinements are planned before calling the fight finished. The full game remains work in progress.
+**Latest gameplay milestone: v0.136 (World 1 Chief encounter).** The four regular stages of World 1 are playable through their source-supported results, and the Chief fight supports tested native loss/retry, mixed ground/air combat, victory, original dialogue and a durable unlock. World 2 awaits further supplied gameplay footage; the full game remains work in progress.
 
 - [Actual native emulator proof (v0.114)](proof/v0.114/) · [Previous milestone (v0.113)](proof/v0.113/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
