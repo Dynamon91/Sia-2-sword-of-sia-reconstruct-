@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.143
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.144
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -174,6 +174,8 @@
 | ![First contact](proof/v0.142/boss-v142-contact-first.png) | ![Second contact](proof/v0.142/boss-v142-contact-second.png) |
 
 **v0.143 — Lossless cartridge-capacity recovery:** 428,920 net bytes recovered while preserving the original Bayou camera/index stream, all 202 native Bayou screenshots and the exact earned battery. The existing instruction-RAM decoder budget is retained; Marine uses its byte-identical native decoder. Real warm Bayou → Marine → Bayou menu transitions match five pictures and all saved batteries against v0.142. No new areas or music. [Actual native proof](proof/v0.143/).
+
+**v0.144 — Source-observed vertical boss camera:** the near dock tracks the aerial camera by up to 15 pixels while distant architecture moves by up to 9 pixels. 4,443 newly visible source RGB555 pixels retain coordinates in 220 supplied-video exposures; the response curve is fitted, not the recovered original executable. Native controller edges are sampled while rendering, the double kick still lands twice only after target immunity, and the final Chief health-cell sequence retains its exact 4/6/2 refresh timing. 170 real combat screenshots and 55 successive camera callbacks match independent source projections. [Actual native proof](proof/v0.144/). No new areas or music; work in progress.
 
 
 

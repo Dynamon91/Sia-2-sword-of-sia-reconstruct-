@@ -42,6 +42,7 @@ python3 qa/audit_marine_span_v90.py
 python3 qa/audit_marine_tower_v91.py
 python3 qa/audit_safe_banks_v93.py
 python3 qa/audit_bayou_v143_overlay.py
+python3 qa/audit_boss_v144_source.py
 python3 qa/audit_marine_tower_v93.py
 python3 qa/audit_marine_cutaway_v94.py
 python3 qa/audit_marine_fourth_v95.py
@@ -241,6 +242,7 @@ tests=(
   test_boss_v141_loss
   test_boss_v141_win
   test_boss_v142_chain
+  test_boss_v144_camera
   test_overlay_warm_v143
   test_bayou_v83_mist
   test_mountain_v84_flock
@@ -285,4 +287,5 @@ python3 qa/audit_continue_v139_native.py
 python3 qa/audit_level1_v140_native.py
 python3 qa/audit_boss_v141_native.py
 python3 qa/audit_boss_v142_native.py
+python3 qa/audit_boss_v144_native.py
 echo "PASS: current native GBA reconstruction and save regressions"

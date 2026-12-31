@@ -1,6 +1,6 @@
 # Lady Sia 2: Sword of Sia — reconstruction roadmap
 
-## Current scope — World 1 boss and Continue polish, v0.143 (work in progress)
+## Current scope — World 1 boss and Continue polish, v0.144 (work in progress)
 
 - **Verified baseline (v0.136):** all four supplied World 1 stages, the playable Village Chief encounter, its 18 reward pages and the earned, cold-save Super Sia unlock. [Native proof](proof/v0.136/) and 101 native mGBA tests (Actions #292). Original executable and exact opponent AI are unavailable; behavior is fitted to the supplied footage.
 - **v0.137:** sustained source recoil, input lock, planted recovery, real lethal hit and Continue/retry. [Native damage proof](proof/v0.137/).
@@ -10,8 +10,9 @@
 - **Next World 1 polish:** continue source-specific Sia animation and HUD/damage refinements. No World 2 until supplied footage and boss/Continue polish satisfactory.
 - **v0.141:** retained source damage-cell fragments on both bars; five-health red warning; exact native 4/6/2 final Chief-cell drain; actual ten-hit loss and mixed ground/air victory verified. [Native proof](proof/v0.141/).
 - **v0.142:** native one-jump double kick with a source tucked transition, same-facing fresh B press, actual head contact twice at separated intervals; both facings, no phantom repeat. [Native proof](proof/v0.142/).
-- **Current milestone (v0.143):** 428,920 bytes of lossless cartridge storage recovered; exact Bayou gameplay and warm stage-swap verification, with 437,592 bytes remaining. [Native proof](proof/v0.143/).
-- **Next:** continue source-supported character/Chief animation polish; then index World 2 Level 1 footage when the user is satisfied and verify entry from the earned World 1 save.
+- **v0.143:** 428,920 bytes of lossless cartridge storage recovered; exact Bayou gameplay and warm stage-swap verification, with 437,592 bytes remaining. [Native proof](proof/v0.143/).
+- **Current milestone (v0.144):** source-observed aerial camera (near 0–15 px, far 0–9 px), literal RGB555 recovery with per-pixel source provenance, controller transitions preserved through redraw, exact final Chief drain. 170 independently projected native proof screenshots, 55 consecutive full camera projections; 427,584 bytes headroom. [Native proof](proof/v0.144/).
+- **Next:** evaluate source-confirmed leftward arena visibility beyond the older horizontal bounds and remaining animation gaps; no fabricated scenery or claims about unseen original code. Then index World 2 Level 1 footage when the user is satisfied and verify entry from the earned World 1 save.
 - **Audio:** the existing native Chief encounter repeats a 21.564697-second passage of the supplied mixed recording with separately triggered hit cues. This is not an isolated or complete soundtrack. Later source-supported audio, environmental effects and event triggers remain to be verified; missing protected music is not reconstructed or sourced independently.
 - **Remaining:** later stages and final ending, source-specific animation/collision refinements, soundtrack coverage and physical GBA testing. This is an unofficial AI-assisted reconstruction, not the recovered original ROM.
 
