@@ -1262,3 +1262,14 @@ with zipfile.ZipFile(BytesIO(v128delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.128 original Chief and Sia movement cels.')
+
+# v0.129 source Super Sia side spin, falling finish, and airborne recoil.
+v129parts=['v0.129-delta.part-0000']
+v129delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v129parts)
+assert len(v129delta)==42220 and hashlib.sha256(v129delta).hexdigest()=='6c5a01d4f3daf13b940a7abc593cb8a323ad709b50d8275dc2a9e87f1447bf63'
+with zipfile.ZipFile(BytesIO(v129delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.129 original Super Sia reaction and finish cels.')

@@ -1,0 +1,86 @@
+{
+  "boss-v119-hit-star.png": {
+    "old": "proof/v0.126/regression/boss-v119-hit-star.png",
+    "old_sha256": "66e1ef971c47769c500f355c3af4754decb8a1a2bf4e4e7d3207918d5c35d6c9",
+    "new_sha256": "80f8ab1d7a1726c717c8634f3056c91c639b0d35e8b657227f8d7d0b0b1bd980",
+    "changed_pixels": 2651,
+    "rect": [
+      67,
+      30,
+      122,
+      117
+    ],
+    "outside_sha256": "faf4bf6621bae67cff7ff6d162780dbeeb4a3d348ee95d16caf5bf4836a8fc1b",
+    "reason": "New original-source hit reaction and unchanged background"
+  },
+  "boss-v121-right-sweep.png": {
+    "old": "proof/v0.127/regression/boss-v121-right-sweep.png",
+    "old_sha256": "cc8d43dff5380d0a597a74f8ce2fab8a85250d121b027dbc52ce2d650ff759bd",
+    "new_sha256": "c6326f736b15f24057a91ecf7c7f50e8661714b2fd40e7054a061b2d365c88c9",
+    "changed_pixels": 7456,
+    "rect": [
+      0,
+      59,
+      240,
+      146
+    ],
+    "outside_sha256": "bebf8c1a3deeed4022027eb9c2176aad096f7e9eeb58ab01c0a3128183a268a9",
+    "reason": "Native source animation timing; previous source-color assertions retained"
+  },
+  "boss-v121-right-recovery.png": {
+    "old": "proof/v0.127/regression/boss-v121-right-recovery.png",
+    "old_sha256": "a38175697d025a8f443620c688bd96b9f9b3d397c17264aaba895d550e8fcf0f",
+    "new_sha256": "b5b4d224fb2da6ad7a15a0d58489cc6a3d6243f565ab8debb0e0b8ead4de16fb",
+    "changed_pixels": 8300,
+    "rect": [
+      0,
+      60,
+      240,
+      156
+    ],
+    "outside_sha256": "516a313b1a12cddfe509d1571790eac6af0c6b12a7ca8c52ef9e1bb2302e1b2c",
+    "reason": "Native source animation timing; previous source-color assertions retained"
+  },
+  "boss-v124-sia-left-spin.png": {
+    "old": "proof/v0.127/regression/boss-v124-sia-left-spin.png",
+    "old_sha256": "bfaf26b9395d3ccfef7d0b3b8ca764923fea07acfe851f98943ef5ace893e83e",
+    "new_sha256": "ead5fa97b2f391945cd452f1db3a904cc6918c3aadf92ced60f8229b8eb38678",
+    "changed_pixels": 661,
+    "rect": [
+      1,
+      146,
+      240,
+      156
+    ],
+    "outside_sha256": "b676c553f73e07524dcf4bbb6a2157e48148d29b04b515f0f6458640a0412f6f",
+    "reason": "Water animation phase only"
+  },
+  "boss-v128-sia-landing-27.png": {
+    "old": "proof/v0.128/sia-landing-27.png",
+    "old_sha256": "06bc51b95c0925c0d35a9b17b438bcaff230713f3fa0feedef9c9656fc8f2d8e",
+    "new_sha256": "a00aaf19b40b72105da1ed638647e9cf962cdc8472f94f1d3f04d96d3a9c06a1",
+    "changed_pixels": 14496,
+    "rect": [
+      0,
+      30,
+      240,
+      146
+    ],
+    "outside_sha256": "046fd7879fceda436349b2570f3cd05fb8875aed8fee316f2392361f750effcf",
+    "reason": "Native source animation timing; previous source-color assertions retained"
+  },
+  "boss-v128-sia-landing-28.png": {
+    "old": "proof/v0.128/sia-landing-28.png",
+    "old_sha256": "8f8bc97eb05e86574c4733a26e5b5f6893ba34e7556ec74342bd16242b7badef",
+    "new_sha256": "61f75a238b9e0556f299c1d61c75ae5f69e332b88c8f581d68b4c9c3e4e4dda9",
+    "changed_pixels": 14617,
+    "rect": [
+      0,
+      30,
+      240,
+      146
+    ],
+    "outside_sha256": "2325f3f6d2771f1d132b6ca65c1e11470f0fa7ebfa3af853603674b88b71ed87",
+    "reason": "Native source animation timing; previous source-color assertions retained"
+  }
+}

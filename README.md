@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.128
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.129
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -80,6 +80,15 @@
 | Chief source wide stride | Sia aerial sword lands |
 | :---: | :---: |
 | ![Native Chief stride](proof/v0.128/chief-left-26.png) | ![Native aerial sword](proof/v0.128/sia-landing-28.png) |
+ 
+**v0.129 — Super Sia animation refinement:** The actual grounded kick now turns through the source side-on spin before the existing back-facing phase. The aerial sword includes its original falling final slash, and an actual midair hit now plays the source recoil through the trajectory and planted recovery. Chief decisions, hit rules, physics, and supplied audio are unchanged. [Actual native mGBA proof](proof/v0.129/). Work in progress.
+
+| Source side-on spin | Source falling sword finish |
+| :---: | :---: |
+| ![Native Sia spin](proof/v0.129/left-29.png) | ![Native sword finish](proof/v0.129/left-30.png) |
+| **Source airborne recoil** | **Native planted recovery** |
+| ![Native recoil](proof/v0.129/recoil-air.png) | ![Native recovery](proof/v0.129/recoil-plant.png) |
+
 
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
@@ -135,7 +144,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1 boss — The Village Chief | Playable through original reward and persistent Super Sia unlock, with original-source mixed audio loop; further animation and audio refinement WIP |
 | Worlds 2–4 and ending | Pending reconstruction |
 
-**Latest gameplay milestone: v0.128 (Chief source approach and Super Sia aerial sword).** The four regular stages of World 1 are playable through their source-supported results, and the Chief encounter now supports genuine loss/retry, victory, original dialogue and a durable unlock. Further source animation and audio refinements are planned before calling the fight finished. The full game remains work in progress.
+**Latest gameplay milestone: v0.129 (Super Sia animation refinement).** The four regular stages of World 1 are playable through their source-supported results, and the Chief encounter now supports genuine loss/retry, victory, original dialogue and a durable unlock. Further source animation and audio refinements are planned before calling the fight finished. The full game remains work in progress.
 
 - [Actual native emulator proof (v0.114)](proof/v0.114/) · [Previous milestone (v0.113)](proof/v0.113/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
