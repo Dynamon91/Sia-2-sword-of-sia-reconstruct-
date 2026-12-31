@@ -1526,3 +1526,14 @@ with zipfile.ZipFile(BytesIO(v152delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.152 ordinary Sia source stride and native proof.')
+
+# v0.153: ordinary Sia source Bayou stride and exact native proof.
+v153parts=['v0.153-delta.part-0000', 'v0.153-delta.part-0001', 'v0.153-delta.part-0002', 'v0.153-delta.part-0003', 'v0.153-delta.part-0004', 'v0.153-delta.part-0005', 'v0.153-delta.part-0006', 'v0.153-delta.part-0007', 'v0.153-delta.part-0008', 'v0.153-delta.part-0009', 'v0.153-delta.part-0010', 'v0.153-delta.part-0011', 'v0.153-delta.part-0012', 'v0.153-delta.part-0013', 'v0.153-delta.part-0014', 'v0.153-delta.part-0015', 'v0.153-delta.part-0016', 'v0.153-delta.part-0017', 'v0.153-delta.part-0018', 'v0.153-delta.part-0019', 'v0.153-delta.part-0020', 'v0.153-delta.part-0021', 'v0.153-delta.part-0022', 'v0.153-delta.part-0023', 'v0.153-delta.part-0024', 'v0.153-delta.part-0025', 'v0.153-delta.part-0026', 'v0.153-delta.part-0027']
+v153delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v153parts)
+assert len(v153delta)==2277399 and hashlib.sha256(v153delta).hexdigest()=='3200469b4d44a15a7c982d15d7ee3750d6ab4b921eb6f1dc30c23c8135fc7f3b'
+with zipfile.ZipFile(BytesIO(v153delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.153 original Bayou stride and native proof.')

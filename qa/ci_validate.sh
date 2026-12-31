@@ -142,6 +142,7 @@ tests=(
   test_climb
   test_checkpoint
   test_summit
+  test_bayou_v33_lifecycle
   test_bayou_v45_maps
   test_bayou_v45_miss_one
   test_bayou_v45_23_finale
@@ -218,6 +219,8 @@ tests=(
   test_marine_v112_late
   test_marine_v113_final
   test_marine_v114_hut
+  test_bayou_v153_stride
+  test_bayou_v153_raft
   test_marine_v152_stride
   test_boss_v118_entry
   test_boss_v119_fight
@@ -313,4 +316,6 @@ python3 qa/audit_boss_v151_sword_root.py
 python3 qa/audit_boss_v151_native.py
 python3 qa/audit_marine_v152_stride.py
 python3 qa/audit_marine_v152_native.py
+python3 qa/audit_bayou_v153_stride.py
+python3 qa/audit_bayou_v153_native.py
 echo "PASS: current native GBA reconstruction and save regressions"
