@@ -1405,3 +1405,14 @@ with zipfile.ZipFile(BytesIO(v141delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.141 source health fragments and native proof.')
+
+# v0.142 source-supported same-facing airy kick follow-up.
+v142parts=['v0.142-delta.part-0000', 'v0.142-delta.part-0001', 'v0.142-delta.part-0002', 'v0.142-delta.part-0003', 'v0.142-delta.part-0004', 'v0.142-delta.part-0005', 'v0.142-delta.part-0006']
+v142delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v142parts)
+assert len(v142delta)==531920 and hashlib.sha256(v142delta).hexdigest()=='02d2b4df130c1ce4f71484d137fe615e4694dcfb6e30a09a73187f8b6093fc80'
+with zipfile.ZipFile(BytesIO(v142delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.142 source chronology and native proof.')
