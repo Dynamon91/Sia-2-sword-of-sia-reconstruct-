@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.126
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.127
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -69,6 +69,12 @@
 | :---: | :---: |
 | ![Native takeoff](proof/v0.126/right-prepare.png) | ![Native sword phase](proof/v0.126/right-20.png) |
 
+**v0.127 — Super Sia running and recovery:** The extended run stride now has its actual compact passing phase, a movement-local cadence in both directions, grounded directional crouch, planted stopping and original recoil recovery. Three more exact source cels, no released-input drift, prior attack sequences and real source audio are verified. [Native mGBA running and recovery proof](proof/v0.127/).
+
+| Extended run stride | Compact passing stride |
+| :---: | :---: |
+| ![Native extended stride](proof/v0.127/right-1.png) | ![Native passing stride](proof/v0.127/right-22.png) |
+
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
 ## Earlier gameplay
@@ -123,7 +129,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1 boss — The Village Chief | Playable through original reward and persistent Super Sia unlock, with original-source mixed audio loop; further animation and audio refinement WIP |
 | Worlds 2–4 and ending | Pending reconstruction |
 
-**Latest gameplay milestone: v0.126 (Super Sia source movement and attack animation).** The four regular stages of World 1 are playable through their source-supported results, and the Chief encounter now supports genuine loss/retry, victory, original dialogue and a durable unlock. Further source animation and audio refinements are planned before calling the fight finished. The full game remains work in progress.
+**Latest gameplay milestone: v0.127 (Super Sia source running stride and recovery).** The four regular stages of World 1 are playable through their source-supported results, and the Chief encounter now supports genuine loss/retry, victory, original dialogue and a durable unlock. Further source animation and audio refinements are planned before calling the fight finished. The full game remains work in progress.
 
 - [Actual native emulator proof (v0.114)](proof/v0.114/) · [Previous milestone (v0.113)](proof/v0.113/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
