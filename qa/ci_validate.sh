@@ -333,4 +333,8 @@ python3 qa/audit_mountain_v154_stride.py
 python3 qa/audit_mountain_v154_native.py
 python3 qa/audit_level1_v155_stride.py
 python3 qa/audit_level1_v155_native.py
+python3 qa/audit_stride_v156_source.py
+python3 qa/audit_stride_v156_rom.py
+python3 qa/audit_stride_v156_direct.py
+python3 qa/audit_stride_v156_regression.py
 echo "PASS: current native GBA reconstruction and save regressions"

@@ -3,19 +3,19 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.155
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.156
 
-## Latest gameplay — Ordinary Sia movement and World 1 (v0.155)
+## Latest gameplay — Ordinary Sia movement and World 1 (v0.156)
 
 | Ordinary Sia original stride | Village Chief victory and earned reward |
 | :---: | :---: |
-| ![Current native ordinary Sia stride](proof/v0.155/level1-v155-right-phase5.png) | ![Actual native boss victory](proof/v0.136/boss-v136-master-victory.png) |
+| ![Current native ordinary Sia stride](proof/v0.156/v156-level1-v155-clean.png) | ![Actual native boss victory](proof/v0.136/boss-v136-master-victory.png) |
 
-*Actual native 240×160 mGBA gameplay captures from v0.155 and v0.136, respectively.*
+*Actual native 240×160 mGBA gameplay captures from v0.156 and v0.136, respectively.*
 
 The four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Current polish restores the ordinary Sia eight-phase running cycle across all four World 1 levels, alongside Super Sia’s previous five observed sword phases, fitted jump motion and authentic contact. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
 
-[Level 1 movement proof (v0.155)](proof/v0.155/) · [Mountain Tops movement proof (v0.154)](proof/v0.154/) · [Bayou movement proof (v0.153)](proof/v0.153/) · [Marine movement proof (v0.152)](proof/v0.152/) · [Super Sia sword motion (v0.151)](proof/v0.151/) · [Five-phase sword motion (v0.150)](proof/v0.150/) · [World 1 boss victory and reward (v0.136)](proof/v0.136/).
+[Latest source-edge cleanup (v0.156)](proof/v0.156/) · [Level 1 movement proof (v0.155)](proof/v0.155/) · [Mountain Tops movement proof (v0.154)](proof/v0.154/) · [Bayou movement proof (v0.153)](proof/v0.153/) · [Marine movement proof (v0.152)](proof/v0.152/) · [Super Sia sword motion (v0.151)](proof/v0.151/) · [Five-phase sword motion (v0.150)](proof/v0.150/) · [World 1 boss victory and reward (v0.136)](proof/v0.136/).
 
 ## Development milestones — World 1
 
@@ -202,6 +202,8 @@ The four World 1 levels and the Village Chief encounter are playable through the
 
 **v0.149 — Original kick art-root travel:** two repeated source stationary kick cycles consistently show the extended/follow-through root 5–6 px backward and spin root 2 px backward relative to ready. The fitted native art and hitbox roots now follow this while logical player x stays unchanged. Actual both-facing source boot, active contact and original boss controls verified, 258 independently projected native captures. [Real native proof](proof/v0.149/). Still WIP, no new music or World 2 areas.
 
+**v0.156 — Source-confirmed edge cleanup across World 1:** 19 background texels removed from shared ordinary Sia stride, independently confirmed against contrasting actual footage and nearby revealed world texels, stable under plausible ±1-pixel registration. 64 direct native captures and 26 matched-state historical frames, six isolated Bayou frames, zero unrelated pixel changes; complete cartridge differs by only 19 transparent OBJ indices, with code/audio/geometry unchanged. [Native before/after proof](proof/v0.156/). Work in progress.
+
 **v0.155 — Ordinary Sia eight-phase Level 1 running:** two complete source cycles (56 actual exposures), 54 fitted native refreshes, authentic wall-block idle and reversal, sixteen exact native projections, six old/new same-state pairs with zero scenery changes, 24 identical opening callbacks, and ten prior save files byte-identical. All four World 1 levels now use independently registered ordinary stride. [Native proof](proof/v0.155/). Work in progress.
 
 **v0.154 — Ordinary Sia eight-phase Mountain Tops running:** independently registered all eight poses in source F723–749, fitted to 54 native refreshes. Sixteen exact native projections, 38 old/new capture pairs with zero scenery changes, 22 byte-identical campaign save handoffs and identical clear results; passive cable contact/idle preserved. [Native proof](proof/v0.154/). Work in progress.
@@ -270,7 +272,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 
 See [Latest gameplay](#latest-gameplay--ordinary-sia-movement-and-world-1-v0152) for the current movement/combat milestone. The full campaign is still under reconstruction.
 
-- [Current native emulator proof (v0.155)](proof/v0.155/) · [Marine Village result (v0.114)](proof/v0.114/)
+- [Current native emulator proof (v0.156)](proof/v0.156/) · [Marine Village result (v0.114)](proof/v0.114/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
