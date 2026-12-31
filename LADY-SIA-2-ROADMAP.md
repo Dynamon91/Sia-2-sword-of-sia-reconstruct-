@@ -1,6 +1,16 @@
+# Lady Sia 2: Sword of Sia — reconstruction roadmap
+
+## Current scope — World 1 boss polish, v0.137 (work in progress)
+
+- **Verified baseline (v0.136):** all four supplied World 1 stages, the playable Village Chief encounter, its 18 reward pages and the earned, cold-save Super Sia unlock. [Native proof](proof/v0.136/) and 101 native mGBA tests (Actions #292). Original executable and exact opponent AI are unavailable; behavior is fitted to the supplied footage.
+- **Current milestone (v0.137):** sustained source recoil, input lock, planted recovery, real lethal hit and Continue/retry. [Native damage proof](proof/v0.137/). Continue source-specific Sia animation and Chief combat polish; no new World 2 areas without the next source clip.
+- **Next:** index World 2 Level 1 footage (including the transition, if supplied), recover lossless cartridge headroom (v0.137: 11,848 bytes remaining), and verify entry from the earned v0.136 save.
+- **Audio:** the existing native Chief encounter repeats a 21.564697-second passage of the supplied mixed recording with separately triggered hit cues. This is not an isolated or complete soundtrack. Later source-supported audio, environmental effects and event triggers remain to be verified; missing protected music is not reconstructed or sourced independently.
+- **Remaining:** later stages and final ending, source-specific animation/collision refinements, soundtrack coverage and physical GBA testing. This is an unofficial AI-assisted reconstruction, not the recovered original ROM.
+
 ## v0.79 — Marine Village interactive opening pilot (work in progress)
 
-**Current verified coverage (v0.114):** title, introduction and supplied World 1 Levels 1–4 are reconstructed through their source-supported results in native GBA gameplay. The entire game remains WIP; the following level requires its footage and further lossless cartridge-space recovery. [Current native proof](proof/v0.114/). Earlier milestones below retain historical scope.
+**Historical verified coverage (v0.114):** title, introduction and supplied World 1 Levels 1–4 are reconstructed through their source-supported results in native GBA gameplay. The entire game remains WIP; the following level requires its footage and further lossless cartridge-space recovery. [Current native proof](proof/v0.114/). Earlier milestones below retain historical scope.
 
 - The genuine Mountain Tops result now advances with normal controller input into the original-style Marine Village map: previous result values come from the earned native save, followed by 17 recovered source cursor/zoom pages, actual loading timing and the original source entry dialogue. The earlier stage frame is unwound before the new stage begins.
 - The observed first fixed-camera shore/dock is now playable with the original source-derived Sia poses, companion movement, source archer and bow cels, actual independent arrow flight, sloping board collision, jump/sword, health damage, defeat/prone animation and life/retry. Four water frames use the actual stationary-camera source exposures; no actors are baked into the background. Hidden actor/recording-overlay pixels are fitted from nearby source exposures.
