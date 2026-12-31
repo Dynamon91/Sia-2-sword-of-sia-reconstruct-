@@ -1,0 +1,3 @@
+# v0.133 actual GBA / mGBA proof
+Five genuine native captures taken with normal controller inputs: high source head kick in both directions (Sia anchor Y64), late landing inside the former active hit window with no invisible damage, and a kick facing away from Chief. Source attack and damage effects, earlier playthrough, cold save and reward remain in place. The collision geometry is a fitted reconstruction, not recovered original engine code; ground and Chief offensive contact still need calibration.
+The regression directory retains twelve re-captured native views after corrected contact timing or normal movement to avoid obscuring the source actor, with exact old/new checks and changed regions. All historical proof remains intact. Work in progress.

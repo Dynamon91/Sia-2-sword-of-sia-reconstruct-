@@ -1,0 +1,170 @@
+{
+  "boss-v126-air-kick.png": {
+    "old": "proof/v0.126/air-kick.png",
+    "old_sha256": "2da17c0526e28fbad3c5dfe785a12c974089fccaf6cabce865f19238a9447178",
+    "current_sha256": "7e443f08b3d6fad90ade13c6c861b80cc94ff73c9857e06258b1a9beb81e2015",
+    "changed": 26058,
+    "rect": [
+      0,
+      20,
+      240,
+      155
+    ],
+    "outside_sha256": "f611bcedcb0132ec1470020e0349f532731de6e025971637f404fc202c8545f8",
+    "reason": "Controller traversal to keep source animation unobscured by actual hit star"
+  },
+  "boss-v126-air-tuck.png": {
+    "old": "proof/v0.126/air-tuck.png",
+    "old_sha256": "20ab948e356a65d795e78eaab6fd1da55dbb812b9782e90ec37b2eeab24d20de",
+    "current_sha256": "4bd542d2c2b650c02597254bede7f8a3d49ecc21ef84ada4433624ef7aa8386d",
+    "changed": 26598,
+    "rect": [
+      0,
+      20,
+      240,
+      156
+    ],
+    "outside_sha256": "4818cf9334981476a7f1c6f36c7ecf2b1172c43cc4c392dc70870e4cc0025dad",
+    "reason": "Controller traversal to keep source animation unobscured by actual hit star"
+  },
+  "boss-v126-air-land.png": {
+    "old": "proof/v0.126/air-land.png",
+    "old_sha256": "0b2067be4eb171dc34a031a38f1bb6b9353039a9101c651b9a92c170a9ce20c8",
+    "current_sha256": "69b8ffa2ff5c58d431748e07734de39406715f46a5d66ec476f45cfd83194625",
+    "changed": 25926,
+    "rect": [
+      0,
+      20,
+      240,
+      146
+    ],
+    "outside_sha256": "7b75b85a32d9c02c46b27f7236d3ca57bdae027dbe7f4c059b8875f345f04288",
+    "reason": "Controller traversal to keep source animation unobscured by actual hit star"
+  },
+  "boss-v128-sia-left-27.png": {
+    "old": "proof/v0.131/regression/boss-v128-sia-left-27.png",
+    "old_sha256": "ab9be47603bd20e7fb8fb9070b400cc4a0172a7c24e17ece615e3697910e353f",
+    "current_sha256": "358b3a4e61f439154e89c5a00c638c8256248d462c19d1cb1f61b7ab12a68815",
+    "changed": 2674,
+    "rect": [
+      0,
+      20,
+      146,
+      117
+    ],
+    "outside_sha256": "ff579df0ca049caf4cde2da70d399f2732be3fec4924eee4bca87c4fe66fed3f",
+    "reason": "Actual aerial contact moves hit/recoil earlier; camera or HUD follow actual encounter"
+  },
+  "boss-v128-sia-left-28.png": {
+    "old": "proof/v0.131/regression/boss-v128-sia-left-28.png",
+    "old_sha256": "81380d15079c6155215a41824697bc760c83962777fa74eee780c12b1397226f",
+    "current_sha256": "6cc5ab0008ac3355a3d0174824a666623da6da33669f18e2bead8565bef03ddb",
+    "changed": 2656,
+    "rect": [
+      0,
+      20,
+      146,
+      117
+    ],
+    "outside_sha256": "780ce6523ac1cf0be4d65ed1410830e5ac69ab5d1bf4999682f98aed4ee2d961",
+    "reason": "Actual aerial contact moves hit/recoil earlier; camera or HUD follow actual encounter"
+  },
+  "boss-v128-sia-landing-27.png": {
+    "old": "proof/v0.131/regression/boss-v128-sia-landing-27.png",
+    "old_sha256": "3fcf0f4e83fb5ab1458be8d31ad071bb4caffef2c215970eabd78617e5dde994",
+    "current_sha256": "0213bbca86daaaa7dc034c06aa47790891d36b79f70356bf81d935ce74b83632",
+    "changed": 6527,
+    "rect": [
+      1,
+      20,
+      240,
+      156
+    ],
+    "outside_sha256": "84a259c9ee50529b38d2d5fb139df6583930cbbb80c64034b991613205800778",
+    "reason": "Controller traversal to keep source animation unobscured by actual hit star"
+  },
+  "boss-v128-sia-landing-28.png": {
+    "old": "proof/v0.132/regression/boss-v128-sia-landing-28.png",
+    "old_sha256": "57092a225185d7fd3631f06e76e048ce4a60c124d8c63eb42f68cafa044f328b",
+    "current_sha256": "dbbfb42da740622e9f5ec884a60b20f1abf3d3f882593448465fed3acfe16806",
+    "changed": 5702,
+    "rect": [
+      22,
+      20,
+      202,
+      155
+    ],
+    "outside_sha256": "ca6183fc5f7005b1649f5a230c6aa226b6c0b507b60301066a215232c1394a55",
+    "reason": "Controller traversal to keep source animation unobscured by actual hit star"
+  },
+  "boss-v130-kick-land-6.png": {
+    "old": "proof/v0.131/regression/boss-v130-kick-land-6.png",
+    "old_sha256": "26258a4b66f50bd55d5d5522952b3c13f04db4f8055a787344ebdc32629775f0",
+    "current_sha256": "31c31bc7ca0eb67d959a550c0c6fa8b3d1bdd5bd9321fc1994fa43da192450bb",
+    "changed": 2566,
+    "rect": [
+      0,
+      20,
+      138,
+      117
+    ],
+    "outside_sha256": "961435d0fe449cc06a7ba5f1bf38374f50615b81ee8e4cb8d6d93d2c4d81769e",
+    "reason": "Actual aerial contact moves hit/recoil earlier; camera or HUD follow actual encounter"
+  },
+  "boss-v130-kick-land-17.png": {
+    "old": "proof/v0.132/regression/boss-v130-kick-land-17.png",
+    "old_sha256": "5337bca5908aefd332cfa44fce91c0d4e30ac5ec9388254b88744c84f4aad9b5",
+    "current_sha256": "fd2f33f5f0920306a3435bd446e6012b0249040c80ff6ade45994278eceb9841",
+    "changed": 1755,
+    "rect": [
+      0,
+      45,
+      52,
+      117
+    ],
+    "outside_sha256": "5fa272f4a4c7af3dc6e6fb356da92a9cf7dffc4f8c2f5880bfc1782e94c54791",
+    "reason": "Actual aerial contact moves hit/recoil earlier; camera or HUD follow actual encounter"
+  },
+  "boss-v130-kick-land-18.png": {
+    "old": "proof/v0.132/regression/boss-v130-kick-land-18.png",
+    "old_sha256": "f0028d021f7343edce3ea7a4ad161398924499377a33aab22501aa33164005b6",
+    "current_sha256": "1c9bf33853716212d5032db125d250acd5186e099b7fc147462c103467d4477e",
+    "changed": 1666,
+    "rect": [
+      0,
+      51,
+      52,
+      117
+    ],
+    "outside_sha256": "e2f5ed32141ae280c8aee7c320d28b0c76b8d414de88f79fa6e8800c0aa3d5fb",
+    "reason": "Actual aerial contact moves hit/recoil earlier; camera or HUD follow actual encounter"
+  },
+  "boss-v132-left-air-flash.png": {
+    "old": "proof/v0.132/boss-v132-left-air-flash.png",
+    "old_sha256": "bd41042b4294ca5688733538b9b0ccd8351e2b0b171d08670755410542fde2bf",
+    "current_sha256": "7a528a6a19a6af3c52a76349525840a0d209bfee2e9e7980c4f77eb2555c9a81",
+    "changed": 2600,
+    "rect": [
+      62,
+      30,
+      148,
+      88
+    ],
+    "outside_sha256": "234281bff7a2d7a53fa2c458f20c9330ad1c0ff4cbaa4af714a1640730a7810d",
+    "reason": "Actual aerial contact moves hit/recoil earlier; camera or HUD follow actual encounter"
+  },
+  "boss-v132-right-air-flash.png": {
+    "old": "proof/v0.132/boss-v132-right-air-flash.png",
+    "old_sha256": "2961ea52dfbc3d05da11aa895199000680c15b7c92f2945d37f14897e5c9ad66",
+    "current_sha256": "619ca34c36061d302f4b79abd8f4c62cf8941205be4b7524dea7c8a74e7fd874",
+    "changed": 1877,
+    "rect": [
+      20,
+      30,
+      145,
+      155
+    ],
+    "outside_sha256": "b8536305daf37543f9ed205744343cc4fe01d8c1aff33598b6591222c4ec28a2",
+    "reason": "Actual aerial contact moves hit/recoil earlier; camera or HUD follow actual encounter"
+  }
+}
