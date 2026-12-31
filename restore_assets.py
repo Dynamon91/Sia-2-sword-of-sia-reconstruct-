@@ -1482,3 +1482,14 @@ with zipfile.ZipFile(BytesIO(v148delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.148 source deck-relative combat roots and native proof.')
+
+# v0.149: original source-fitted kick root shifts and exact native proof.
+v149parts=['v0.149-delta.part-0000', 'v0.149-delta.part-0001', 'v0.149-delta.part-0002', 'v0.149-delta.part-0003', 'v0.149-delta.part-0004', 'v0.149-delta.part-0005', 'v0.149-delta.part-0006', 'v0.149-delta.part-0007', 'v0.149-delta.part-0008', 'v0.149-delta.part-0009', 'v0.149-delta.part-0010', 'v0.149-delta.part-0011', 'v0.149-delta.part-0012', 'v0.149-delta.part-0013', 'v0.149-delta.part-0014', 'v0.149-delta.part-0015', 'v0.149-delta.part-0016', 'v0.149-delta.part-0017', 'v0.149-delta.part-0018', 'v0.149-delta.part-0019', 'v0.149-delta.part-0020', 'v0.149-delta.part-0021', 'v0.149-delta.part-0022', 'v0.149-delta.part-0023', 'v0.149-delta.part-0024', 'v0.149-delta.part-0025', 'v0.149-delta.part-0026', 'v0.149-delta.part-0027']
+v149delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v149parts)
+assert len(v149delta)==2336676 and hashlib.sha256(v149delta).hexdigest()=='19490df5ecb0042ef1ab749244492f6187c6e23e913d581fe6c1f75fbb7769a8'
+with zipfile.ZipFile(BytesIO(v149delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.149 original kick-root shifts and native proof.')
