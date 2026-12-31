@@ -1449,3 +1449,14 @@ with zipfile.ZipFile(BytesIO(v145delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.145 source Sia locomotion and native combat proof.')
+
+# v0.146: literal source directional apex with native regression proof.
+v146parts=['v0.146-delta.part-0000', 'v0.146-delta.part-0001', 'v0.146-delta.part-0002', 'v0.146-delta.part-0003', 'v0.146-delta.part-0004', 'v0.146-delta.part-0005', 'v0.146-delta.part-0006', 'v0.146-delta.part-0007', 'v0.146-delta.part-0008', 'v0.146-delta.part-0009', 'v0.146-delta.part-0010', 'v0.146-delta.part-0011', 'v0.146-delta.part-0012', 'v0.146-delta.part-0013', 'v0.146-delta.part-0014', 'v0.146-delta.part-0015', 'v0.146-delta.part-0016', 'v0.146-delta.part-0017', 'v0.146-delta.part-0018', 'v0.146-delta.part-0019', 'v0.146-delta.part-0020', 'v0.146-delta.part-0021', 'v0.146-delta.part-0022', 'v0.146-delta.part-0023', 'v0.146-delta.part-0024', 'v0.146-delta.part-0025', 'v0.146-delta.part-0026', 'v0.146-delta.part-0027', 'v0.146-delta.part-0028', 'v0.146-delta.part-0029', 'v0.146-delta.part-0030', 'v0.146-delta.part-0031', 'v0.146-delta.part-0032', 'v0.146-delta.part-0033', 'v0.146-delta.part-0034']
+v146delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v146parts)
+assert len(v146delta)==2861102 and hashlib.sha256(v146delta).hexdigest()=='ac40865148ca8823d984f1259e70a822479c7560b60276a5c7119a833f1fe785'
+with zipfile.ZipFile(BytesIO(v146delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.146 original directional apex and native proof.')

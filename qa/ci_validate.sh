@@ -244,6 +244,7 @@ tests=(
   test_boss_v142_chain
   test_boss_v144_camera
   test_boss_v145_locomotion
+  test_boss_v146_apex
   test_overlay_warm_v143
   test_bayou_v83_mist
   test_mountain_v84_flock
@@ -291,4 +292,6 @@ python3 qa/audit_boss_v142_native.py
 python3 qa/audit_boss_v144_native.py
 python3 qa/audit_boss_v145_movement.py
 python3 qa/audit_boss_v145_native.py
+python3 qa/audit_boss_v146_apex.py
+python3 qa/audit_boss_v146_native.py
 echo "PASS: current native GBA reconstruction and save regressions"

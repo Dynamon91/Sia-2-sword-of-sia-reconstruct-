@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.145
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.146
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -180,6 +180,7 @@
 **v0.145 — Sia locomotion first:** the actual source F1014/F1016 extended-stride translation corrected a false five-pixel art-root slide; literal source masks and colors are preserved. Normal direction starts with the observed low launch, fitted 1.75px/native extended stride, distinct non-skippable compact pass, planted jump preparation/landing and immediate held-direction resume. Foot art aligns to independently measured near-dock source roots y117/118/120 while logical collision remains y116. Native continuous stand/run/moving jump/landing/resume/stop in both facings checks source projection, world ground contact and all 2,271 observed boot pixels. [Real native proof](proof/v0.145/). Wider arena and new worlds postponed until movement satisfactory; overall WIP.
 
 
+**v0.146 — Source-observed directional apex:** original F753 retains 1,317 visible RGB555 pixels; the distinctive diagonal airborne tuck repeats in six registered source exposures. The original upper portion is obscured, so this partial asset is selected only at the safe, camera-clipped directional apex. Actual native right/left takeoff, tuck, descent, landing, resume and stop are checked with 212 exact source-projected native captures; existing physics, real boss damage, dodge, Continue and campaign save behavior retained. [Real native proof](proof/v0.146/). Sia movement remains WIP, with jump cadence the next focus.
 
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
