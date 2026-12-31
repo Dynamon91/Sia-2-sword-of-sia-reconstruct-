@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.138
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.139
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -149,6 +149,12 @@
 | :---: | :---: | :---: |
 | ![Neutral](proof/v0.138/boss-v138-right-neutral.png) | ![Recoil](proof/v0.138/boss-v138-actual-recoil.png) | ![Neutral after hit](proof/v0.138/boss-v138-recovered-neutral.png) |
 
+**v0.139 — Genuine Continue across World 1:** Bayou now uses the source-derived animated Continue countdown instead of the earlier generic menu. Marine correctly returns to Marine on retry, and the Chief uses the complete original four-stage dice reaction. Actual native three-life losses, timeout/cold decline and retry are verified, preserving earned saves. Mountain Tops' observed map/zoom stays intact. [Native Continue proof](proof/v0.139/). Level 1's lives system remains a separate WIP milestone.
+
+| Source Continue countdown | Actual acceptance | Actual Chief retry |
+| :---: | :---: | :---: |
+| ![Countdown](proof/v0.139/bayou-v139-ten.png) | ![Acceptance](proof/v0.139/bayou-v139-accept-4.png) | ![Retry](proof/v0.139/boss-v139-retry.png) |
+
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
 ## Earlier gameplay
@@ -203,7 +209,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1 boss — The Village Chief | Source-supported encounter reconstructed through native defeat, retry, victory and persistent Super Sia unlock, including distinct source attack preparations and active contact; original-source mixed audio preserved. |
 | Worlds 2–4 and ending | Pending reconstruction |
 
-**Latest gameplay milestone: v0.138 (World 1 Chief neutral/damage distinction).** World 1 is playable through its source-supported results and Chief reward, but the boss remains under animation and combat refinement. World 2 awaits further supplied gameplay footage after this polish. The entire game remains work in progress.
+**Latest gameplay milestone: v0.139 (World 1 shared genuine Continue).** World 1 is playable through its source-supported results and Chief reward, but the boss remains under animation and combat refinement. World 2 awaits further supplied gameplay footage after this polish. The entire game remains work in progress.
 
 - [Actual native emulator proof (v0.114)](proof/v0.114/) · [Previous milestone (v0.113)](proof/v0.113/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
