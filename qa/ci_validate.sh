@@ -268,6 +268,9 @@ tests=(
   test_overlay_warm_v143
   test_bayou_v83_mist
   test_mountain_v84_flock
+  test_bayou_v158_air
+  test_mountain_v158_air
+  test_marine_v158_air
 )
 mkdir -p build/ci-logs
 for t in "${tests[@]}"; do
@@ -341,4 +344,8 @@ python3 qa/audit_stride_v157_source.py
 python3 qa/audit_stride_v157_rom.py
 python3 qa/audit_stride_v157_direct.py
 python3 qa/audit_stride_v157_regression.py
+python3 qa/audit_ordinary_air_v158_source.py
+python3 qa/ordinary_air_v158_rom.py
+python3 qa/audit_ordinary_air_v158_native.py
+python3 qa/audit_ordinary_air_v158_regression.py
 echo "PASS: current native GBA reconstruction and save regressions"

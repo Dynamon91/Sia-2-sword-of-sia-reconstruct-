@@ -1,6 +1,6 @@
 # Lady Sia 2: Sword of Sia — reconstruction roadmap
 
-## Current scope — World 1 ordinary Sia movement polish, v0.157 (work in progress)
+## Current scope — World 1 ordinary Sia movement polish, v0.158 (work in progress)
 
 - **Verified baseline (v0.136):** all four supplied World 1 stages, the playable Village Chief encounter, its 18 reward pages and the earned, cold-save Super Sia unlock. [Native proof](proof/v0.136/) and 101 native mGBA tests (Actions #292). Original executable and exact opponent AI are unavailable; behavior is fitted to the supplied footage.
 - **v0.137:** sustained source recoil, input lock, planted recovery, real lethal hit and Continue/retry. [Native damage proof](proof/v0.137/).
@@ -536,4 +536,6 @@ See LEVEL-2-ROADMAP.md. Real source-derived near/far parallax, four jumps, first
 - Source archer and mace guard have separate world-space blade, projectile, body and weapon contact; second guard's source poses and attack cadence are fitted to observed interactions. Native controller route tests actual projectile damage, separate mace weapon damage, clearance above weapon, body contact, two sword hits per enemy, reverse traversal, terrain-foot checks, both defeats persisted in the existing authenticated journal, and unchanged earlier SRAM.
 - Native mGBA verification measures actual far tree and dock-post motion through adjacent phases, both directions, including source-plate seams. The first boat, first gem and remaining Marine Village are **not implemented**. Continue with registered hut exit F534–610 and original moving boat F620–682, subject to cartridge space optimization. Never fabricate the source ending.
 
-- **Current milestone (v0.157):** 11 additional source-confirmed edge pixels, 30 total across both passes. 134 native tests; original code, audio and scenery unchanged. [Native proof](proof/v0.157/). Next: source-checked airborne pose order and landing transitions.
+- **Prior milestone (v0.157):** 11 additional source-confirmed edge pixels, 30 total across both passes. 134 native tests; original code, audio and scenery unchanged. [Native proof](proof/v0.157/). Next: source-checked airborne pose order and landing transitions.
+
+- **Current milestone (v0.158):** source-correct takeoff/descent order in Bayou, Mountain Tops and Marine Village. Twelve real native controller captures, 53 main and four isolated chain recaptures, exact six-byte ROM change. [Native proof](proof/v0.158/). Next: source-verified terrain landing timing and remaining movement polish.
