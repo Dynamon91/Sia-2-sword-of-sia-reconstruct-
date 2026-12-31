@@ -1229,3 +1229,14 @@ with zipfile.ZipFile(BytesIO(v125delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.125 source rising kick and menu bank.')
+
+# v0.126 source Sia takeoff, landing, ready stance and sword sweep cels.
+v126parts=['v0.126-delta.part-0000']
+v126delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v126parts)
+assert len(v126delta)==40868 and hashlib.sha256(v126delta).hexdigest()=='6da3a29e986f4afd911ddd320e6edc337f51841238b79f785f17959705daa80f'
+with zipfile.ZipFile(BytesIO(v126delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.126 source Super Sia movement cels.')

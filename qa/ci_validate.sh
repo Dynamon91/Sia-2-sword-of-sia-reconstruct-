@@ -69,6 +69,7 @@ python3 qa/audit_boss_v121.py
 python3 qa/audit_boss_v123_audio.py
 python3 qa/audit_boss_v124.py
 python3 qa/audit_v125.py
+python3 qa/audit_boss_v126.py
 python3 qa/audit_static_cards_v122.py
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_boss_v120_save.c -o build/audit-boss-v120-save
 build/audit-boss-v120-save
@@ -205,6 +206,7 @@ tests=(
   test_boss_v123_audio
   test_boss_v124_sequences
   test_boss_v125_rising
+  test_boss_v126_sia
   test_bayou_v83_mist
   test_mountain_v84_flock
 )
