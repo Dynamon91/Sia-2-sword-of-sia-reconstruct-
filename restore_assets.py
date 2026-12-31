@@ -1515,3 +1515,14 @@ with zipfile.ZipFile(BytesIO(v151delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.151 original source sword root movement and native proof.')
+
+# v0.152: ordinary Sia source stride and exact native proof.
+v152parts=['v0.152-delta.part-0000', 'v0.152-delta.part-0001', 'v0.152-delta.part-0002', 'v0.152-delta.part-0003', 'v0.152-delta.part-0004', 'v0.152-delta.part-0005', 'v0.152-delta.part-0006', 'v0.152-delta.part-0007', 'v0.152-delta.part-0008', 'v0.152-delta.part-0009', 'v0.152-delta.part-0010', 'v0.152-delta.part-0011', 'v0.152-delta.part-0012', 'v0.152-delta.part-0013', 'v0.152-delta.part-0014', 'v0.152-delta.part-0015', 'v0.152-delta.part-0016', 'v0.152-delta.part-0017', 'v0.152-delta.part-0018', 'v0.152-delta.part-0019', 'v0.152-delta.part-0020', 'v0.152-delta.part-0021', 'v0.152-delta.part-0022', 'v0.152-delta.part-0023', 'v0.152-delta.part-0024', 'v0.152-delta.part-0025', 'v0.152-delta.part-0026', 'v0.152-delta.part-0027', 'v0.152-delta.part-0028', 'v0.152-delta.part-0029', 'v0.152-delta.part-0030', 'v0.152-delta.part-0031', 'v0.152-delta.part-0032', 'v0.152-delta.part-0033', 'v0.152-delta.part-0034', 'v0.152-delta.part-0035', 'v0.152-delta.part-0036', 'v0.152-delta.part-0037', 'v0.152-delta.part-0038', 'v0.152-delta.part-0039', 'v0.152-delta.part-0040', 'v0.152-delta.part-0041', 'v0.152-delta.part-0042', 'v0.152-delta.part-0043', 'v0.152-delta.part-0044', 'v0.152-delta.part-0045', 'v0.152-delta.part-0046', 'v0.152-delta.part-0047', 'v0.152-delta.part-0048', 'v0.152-delta.part-0049', 'v0.152-delta.part-0050']
+v152delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v152parts)
+assert len(v152delta)==4281179 and hashlib.sha256(v152delta).hexdigest()=='543949d8ee4863f61b5fe998c80efccf4d055a2f28fb90b1e436fbb7d249f095'
+with zipfile.ZipFile(BytesIO(v152delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.152 ordinary Sia source stride and native proof.')

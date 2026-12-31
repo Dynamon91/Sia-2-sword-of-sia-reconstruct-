@@ -3,19 +3,19 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.151
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.152
 
-## Latest gameplay — World 1 boss and Sia movement (v0.151)
+## Latest gameplay — Ordinary Sia movement and World 1 (v0.152)
 
-| Sia’s source-aligned sword slash | Village Chief victory and earned reward |
+| Ordinary Sia original stride | Village Chief victory and earned reward |
 | :---: | :---: |
-| ![Current native sword slash](proof/v0.151/boss-v151-left-44.png) | ![Actual native boss victory](proof/v0.136/boss-v136-master-victory.png) |
+| ![Current native ordinary Sia stride](proof/v0.152/marine-v152-right-phase5.png) | ![Actual native boss victory](proof/v0.136/boss-v136-master-victory.png) |
 
-*Actual native 240×160 mGBA gameplay captures from v0.151 and v0.136, respectively.*
+*Actual native 240×160 mGBA gameplay captures from v0.152 and v0.136, respectively.*
 
-The four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Current polish targets Sia’s movement, five observed ground-sword phases, fitted jump motion, visible attack contact and real damage/Continue. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
+The four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Current polish restores the ordinary Sia eight-phase running cycle in Marine Village, alongside Super Sia’s previous five observed sword phases, fitted jump motion and authentic contact. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
 
-[Current native movement proof (v0.151)](proof/v0.151/) · [Five-phase sword motion (v0.150)](proof/v0.150/) · [World 1 boss victory and reward (v0.136)](proof/v0.136/).
+[Current ordinary Sia movement proof (v0.152)](proof/v0.152/) · [Super Sia sword motion (v0.151)](proof/v0.151/) · [Five-phase sword motion (v0.150)](proof/v0.150/) · [World 1 boss victory and reward (v0.136)](proof/v0.136/).
 
 ## Development milestones — World 1
 
@@ -202,6 +202,8 @@ The four World 1 levels and the Village Chief encounter are playable through the
 
 **v0.149 — Original kick art-root travel:** two repeated source stationary kick cycles consistently show the extended/follow-through root 5–6 px backward and spin root 2 px backward relative to ready. The fitted native art and hitbox roots now follow this while logical player x stays unchanged. Actual both-facing source boot, active contact and original boss controls verified, 258 independently projected native captures. [Real native proof](proof/v0.149/). Still WIP, no new music or World 2 areas.
 
+**v0.152 — Ordinary Sia eight-phase Marine running:** four more recovered source cels, plus two existing poses formerly absent from Marine’s two-pose loop; fitted original 54-refresh motion only during actual ground travel, grounded contact and zero physical drift. Both facings, exact 16 native sprite projections and 62 verified changed historical native captures, no changes beyond Sia’s silhouette. [Native proof](proof/v0.152/). Work in progress.
+
 **v0.151 — Source-aligned sword root:** two independently registered original source cycles agree on the five relative horizontal offsets (12, 1, 0, 7, 9 pixels), mirrored for both facings. Sia’s artwork and active strike origin follow that motion without changing her physical position. 278 exact source-projected native captures; native fight, miss, block and retry regression. [Real native proof](proof/v0.151/). WIP; no new areas or music.
 
 **v0.150 — Original five-stage sword motion:** two recovering literal source cels F827 wind-up and F708 initial slash, 5,018 exact visible RGB555 pixels. Original repeated 17–18 exposure cycle now fitted to 34 native refreshes: wind-up, first slash, low sweep, upper arc and return. Genuine actual both-facing no-hit sequence, source contact/blocks and complete native win/loss unchanged. 268 source-projected native captures. [Real native proof](proof/v0.150/). WIP; no new areas or music.
@@ -260,9 +262,9 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1 boss — The Village Chief | Source-supported encounter reconstructed through native defeat, retry, victory and persistent Super Sia unlock, including distinct source attack preparations and active contact; original-source mixed audio preserved. |
 | Worlds 2–4 and ending | Pending reconstruction |
 
-See [Latest gameplay](#latest-gameplay--world-1-boss-and-sia-movement-v0151) for the current movement/combat milestone. The full campaign is still under reconstruction.
+See [Latest gameplay](#latest-gameplay--ordinary-sia-movement-and-world-1-v0152) for the current movement/combat milestone. The full campaign is still under reconstruction.
 
-- [Current native emulator proof (v0.151)](proof/v0.151/) · [Marine Village result (v0.114)](proof/v0.114/)
+- [Current native emulator proof (v0.152)](proof/v0.152/) · [Marine Village result (v0.114)](proof/v0.114/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)

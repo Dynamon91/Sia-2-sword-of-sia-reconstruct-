@@ -218,6 +218,7 @@ tests=(
   test_marine_v112_late
   test_marine_v113_final
   test_marine_v114_hut
+  test_marine_v152_stride
   test_boss_v118_entry
   test_boss_v119_fight
   test_boss_v120_reward
@@ -310,4 +311,6 @@ python3 qa/audit_boss_v150_sword.py
 python3 qa/audit_boss_v150_native.py
 python3 qa/audit_boss_v151_sword_root.py
 python3 qa/audit_boss_v151_native.py
+python3 qa/audit_marine_v152_stride.py
+python3 qa/audit_marine_v152_native.py
 echo "PASS: current native GBA reconstruction and save regressions"
