@@ -1,6 +1,6 @@
 # Lady Sia 2: Sword of Sia — reconstruction roadmap
 
-## Current scope — World 1 ordinary Sia movement polish, v0.158 (work in progress)
+## Current scope — World 1 ordinary Sia movement polish, v0.159 (work in progress)
 
 - **Verified baseline (v0.136):** all four supplied World 1 stages, the playable Village Chief encounter, its 18 reward pages and the earned, cold-save Super Sia unlock. [Native proof](proof/v0.136/) and 101 native mGBA tests (Actions #292). Original executable and exact opponent AI are unavailable; behavior is fitted to the supplied footage.
 - **v0.137:** sustained source recoil, input lock, planted recovery, real lethal hit and Continue/retry. [Native damage proof](proof/v0.137/).
@@ -538,4 +538,6 @@ See LEVEL-2-ROADMAP.md. Real source-derived near/far parallax, four jumps, first
 
 - **Prior milestone (v0.157):** 11 additional source-confirmed edge pixels, 30 total across both passes. 134 native tests; original code, audio and scenery unchanged. [Native proof](proof/v0.157/). Next: source-checked airborne pose order and landing transitions.
 
-- **Current milestone (v0.158):** source-correct takeoff/descent order in Bayou, Mountain Tops and Marine Village. Twelve real native controller captures, 53 main and four isolated chain recaptures, exact six-byte ROM change. [Native proof](proof/v0.158/). Next: source-verified terrain landing timing and remaining movement polish.
+- **Prior milestone (v0.158):** source-correct takeoff/descent order in Bayou, Mountain Tops and Marine Village. Twelve real native controller captures, 53 main and four isolated chain recaptures, exact six-byte ROM change. [Native proof](proof/v0.158/). Next: source-verified terrain landing timing and remaining movement polish.
+
+- **Current milestone (v0.159):** original four-refresh grounded pose at actual collision, source footing on stationary, moving, board and boat landings. Native hardware rectangle repacked losslessly to retain renderer deadline. [Native proof](proof/v0.159/). Next: World 2, Level 1 source footage after verification.

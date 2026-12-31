@@ -286,6 +286,7 @@ for t in "${tests[@]}"; do
   tail -3 "build/ci-logs/$t.log"
 done
 python3 qa/audit_mountain_v77_chain.py finish
+bash qa/run_v159_direct.sh
 python3 qa/audit_marine_v85_native.py
 python3 qa/audit_foliage_v98_native.py
 python3 qa/audit_cloud_v99_native.py
@@ -348,4 +349,8 @@ python3 qa/audit_ordinary_air_v158_source.py
 python3 qa/ordinary_air_v158_rom.py
 python3 qa/audit_ordinary_air_v158_native.py
 python3 qa/audit_ordinary_air_v158_regression.py
+python3 qa/audit_ordinary_land_v159_source.py
+python3 qa/ordinary_land_v159_previous_rom.py
+python3 qa/audit_ordinary_land_v159_native.py
+python3 qa/audit_ordinary_land_v159_regression.py
 echo "PASS: current native GBA reconstruction and save regressions"
