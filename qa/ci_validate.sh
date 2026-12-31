@@ -137,6 +137,7 @@ tests=(
   test_intro_full_v45
   test_menu_save
   test_bridge
+  test_level1_v155_opening
   test_legacy_save
   test_energy
   test_climb
@@ -157,6 +158,14 @@ tests=(
   test_finish_variant_v26
   test_finish_slots
   test_level1_v140_continue
+  test_ridge
+  test_skyway
+  test_skyway_busy
+  test_cliffhigh
+  test_cliffhigh_water
+  test_finalcliff_contact
+  test_finish_tree
+  test_level1_v155_stride
   test_mountain_v47
   test_mountain_v47_lifecycle
   test_mountain_v48_flight
@@ -322,4 +331,6 @@ python3 qa/audit_bayou_v153_stride.py
 python3 qa/audit_bayou_v153_native.py
 python3 qa/audit_mountain_v154_stride.py
 python3 qa/audit_mountain_v154_native.py
+python3 qa/audit_level1_v155_stride.py
+python3 qa/audit_level1_v155_native.py
 echo "PASS: current native GBA reconstruction and save regressions"

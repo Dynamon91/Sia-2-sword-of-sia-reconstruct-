@@ -1548,3 +1548,14 @@ with zipfile.ZipFile(BytesIO(v154delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.154 original Mountain Tops stride and native proof.')
+
+# v0.155: original Level 1 ordinary Sia running and actual native proof.
+v155parts=['v0.155-delta.part-0000', 'v0.155-delta.part-0001', 'v0.155-delta.part-0002', 'v0.155-delta.part-0003', 'v0.155-delta.part-0004', 'v0.155-delta.part-0005', 'v0.155-delta.part-0006', 'v0.155-delta.part-0007', 'v0.155-delta.part-0008', 'v0.155-delta.part-0009', 'v0.155-delta.part-0010', 'v0.155-delta.part-0011', 'v0.155-delta.part-0012', 'v0.155-delta.part-0013', 'v0.155-delta.part-0014', 'v0.155-delta.part-0015']
+v155delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v155parts)
+assert len(v155delta)==1317655 and hashlib.sha256(v155delta).hexdigest()=='84affff01a3a0f63b9b3c17ef29ce6bd6d7e4196ac27b3a3f62098f7d5b8357c'
+with zipfile.ZipFile(BytesIO(v155delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.155 original Level 1 stride and native proof.')
