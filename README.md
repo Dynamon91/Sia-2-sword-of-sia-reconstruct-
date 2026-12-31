@@ -3,19 +3,19 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.153
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.154
 
-## Latest gameplay — Ordinary Sia movement and World 1 (v0.153)
+## Latest gameplay — Ordinary Sia movement and World 1 (v0.154)
 
 | Ordinary Sia original stride | Village Chief victory and earned reward |
 | :---: | :---: |
-| ![Current native ordinary Sia stride](proof/v0.153/bayou-v153-right-phase5.png) | ![Actual native boss victory](proof/v0.136/boss-v136-master-victory.png) |
+| ![Current native ordinary Sia stride](proof/v0.154/mountain-v154-right-phase5.png) | ![Actual native boss victory](proof/v0.136/boss-v136-master-victory.png) |
 
-*Actual native 240×160 mGBA gameplay captures from v0.153 and v0.136, respectively.*
+*Actual native 240×160 mGBA gameplay captures from v0.154 and v0.136, respectively.*
 
-The four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Current polish restores the ordinary Sia eight-phase running cycle in Marine Village and Bayou, alongside Super Sia’s previous five observed sword phases, fitted jump motion and authentic contact. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
+The four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Current polish restores the ordinary Sia eight-phase running cycle in Marine Village, Bayou and Mountain Tops, alongside Super Sia’s previous five observed sword phases, fitted jump motion and authentic contact. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
 
-[Bayou movement proof (v0.153)](proof/v0.153/) · [Marine movement proof (v0.152)](proof/v0.152/) · [Super Sia sword motion (v0.151)](proof/v0.151/) · [Five-phase sword motion (v0.150)](proof/v0.150/) · [World 1 boss victory and reward (v0.136)](proof/v0.136/).
+[Mountain Tops movement proof (v0.154)](proof/v0.154/) · [Bayou movement proof (v0.153)](proof/v0.153/) · [Marine movement proof (v0.152)](proof/v0.152/) · [Super Sia sword motion (v0.151)](proof/v0.151/) · [Five-phase sword motion (v0.150)](proof/v0.150/) · [World 1 boss victory and reward (v0.136)](proof/v0.136/).
 
 ## Development milestones — World 1
 
@@ -202,6 +202,8 @@ The four World 1 levels and the Village Chief encounter are playable through the
 
 **v0.149 — Original kick art-root travel:** two repeated source stationary kick cycles consistently show the extended/follow-through root 5–6 px backward and spin root 2 px backward relative to ready. The fitted native art and hitbox roots now follow this while logical player x stays unchanged. Actual both-facing source boot, active contact and original boss controls verified, 258 independently projected native captures. [Real native proof](proof/v0.149/). Still WIP, no new music or World 2 areas.
 
+**v0.154 — Ordinary Sia eight-phase Mountain Tops running:** independently registered all eight poses in source F723–749, fitted to 54 native refreshes. Sixteen exact native projections, 38 old/new capture pairs with zero scenery changes, 22 byte-identical campaign save handoffs and identical clear results; passive cable contact/idle preserved. [Native proof](proof/v0.154/). Work in progress.
+
 **v0.153 — Ordinary Sia eight-phase Bayou running:** independently registered all eight poses in supplied frames 562–589, fitted to 56 native refreshes. Exact 16 native pose projections, 17 old/new capture pairs with zero scenery changes, 202-frame isolated campaign and byte-identical full-clear save, passive raft carry remains idle with unchanged contact. [Native proof](proof/v0.153/). Work in progress.
 
 **v0.152 — Ordinary Sia eight-phase Marine running:** four more recovered source cels, plus two existing poses formerly absent from Marine’s two-pose loop; fitted original 54-refresh motion only during actual ground travel, grounded contact and zero physical drift. Both facings, exact 16 native sprite projections and 62 verified changed historical native captures, no changes beyond Sia’s silhouette. [Native proof](proof/v0.152/). Work in progress.
@@ -266,7 +268,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 
 See [Latest gameplay](#latest-gameplay--ordinary-sia-movement-and-world-1-v0152) for the current movement/combat milestone. The full campaign is still under reconstruction.
 
-- [Current native emulator proof (v0.153)](proof/v0.153/) · [Marine Village result (v0.114)](proof/v0.114/)
+- [Current native emulator proof (v0.154)](proof/v0.154/) · [Marine Village result (v0.114)](proof/v0.114/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)

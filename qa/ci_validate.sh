@@ -170,6 +170,7 @@ tests=(
   test_mountain_v56_upper
   test_mountain_v57_checkpoint
   test_mountain_v58_board
+  test_mountain_v154_board
   test_mountain_v59_arch
   test_mountain_v60_lifts
   test_mountain_v62_skull
@@ -178,6 +179,7 @@ tests=(
   test_mountain_v65_anchor
   test_mountain_v66_cable
   test_mountain_v67_cave
+  test_mountain_v154_stride
   test_mountain_v68_upper
   test_mountain_v69_final_cables
   test_mountain_v70_early
@@ -318,4 +320,6 @@ python3 qa/audit_marine_v152_stride.py
 python3 qa/audit_marine_v152_native.py
 python3 qa/audit_bayou_v153_stride.py
 python3 qa/audit_bayou_v153_native.py
+python3 qa/audit_mountain_v154_stride.py
+python3 qa/audit_mountain_v154_native.py
 echo "PASS: current native GBA reconstruction and save regressions"
