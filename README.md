@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.137
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.138
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -143,6 +143,12 @@
 | :---: | :---: | :---: | :---: |
 | ![Impact](proof/v0.137/boss-v137-impact.png) | ![Recoil](proof/v0.137/boss-v137-sustained-recoil.png) | ![Recovery](proof/v0.137/boss-v137-recovery-plant.png) | ![Continue](proof/v0.137/boss-v137-game-over.png) |
 
+**v0.138 — Genuine neutral stance:** The formerly mislabeled idle pose was in fact a source damage pose. Sia now stands in the original source-ready stance at full health, visibly recoils only on actual damage, plants her feet and returns to a genuine neutral stance. The native test verifies all 2,069 source-ready pixels in both facings, 2,354 visible recoil pixels, one real HP deduction and an unchanged save. [Native proof and source evidence](proof/v0.138/).
+
+| Full-health stance | Actual damage | Recovery |
+| :---: | :---: | :---: |
+| ![Neutral](proof/v0.138/boss-v138-right-neutral.png) | ![Recoil](proof/v0.138/boss-v138-actual-recoil.png) | ![Neutral after hit](proof/v0.138/boss-v138-recovered-neutral.png) |
+
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
 ## Earlier gameplay
@@ -197,7 +203,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1 boss — The Village Chief | Source-supported encounter reconstructed through native defeat, retry, victory and persistent Super Sia unlock, including distinct source attack preparations and active contact; original-source mixed audio preserved. |
 | Worlds 2–4 and ending | Pending reconstruction |
 
-**Latest gameplay milestone: v0.137 (World 1 Chief damage polish).** World 1 is playable through its source-supported results and Chief reward, but the boss remains under animation and combat refinement. World 2 awaits further supplied gameplay footage after this polish. The entire game remains work in progress.
+**Latest gameplay milestone: v0.138 (World 1 Chief neutral/damage distinction).** World 1 is playable through its source-supported results and Chief reward, but the boss remains under animation and combat refinement. World 2 awaits further supplied gameplay footage after this polish. The entire game remains work in progress.
 
 - [Actual native emulator proof (v0.114)](proof/v0.114/) · [Previous milestone (v0.113)](proof/v0.113/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)

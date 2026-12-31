@@ -1361,3 +1361,14 @@ with zipfile.ZipFile(BytesIO(v137delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.137 visible Chief damage reaction and native proof.')
+
+# v0.138 genuine source-ready stance versus actual damage.
+v138parts=['v0.138-delta.part-0000', 'v0.138-delta.part-0001', 'v0.138-delta.part-0002', 'v0.138-delta.part-0003', 'v0.138-delta.part-0004', 'v0.138-delta.part-0005', 'v0.138-delta.part-0006', 'v0.138-delta.part-0007', 'v0.138-delta.part-0008', 'v0.138-delta.part-0009', 'v0.138-delta.part-0010']
+v138delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v138parts)
+assert len(v138delta)==892162 and hashlib.sha256(v138delta).hexdigest()=='02af8c619574cdd9514517f797a18882b767b1db222825e9d2124ced081d7420'
+with zipfile.ZipFile(BytesIO(v138delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.138 exact source-ready stance and native proof.')

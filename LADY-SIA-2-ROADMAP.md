@@ -1,10 +1,11 @@
 # Lady Sia 2: Sword of Sia — reconstruction roadmap
 
-## Current scope — World 1 boss polish, v0.137 (work in progress)
+## Current scope — World 1 boss polish, v0.138 (work in progress)
 
 - **Verified baseline (v0.136):** all four supplied World 1 stages, the playable Village Chief encounter, its 18 reward pages and the earned, cold-save Super Sia unlock. [Native proof](proof/v0.136/) and 101 native mGBA tests (Actions #292). Original executable and exact opponent AI are unavailable; behavior is fitted to the supplied footage.
-- **Current milestone (v0.137):** sustained source recoil, input lock, planted recovery, real lethal hit and Continue/retry. [Native damage proof](proof/v0.137/). Continue source-specific Sia animation and Chief combat polish; no new World 2 areas without the next source clip.
-- **Next:** index World 2 Level 1 footage (including the transition, if supplied), recover lossless cartridge headroom (v0.137: 11,848 bytes remaining), and verify entry from the earned v0.136 save.
+- **v0.137:** sustained source recoil, input lock, planted recovery, real lethal hit and Continue/retry. [Native damage proof](proof/v0.137/).
+- **Current milestone (v0.138):** corrected full-health neutral in both facings using F1290, which differs from the actual hurt stance; source HP evidence reclassifies F606 as a damaged pose. [Native proof](proof/v0.138/). Continue source-specific Sia animation and Chief combat polish; no new World 2 areas without the next source clip.
+- **Next:** index World 2 Level 1 footage (including the transition, if supplied), recover lossless cartridge headroom (v0.138: 11,832 bytes remaining), and verify entry from the earned v0.136 save.
 - **Audio:** the existing native Chief encounter repeats a 21.564697-second passage of the supplied mixed recording with separately triggered hit cues. This is not an isolated or complete soundtrack. Later source-supported audio, environmental effects and event triggers remain to be verified; missing protected music is not reconstructed or sourced independently.
 - **Remaining:** later stages and final ending, source-specific animation/collision refinements, soundtrack coverage and physical GBA testing. This is an unofficial AI-assisted reconstruction, not the recovered original ROM.
 

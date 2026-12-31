@@ -1,0 +1,64 @@
+{
+  "596": {
+    "source_frame_sha256": "58b50f14708441110acfc54dc68b3db431863042a17bdbee360f6af5dc3abfe7",
+    "bar_sha256": "b908230fec4cbdc4feaf81e91e4e804a7ba8b92bdcdb19779c4dce42911d0dfa",
+    "green": 320,
+    "blue": 0
+  },
+  "597": {
+    "source_frame_sha256": "4a69ff9e99bf6a0deebd18444730d63548cd6fe14f306d1301942b7d72fbaf24",
+    "bar_sha256": "b908230fec4cbdc4feaf81e91e4e804a7ba8b92bdcdb19779c4dce42911d0dfa",
+    "green": 320,
+    "blue": 0
+  },
+  "598": {
+    "source_frame_sha256": "8fac87cac4ae18b9dddb07d3a27f5ed87ec9cd2834ded7e642601ccf9684a56f",
+    "bar_sha256": "078bed0198a84ea3ce84d09cabf9b6106b24cd9035d72af3122bf7c4d2b3288c",
+    "green": 307,
+    "blue": 4
+  },
+  "599": {
+    "source_frame_sha256": "cb47cf8c857f2ab59151ff32eb0f874a88e0440f9c779a86dada7f3c1e81eb2f",
+    "bar_sha256": "48fc2fa396c8ee7c8e00518bd77b8fe6d2645995dc9d7111fc01bbe6c95556fd",
+    "green": 294,
+    "blue": 26
+  },
+  "602": {
+    "source_frame_sha256": "3861f09fcd1da1ebbd48b8b410bb2f16d46c393e84a7237c901509293bb24744",
+    "bar_sha256": "0ea2b3ce3cffb0df0d19fdeb64b286b7f8ab8dd1756137e2902a346c23ad2630",
+    "green": 288,
+    "blue": 32
+  },
+  "606": {
+    "source_frame_sha256": "77d3573dbcd5fd06270d026f37a8b0cd4e2bf1069271441ada5b5ad3daa0e066",
+    "bar_sha256": "7fc545351ca6332a194557058ea0285d3ae0c64f6f39407236953c1e26c82f86",
+    "green": 288,
+    "blue": 32,
+    "stance_box": [
+      43,
+      30,
+      110,
+      123
+    ],
+    "stance_sha256": "d18210383aa2ec53981bddd7a96b1c8d56e6c792b25bce48f611d6e899a7c941"
+  },
+  "610": {
+    "source_frame_sha256": "dc06cbddb8829a54ede2be4612ab62d719ac4d7f0186554ba962f181840c8087",
+    "bar_sha256": "74ef50a9a873ee6b404cb83f2119fc1266416c33c4c37c803f25fc0be6b7d1ee",
+    "green": 288,
+    "blue": 32
+  },
+  "1290": {
+    "source_frame_sha256": "cad3995c57cc6e3aa42b0e2c5f3ad839ec80e1c71b8dbc585321ef790c3dcfb0",
+    "bar_sha256": "575f1eb0a1c3425b54199857628bd89b0b7b7d0ae394db1ae605259fc00375d9",
+    "green": 49,
+    "blue": 87,
+    "stance_box": [
+      129,
+      51,
+      181,
+      119
+    ],
+    "stance_sha256": "df63608e34ffe8e4328e007b161b6637410b7d008dea25a651fb49aaf140ad48"
+  }
+}
