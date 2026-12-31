@@ -1328,3 +1328,14 @@ with zipfile.ZipFile(BytesIO(v134delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.134 grounded strike and guard contact.')
+
+# v0.135 source Chief offensive cels and pose-specific contact.
+v135parts=['v0.135-delta.part-0000', 'v0.135-delta.part-0001', 'v0.135-delta.part-0002', 'v0.135-delta.part-0003', 'v0.135-delta.part-0004', 'v0.135-delta.part-0005', 'v0.135-delta.part-0006', 'v0.135-delta.part-0007', 'v0.135-delta.part-0008', 'v0.135-delta.part-0009', 'v0.135-delta.part-0010', 'v0.135-delta.part-0011', 'v0.135-delta.part-0012', 'v0.135-delta.part-0013', 'v0.135-delta.part-0014', 'v0.135-delta.part-0015', 'v0.135-delta.part-0016', 'v0.135-delta.part-0017', 'v0.135-delta.part-0018', 'v0.135-delta.part-0019', 'v0.135-delta.part-0020', 'v0.135-delta.part-0021', 'v0.135-delta.part-0022', 'v0.135-delta.part-0023', 'v0.135-delta.part-0024']
+v135delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v135parts)
+assert len(v135delta)==2063055 and hashlib.sha256(v135delta).hexdigest()=='09ed2eab31a026883e5a83e8ffb12f4714a27e73ace59d30092b016053fd89db'
+with zipfile.ZipFile(BytesIO(v135delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.135 Chief offensive contact and native proof.')

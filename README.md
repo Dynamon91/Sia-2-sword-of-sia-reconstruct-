@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.134
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.135
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -124,6 +124,12 @@
 
 
 
+
+**v0.135 — Chief offensive contact and source attack variety:** The Chief now uses the horizontal arm sweep, diagonal sweep, low kick, front rising strike and high back uppercut with source-derived distinct poses. The active displayed pose determines the fitted contact region, so a high jump genuinely clears the low sweep while a high uppercut can strike airborne Sia. Both directions, single-hit damage, recovery and audio triggers are verified from native controller gameplay. The crouch behavior and attack selection are reconstruction choices, not recovered original engine logic. [Actual native proof](proof/v0.135/).
+
+| Horizontal sweep (left) | Low-sweep dodge (right) | Airborne uppercut hit (left) |
+| :---: | :---: | :---: |
+| ![Horizontal sweep](proof/v0.135/boss-v135-left-horizontal.png) | ![Actual low dodge](proof/v0.135/boss-v135-right-low-dodge.png) | ![Airborne uppercut impact](proof/v0.135/boss-v135-left-uppercut.png) |
 
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
