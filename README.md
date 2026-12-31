@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.147
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.148
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -183,6 +183,8 @@
 **v0.146 — Source-observed directional apex:** original F753 retains 1,317 visible RGB555 pixels; the distinctive diagonal airborne tuck repeats in six registered source exposures. The original upper portion is obscured, so this partial asset is selected only at the safe, camera-clipped directional apex. Actual native right/left takeoff, tuck, descent, landing, resume and stop are checked with 212 exact source-projected native captures; existing physics, real boss damage, dodge, Continue and campaign save behavior retained. [Real native proof](proof/v0.146/). Sia movement remains WIP, with jump cadence the next focus.
 
 **v0.147 — Source-fitted jump movement:** four independently registered original source jumps show a shallower, longer arc than the old fit (14.03 → 3.46 px RMS residual; all four whole-jump held-out comparisons improve with nuisance art roots fitted on the other three). Actual native 53-refresh jump in both directions, safe visible source apex tuck, planted landing and immediate held-direction resume; actual rising/low dodge timings, uppercut damage, ten-hit loss and earned victory remain genuine. 234 independently source-projected native captures. [Real native proof](proof/v0.147/). Still WIP, no new music or World 2 areas.
+
+**v0.148 — Original grounded combat alignment:** six grounded sword/kick source roots register y117–119 relative to the original deck while the logical floor remains y116. The visible active strike boxes follow that source art. Actual native both-facing six-attack sequence, 164 exact boot-row pixels, 62px real short-kick miss then longer spin hit once, and 246 independently source-projected native images. [Real native proof](proof/v0.148/). No new world or music; WIP.
 
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
