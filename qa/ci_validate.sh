@@ -74,6 +74,7 @@ python3 qa/audit_boss_v127.py
 python3 qa/audit_boss_v128.py
 python3 qa/audit_boss_v129.py
 python3 qa/audit_boss_v131.py
+python3 qa/audit_boss_v132.py
 python3 qa/audit_static_cards_v122.py
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_boss_v120_save.c -o build/audit-boss-v120-save
 build/audit-boss-v120-save
@@ -216,6 +217,7 @@ tests=(
   test_boss_v129_sia
   test_boss_v130_transitions
   test_boss_v131_leap
+  test_boss_v132_hurt
   test_bayou_v83_mist
   test_mountain_v84_flock
 )
@@ -248,4 +250,5 @@ python3 qa/audit_boss_v128_native.py
 python3 qa/audit_boss_v129_native.py
 python3 qa/audit_boss_v130_native.py
 python3 qa/audit_boss_v131_native.py
+python3 qa/audit_boss_v132_native.py
 echo "PASS: current native GBA reconstruction and save regressions"

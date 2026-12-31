@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.131
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.132
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -101,6 +101,13 @@
 | :---: | :---: | :---: | :---: | :---: |
 | ![Retract](proof/v0.131/boss-v131-right-32.png) | ![Tuck](proof/v0.131/boss-v131-right-33.png) | ![Apex](proof/v0.131/boss-v131-right-34.png) | ![Descent](proof/v0.131/boss-v131-right-35.png) | ![Land](proof/v0.131/boss-v131-right-36.png) |
 
+**v0.132 — Source Chief damage reaction:** Actual successful hits now use the raised-palm, head-back, knee-bent recoil visible in F969 and the repeated F1264 exposure rather than the shield pose. The source fight's brief white impact star appears only during a genuine aerial-strike hit; facing is latched during recoil. Native mGBA tests demonstrate real ground and airborne damage, left/right mirrored source colors, the intact hit/HP/audio rules, and return to normal behavior. Seven prior captures change only within the Chief's rendering rectangle; the rest of each frame matches exactly. [Actual native proof](proof/v0.132/).
+
+| Aerial kick contact | Chief recoil | Aerial sword contact | Ground hit |
+| :---: | :---: | :---: | :---: |
+| ![Kick impact](proof/v0.132/boss-v132-left-air-flash.png) | ![Chief recoil](proof/v0.132/boss-v132-left-air-recoil.png) | ![Sword impact](proof/v0.132/boss-v132-right-air-flash.png) | ![Ground strike](proof/v0.132/boss-v132-left-ground-recoil.png) |
+
+
 
 
 
@@ -158,7 +165,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1 boss — The Village Chief | Playable through original reward and persistent Super Sia unlock, with original-source mixed audio loop; further animation and audio refinement WIP |
 | Worlds 2–4 and ending | Pending reconstruction |
 
-**Latest gameplay milestone: v0.131 (Village Chief reposition and landing).** The four regular stages of World 1 are playable through their source-supported results, and the Chief encounter now supports genuine loss/retry, victory, original dialogue and a durable unlock. Further source animation and audio refinements are planned before calling the fight finished. The full game remains work in progress.
+**Latest gameplay milestone: v0.132 (Village Chief damage reaction).** The four regular stages of World 1 are playable through their source-supported results, and the Chief encounter now supports genuine loss/retry, victory, original dialogue and a durable unlock. Further source animation and audio refinements are planned before calling the fight finished. The full game remains work in progress.
 
 - [Actual native emulator proof (v0.114)](proof/v0.114/) · [Previous milestone (v0.113)](proof/v0.113/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)

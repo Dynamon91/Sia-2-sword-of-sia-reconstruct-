@@ -1295,3 +1295,14 @@ with zipfile.ZipFile(BytesIO(v131delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.131 source Chief leap cels and behavior.')
+
+# v0.132 source Chief damage recoil and aerial hit star.
+v132parts=['v0.132-delta.part-0000']
+v132delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v132parts)
+assert len(v132delta)==36289 and hashlib.sha256(v132delta).hexdigest()=='d067e1ac3fd2fa138d6d71e68326b6d6b7b035db7511657aae15bc52779ac338'
+with zipfile.ZipFile(BytesIO(v132delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.132 source Chief damage response.')

@@ -1,0 +1,100 @@
+{
+  "boss-v124-sia-right-spin.png": {
+    "old": "proof/v0.130/regression/boss-v124-sia-right-spin.png",
+    "old_sha256": "fb699ce3607310692eade0966e994391fbf128511af9cc0e46a6c43981952840",
+    "current_sha256": "324ac2970c59f2ae7371cce2c4c11964c524cff18d28bb67e39cbf90018219fb",
+    "changed": 2250,
+    "rect": [
+      122,
+      51,
+      184,
+      117
+    ],
+    "outside_sha256": "fe788932b2f2d28c8e9b8bf7f5a41b0deac9da21ea86b40a7b4594658c07a4c1",
+    "reason": "Only Chief damage recoil and source aerial star change; Sia, HUD, scenery and water unchanged outside actor rect"
+  },
+  "boss-v124-sia-left-spin.png": {
+    "old": "proof/v0.129/regression/boss-v124-sia-left-spin.png",
+    "old_sha256": "ead5fa97b2f391945cd452f1db3a904cc6918c3aadf92ced60f8229b8eb38678",
+    "current_sha256": "5157e741d80965e6fa1c81de138008c27525c293e26f4ffc6869dab41a743232",
+    "changed": 2249,
+    "rect": [
+      10,
+      51,
+      72,
+      117
+    ],
+    "outside_sha256": "29d4efb74170c09c316a6dcd8337549c8960138f2703e4e0c0525b18ca66256e",
+    "reason": "Only Chief damage recoil and source aerial star change; Sia, HUD, scenery and water unchanged outside actor rect"
+  },
+  "boss-v128-sia-landing-28.png": {
+    "old": "proof/v0.131/regression/boss-v128-sia-landing-28.png",
+    "old_sha256": "f9b84a2068c424a0b1c81166713fe7c3e53a1badabff73a26b07ccc2a1b85114",
+    "current_sha256": "57092a225185d7fd3631f06e76e048ce4a60c124d8c63eb42f68cafa044f328b",
+    "changed": 2386,
+    "rect": [
+      39,
+      45,
+      101,
+      117
+    ],
+    "outside_sha256": "5481c2f2ba9fa980d97d2091db9a191f205aeca9b12b5391309668602a13951e",
+    "reason": "Only Chief damage recoil and source aerial star change; Sia, HUD, scenery and water unchanged outside actor rect"
+  },
+  "boss-v129-left-29.png": {
+    "old": "proof/v0.131/regression/boss-v129-left-29.png",
+    "old_sha256": "6ebe0095fe687a65a34f9f36869b9eefa6f64aa0459c7779f693183acecbd9e6",
+    "current_sha256": "7da1f7698aeb21d0e94d13ea434c15eff0b1a6b40aa94a613b6a46993cfdad20",
+    "changed": 2127,
+    "rect": [
+      0,
+      38,
+      52,
+      104
+    ],
+    "outside_sha256": "4253557b3301c37cfbee3abfeadeaf10c024eda12690d4c6e1ea8065f3fff1da",
+    "reason": "Only Chief damage recoil and source aerial star change; Sia, HUD, scenery and water unchanged outside actor rect"
+  },
+  "boss-v129-left-30.png": {
+    "old": "proof/v0.131/regression/boss-v129-left-30.png",
+    "old_sha256": "a333471900723bd821be1e8d8de4cb34b864feb989ec9bd0ccd3f17ba625e852",
+    "current_sha256": "2b2b1befa017ba0615fe4dc352073c36d527ebf4410f5476c56cc9ed743e8043",
+    "changed": 2227,
+    "rect": [
+      0,
+      51,
+      58,
+      117
+    ],
+    "outside_sha256": "4ef12610a7629e1417702ec82b7ec9d05d4db9e4c9faead6e7f14106dfe60da5",
+    "reason": "Only Chief damage recoil and source aerial star change; Sia, HUD, scenery and water unchanged outside actor rect"
+  },
+  "boss-v130-kick-land-17.png": {
+    "old": "proof/v0.131/regression/boss-v130-kick-land-17.png",
+    "old_sha256": "8019b944f3741f1cd496521c04a3fdcb21298e82b6190cac0b875d6253a870f5",
+    "current_sha256": "5337bca5908aefd332cfa44fce91c0d4e30ac5ec9388254b88744c84f4aad9b5",
+    "changed": 2266,
+    "rect": [
+      0,
+      45,
+      52,
+      117
+    ],
+    "outside_sha256": "5fa272f4a4c7af3dc6e6fb356da92a9cf7dffc4f8c2f5880bfc1782e94c54791",
+    "reason": "Only Chief damage recoil and source aerial star change; Sia, HUD, scenery and water unchanged outside actor rect"
+  },
+  "boss-v130-kick-land-18.png": {
+    "old": "proof/v0.131/regression/boss-v130-kick-land-18.png",
+    "old_sha256": "479e0e9aee69ab83c6ed421228fec129eeaa6e0d87e36f6df771e59f43f7969f",
+    "current_sha256": "f0028d021f7343edce3ea7a4ad161398924499377a33aab22501aa33164005b6",
+    "changed": 2131,
+    "rect": [
+      0,
+      51,
+      52,
+      117
+    ],
+    "outside_sha256": "e2f5ed32141ae280c8aee7c320d28b0c76b8d414de88f79fa6e8800c0aa3d5fb",
+    "reason": "Only Chief damage recoil and source aerial star change; Sia, HUD, scenery and water unchanged outside actor rect"
+  }
+}
