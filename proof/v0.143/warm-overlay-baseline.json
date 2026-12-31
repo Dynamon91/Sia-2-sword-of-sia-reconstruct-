@@ -1,0 +1,115 @@
+{
+  "battery": {
+    "bayou-exit": "6e83050a73d91056eae607f198fd8424f87252a12ae5eea1e714c30fac031ee2",
+    "bayou-return-exit": "06fc5e18dacc8672de9b274be3ad79052121d5d6a8d05dda7a69aaf597d1991d",
+    "marine-exit": "be7030160d60291880de63d9823d223e8002e7c418180d9e75cd3b6d113c7d3f"
+  },
+  "captures": {
+    "bayou-first": {
+      "rgb_sha256": "d386173ae7e9b009b8fc98eda3520cbe05aa4a1d16eb6747deb6deb6f070acad",
+      "telemetry": {
+        "attack": 0,
+        "cine_audio": 0,
+        "cine_finished": 0,
+        "cine_frame": 0,
+        "cine_late": 0,
+        "cine_shown": 0,
+        "cine_time": 0,
+        "face": 1,
+        "gem": 3,
+        "grounded": 1,
+        "magic": 1397309746,
+        "mode": 0,
+        "screen": 14,
+        "tick": 8,
+        "x": 102,
+        "y": 143
+      }
+    },
+    "bayou-moved": {
+      "rgb_sha256": "01c823dcae98ebc2ee449d2a036ac03a16dbd36f2a49b06c2898085558a7f40c",
+      "telemetry": {
+        "attack": 0,
+        "cine_audio": 0,
+        "cine_finished": 0,
+        "cine_frame": 0,
+        "cine_late": 0,
+        "cine_shown": 0,
+        "cine_time": 0,
+        "face": 1,
+        "gem": 3,
+        "grounded": 1,
+        "magic": 1397309746,
+        "mode": 0,
+        "screen": 14,
+        "tick": 20,
+        "x": 122,
+        "y": 143
+      }
+    },
+    "bayou-warm-return": {
+      "rgb_sha256": "d386173ae7e9b009b8fc98eda3520cbe05aa4a1d16eb6747deb6deb6f070acad",
+      "telemetry": {
+        "attack": 0,
+        "cine_audio": 0,
+        "cine_finished": 0,
+        "cine_frame": 0,
+        "cine_late": 0,
+        "cine_shown": 0,
+        "cine_time": 0,
+        "face": 1,
+        "gem": 3,
+        "grounded": 1,
+        "magic": 1397309746,
+        "mode": 0,
+        "screen": 14,
+        "tick": 8,
+        "x": 102,
+        "y": 143
+      }
+    },
+    "marine-first": {
+      "rgb_sha256": "117cbf29a080a9c774cfa9ad98a314f23e53ddcab1b9008b9d4f86713981fea5",
+      "telemetry": {
+        "attack": 0,
+        "cine_audio": 0,
+        "cine_finished": 0,
+        "cine_frame": 0,
+        "cine_late": 0,
+        "cine_shown": 0,
+        "cine_time": 0,
+        "face": 1,
+        "gem": 0,
+        "grounded": 1,
+        "magic": 1397309746,
+        "mode": 0,
+        "screen": 29,
+        "tick": 6,
+        "x": 54,
+        "y": 134
+      }
+    },
+    "marine-moved": {
+      "rgb_sha256": "cd44750a2997fae467119f7f6e1d1868981aa288a9f187eee6357c7fc4bad795",
+      "telemetry": {
+        "attack": 0,
+        "cine_audio": 0,
+        "cine_finished": 0,
+        "cine_frame": 0,
+        "cine_late": 0,
+        "cine_shown": 0,
+        "cine_time": 0,
+        "face": 1,
+        "gem": 0,
+        "grounded": 1,
+        "magic": 1397309746,
+        "mode": 0,
+        "screen": 29,
+        "tick": 12,
+        "x": 62,
+        "y": 134
+      }
+    }
+  },
+  "initial_sha256": "e9e076298398b04796596aef841e34b422ae9fceb158d155d6e2ae330de3e1c4"
+}

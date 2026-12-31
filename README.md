@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.142
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.143
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -172,6 +172,8 @@
 | First real kick | Second real kick |
 | :---: | :---: |
 | ![First contact](proof/v0.142/boss-v142-contact-first.png) | ![Second contact](proof/v0.142/boss-v142-contact-second.png) |
+
+**v0.143 — Lossless cartridge-capacity recovery:** 428,920 net bytes recovered while preserving the original Bayou camera/index stream, all 202 native Bayou screenshots and the exact earned battery. The existing instruction-RAM decoder budget is retained; Marine uses its byte-identical native decoder. Real warm Bayou → Marine → Bayou menu transitions match five pictures and all saved batteries against v0.142. No new areas or music. [Actual native proof](proof/v0.143/).
 
 
 
