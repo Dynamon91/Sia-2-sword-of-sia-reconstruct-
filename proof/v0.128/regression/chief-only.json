@@ -1,0 +1,167 @@
+{
+  "boss-v119-right-scroll.png": {
+    "old": "proof/v0.127/regression/boss-v119-right-scroll.png",
+    "rect": [
+      0,
+      46,
+      62,
+      117
+    ],
+    "changed_pixels": 1949,
+    "outside_sha256": "03e9241f082ab828fee282c758e65eaa0e8f4f451f9a0795bdfd536243a7d78c"
+  },
+  "boss-v119-initial.png": {
+    "old": "proof/v0.121/fight-regression/initial.png",
+    "rect": [
+      152,
+      46,
+      226,
+      118
+    ],
+    "changed_pixels": 2131,
+    "outside_sha256": "b14a510cd878fd3869968c1fc3195ff2d32e67055dec06fe7d41123776a255c6"
+  },
+  "boss-v119-run.png": {
+    "old": "proof/v0.121/fight-regression/run.png",
+    "rect": [
+      106,
+      46,
+      180,
+      118
+    ],
+    "changed_pixels": 2125,
+    "outside_sha256": "f3cac0cabad81fd848f846f392f438dbf82374fca37a5248e973d30db10b4051"
+  },
+  "boss-v119-sword-nohit.png": {
+    "old": "proof/v0.121/fight-regression/sword-nohit.png",
+    "rect": [
+      147,
+      46,
+      222,
+      117
+    ],
+    "changed_pixels": 2187,
+    "outside_sha256": "b7946f1a655879edf2a35b1e17dcc78d76996d16e2634b61b382c976360fc2f8"
+  },
+  "boss-v126-right-landing.png": {
+    "old": "proof/v0.126/right-landing.png",
+    "rect": [
+      114,
+      46,
+      186,
+      117
+    ],
+    "changed_pixels": 1986,
+    "outside_sha256": "e040863fb7fa53292a9603c2df2b49a91acbfb21395bdd32652d74b1d8932383"
+  },
+  "boss-v126-right-18.png": {
+    "old": "proof/v0.126/right-18.png",
+    "rect": [
+      105,
+      46,
+      179,
+      118
+    ],
+    "changed_pixels": 2131,
+    "outside_sha256": "1c648523c642a63bdce9baf0e005d482a8b76b290172b9ec640bc95ee50f2aca"
+  },
+  "boss-v126-right-19.png": {
+    "old": "proof/v0.126/right-19.png",
+    "rect": [
+      99,
+      46,
+      174,
+      117
+    ],
+    "changed_pixels": 2187,
+    "outside_sha256": "7d2ca928e038acbe5c7a676782d1202fae206e2ccf14ed4caa19bd58390c8d31"
+  },
+  "boss-v126-right-20.png": {
+    "old": "proof/v0.126/right-20.png",
+    "rect": [
+      101,
+      46,
+      173,
+      117
+    ],
+    "changed_pixels": 1981,
+    "outside_sha256": "feab44fe32adec766b2e11b4ddd814b113cc814ce767941287e64db0bb079694"
+  },
+  "boss-v126-left-landing.png": {
+    "old": "proof/v0.126/left-landing.png",
+    "rect": [
+      61,
+      46,
+      133,
+      117
+    ],
+    "changed_pixels": 1986,
+    "outside_sha256": "a9db4375bbe202a28bfecfd252fb472a99fd7fdbf4a3fa9f92fab4dd01f914f7"
+  },
+  "boss-v126-left-18.png": {
+    "old": "proof/v0.126/left-18.png",
+    "rect": [
+      52,
+      46,
+      126,
+      118
+    ],
+    "changed_pixels": 2065,
+    "outside_sha256": "44bcf85e08297b733a908f4c08c65b617566092a2bc938f43dad99c80d8f3912"
+  },
+  "boss-v127-right-21.png": {
+    "old": "proof/v0.127/right-21.png",
+    "rect": [
+      149,
+      46,
+      224,
+      117
+    ],
+    "changed_pixels": 2187,
+    "outside_sha256": "ac0d49dd1d393cdffd197319e1134e0a3d91a57e54d9607e790713399be8b1d6"
+  },
+  "boss-v127-right-1.png": {
+    "old": "proof/v0.127/right-1.png",
+    "rect": [
+      151,
+      46,
+      223,
+      117
+    ],
+    "changed_pixels": 1986,
+    "outside_sha256": "33d4b5ef4ace305713148ded9f861fd34dbeec6b710a122b0ecd4686528e8523"
+  },
+  "boss-v127-right-2.png": {
+    "old": "proof/v0.127/right-2.png",
+    "rect": [
+      149,
+      46,
+      221,
+      117
+    ],
+    "changed_pixels": 1986,
+    "outside_sha256": "8caf9f26c735aae92b0ef51ba8dfdc634844e2e6951dd00efabbd06593e62a90"
+  },
+  "boss-v127-left-21.png": {
+    "old": "proof/v0.127/left-21.png",
+    "rect": [
+      126,
+      46,
+      198,
+      117
+    ],
+    "changed_pixels": 1985,
+    "outside_sha256": "b6a0b3658b9d8bb2187b0f1ce496a6c87c0b73a869dcb7d69004ce2da6dc6f61"
+  },
+  "boss-v127-left-22.png": {
+    "old": "proof/v0.127/left-22.png",
+    "rect": [
+      117,
+      46,
+      191,
+      118
+    ],
+    "changed_pixels": 2131,
+    "outside_sha256": "0f3b4c708917157a388825c8364fdb9a7a74d60a3b93fe7de3b5f644d3ca5bce"
+  }
+}

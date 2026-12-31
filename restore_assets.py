@@ -1251,3 +1251,14 @@ with zipfile.ZipFile(BytesIO(v127delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.127 source running and recovery cels.')
+
+# v0.128 source Chief approach cycle and Super Sia aerial sword sequence.
+v128parts=['v0.128-delta.part-0000']
+v128delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v128parts)
+assert len(v128delta)==45272 and hashlib.sha256(v128delta).hexdigest()=='e9edb41eabf00943e702515aa8b797c5b673c3d9d329ce3fdc027f229f28d967'
+with zipfile.ZipFile(BytesIO(v128delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.128 original Chief and Sia movement cels.')

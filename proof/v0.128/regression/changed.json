@@ -1,0 +1,24 @@
+{
+  "boss-v119-": [
+    "right-scroll",
+    "initial",
+    "run",
+    "sword-nohit"
+  ],
+  "boss-v125-": [],
+  "boss-v126-": [
+    "right-landing",
+    "right-18",
+    "right-19",
+    "right-20",
+    "left-landing",
+    "left-18"
+  ],
+  "boss-v127-": [
+    "right-21",
+    "right-1",
+    "right-2",
+    "left-21",
+    "left-22"
+  ]
+}
