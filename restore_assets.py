@@ -1383,3 +1383,14 @@ with zipfile.ZipFile(BytesIO(v139delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.139 source Continue across Bayou, Marine and Chief.')
+
+# v0.140 Level 1 persistent lives and genuine source Continue.
+v140parts=['v0.140-delta.part-0000', 'v0.140-delta.part-0001', 'v0.140-delta.part-0002', 'v0.140-delta.part-0003', 'v0.140-delta.part-0004']
+v140delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v140parts)
+assert len(v140delta)==379592 and hashlib.sha256(v140delta).hexdigest()=='61a92ee7089d91d2ad2f3766ba8b751556d8876f05b7bd3df06ac7dd37ad16ed'
+with zipfile.ZipFile(BytesIO(v140delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.140 Level 1 lives and source Continue.')

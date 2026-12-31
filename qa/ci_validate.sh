@@ -153,6 +153,7 @@ tests=(
   test_finish_all22_v43
   test_finish_variant_v26
   test_finish_slots
+  test_level1_v140_continue
   test_mountain_v47
   test_mountain_v47_lifecycle
   test_mountain_v48_flight
@@ -276,4 +277,5 @@ python3 qa/audit_boss_v136_native.py
 python3 qa/audit_boss_v137_native.py
 python3 qa/audit_boss_v138_native.py
 python3 qa/audit_continue_v139_native.py
+python3 qa/audit_level1_v140_native.py
 echo "PASS: current native GBA reconstruction and save regressions"

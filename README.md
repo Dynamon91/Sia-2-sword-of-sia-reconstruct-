@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.139
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.140
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -155,6 +155,12 @@
 | :---: | :---: | :---: |
 | ![Countdown](proof/v0.139/bayou-v139-ten.png) | ![Acceptance](proof/v0.139/bayou-v139-accept-4.png) | ![Retry](proof/v0.139/boss-v139-retry.png) |
 
+**v0.140 — Level 1 lives, genuine Continue and saved retry:** Level 1 now debits lives for genuine fatal damage or a void fall, shows the source life portrait during recovery, and uses the original animated Continue after three losses. Backwards-compatible save flags persist lives; accepting restores three lives and health without deleting earned gems; decline or timeout leaves pending state intact. Actual native warm/cold loss and retry verified. [Level 1 proof](proof/v0.140/). The earliest-level lifecycle is fitted from the later observed source behavior.
+
+| Two lives | Original Continue | Warm retry |
+| :---: | :---: | :---: |
+| ![Two lives](proof/v0.140/level1-v140-life-2.png) | ![Continue](proof/v0.140/level1-v140-continue-ten.png) | ![Three lives](proof/v0.140/level1-v140-warm-continue-three.png) |
+
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
 ## Earlier gameplay
@@ -209,7 +215,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1 boss — The Village Chief | Source-supported encounter reconstructed through native defeat, retry, victory and persistent Super Sia unlock, including distinct source attack preparations and active contact; original-source mixed audio preserved. |
 | Worlds 2–4 and ending | Pending reconstruction |
 
-**Latest gameplay milestone: v0.139 (World 1 shared genuine Continue).** World 1 is playable through its source-supported results and Chief reward, but the boss remains under animation and combat refinement. World 2 awaits further supplied gameplay footage after this polish. The entire game remains work in progress.
+**Latest gameplay milestone: v0.140 (World 1 shared Continue plus Level 1 lives).** World 1 is playable through its source-supported results and Chief reward, but the boss remains under animation and combat refinement. World 2 awaits further supplied gameplay footage after this polish. The entire game remains work in progress.
 
 - [Actual native emulator proof (v0.114)](proof/v0.114/) · [Previous milestone (v0.113)](proof/v0.113/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
