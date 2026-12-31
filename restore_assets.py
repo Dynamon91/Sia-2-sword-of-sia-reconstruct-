@@ -1273,3 +1273,14 @@ with zipfile.ZipFile(BytesIO(v129delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.129 original Super Sia reaction and finish cels.')
+
+# v0.130 source Super Sia transition timing and late aerial attack contact.
+v130parts=['v0.130-delta.part-0000']
+v130delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v130parts)
+assert len(v130delta)==11980 and hashlib.sha256(v130delta).hexdigest()=='107d7fb49442718f3e592b83e99bc2b64c6164a8a0fe572ffa2e4de8a444736a'
+with zipfile.ZipFile(BytesIO(v130delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.130 Sia animation transition refinement.')

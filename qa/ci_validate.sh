@@ -213,6 +213,7 @@ tests=(
   test_boss_v127_running
   test_boss_v128_dual
   test_boss_v129_sia
+  test_boss_v130_transitions
   test_bayou_v83_mist
   test_mountain_v84_flock
 )
@@ -243,4 +244,5 @@ python3 qa/audit_static_cards_v122_native.py
 python3 qa/audit_v125_native.py
 python3 qa/audit_boss_v128_native.py
 python3 qa/audit_boss_v129_native.py
+python3 qa/audit_boss_v130_native.py
 echo "PASS: current native GBA reconstruction and save regressions"
