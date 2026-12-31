@@ -1,0 +1,240 @@
+{
+  "boss-v119-chief-hit.png": {
+    "old": "proof/v0.126/regression/boss-v119-chief-hit.png",
+    "old_sha256": "ded8def2566c5866064bfcd960930076d8883090777dd40a65ecdd9e0af84978",
+    "current_sha256": "a37f9fdb93ee6143ae6ec71beb89ab8df853f4d7797a299ca5bac264ad22dc44",
+    "changed": 3309,
+    "rect": [
+      64,
+      30,
+      122,
+      117
+    ],
+    "outside_sha256": "6e3910934e5e5200de9c45a096bcbc72bc7f3e558b5c4b02a6e3379b4e483d8a",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v119-hit-star.png": {
+    "old": "proof/v0.129/regression/boss-v119-hit-star.png",
+    "old_sha256": "80f8ab1d7a1726c717c8634f3056c91c639b0d35e8b657227f8d7d0b0b1bd980",
+    "current_sha256": "00bf97c7f30426efd408cb107f931547099af3c047bcb986bf10bc53380597da",
+    "changed": 132,
+    "rect": [
+      22,
+      146,
+      202,
+      155
+    ],
+    "outside_sha256": "b249029d05752e20cdc8161f1d4949168d5c6bbdf19947ca09c0a53d281a5133",
+    "reason": "Water phase only; all pixels above water identical"
+  },
+  "boss-v124-chief-right.png": {
+    "old": "proof/v0.124/chief-right.png",
+    "old_sha256": "238e1039066813c8121c49232049eed4645c375f1c93c3bb4ce25e4d12fafd31",
+    "current_sha256": "122442d9813fbab7f1df979bf1b1c86cf3fa9a232895ea8a41e5eb9c3d53d01c",
+    "changed": 21303,
+    "rect": [
+      0,
+      20,
+      240,
+      155
+    ],
+    "outside_sha256": "f611bcedcb0132ec1470020e0349f532731de6e025971637f404fc202c8545f8",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v124-sia-right-kick.png": {
+    "old": "proof/v0.127/regression/boss-v124-sia-right-kick.png",
+    "old_sha256": "ef00d1cdb64950b880019aef5001440fae84adb4432313870700deb1dd7e001d",
+    "current_sha256": "40308b4e8ce1902dad0b6ec51291f41162b551c982e8e56dabac29a921e57952",
+    "changed": 22474,
+    "rect": [
+      0,
+      20,
+      240,
+      156
+    ],
+    "outside_sha256": "4818cf9334981476a7f1c6f36c7ecf2b1172c43cc4c392dc70870e4cc0025dad",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v124-sia-right-spin.png": {
+    "old": "proof/v0.132/regression/boss-v124-sia-right-spin.png",
+    "old_sha256": "324ac2970c59f2ae7371cce2c4c11964c524cff18d28bb67e39cbf90018219fb",
+    "current_sha256": "66808ccfa4c948207e3e68deaaf27539063d0d208f2c72e8c42e553b85e6d604",
+    "changed": 22085,
+    "rect": [
+      0,
+      20,
+      240,
+      155
+    ],
+    "outside_sha256": "f611bcedcb0132ec1470020e0349f532731de6e025971637f404fc202c8545f8",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v124-sia-left-kick.png": {
+    "old": "proof/v0.127/regression/boss-v124-sia-left-kick.png",
+    "old_sha256": "671ac72df16f3a0e053c586c04faeb985f87308c758096b439596926d5ea780f",
+    "current_sha256": "a2e2d20cdba00c98e68fc4616aad86585cb5003966f7e44988ba4c75d62da300",
+    "changed": 22275,
+    "rect": [
+      0,
+      20,
+      240,
+      156
+    ],
+    "outside_sha256": "4818cf9334981476a7f1c6f36c7ecf2b1172c43cc4c392dc70870e4cc0025dad",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v124-sia-left-spin.png": {
+    "old": "proof/v0.132/regression/boss-v124-sia-left-spin.png",
+    "old_sha256": "5157e741d80965e6fa1c81de138008c27525c293e26f4ffc6869dab41a743232",
+    "current_sha256": "083972cb913c9c482871c5e06a2f522f670204731ac4b36093043caf145a59b1",
+    "changed": 21579,
+    "rect": [
+      0,
+      21,
+      240,
+      146
+    ],
+    "outside_sha256": "8d5e557bb8f3d1c676531a46285f42c22b5bd7a04a53f4fb70eb775b4f99ac09",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v126-left-prepare.png": {
+    "old": "proof/v0.126/left-prepare.png",
+    "old_sha256": "65154a7a04280dbcb8bdf05dd27e2e3589180f26bc6527ba3fecf39d94ec8a08",
+    "current_sha256": "d86389c7e77d5a7aa505360b4d145e9ce1e1dadb9b3dd2e5307f4ca2b035a39c",
+    "changed": 1986,
+    "rect": [
+      83,
+      46,
+      155,
+      117
+    ],
+    "outside_sha256": "639bcdfd17018b5d0ad72704c730a06e49024420fae3414c487420ac47ca6c41",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v126-left-landing.png": {
+    "old": "proof/v0.128/regression/boss-v126-left-landing.png",
+    "old_sha256": "1f9df992f3d33bbe321d04a01d320329f4f2a16dfa698d5e6d29d322f300734f",
+    "current_sha256": "f4ab672d6e96e96acbdb2e318dea18fc2bf4bba4f90581eeba7c9ae6bad25ac5",
+    "changed": 2225,
+    "rect": [
+      57,
+      47,
+      133,
+      117
+    ],
+    "outside_sha256": "bb02be454cd924bda5274ccef0d9599f144aa06e1d057540167401e510f29443",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v126-left-ready.png": {
+    "old": "proof/v0.126/left-ready.png",
+    "old_sha256": "fb1678c6e9cb0139c717f0fc323137a4d2c757d94555dd133249ba1f216233af",
+    "current_sha256": "5095a22083c66749c1b1d695b042f346754fd808a90ac9dc249e25373e9405c4",
+    "changed": 1949,
+    "rect": [
+      61,
+      46,
+      131,
+      117
+    ],
+    "outside_sha256": "31cba723dfcfba989ff6a25f29d96bd093eef187fc94b37d5e6cea86f9a0c132",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v126-left-18.png": {
+    "old": "proof/v0.128/regression/boss-v126-left-18.png",
+    "old_sha256": "4ff8545106bf5ee991c1134ac875b10c1b13c187ddf1115b77ba49c9cc86c861",
+    "current_sha256": "5dd059f03027aa71f13bdcef74b920a14dfcf2518165fcee552ff06f6647f748",
+    "changed": 2065,
+    "rect": [
+      52,
+      46,
+      126,
+      118
+    ],
+    "outside_sha256": "44bcf85e08297b733a908f4c08c65b617566092a2bc938f43dad99c80d8f3912",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v128-sia-left-27.png": {
+    "old": "proof/v0.133/regression/boss-v128-sia-left-27.png",
+    "old_sha256": "358b3a4e61f439154e89c5a00c638c8256248d462c19d1cb1f61b7ab12a68815",
+    "current_sha256": "a50f47433b605c0fb92b697917d7ca72321a63b312f36fd1d6f3e1913d5929b7",
+    "changed": 2125,
+    "rect": [
+      0,
+      45,
+      58,
+      117
+    ],
+    "outside_sha256": "9aea7a7a18a1529f04318d1eb5af014fe2cbb7c3fbdec65ead1a3121c24a51b2",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v128-sia-left-28.png": {
+    "old": "proof/v0.133/regression/boss-v128-sia-left-28.png",
+    "old_sha256": "6cc5ab0008ac3355a3d0174824a666623da6da33669f18e2bead8565bef03ddb",
+    "current_sha256": "21d63d2e6ae641ad893c00263c314c9238ce2e52ca6b503e0706e76974aa2a3b",
+    "changed": 2005,
+    "rect": [
+      0,
+      51,
+      58,
+      117
+    ],
+    "outside_sha256": "59370f04ae549ca52913fe6e53ea2070ae10fe3411ae3db28da95669e28d9d5e",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v128-sia-landing-27.png": {
+    "old": "proof/v0.133/regression/boss-v128-sia-landing-27.png",
+    "old_sha256": "0213bbca86daaaa7dc034c06aa47790891d36b79f70356bf81d935ce74b83632",
+    "current_sha256": "a03e0b0e390964935f1db96ba3343075e3964faa0ba0871f038c85ea66932bab",
+    "changed": 5001,
+    "rect": [
+      22,
+      31,
+      202,
+      155
+    ],
+    "outside_sha256": "8c06ebe7edb7100401775479ee699d549c26a4bd70af21997a1971296ef7f9d9",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v128-sia-landing-28.png": {
+    "old": "proof/v0.133/regression/boss-v128-sia-landing-28.png",
+    "old_sha256": "dbbfb42da740622e9f5ec884a60b20f1abf3d3f882593448465fed3acfe16806",
+    "current_sha256": "fb4eee704bf3dc182499a935c6c132d8d1d7eeb175b87e5f5740903309106951",
+    "changed": 4668,
+    "rect": [
+      30,
+      43,
+      167,
+      118
+    ],
+    "outside_sha256": "ba7a552a1f3fe7d09e926ad29f83814a6916bc3055f15413e65b99afccd23922",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v129-left-29.png": {
+    "old": "proof/v0.132/regression/boss-v129-left-29.png",
+    "old_sha256": "7da1f7698aeb21d0e94d13ea434c15eff0b1a6b40aa94a613b6a46993cfdad20",
+    "current_sha256": "12bc0f13c484b266966bb943be2abdfc49b6b037b203910c7e950b4d3a3a7818",
+    "changed": 2043,
+    "rect": [
+      0,
+      38,
+      55,
+      104
+    ],
+    "outside_sha256": "e1019b21a22c17ebfe2b4fb0b13c881ffea2e0f1e3e0a359641e45c9b7aa42f0",
+    "reason": "Actual grounded strike timing changes Chief recoil, later movement or camera position"
+  },
+  "boss-v133-wrong-facing-miss.png": {
+    "old": "proof/v0.133/boss-v133-wrong-facing-miss.png",
+    "old_sha256": "68bc41d946e25224694d56b9f90d6ea5190a0ad44b54ae9ae034c9a907b41ae0",
+    "current_sha256": "3e5a7a9208c44f05e6d0a4267611d568964ad382e46d37ceb9a3cb3612858dcd",
+    "changed": 661,
+    "rect": [
+      1,
+      146,
+      240,
+      156
+    ],
+    "outside_sha256": "b4a3702ac54a20428bfa435a8469626c2c4484f0a09c561663f07230ccfa802a",
+    "reason": "Water phase only; all pixels above water identical"
+  }
+}

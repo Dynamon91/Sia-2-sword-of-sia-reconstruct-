@@ -1317,3 +1317,14 @@ with zipfile.ZipFile(BytesIO(v133delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.133 aerial strike contact.')
+
+# v0.134 source-matched grounded attack contact.
+v134parts=['v0.134-delta.part-0000']
+v134delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v134parts)
+assert len(v134delta)==35109 and hashlib.sha256(v134delta).hexdigest()=='dd98f0a10904eb3b65ca1613d8730aa62b9fd2e2f654797681bf447d59cee72b'
+with zipfile.ZipFile(BytesIO(v134delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.134 grounded strike and guard contact.')

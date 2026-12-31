@@ -1,0 +1,3 @@
+# v0.134 real native GBA proof
+Eight actual mGBA captures, real controller inputs, no recorded source frames inserted. Ground sword and kick hits in both facings, source shield block, wrong-facing whiff, boot near miss at the former 59px contact window followed by actual side-spin hit. Actual Sia source-cel pixels and Chief recoil pixels are checked; one hit per strike and genuine guard block. The collision geometry is a fitted reconstruction, not recovered original engine code. Chief offensive collision remains in progress.
+Earlier proof is retained. The regression folder captures seventeen changed actual native views due to source ground hit timing, with exact old/new hashes and changed regions. Work in progress.
