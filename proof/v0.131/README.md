@@ -1,0 +1,3 @@
+# v0.131 native Village Chief proof
+Ten actual mGBA captures, both facings. Sia retreats during the source low-sweep cadence and the Chief retracts, makes the tucked takeoff, points in midair, descends with spread legs and lands on the deck. No second damage or sound is created by the movement. Source colors and foot anchors are tested against the linked ROM.
+The regression folder preserves recaptured views after the actual Chief movement changed the later camera and combat timing. Earlier proof remains intact; both old and new exact hashes and changed regions are audited. The reconstruction remains work in progress.

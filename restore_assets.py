@@ -1284,3 +1284,14 @@ with zipfile.ZipFile(BytesIO(v130delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.130 Sia animation transition refinement.')
+
+# v0.131 source Chief sweep retract, reposition and landing.
+v131parts=['v0.131-delta.part-0000']
+v131delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v131parts)
+assert len(v131delta)==44567 and hashlib.sha256(v131delta).hexdigest()=='5b092216a107cb2ed5f932f567ec7ce59312a5edc1cc5ecc16ef27996efe2431'
+with zipfile.ZipFile(BytesIO(v131delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.131 source Chief leap cels and behavior.')

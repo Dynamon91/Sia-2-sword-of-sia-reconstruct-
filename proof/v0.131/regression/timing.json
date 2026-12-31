@@ -1,0 +1,198 @@
+{
+  "boss-v128-chief-right-24.png": {
+    "old": "proof/v0.128/chief-right-24.png",
+    "old_sha256": "0b209f4bee915b4abe8c58d0ad01a03aa61a860f46874785a354e0f7ab311f9b",
+    "current_sha256": "441ecebb876f98529dda8508d9e40e0c6b157768756827a3683252dbf86d4842",
+    "changed": 21880,
+    "rect": [
+      0,
+      20,
+      240,
+      146
+    ],
+    "outside_sha256": "4e715162e1f1bf5880d4add756ab74e48cc3a2b9122a6421491c46ca60d725fd",
+    "reason": "Chief advances after retreat; later camera/pose and combat timing change"
+  },
+  "boss-v128-chief-right-25.png": {
+    "old": "proof/v0.128/chief-right-25.png",
+    "old_sha256": "e5c7a0d921a195e279b7392f925946accb05c5a4668af812994565ae043b1beb",
+    "current_sha256": "1ca7710cb302c7c63d992049133b9b9cc33a2359d5020084a5daf637c3a06ca4",
+    "changed": 21885,
+    "rect": [
+      0,
+      20,
+      240,
+      146
+    ],
+    "outside_sha256": "7b75b85a32d9c02c46b27f7236d3ca57bdae027dbe7f4c059b8875f345f04288",
+    "reason": "Chief advances after retreat; later camera/pose and combat timing change"
+  },
+  "boss-v128-chief-right-26.png": {
+    "old": "proof/v0.128/chief-right-26.png",
+    "old_sha256": "50e3cb2a8e819bf80783504be9a3caa919d074c9e3008e9a53db30d8f0a59490",
+    "current_sha256": "ff051ead46517130555b8e102931bf8add455dfeb8c9bac01f49ab0b27dfca96",
+    "changed": 21877,
+    "rect": [
+      0,
+      20,
+      240,
+      146
+    ],
+    "outside_sha256": "552943dd7f64b23bcc1abcbb37c1f890a9da0c6c2c64e6d001c40fdc6315f7f8",
+    "reason": "Chief advances after retreat; later camera/pose and combat timing change"
+  },
+  "boss-v128-sia-left-27.png": {
+    "old": "proof/v0.128/sia-left-27.png",
+    "old_sha256": "899377cabef67b6e0a828ca442fae000e31c2e10dd61ae57185fa14fc324292b",
+    "current_sha256": "ab9be47603bd20e7fb8fb9070b400cc4a0172a7c24e17ece615e3697910e353f",
+    "changed": 23334,
+    "rect": [
+      0,
+      20,
+      240,
+      146
+    ],
+    "outside_sha256": "1115c990d9513b16719321abdf802f11dbce9630ae1ed2add773b462806414ed",
+    "reason": "Chief advances after retreat; later camera/pose and combat timing change"
+  },
+  "boss-v128-sia-left-28.png": {
+    "old": "proof/v0.128/sia-left-28.png",
+    "old_sha256": "b4e180e8478e739cca8896dcd05f24ba8aa76ddda7f64911eec32e3504cf158d",
+    "current_sha256": "81380d15079c6155215a41824697bc760c83962777fa74eee780c12b1397226f",
+    "changed": 24153,
+    "rect": [
+      0,
+      20,
+      240,
+      156
+    ],
+    "outside_sha256": "4818cf9334981476a7f1c6f36c7ecf2b1172c43cc4c392dc70870e4cc0025dad",
+    "reason": "Chief advances after retreat; later camera/pose and combat timing change"
+  },
+  "boss-v128-sia-landing-27.png": {
+    "old": "proof/v0.129/regression/boss-v128-sia-landing-27.png",
+    "old_sha256": "a00aaf19b40b72105da1ed638647e9cf962cdc8472f94f1d3f04d96d3a9c06a1",
+    "current_sha256": "3fcf0f4e83fb5ab1458be8d31ad071bb4caffef2c215970eabd78617e5dde994",
+    "changed": 24497,
+    "rect": [
+      0,
+      20,
+      240,
+      146
+    ],
+    "outside_sha256": "1115c990d9513b16719321abdf802f11dbce9630ae1ed2add773b462806414ed",
+    "reason": "Chief advances after retreat; later camera/pose and combat timing change"
+  },
+  "boss-v128-sia-landing-28.png": {
+    "old": "proof/v0.129/regression/boss-v128-sia-landing-28.png",
+    "old_sha256": "61f75a238b9e0556f299c1d61c75ae5f69e332b88c8f581d68b4c9c3e4e4dda9",
+    "current_sha256": "f9b84a2068c424a0b1c81166713fe7c3e53a1badabff73a26b07ccc2a1b85114",
+    "changed": 24352,
+    "rect": [
+      0,
+      20,
+      240,
+      146
+    ],
+    "outside_sha256": "4e715162e1f1bf5880d4add756ab74e48cc3a2b9122a6421491c46ca60d725fd",
+    "reason": "Chief advances after retreat; later camera/pose and combat timing change"
+  },
+  "boss-v129-left-29.png": {
+    "old": "proof/v0.129/left-29.png",
+    "old_sha256": "c2ae0632abf8fa77532c5f78779110240a9748a960a6e14e759df8e6361416bd",
+    "current_sha256": "6ebe0095fe687a65a34f9f36869b9eefa6f64aa0459c7779f693183acecbd9e6",
+    "changed": 2576,
+    "rect": [
+      0,
+      20,
+      138,
+      117
+    ],
+    "outside_sha256": "711f18846c428cbe9cb6d308ade71ec294826f5af75ea97a3a00351c913d1b15",
+    "reason": "Chief advances after retreat; later camera/pose and combat timing change"
+  },
+  "boss-v129-left-30.png": {
+    "old": "proof/v0.129/left-30.png",
+    "old_sha256": "1432f627f59070c6bfbd24487365c5fc36c25708c3dd557577bb2c0a0f8ae867",
+    "current_sha256": "a333471900723bd821be1e8d8de4cb34b864feb989ec9bd0ccd3f17ba625e852",
+    "changed": 33,
+    "rect": [
+      138,
+      20,
+      146,
+      25
+    ],
+    "outside_sha256": "4732a2b984c5fbaff5481835492461c072d1fc26b59c3ee22df3c9a0b297d6ee",
+    "reason": "Earlier reposition changes one actual HP segment"
+  },
+  "boss-v129-recoil-air.png": {
+    "old": "proof/v0.129/recoil-air.png",
+    "old_sha256": "392b4355a1105757cecd989756e883b3c4febaabab46448d00ac53d4665d1ba4",
+    "current_sha256": "f88476403173770c68b27992d80b45ce25aa992c26e5fa96947e69e2d0d4ced3",
+    "changed": 33,
+    "rect": [
+      138,
+      20,
+      146,
+      25
+    ],
+    "outside_sha256": "ef51f72b4ec0cc3a4add0fdcd27a7e486441e9fc957beccb5a089390db1899a4",
+    "reason": "Earlier reposition changes one actual HP segment"
+  },
+  "boss-v129-recoil-plant.png": {
+    "old": "proof/v0.129/recoil-plant.png",
+    "old_sha256": "70e3f8ddfb8de90b1afddac43db3d60042312d2da6d6300b912b4ae7bd52fb7b",
+    "current_sha256": "1bb8c5f95c84f9deb1a867589838c40d5f1c24d36292e07976c55cbccb107904",
+    "changed": 33,
+    "rect": [
+      138,
+      20,
+      146,
+      25
+    ],
+    "outside_sha256": "a8e5d3b2ec38c91190d62ff5c9ed2546cf984c127be1be4c63aa0ce406420858",
+    "reason": "Earlier reposition changes one actual HP segment"
+  },
+  "boss-v130-kick-land-6.png": {
+    "old": "proof/v0.130/kick-land-6.png",
+    "old_sha256": "49152d9f55eb5852d03aa175179f5fee1ada9ba46329ee110c54e9e9907c9d43",
+    "current_sha256": "26258a4b66f50bd55d5d5522952b3c13f04db4f8055a787344ebdc32629775f0",
+    "changed": 22684,
+    "rect": [
+      0,
+      30,
+      240,
+      155
+    ],
+    "outside_sha256": "7fe887e0314aef8dfa3bb127bac7c236ad14732264fd7680e11898c1abed23a4",
+    "reason": "Chief advances after retreat; later camera/pose and combat timing change"
+  },
+  "boss-v130-kick-land-17.png": {
+    "old": "proof/v0.130/kick-land-17.png",
+    "old_sha256": "2e05606fe90b153e1aee672339bdd23e5e5d0499cd10d0ffe58e10ba1d64d0d1",
+    "current_sha256": "8019b944f3741f1cd496521c04a3fdcb21298e82b6190cac0b875d6253a870f5",
+    "changed": 23148,
+    "rect": [
+      0,
+      20,
+      240,
+      155
+    ],
+    "outside_sha256": "f611bcedcb0132ec1470020e0349f532731de6e025971637f404fc202c8545f8",
+    "reason": "Chief advances after retreat; later camera/pose and combat timing change"
+  },
+  "boss-v130-kick-land-18.png": {
+    "old": "proof/v0.130/kick-land-18.png",
+    "old_sha256": "a0f31be7c73463b30867d58d8734e16af531fe261a9adaf96d5e7d5981c87c9f",
+    "current_sha256": "479e0e9aee69ab83c6ed421228fec129eeaa6e0d87e36f6df771e59f43f7969f",
+    "changed": 23292,
+    "rect": [
+      0,
+      20,
+      240,
+      155
+    ],
+    "outside_sha256": "f611bcedcb0132ec1470020e0349f532731de6e025971637f404fc202c8545f8",
+    "reason": "Chief advances after retreat; later camera/pose and combat timing change"
+  }
+}
