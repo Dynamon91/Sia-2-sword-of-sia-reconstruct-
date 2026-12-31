@@ -3,7 +3,7 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.149
+**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.150
 
 ## Latest gameplay — Marine Village (v0.114) and contact refinement (v0.115)
 
@@ -187,6 +187,8 @@
 **v0.148 — Original grounded combat alignment:** six grounded sword/kick source roots register y117–119 relative to the original deck while the logical floor remains y116. The visible active strike boxes follow that source art. Actual native both-facing six-attack sequence, 164 exact boot-row pixels, 62px real short-kick miss then longer spin hit once, and 246 independently source-projected native images. [Real native proof](proof/v0.148/). No new world or music; WIP.
 
 **v0.149 — Original kick art-root travel:** two repeated source stationary kick cycles consistently show the extended/follow-through root 5–6 px backward and spin root 2 px backward relative to ready. The fitted native art and hitbox roots now follow this while logical player x stays unchanged. Actual both-facing source boot, active contact and original boss controls verified, 258 independently projected native captures. [Real native proof](proof/v0.149/). Still WIP, no new music or World 2 areas.
+
+**v0.150 — Original five-stage sword motion:** two recovering literal source cels F827 wind-up and F708 initial slash, 5,018 exact visible RGB555 pixels. Original repeated 17–18 exposure cycle now fitted to 34 native refreshes: wind-up, first slash, low sweep, upper arc and return. Genuine actual both-facing no-hit sequence, source contact/blocks and complete native win/loss unchanged. 268 source-projected native captures. [Real native proof](proof/v0.150/). WIP; no new areas or music.
 
 **Campaign plan:** four worlds, each comprising four levels followed by a boss (20 stages), as described by the project owner. The supplied footage confirms the first world's boss. A further lossless intro packing pass recovered 196,784 bytes for this milestone; further cartridge storage recovery is planned.
 
