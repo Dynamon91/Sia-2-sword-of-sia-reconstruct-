@@ -1570,3 +1570,14 @@ with zipfile.ZipFile(BytesIO(v156delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.156 source-confirmed edge cleanup and native proof.')
+
+# v0.157: additional source-confirmed ordinary Sia edge cleanup, exact native proof.
+v157parts=['v0.157-delta.part-0000', 'v0.157-delta.part-0001', 'v0.157-delta.part-0002', 'v0.157-delta.part-0003', 'v0.157-delta.part-0004', 'v0.157-delta.part-0005', 'v0.157-delta.part-0006', 'v0.157-delta.part-0007', 'v0.157-delta.part-0008', 'v0.157-delta.part-0009', 'v0.157-delta.part-0010', 'v0.157-delta.part-0011', 'v0.157-delta.part-0012', 'v0.157-delta.part-0013', 'v0.157-delta.part-0014', 'v0.157-delta.part-0015', 'v0.157-delta.part-0016', 'v0.157-delta.part-0017', 'v0.157-delta.part-0018', 'v0.157-delta.part-0019', 'v0.157-delta.part-0020', 'v0.157-delta.part-0021', 'v0.157-delta.part-0022', 'v0.157-delta.part-0023', 'v0.157-delta.part-0024', 'v0.157-delta.part-0025', 'v0.157-delta.part-0026', 'v0.157-delta.part-0027', 'v0.157-delta.part-0028', 'v0.157-delta.part-0029', 'v0.157-delta.part-0030', 'v0.157-delta.part-0031', 'v0.157-delta.part-0032', 'v0.157-delta.part-0033', 'v0.157-delta.part-0034', 'v0.157-delta.part-0035', 'v0.157-delta.part-0036', 'v0.157-delta.part-0037', 'v0.157-delta.part-0038', 'v0.157-delta.part-0039', 'v0.157-delta.part-0040', 'v0.157-delta.part-0041', 'v0.157-delta.part-0042', 'v0.157-delta.part-0043', 'v0.157-delta.part-0044', 'v0.157-delta.part-0045', 'v0.157-delta.part-0046', 'v0.157-delta.part-0047', 'v0.157-delta.part-0048', 'v0.157-delta.part-0049', 'v0.157-delta.part-0050', 'v0.157-delta.part-0051', 'v0.157-delta.part-0052', 'v0.157-delta.part-0053', 'v0.157-delta.part-0054', 'v0.157-delta.part-0055', 'v0.157-delta.part-0056', 'v0.157-delta.part-0057', 'v0.157-delta.part-0058', 'v0.157-delta.part-0059', 'v0.157-delta.part-0060', 'v0.157-delta.part-0061', 'v0.157-delta.part-0062', 'v0.157-delta.part-0063', 'v0.157-delta.part-0064', 'v0.157-delta.part-0065', 'v0.157-delta.part-0066', 'v0.157-delta.part-0067']
+v157delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v157parts)
+assert len(v157delta)==5670294 and hashlib.sha256(v157delta).hexdigest()=='7da8fe4f41dabb98e3439de3c9604dd60727d7cddb397239080291f81713ba93'
+with zipfile.ZipFile(BytesIO(v157delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.157 additional source-confirmed edge cleanup and native proof.')
