@@ -1,0 +1,9 @@
+# v0.163 — independent distant Marine Village ridge (work in progress)
+
+The supplied Marine Village recording reveals the blue island moving horizontally at 9/50 of the near camera (with a +55 mapped source offset), independently of the 1/2 middle wreck/tree scenery. A stretched blue silhouette and rectangular gaps had become embedded in the middle-layer banks. The recovered primary island has 4,765 actual source-indexed pixels, selected from 254 registered exposures; 27 enclosed details are recovered from independently visible source pixels. The island moves and is occluded naturally behind the real foreground and reconstructed wreck. Only 20,577 demonstrably wrong-layer pixels in four overlapping middle banks are removed; identical old indices across bank boundaries have identical removal decisions. Genuine mid trees, wreck, foreground, audio, collisions, gameplay and companion logic remain intact. Earlier tower-associated fragment and later separate blue ship are still under review; no missing details are invented.
+
+![Actual mGBA before and after](native-ridge-before-after.png)
+
+Before: exact v0.162 native ROM. After: exact v0.163 native ROM. All screenshot panels are actual 240×160 emulator frames enlarged by integer nearest-neighbor sampling. The full old/new archive verifies 119 intentional screenshots / 170,605 exact background palette changes across 513 previous Marine captures (including prior companion and warm proof). Every source ridge texel is directly verified moving across independent native snapshots, maximum displacement 239 pixels. All 29 earned save hashes unchanged.
+
+Native ROM SHA-256 eed72d8335ced0d1cf392ddfd9a30f43b5308a6b1980fa17662e76342662064a; 33,186,008 unpadded / 368,424 bytes cartridge headroom. The four World 1 levels and Village Chief remain source-supported; World 2 awaits footage. Physical GBA verification pending.
