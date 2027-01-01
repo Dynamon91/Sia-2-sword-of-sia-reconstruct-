@@ -93,6 +93,9 @@ build/audit-boss-v120-save
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_v104_geometry.c -o build/audit-marine-v104-geometry
 build/audit-marine-v104-geometry
 echo "PASS: host C audit audit-marine-v104-geometry"
+cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_chase_v160.c -o build/audit-marine-chase-v161
+build/audit-marine-chase-v161
+python3 qa/audit_marine_chase_v160_track.py
 python3 qa/audit_menu_index_v90.py
 cc -std=c11 -O2 -Wall -Wextra -Werror qa/audit_marine_tray_state.c -o build/audit-marine-tray-state
 build/audit-marine-tray-state
@@ -231,6 +234,8 @@ tests=(
   test_marine_v112_late
   test_marine_v113_final
   test_marine_v114_hut
+  test_marine_v160_chase
+  test_marine_v160_chase_exit
   test_bayou_v153_stride
   test_bayou_v153_raft
   test_marine_v152_stride
@@ -356,4 +361,6 @@ python3 qa/audit_ordinary_land_v159_native.py
 python3 qa/audit_ordinary_land_v159_regression.py
 python3 qa/audit_marine_wreck_v160.py
 python3 qa/audit_marine_wreck_v160_native.py
+python3 qa/audit_marine_chase_v160_native.py
+python3 qa/audit_marine_chase_v161_regression.py
 echo "PASS: current native GBA reconstruction and save regressions"

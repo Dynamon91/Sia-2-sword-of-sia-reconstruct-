@@ -1093,3 +1093,9 @@ Lossless common contiguous 16-byte dictionaries save exactly 52,704 bytes with t
 
 ## v0.160 — Native Marine Village original wreck repair
 - Two registered original source exposures show the missing right wall, broken railing, stairway and thin support pole. Repair 825 previously transparent atlas cells shared by three pursuit banks, below the foreground at existing source-calibrated parallax. No old pixels, audio, collisions or save format changed. Actual 25 old/new captures exhibit 11,441 exact overlay pixels and nothing outside the mask; 11 earned saves are byte-identical. Runner and companion refinement remain in progress. [Native proof](proof/v0.160/).
+
+
+## v0.161 — Authentic Marine Village pursuit motion
+- 203 registered source runner observations and 53 explicitly fitted gaps build a compact native 1,512-position motion lookup. Source-paced two-pixel ordinary movement, initial quick departure, grounded waiting instead of mid-air freeze, source y/pose motion and natural exit during the final dialogue. The first idle stance is registered at x2578/y99 across both banks. All six authentic source runner cels are reused without redrawing.
+- Independent exact v0.160/v0.161 native route comparisons: 102 changed screenshots, 98,385 source-palette-projected runner-only pixels, zero unrelated differences, 47 other compared images unchanged. 11 earned and recorded-route SRAM handoffs are byte-identical. Real mGBA opening and ending controls exercise 275 and 115 logic ticks respectively; the recorded 23/93 and optional 25/95 campaign results and cold persistence remain intact.
+- Native ROM SHA-256 `b05a9013c854d74c28389d60edd382f27e093c0e34322138beee5117dd1201e4`; 33,166,088 unpadded / 388,344 bytes cartridge headroom. The independently rebuilt source v0.160 remains byte-identical. [Real native proof](proof/v0.161/). Companion bird refinement remains in progress; physical GBA verification pending.

@@ -7,13 +7,13 @@
 
 ## Latest gameplay
 
-![Native mGBA before/after: original Marine Village wreck](proof/v0.160/native-wreck-before-after.png)
+![Native mGBA: original Marine Village chase motion](proof/v0.161/native-chase-poses.png)
 
-*Actual native 240×160 mGBA screenshots, enlarged with nearest-neighbor sampling. The restored backdrop is visible during the first Marine Village pursuit bridges.*
+*Actual native 240×160 mGBA screenshots, enlarged with nearest-neighbor sampling: grounded initial stance, original airborne pose, wait on a solid board and natural dialogue exit.*
 
-[Current verified build (v0.160)](proof/v0.160/) · [Original grounded landing (v0.159)](proof/v0.159/) · [Air motion (v0.158)](proof/v0.158/) · [Source-edge cleanup (v0.157)](proof/v0.157/).
+[Current verified build (v0.161)](proof/v0.161/) · [Original Marine wreck (v0.160)](proof/v0.160/) · [Original grounded landing (v0.159)](proof/v0.159/) · [Air motion (v0.158)](proof/v0.158/) · [Source-edge cleanup (v0.157)](proof/v0.157/).
 
-The four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Current polish restores missing original wreck scenery across three chase sections; runner movement and the companion bird remain under refinement. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
+The four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Current polish restores the original pursuit movement and prevents the runner freezing in mid-air or teleporting at the final dialogue. The reconstructed wreck scenery remains intact; companion bird refinement continues. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
 
 ### Historical World 1 highlight: Village Chief victory (v0.136)
 
@@ -208,6 +208,8 @@ The four World 1 levels and the Village Chief encounter are playable through the
 
 **v0.160 — Marine Village original wreck restoration:** 825 missing source-confirmed indices across three pursuit banks; 25 real native before/after captures, all 11,441 changed pixels match the projected overlay. All 11 earned save snapshots remain unchanged. [Current native proof](proof/v0.160/). Work in progress.
 
+**v0.161 — Authentic Marine Village pursuit:** 203 registered source actor roots/nearest original poses and 53 explicitly fitted gaps. Real runner movement, grounded waits and uninterrupted final dialogue exit. 102 actual old/new native captures, 98,385 runner-only changed pixels and 11 unchanged earned saves. [Current native proof](proof/v0.161/). Work in progress.
+
 **v0.158 — Original ordinary air-motion order:** Bayou, Mountain Tops and Marine Village now select the actual source takeoff then descent pose; only six selector bytes change. 12 actual both-facing native source projections, 53 matched historical main and four isolated Bayou captures demonstrate only expected pose pixels, verified genuine companion/HUD overlap, and unchanged saves/physics/audio. [Native proof](proof/v0.158/). Work in progress.
 
 **v0.157 — Additional source-confirmed edge cleanup:** 11 further original stride background pixels removed, 30 verified total over both cleanup milestones. Exact source patch registration, 64 direct native captures and 60 historical plus ten isolated Bayou recaptures confirm no unrelated changes. The cartridge differs only at 11 transparent OBJ indices; code/audio/geometry unchanged. [Current native proof](proof/v0.157/). Work in progress.
@@ -282,7 +284,7 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 
 See [Latest gameplay](#latest-gameplay) for the current movement/combat milestone. The full campaign is still under reconstruction.
 
-- [Current native emulator proof (v0.160)](proof/v0.160/) · [Marine Village result (v0.114)](proof/v0.114/)
+- [Current native emulator proof (v0.161)](proof/v0.161/) · [Marine Village result (v0.114)](proof/v0.114/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
