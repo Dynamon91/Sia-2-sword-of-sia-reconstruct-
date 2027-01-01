@@ -7,13 +7,13 @@
 
 ## Latest gameplay
 
-![Native mGBA: original Level 1 companion flight](proof/v0.164/native-level1-companion-poses.png)
+![Actual native Marine Village source scenery corrections](proof/v0.165/native-scenery-before-after.png)
 
-*Actual native 240×160 mGBA screenshots, enlarged with nearest-neighbor sampling: all eight original Level 1 companion wing phases and correct source-facing motion.*
+*Actual native 240×160 mGBA screenshots, enlarged with nearest-neighbor sampling: the original sailing wreck now moves independently, and source-confirmed duplicated scenery around the earlier tower is removed.*
 
-[Current build (v0.164)](proof/v0.164/) · [Marine source distant ridge (v0.163)](proof/v0.163/) · [Marine original companion (v0.162)](proof/v0.162/) · [Marine chase (v0.161)](proof/v0.161/).
+[Current build (v0.165)](proof/v0.165/) · [World 1 original companion flight (v0.164)](proof/v0.164/) · [Original Marine ridge (v0.163)](proof/v0.163/) · [Original Marine companion (v0.162)](proof/v0.162/) · [Original chase (v0.161)](proof/v0.161/) · [Original wreck (v0.160)](proof/v0.160/).
 
-The four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Original companion wing phases and source-directed launch/following paths now extend across all four levels. The v0.163 Marine ridge, source chase and previous gameplay/color/contact corrections remain intact. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
+All four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Original companion flight, the independently scrolling ridge, original distant ship and positively verified scenery cleanup improve authenticity while preserving gameplay and prior proof. Ambiguous source artwork is deliberately not retouched. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
 
 ### Historical World 1 highlight: Village Chief victory (v0.136)
 

@@ -1702,3 +1702,24 @@ with zipfile.ZipFile(BytesIO(v164qa)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.164 unlocked-only companion timing and fresh isolated-chain QA provenance.')
+
+# v0.165 verified Marine scenery, exact native source ship and tower duplicate correction.
+v165parts=['v0.165-delta.part-0000', 'v0.165-delta.part-0001', 'v0.165-delta.part-0002', 'v0.165-delta.part-0003', 'v0.165-delta.part-0004', 'v0.165-delta.part-0005', 'v0.165-delta.part-0006', 'v0.165-delta.part-0007', 'v0.165-delta.part-0008', 'v0.165-delta.part-0009', 'v0.165-delta.part-0010', 'v0.165-delta.part-0011']
+v165delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v165parts)
+assert len(v165delta)==11308471 and hashlib.sha256(v165delta).hexdigest()=='8081b868d51fd4371fd2730310920e90e3a87f517eacaac707c8be9ae6588506'
+with zipfile.ZipFile(BytesIO(v165delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.165 source Marine ship and tower-adjacent scenery.')
+
+# v0.165 exact historical v164 Summit provenance routing.
+v165qa=(base/'checkpoint'/'v0.165-qa-final.zip').read_bytes()
+assert len(v165qa)==1911 and hashlib.sha256(v165qa).hexdigest()=='2504242355a2ad28d7c65042df731bfb4d80128273c771ca95ab46d57d46ffe6'
+with zipfile.ZipFile(BytesIO(v165qa)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.165 exact prior optimized Summit timing audit routing.')

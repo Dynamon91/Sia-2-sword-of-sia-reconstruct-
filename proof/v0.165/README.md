@@ -1,0 +1,9 @@
+# v0.165 — source-confirmed Marine Village scenery corrections (work in progress)
+
+The source recording shows a single independently moving distant blue sailing wreck, but overlapping middle-layer banks contained duplicated, stretched versions. Recover the original 1,010 indexed ship pixels from 48 registered original source frames and restore its measured 9/50 parallax. Remove 2,358 incorrect middle-layer ship pixels across two banks, plus 83 disconnected sky-colored remnants around the later tower. Recover the actual upper blue scenery around the earlier tower by removing 1,088 unique, directly confirmed wrong-layer duplicate cells (3,264 repeated bank cells), leaving the genuine muted tower, separate ambiguous left shape and lower cyan untouched. Every earlier removed texel has two actual independently registered original source witnesses drawn from 51 normalized source frames. Preserve the v0.163 distant ridge, v0.160 wreck, genuine foreground, all companion changes, gameplay, audio, collision, saves and earlier source proof.
+
+![Native mGBA before and after](native-scenery-before-after.png)
+
+Actual 240×160 native mGBA screenshots, only enlarged with integer nearest-neighbor sampling. Left: exact v0.164. Right: exact v0.165. All 108 old/new screenshot pairs independently regenerated against exact v0.164 and projected to 70,739 intended scenery pixel changes, no unrelated differences. All 513 historical Marine screenshots otherwise exact, all 29 earned saves byte-identical. Source route 23/93 and optional 25/95, original chase and companion movement preserved. Exact linked source assets and real native motion verified.
+
+Native ROM SHA-256 3cb05436a91c10ca5934344d81cb74b732bd3bd85e432c703ec966c14a8ec18c; 33,175,580 bytes unpadded / 378,852 bytes cartridge headroom. Earlier ambiguous art deliberately remains untouched; no speculative redraw. World 2 awaits further footage. Physical GBA verification pending.
