@@ -1089,3 +1089,7 @@ Lossless common contiguous 16-byte dictionaries save exactly 52,704 bytes with t
 - Actual source F2728–2764: high ledge hold/drop/regrab, four source pull cels, crest anchor 26, blue orb via contact (energy 5), walk onto barrel, cold reopen and reverse guard deck. Inherited charge/cast fitted mechanics; no claim that the source footage depicts the cast.
 - 150 native camera samples ≤6 px/update, all 35 prior Marine captures unchanged; prior Bayou and Mountain chain retained. 75 native local tests. ROM SHA-256 `373545b2db85d420402fd382802fc56ff6722e16c8010ffcb95c22bbf040232e`, 33,208,264 unpadded / 346,168 bytes cartridge headroom. 
 - Next: source departure, gem 12, barrel/hut/checkpoint and fleeing actor. No later source ending invented.
+
+
+## v0.160 — Native Marine Village original wreck repair
+- Two registered original source exposures show the missing right wall, broken railing, stairway and thin support pole. Repair 825 previously transparent atlas cells shared by three pursuit banks, below the foreground at existing source-calibrated parallax. No old pixels, audio, collisions or save format changed. Actual 25 old/new captures exhibit 11,441 exact overlay pixels and nothing outside the mask; 11 earned saves are byte-identical. Runner and companion refinement remain in progress. [Native proof](proof/v0.160/).

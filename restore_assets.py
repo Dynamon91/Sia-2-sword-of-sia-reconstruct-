@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Verify and restore the packed build inputs and native QA fixtures."""
+if not __debug__:
+    raise SystemExit("Restore requires Python assertions enabled.")
 from pathlib import Path
 from io import BytesIO
 import hashlib, zipfile
@@ -1603,3 +1605,14 @@ with zipfile.ZipFile(BytesIO(v159delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.159 original ground landing timing and actual native proof.')
+
+# v0.160 original missing Marine wreck stairway and native proof.
+v160parts=['v0.160-delta.part-0000', 'v0.160-delta.part-0001', 'v0.160-delta.part-0002', 'v0.160-delta.part-0003', 'v0.160-delta.part-0004', 'v0.160-delta.part-0005', 'v0.160-delta.part-0006', 'v0.160-delta.part-0007', 'v0.160-delta.part-0008', 'v0.160-delta.part-0009', 'v0.160-delta.part-0010', 'v0.160-delta.part-0011', 'v0.160-delta.part-0012', 'v0.160-delta.part-0013', 'v0.160-delta.part-0014', 'v0.160-delta.part-0015', 'v0.160-delta.part-0016', 'v0.160-delta.part-0017', 'v0.160-delta.part-0018', 'v0.160-delta.part-0019', 'v0.160-delta.part-0020']
+v160delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v160parts)
+assert len(v160delta)==1716403 and hashlib.sha256(v160delta).hexdigest()=='69fde3691a9d2607a3d3cd647ad79bf195d7a7a4c3eb03a8e3f5a1795428045e'
+with zipfile.ZipFile(BytesIO(v160delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.160 original Marine wreck stairway and native proof.')

@@ -10,6 +10,7 @@ test -f "$MGBA_LIBRETRO"
 # a native compiler is absent (ARM GCC is a separate toolchain).
 command -v cc >/dev/null || { echo "ERROR: host C compiler (cc) is required" >&2; exit 1; }
 cc --version
+python3 -c 'import sys; sys.exit(bool(sys.flags.optimize))' || { echo "ERROR: Python assertions must be enabled for source restoration and QA" >&2; exit 1; }
 ci_script_sha=$(sha256sum qa/ci_validate.sh)
 python3 restore_assets.py --audit-baseline
 printf '%s\n' "$ci_script_sha" | sha256sum --check
@@ -353,4 +354,6 @@ python3 qa/audit_ordinary_land_v159_source.py
 python3 qa/ordinary_land_v159_previous_rom.py
 python3 qa/audit_ordinary_land_v159_native.py
 python3 qa/audit_ordinary_land_v159_regression.py
+python3 qa/audit_marine_wreck_v160.py
+python3 qa/audit_marine_wreck_v160_native.py
 echo "PASS: current native GBA reconstruction and save regressions"

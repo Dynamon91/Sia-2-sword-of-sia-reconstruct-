@@ -541,3 +541,7 @@ See LEVEL-2-ROADMAP.md. Real source-derived near/far parallax, four jumps, first
 - **Prior milestone (v0.158):** source-correct takeoff/descent order in Bayou, Mountain Tops and Marine Village. Twelve real native controller captures, 53 main and four isolated chain recaptures, exact six-byte ROM change. [Native proof](proof/v0.158/). Next: source-verified terrain landing timing and remaining movement polish.
 
 - **Current milestone (v0.159):** original four-refresh grounded pose at actual collision, source footing on stationary, moving, board and boat landings. Native hardware rectangle repacked losslessly to retain renderer deadline. [Native proof](proof/v0.159/). Next: World 2, Level 1 source footage after verification.
+
+
+## v0.160 — Native Marine Village original wreck repair
+- Two registered original source exposures show the missing right wall, broken railing, stairway and thin support pole. Repair 825 previously transparent atlas cells shared by three pursuit banks, below the foreground at existing source-calibrated parallax. No old pixels, audio, collisions or save format changed. Actual 25 old/new captures exhibit 11,441 exact overlay pixels and nothing outside the mask; 11 earned saves are byte-identical. Runner and companion refinement remain in progress. [Native proof](proof/v0.160/).

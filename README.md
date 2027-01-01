@@ -3,19 +3,21 @@
 **A fan-led reconstruction of the unreleased, near-complete Game Boy Advance sequel to *Lady Sia*.**
 
 [![Native GBA validation](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/workflows/validate.yml)
-**Platform:** Game Boy Advance · **Status:** Work in progress · **Current build:** v0.156
+**Platform:** Game Boy Advance · **Status:** Work in progress
 
-## Latest gameplay — Ordinary Sia movement and World 1 (v0.156)
+## Latest gameplay
 
-| Ordinary Sia original stride | Village Chief victory and earned reward |
-| :---: | :---: |
-| ![Current native ordinary Sia stride](proof/v0.157/v157-level1-v155-clean.png) | ![Actual native boss victory](proof/v0.136/boss-v136-master-victory.png) |
+![Native mGBA before/after: original Marine Village wreck](proof/v0.160/native-wreck-before-after.png)
 
-*Actual native 240×160 mGBA gameplay captures from v0.157 and v0.136, respectively.*
+*Actual native 240×160 mGBA screenshots, enlarged with nearest-neighbor sampling. The restored backdrop is visible during the first Marine Village pursuit bridges.*
 
-The four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Current polish restores the ordinary Sia eight-phase running cycle across all four World 1 levels, alongside Super Sia’s previous five observed sword phases, fitted jump motion and authentic contact. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
+[Current verified build (v0.160)](proof/v0.160/) · [Original grounded landing (v0.159)](proof/v0.159/) · [Air motion (v0.158)](proof/v0.158/) · [Source-edge cleanup (v0.157)](proof/v0.157/).
 
-[Latest original landing motion (v0.159)](proof/v0.159/) · [Original air motion (v0.158)](proof/v0.158/) · [Source-edge cleanup (v0.157)](proof/v0.157/) · [Level 1 movement proof (v0.155)](proof/v0.155/) · [Mountain Tops movement proof (v0.154)](proof/v0.154/) · [Bayou movement proof (v0.153)](proof/v0.153/) · [Marine movement proof (v0.152)](proof/v0.152/) · [Super Sia sword motion (v0.151)](proof/v0.151/) · [Five-phase sword motion (v0.150)](proof/v0.150/) · [World 1 boss victory and reward (v0.136)](proof/v0.136/).
+The four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Current polish restores missing original wreck scenery across three chase sections; runner movement and the companion bird remain under refinement. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
+
+### Historical World 1 highlight: Village Chief victory (v0.136)
+
+![Actual native boss victory](proof/v0.136/boss-v136-master-victory.png)
 
 ## Development milestones — World 1
 
@@ -204,6 +206,8 @@ The four World 1 levels and the Village Chief encounter are playable through the
 
 **v0.159 — Original grounded landing and source deck roots:** exact four-refresh source pose at actual swept contact in Mountain Tops and Marine Village (both facings, stationary/moving, moving board/boat). Lossless compact Marine lower sprite hardware rectangle avoids a renderer deadline without altering pixels. 10 actual native landing captures, 197 matched source-pose historical changes, all 202 isolated Bayou frames and 22 saved input handoffs unchanged. [Current native proof](proof/v0.159/). Work in progress.
 
+**v0.160 — Marine Village original wreck restoration:** 825 missing source-confirmed indices across three pursuit banks; 25 real native before/after captures, all 11,441 changed pixels match the projected overlay. All 11 earned save snapshots remain unchanged. [Current native proof](proof/v0.160/). Work in progress.
+
 **v0.158 — Original ordinary air-motion order:** Bayou, Mountain Tops and Marine Village now select the actual source takeoff then descent pose; only six selector bytes change. 12 actual both-facing native source projections, 53 matched historical main and four isolated Bayou captures demonstrate only expected pose pixels, verified genuine companion/HUD overlap, and unchanged saves/physics/audio. [Native proof](proof/v0.158/). Work in progress.
 
 **v0.157 — Additional source-confirmed edge cleanup:** 11 further original stride background pixels removed, 30 verified total over both cleanup milestones. Exact source patch registration, 64 direct native captures and 60 historical plus ten isolated Bayou recaptures confirm no unrelated changes. The cartridge differs only at 11 transparent OBJ indices; code/audio/geometry unchanged. [Current native proof](proof/v0.157/). Work in progress.
@@ -276,13 +280,15 @@ Where footage does not expose a detail or an internal mechanic, its reconstructi
 | World 1 boss — The Village Chief | Source-supported encounter reconstructed through native defeat, retry, victory and persistent Super Sia unlock, including distinct source attack preparations and active contact; original-source mixed audio preserved. |
 | Worlds 2–4 and ending | Pending reconstruction |
 
-See [Latest gameplay](#latest-gameplay--ordinary-sia-movement-and-world-1-v0152) for the current movement/combat milestone. The full campaign is still under reconstruction.
+See [Latest gameplay](#latest-gameplay) for the current movement/combat milestone. The full campaign is still under reconstruction.
 
-- [Current native emulator proof (v0.159)](proof/v0.159/) · [Marine Village result (v0.114)](proof/v0.114/)
+- [Current native emulator proof (v0.160)](proof/v0.160/) · [Marine Village result (v0.114)](proof/v0.114/)
 - [Visual quality gate](VISUAL-QUALITY.md) · [Cross-level animation checklist](ANIMATION-QUALITY.md)
 - [Level 3 final source and native gameplay audit](LEVEL-3-FINAL-AUDIT.md)
 - [Development history and detailed milestones](DEVELOPMENT-HISTORY.md)
 - [Project roadmap](LADY-SIA-2-ROADMAP.md) · [Level 2 roadmap](LEVEL-2-ROADMAP.md) · [Level 3 roadmap](LEVEL-3-ROADMAP.md) · [Level 4 roadmap](LEVEL-4-ROADMAP.md)
+
+**Returning players:** `CLEAR` and its gem count on the file picker refer to Level 1. Select **Continue**, then press **A** or **Start** at the Level 1 results to follow the Bayou handoff. Do not select **New Game** to resume a saved campaign.
 
 ## Build and test
 
