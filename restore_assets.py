@@ -1681,3 +1681,24 @@ with zipfile.ZipFile(BytesIO(v163delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.163 original Marine distant ridge and exact native proof.')
+
+# v0.164 original source companion flight across all four levels.
+v164parts=['v0.164-delta.part-0000', 'v0.164-delta.part-0001', 'v0.164-delta.part-0002', 'v0.164-delta.part-0003', 'v0.164-delta.part-0004', 'v0.164-delta.part-0005', 'v0.164-delta.part-0006', 'v0.164-delta.part-0007', 'v0.164-delta.part-0008', 'v0.164-delta.part-0009', 'v0.164-delta.part-0010', 'v0.164-delta.part-0011', 'v0.164-delta.part-0012', 'v0.164-delta.part-0013', 'v0.164-delta.part-0014', 'v0.164-delta.part-0015', 'v0.164-delta.part-0016', 'v0.164-delta.part-0017', 'v0.164-delta.part-0018', 'v0.164-delta.part-0019', 'v0.164-delta.part-0020', 'v0.164-delta.part-0021', 'v0.164-delta.part-0022', 'v0.164-delta.part-0023', 'v0.164-delta.part-0024', 'v0.164-delta.part-0025', 'v0.164-delta.part-0026', 'v0.164-delta.part-0027', 'v0.164-delta.part-0028', 'v0.164-delta.part-0029', 'v0.164-delta.part-0030', 'v0.164-delta.part-0031', 'v0.164-delta.part-0032', 'v0.164-delta.part-0033', 'v0.164-delta.part-0034', 'v0.164-delta.part-0035', 'v0.164-delta.part-0036', 'v0.164-delta.part-0037', 'v0.164-delta.part-0038']
+v164delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v164parts)
+assert len(v164delta)==39072704 and hashlib.sha256(v164delta).hexdigest()=='ed6131b21842e282d50149ee8bc4486f89332272588979044bb296a64c900f51'
+with zipfile.ZipFile(BytesIO(v164delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.164 source companion motion across all four World 1 levels.')
+
+# v0.164 final native timing optimization and fresh-chain QA provenance.
+v164qa=(base/'checkpoint'/'v0.164-qa-final.zip').read_bytes()
+assert len(v164qa)==52819 and hashlib.sha256(v164qa).hexdigest()=='04a05dbbb6ddb4d262569528c92d05ce1eb9d3a242a9151f20b0b0e85a57dd7a'
+with zipfile.ZipFile(BytesIO(v164qa)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.164 unlocked-only companion timing and fresh isolated-chain QA provenance.')
