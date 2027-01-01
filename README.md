@@ -7,13 +7,13 @@
 
 ## Latest gameplay
 
-![Native mGBA: original Marine Village chase motion](proof/v0.161/native-chase-poses.png)
+![Native mGBA: eight original Marine Village companion flight poses](proof/v0.162/native-companion-poses.png)
 
-*Actual native 240×160 mGBA screenshots, enlarged with nearest-neighbor sampling: grounded initial stance, original airborne pose, wait on a solid board and natural dialogue exit.*
+*Actual native 240×160 mGBA screenshots with nearest-neighbor detail crops: the eight original companion flight poses, shown in their correct order and facing.*
 
-[Current verified build (v0.161)](proof/v0.161/) · [Original Marine wreck (v0.160)](proof/v0.160/) · [Original grounded landing (v0.159)](proof/v0.159/) · [Air motion (v0.158)](proof/v0.158/) · [Source-edge cleanup (v0.157)](proof/v0.157/).
+[Current build (v0.162)](proof/v0.162/) · [Original Marine chase movement (v0.161)](proof/v0.161/) · [Original Marine wreck (v0.160)](proof/v0.160/) · [Original grounded landing (v0.159)](proof/v0.159/) · [Air motion (v0.158)](proof/v0.158/) · [Source-edge cleanup (v0.157)](proof/v0.157/).
 
-The four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Current polish restores the original pursuit movement and prevents the runner freezing in mid-air or teleporting at the final dialogue. The reconstructed wreck scenery remains intact; companion bird refinement continues. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
+The four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Current polish restores the original pursuit movement and prevents the runner freezing in mid-air or teleporting at the final dialogue. The reconstructed wreck scenery remains intact, and Marine Village now uses the original eight-phase bird animation, source-based flight, correct facing and natural cold checkpoint re-entry. Earlier levels remain under companion review. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
 
 ### Historical World 1 highlight: Village Chief victory (v0.136)
 

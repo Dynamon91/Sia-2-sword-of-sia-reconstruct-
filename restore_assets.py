@@ -1627,3 +1627,45 @@ with zipfile.ZipFile(BytesIO(v161delta)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.161 authentic source Marine pursuit movement and native proof.')
+
+# v0.162 corrected source Marine companion, complete exact native overlay.
+v162parts=['v0.162-delta.part-0000', 'v0.162-delta.part-0001', 'v0.162-delta.part-0002', 'v0.162-delta.part-0003', 'v0.162-delta.part-0004', 'v0.162-delta.part-0005', 'v0.162-delta.part-0006', 'v0.162-delta.part-0007', 'v0.162-delta.part-0008', 'v0.162-delta.part-0009', 'v0.162-delta.part-0010', 'v0.162-delta.part-0011', 'v0.162-delta.part-0012', 'v0.162-delta.part-0013', 'v0.162-delta.part-0014', 'v0.162-delta.part-0015', 'v0.162-delta.part-0016', 'v0.162-delta.part-0017', 'v0.162-delta.part-0018', 'v0.162-delta.part-0019', 'v0.162-delta.part-0020', 'v0.162-delta.part-0021', 'v0.162-delta.part-0022', 'v0.162-delta.part-0023', 'v0.162-delta.part-0024', 'v0.162-delta.part-0025', 'v0.162-delta.part-0026', 'v0.162-delta.part-0027', 'v0.162-delta.part-0028', 'v0.162-delta.part-0029', 'v0.162-delta.part-0030', 'v0.162-delta.part-0031', 'v0.162-delta.part-0032', 'v0.162-delta.part-0033', 'v0.162-delta.part-0034', 'v0.162-delta.part-0035', 'v0.162-delta.part-0036', 'v0.162-delta.part-0037', 'v0.162-delta.part-0038', 'v0.162-delta.part-0039', 'v0.162-delta.part-0040', 'v0.162-delta.part-0041', 'v0.162-delta.part-0042', 'v0.162-delta.part-0043', 'v0.162-delta.part-0044', 'v0.162-delta.part-0045', 'v0.162-delta.part-0046', 'v0.162-delta.part-0047', 'v0.162-delta.part-0048', 'v0.162-delta.part-0049', 'v0.162-delta.part-0050', 'v0.162-delta.part-0051', 'v0.162-delta.part-0052', 'v0.162-delta.part-0053', 'v0.162-delta.part-0054', 'v0.162-delta.part-0055', 'v0.162-delta.part-0056', 'v0.162-delta.part-0057', 'v0.162-delta.part-0058', 'v0.162-delta.part-0059', 'v0.162-delta.part-0060', 'v0.162-delta.part-0061', 'v0.162-delta.part-0062', 'v0.162-delta.part-0063', 'v0.162-delta.part-0064', 'v0.162-delta.part-0065', 'v0.162-delta.part-0066', 'v0.162-delta.part-0067', 'v0.162-delta.part-0068', 'v0.162-delta.part-0069', 'v0.162-delta.part-0070', 'v0.162-delta.part-0071', 'v0.162-delta.part-0072', 'v0.162-delta.part-0073', 'v0.162-delta.part-0074', 'v0.162-delta.part-0075', 'v0.162-delta.part-0076', 'v0.162-delta.part-0077', 'v0.162-delta.part-0078', 'v0.162-delta.part-0079', 'v0.162-delta.part-0080', 'v0.162-delta.part-0081', 'v0.162-delta.part-0082', 'v0.162-delta.part-0083', 'v0.162-delta.part-0084', 'v0.162-delta.part-0085', 'v0.162-delta.part-0086', 'v0.162-delta.part-0087', 'v0.162-delta.part-0088', 'v0.162-delta.part-0089', 'v0.162-delta.part-0090', 'v0.162-delta.part-0091', 'v0.162-delta.part-0092', 'v0.162-delta.part-0093', 'v0.162-delta.part-0094', 'v0.162-delta.part-0095', 'v0.162-delta.part-0096', 'v0.162-delta.part-0097', 'v0.162-delta.part-0098', 'v0.162-delta.part-0099', 'v0.162-delta.part-0100', 'v0.162-delta.part-0101', 'v0.162-delta.part-0102', 'v0.162-delta.part-0103', 'v0.162-delta.part-0104', 'v0.162-delta.part-0105', 'v0.162-delta.part-0106', 'v0.162-delta.part-0107', 'v0.162-delta.part-0108', 'v0.162-delta.part-0109', 'v0.162-delta.part-0110', 'v0.162-delta.part-0111', 'v0.162-delta.part-0112', 'v0.162-delta.part-0113', 'v0.162-delta.part-0114', 'v0.162-delta.part-0115', 'v0.162-delta.part-0116', 'v0.162-delta.part-0117', 'v0.162-delta.part-0118', 'v0.162-delta.part-0119', 'v0.162-delta.part-0120', 'v0.162-delta.part-0121', 'v0.162-delta.part-0122', 'v0.162-delta.part-0123', 'v0.162-delta.part-0124', 'v0.162-delta.part-0125', 'v0.162-delta.part-0126', 'v0.162-delta.part-0127', 'v0.162-delta.part-0128', 'v0.162-delta.part-0129', 'v0.162-delta.part-0130', 'v0.162-delta.part-0131', 'v0.162-delta.part-0132', 'v0.162-delta.part-0133', 'v0.162-delta.part-0134', 'v0.162-delta.part-0135', 'v0.162-delta.part-0136', 'v0.162-delta.part-0137', 'v0.162-delta.part-0138', 'v0.162-delta.part-0139', 'v0.162-delta.part-0140', 'v0.162-delta.part-0141', 'v0.162-delta.part-0142', 'v0.162-delta.part-0143', 'v0.162-delta.part-0144', 'v0.162-delta.part-0145', 'v0.162-delta.part-0146', 'v0.162-delta.part-0147', 'v0.162-delta.part-0148', 'v0.162-delta.part-0149', 'v0.162-delta.part-0150', 'v0.162-delta.part-0151', 'v0.162-delta.part-0152', 'v0.162-delta.part-0153', 'v0.162-delta.part-0154', 'v0.162-delta.part-0155', 'v0.162-delta.part-0156', 'v0.162-delta.part-0157', 'v0.162-delta.part-0158', 'v0.162-delta.part-0159', 'v0.162-delta.part-0160', 'v0.162-delta.part-0161', 'v0.162-delta.part-0162', 'v0.162-delta.part-0163', 'v0.162-delta.part-0164', 'v0.162-delta.part-0165', 'v0.162-delta.part-0166', 'v0.162-delta.part-0167', 'v0.162-delta.part-0168', 'v0.162-delta.part-0169', 'v0.162-delta.part-0170', 'v0.162-delta.part-0171', 'v0.162-delta.part-0172', 'v0.162-delta.part-0173', 'v0.162-delta.part-0174', 'v0.162-delta.part-0175', 'v0.162-delta.part-0176', 'v0.162-delta.part-0177', 'v0.162-delta.part-0178', 'v0.162-delta.part-0179', 'v0.162-delta.part-0180', 'v0.162-delta.part-0181', 'v0.162-delta.part-0182', 'v0.162-delta.part-0183', 'v0.162-delta.part-0184', 'v0.162-delta.part-0185', 'v0.162-delta.part-0186', 'v0.162-delta.part-0187', 'v0.162-delta.part-0188', 'v0.162-delta.part-0189', 'v0.162-delta.part-0190', 'v0.162-delta.part-0191', 'v0.162-delta.part-0192', 'v0.162-delta.part-0193', 'v0.162-delta.part-0194', 'v0.162-delta.part-0195', 'v0.162-delta.part-0196', 'v0.162-delta.part-0197', 'v0.162-delta.part-0198', 'v0.162-delta.part-0199', 'v0.162-delta.part-0200', 'v0.162-delta.part-0201', 'v0.162-delta.part-0202', 'v0.162-delta.part-0203', 'v0.162-delta.part-0204', 'v0.162-delta.part-0205', 'v0.162-delta.part-0206']
+v162delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v162parts)
+assert len(v162delta)==17328606 and hashlib.sha256(v162delta).hexdigest()=='397dee4356358e463ae84cfaa52575662a7d4fe2f455d44c9caae0bfc04b39dc'
+with zipfile.ZipFile(BytesIO(v162delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.162 original eight-phase Marine companion and exact native proof.')
+
+# v0.162 strict source audit routing over final published v0.161.
+v162audit=(base/'checkpoint'/'v0.162-source-audit.part-0000').read_bytes()
+assert len(v162audit)==11693 and hashlib.sha256(v162audit).hexdigest()=='43f99456d312b2bdbc349b2b6bb752fc6e7e0b297c232f5f2d8e958b1c88e3e3'
+with zipfile.ZipFile(BytesIO(v162audit)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.162 exact historical source audit routing.')
+
+# v0.162 warm overlay exact source-mask regression, no gameplay changes.
+v162warmparts=['v0.162-warm-overlay.part-0000', 'v0.162-warm-overlay.part-0001', 'v0.162-warm-overlay.part-0002']
+v162warm=b''.join((base/'checkpoint'/name).read_bytes() for name in v162warmparts)
+assert len(v162warm)==223467 and hashlib.sha256(v162warm).hexdigest()=='3fc08ce6eb045c0c12e719ce449036f74caa3fe8b3de8edbeaeda763ab5a0b95'
+with zipfile.ZipFile(BytesIO(v162warm)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.162 two exact warm Marine companion overlays.')
+
+# v0.162 retained legacy cloud and Continue audits, exact companion overlay routing.
+v162legacy=(base/'checkpoint'/'v0.162-legacy-audit.part-0000').read_bytes()
+assert len(v162legacy)==2412 and hashlib.sha256(v162legacy).hexdigest()=='3849b89a792ae32c73855e970b94d777899896729ff5c40d3c35caaf4601b5fc'
+with zipfile.ZipFile(BytesIO(v162legacy)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.162 exact historical cloud/Continue source-mask routing.')

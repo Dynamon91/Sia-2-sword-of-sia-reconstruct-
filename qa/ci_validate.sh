@@ -363,4 +363,6 @@ python3 qa/audit_marine_wreck_v160.py
 python3 qa/audit_marine_wreck_v160_native.py
 python3 qa/audit_marine_chase_v160_native.py
 python3 qa/audit_marine_chase_v161_regression.py
+python3 qa/audit_marine_companion_v162_history.py
+bash qa/run_v162_companion.sh
 echo "PASS: current native GBA reconstruction and save regressions"
