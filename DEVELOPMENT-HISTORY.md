@@ -4,6 +4,10 @@ Independent reconstruction of the unreleased original for native Game Boy Advanc
 
 
 
+## v0.168 — Lossless intro dictionary, no gameplay changes (WIP)
+- Recover 619,964 visual bytes for later source-supported World 2 areas. The actual native decoder expands 3,226 records with 2,626,781 exact destination writes; 916 historical BIOS LZ blocks retained. All 6,426 actual video callback hashes and complete PCM callback byte stream match the original prior verified build. No changes to source music, gameplay, artwork, timing or save format.
+- Unpadded 32,931,612 bytes; 622,820 bytes headroom. Full local historical native validation and 25 exact current galleon images pass. [Reproducible verification](proof/v0.168/). ROM SHA-256 1a2185ff54f46c6a9c1316662c35bb0d611d69161f4a8413797fb1293a8ebbca.
+
 ## v0.167 — Source galleon route (WIP)
 
 - Native actual route through the second vessel, first and second gems, galleon gap/raft, ladder ascent and reverse descent, and red and black pirate fights. Four real defeats, actual additional damage and cold checkpoint persistence. Earlier save journals remain unchanged.

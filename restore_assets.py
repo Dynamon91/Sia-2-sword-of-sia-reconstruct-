@@ -1773,3 +1773,16 @@ with zipfile.ZipFile(BytesIO(v167fix)) as z:
     for member in z.infolist():
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
+
+# v0.168 lossless source intro word dictionary; original audio untouched.
+v168=(base/'checkpoint'/'v0.168-intro-dictionary.zip').read_bytes()
+assert len(v168)==15724 and hashlib.sha256(v168).hexdigest()=='30bd54b865f5b0b8c232818e7c7fea09e3913742c2fe97161a8d4ff44ab4b507'
+with zipfile.ZipFile(BytesIO(v168)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+subprocess.run([sys.executable,str(base/'pack_intro_v168.py'),str(base)],cwd=base,check=True)
+for name,h in [('frames-16384.bin','f4925cc44a4808a2f0129a0d24765612b39024fea5f8b104a4193b6e60f4cd21'),('offsets-16384.bin','32041bd43b6c5fb79941cff7c3877605fecf300568f9a700367fbe229c987ded'),('dict-16384.bin','7537cdf5893ceafaca3410bd7bec1fb398ffe2bc9cc125c210faa60c73bd49a9')]:
+    assert hashlib.sha256((base/'cinematic/packed_v168'/name).read_bytes()).hexdigest()==h
+print('Verified and restored v0.168 exact source intro dictionary; all 3226 visual records retained, audio unchanged.')

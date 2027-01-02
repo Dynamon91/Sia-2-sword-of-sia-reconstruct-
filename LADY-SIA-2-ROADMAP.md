@@ -1,6 +1,6 @@
 # Lady Sia 2: Sword of Sia — reconstruction roadmap
 
-## Current scope — World 2, The Pirate Ships galleon route (v0.167 WIP)
+## Current scope — World 2, The Pirate Ships galleon route (v0.168 WIP)
 
 - World 1 through v0.165 is verified, including all four supplied stages, Village Chief, the original pursuit, cross-level companion and Marine scenery. [v0.164 proof](proof/v0.164/) · [v0.165 proof](proof/v0.165/) · [Actions #321](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/53208956918).
 - All World 2 levels 1–4 and its boss have been supplied and validated as recordings. The first source shows the Whirlpool selector and Pirate Ships map, loading, entry dialogue and gameplay. It does not show the previous Chief-to-map transition; access is through the existing earned clear.
@@ -579,3 +579,6 @@ See LEVEL-2-ROADMAP.md. Real source-derived near/far parallax, four jumps, first
 
 ### v0.165 — Source-confirmed Marine Village sailing wreck and tower scenery
 - Independently moving original blue ship and verified duplicated middle-layer scenery/sky remnants corrected. Actual source tower, lower cyan and separate ambiguous left silhouette preserved. Exact native captures and source witness evidence: [v0.165 proof](proof/v0.165/). No speculative redraw or unrelated gameplay/audio/companion changes. World 2 footage still required.
+
+### v0.168 lossless capacity milestone
+- Recover 619,964 bytes without changing source frame presentation or original audio. Unpadded 32,931,612 bytes; 622,820 bytes remain. Continue the Pirate Ships bowsprit, source sword-hook crossing and following platforms in one continuous map with fixed saves.
