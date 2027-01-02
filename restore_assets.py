@@ -1723,3 +1723,24 @@ with zipfile.ZipFile(BytesIO(v165qa)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.165 exact prior optimized Summit timing audit routing.')
+
+# v0.166 source Pirate Ships native opening and exact historical proof routing.
+v166parts=['v0.166-delta.part-0000', 'v0.166-delta.part-0001', 'v0.166-delta.part-0002', 'v0.166-delta.part-0003']
+v166delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v166parts)
+assert len(v166delta)==3324547 and hashlib.sha256(v166delta).hexdigest()=='de7c27ab01644ea9d2964560aa923f8ce6efafa2e203a5b5efd6b9e1117fdbe4'
+with zipfile.ZipFile(BytesIO(v166delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.166 source Pirate Ships native opening.')
+
+# v0.166 source-fitted far camera correction and final native proof.
+v166qa=(base/'checkpoint'/'v0.166-qa-final.zip').read_bytes()
+assert len(v166qa)==600962 and hashlib.sha256(v166qa).hexdigest()=='cece808487d80fc1bad6a3b6373f981cbb7ec64017605bdfea85ab5416893e36'
+with zipfile.ZipFile(BytesIO(v166qa)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.166 source-fitted parallax and exact final native proof.')

@@ -12,6 +12,8 @@ The aim is an authentic, clean GBA presentation: no recording title, creator sta
 
 ## Current scope
 
+**v0.166 Pirate Ships opening:** separate first and second vessel source silhouettes, near shore, registered clouds and four inspected clean sea phases. The source recording overlay is never drawn in gameplay. Independent one-quarter far camera motion is fitted to the observed deck/horizon travel and prevents vertical sky streaks on jumps. Original sword/gem/splash fragments were excluded from water tiles, and the companion's departure follows observed source placement above the field. The first native pirate attack, hurt/recoil, gem, deck contact and cold checkpoint are verified. Source audio is a provisional continuous excerpt from the supplied video. See [actual emulator proof](proof/v0.166/); later route, full soundtrack and further polish remain WIP.
+
 v0.81 audited all currently implemented stages and fixed specific title/menu, intro, Level 1, Level 2, Level 3 and Level 4 artifacts. Some obscured or fitted textures (including water, forest joins and vertically occluded cliff/sky areas) remain imperfect. Reinspect them before further route extension; visual completion is not claimed. Continue targeted refinements until the actual native captures are convincing, without replacing genuine original detail merely to hide a seam.
 
 ## Animation quality gate (all levels and all future footage)

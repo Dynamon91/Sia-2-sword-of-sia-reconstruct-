@@ -7,13 +7,13 @@
 
 ## Latest gameplay
 
-![Actual native Marine Village source scenery corrections](proof/v0.165/native-scenery-before-after.png)
+![Actual native Pirate Ships opening](proof/v0.166/native-opening-montage.png)
 
-*Actual native 240×160 mGBA screenshots, enlarged with nearest-neighbor sampling: the original sailing wreck now moves independently, and source-confirmed duplicated scenery around the earlier tower is removed.*
+*Actual 240×160 native mGBA screenshots, enlarged with nearest-neighbor sampling. The first Pirate Ships shoreline, two vessels, a real pirate encounter, source gem, cold checkpoint and authentic Continue are playable.*
 
-[Current build (v0.165)](proof/v0.165/) · [World 1 original companion flight (v0.164)](proof/v0.164/) · [Original Marine ridge (v0.163)](proof/v0.163/) · [Original Marine companion (v0.162)](proof/v0.162/) · [Original chase (v0.161)](proof/v0.161/) · [Original wreck (v0.160)](proof/v0.160/).
+[Current build (v0.166 WIP)](proof/v0.166/) · [World 1 final scenery polish (v0.165)](proof/v0.165/) · [World 1 companion flight (v0.164)](proof/v0.164/) · [Original chase (v0.161)](proof/v0.161/).
 
-All four World 1 levels and the Village Chief encounter are playable through their source-supported conclusions. Original companion flight, the independently scrolling ridge, original distant ship and positively verified scenery cleanup improve authenticity while preserving gameplay and prior proof. Ambiguous source artwork is deliberately not retouched. World 2 awaits further footage. The entire native GBA reconstruction remains **work in progress**, not the original unreleased binary.
+World 1's four stages and the Village Chief are playable through their source-supported conclusions; v0.165 preserves original chase, companion and scenery refinements. All World 2 level and boss footage has now been supplied. v0.166 starts the interactive Pirate Ships reconstruction with source maps, loading and dialogue, source-matted independent sprites and scenery, independent source-fitted sky parallax, native movement/combat, first gem, actual damage, falls, Continue and save persistence. From an earned Chief clear, press Right at the Island selector to reach The Whirlpool, then confirm Pirate Ships. The footage starts at the World 2 selector, so the preceding unseen Chief transition is not claimed. A short continuous excerpt of the supplied stage audio plays provisionally with original same-game source event cues; the complete soundtrack is not yet isolated. The rest of the stage and later worlds are still work in progress, and the original unreleased binary has not been recovered.
 
 ### Historical World 1 highlight: Village Chief victory (v0.136)
 

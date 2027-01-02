@@ -1,13 +1,20 @@
 # Lady Sia 2: Sword of Sia — reconstruction roadmap
 
-## Current scope — World 1 Marine Village pursuit polish, v0.161 (work in progress)
+## Current scope — World 2, The Pirate Ships opening (v0.166 WIP)
+
+- World 1 through v0.165 is verified, including all four supplied stages, Village Chief, the original pursuit, cross-level companion and Marine scenery. [v0.164 proof](proof/v0.164/) · [v0.165 proof](proof/v0.165/) · [Actions #321](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/53208956918).
+- All World 2 levels 1–4 and its boss have been supplied and validated as recordings. The first source shows the Whirlpool selector and Pirate Ships map, loading, entry dialogue and gameplay. It does not show the previous Chief-to-map transition; access is through the existing earned clear.
+- v0.166 supports two native vessels, the first pirate, independent source-fitted sky parallax, real movement/attack/damage, first gem, cold checkpoint and genuine Continue with earlier saves unchanged. [Current native proof](proof/v0.166/). A source-only three-second audio excerpt is provisional, not the full soundtrack.
+- Next: recover cartridge space losslessly, then extend the actual Pirate Ships route, source rigging and later enemies/results; follow the supplied World 2 footage in order. Physical hardware and complete-game testing remain pending.
+
+## Historical World 1 milestones (v0.136–v0.165)
 
 - **Verified baseline (v0.136):** all four supplied World 1 stages, the playable Village Chief encounter, its 18 reward pages and the earned, cold-save Super Sia unlock. [Native proof](proof/v0.136/) and 101 native mGBA tests (Actions #292). Original executable and exact opponent AI are unavailable; behavior is fitted to the supplied footage.
 - **v0.137:** sustained source recoil, input lock, planted recovery, real lethal hit and Continue/retry. [Native damage proof](proof/v0.137/).
 - **v0.138:** corrected full-health neutral in both facings using F1290, which differs from the actual hurt stance; source HP evidence reclassifies F606 as a damaged pose. [Native proof](proof/v0.138/). Continue source-specific Sia animation and Chief combat polish; no new World 2 areas without the next source clip.
 - **v0.139:** source-backed shared Continue countdown and full acceptance in Bayou, Marine and the Chief; no wrong stage map on return. Genuine native defeats and persistent saves tested. [Native proof](proof/v0.139/).
 - **v0.140:** backwards-compatible persistent Level 1 lives and genuine Continue with warm/cold native retry; earned progress remains intact. [Native proof](proof/v0.140/).
-- **Next World 1 polish:** continue source-specific Sia animation and HUD/damage refinements. No World 2 until supplied footage and boss/Continue polish satisfactory.
+- **Historical next step at v0.140:** source-specific Sia animation and HUD/damage refinements; World 2 footage awaited at that time.
 - **v0.141:** retained source damage-cell fragments on both bars; five-health red warning; exact native 4/6/2 final Chief-cell drain; actual ten-hit loss and mixed ground/air victory verified. [Native proof](proof/v0.141/).
 - **v0.142:** native one-jump double kick with a source tucked transition, same-facing fresh B press, actual head contact twice at separated intervals; both facings, no phantom repeat. [Native proof](proof/v0.142/).
 - **v0.143:** 428,920 bytes of lossless cartridge storage recovered; exact Bayou gameplay and warm stage-swap verification, with 437,592 bytes remaining. [Native proof](proof/v0.143/).

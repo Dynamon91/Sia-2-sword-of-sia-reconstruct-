@@ -1,0 +1,17 @@
+# v0.166 — The Pirate Ships native opening (WIP)
+
+This is the first playable World 2 milestone, not completion of the level or the original cancelled game. The supplied 4,080-frame World 2 Level 1 recording shows the Whirlpool compass, Pirate Ships selection, loading, first shore, two vessels, later route and results. The preceding reward-to-map bridge is not visible in this clip.
+
+To enter from an earned World 1 clear, continue the saved campaign to the Island selector, press Right to rotate to The Whirlpool, then confirm the Pirate Ships map. The original Village Chief reward remains available on the prior route. World 2 access requires the actual persistent Super Sia unlock; no test-only launch or fabricated save is used.
+
+The opening has independent source-matted shore, two original vessel silhouettes (9,676 and 9,275 exposed, registered opaque pixels), hanging bottle, two pirate cels, blue sea and parallax clouds, source dialogue, source companion poses and player sprites, dynamic deck collision, sword contacts, damage/recoil, gem collection, checkpoint, Continue and cold resume. The far cloud/sky layer moves at one-quarter of near-world camera travel horizontally and vertically: in source F875 deck travel is approximately 45 pixels, while the distant horizon shifts about 11 pixels. This avoids stretching the sky in native jumps. Source-matted water excludes foreground sword, gem and splash remnants. The permanently hidden capture header/corner pixels are fitted from compatible source art and explicitly masked; the visible source map/dialogue pixels retain their native RGB555 values. The zoom, physics, attack count and timing are fitted to the footage, not a claim of recovered original implementation.
+
+The native audio uses only a continuous 3.000-second (49,152-sample) excerpt of Dynamon's supplied gameplay from the quiet mast-platform interval at 116.266666–119.266666 seconds. Native captures correlate above 0.98 for each sampled interval. Actual same-game source sword/hit/gem/landing cues are triggered by gameplay, not a recorded playback. This is a provisional excerpt, not a complete soundtrack or isolated original stems. No missing music has been reconstructed or fetched.
+
+The actual mGBA controller test enters after the genuine earned Village Chief save, lands on the first deck, takes genuine damage, defeats the first pirate in five fitted contacts, collects the first source gem and lands on the second vessel. It verifies a cold checkpoint reload, three actual falls, authentic Continue acceptance, and persistent gem and defeated enemy. Prior World 1 journals and unrelated SRAM bytes remain exact. The static native renderer delivered 146 logical updates per 200 emulator refreshes after restricting updates to distinct VBlanks; further performance and source-animation polish are planned. Sixteen native screenshot comparisons and linked asset/source witnesses are independently checked.
+
+ROM SHA-256: `9c1d653e751fc4481ae07edf04e454fda838b751c768d0d8bd4dd64b563241b9`. Unpadded 33,537,012 bytes, 17,420 bytes remaining in the 32 MiB cartridge. Physical GBA verification is pending.
+
+![Actual native World 2 opening proof](native-opening-montage.png)
+
+Next: lossless cartridge-space recovery and the next source-supported Pirate Ships encounters, additional rafts/ships, ladder and cable traversal, combat and source results. All World 2 recordings have been supplied; the project continues stage by stage.

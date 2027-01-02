@@ -4,6 +4,13 @@ Independent reconstruction of the unreleased original for native Game Boy Advanc
 
 
 
+## v0.166 — World 2 Pirate Ships native opening (WIP)
+
+- The genuine earned World 1 boss journal unlocks the observed rotating Whirlpool/Pirate Ships selectors and original loading/entry dialogue. No unseen reward-to-map transition is fabricated.
+- Source registered terrain, independently matted rowboats, source pirate cels, original normal Sia/companion poses and clean source waters render interactively. Far clouds use one-quarter source-fitted horizontal and vertical parallax, removing stretched sky during jumps. The first deck, genuine damage/recoil, five sword hits, first gem, second deck, real falls, Continue and cold save are verified. Earlier campaign and unrelated SRAM remain exact.
+- Exact three-second supplied source PCM slice and source event cues; no new soundtrack reconstruction. Separate source evidence/masks and sixteen genuine native captures in [proof/v0.166](proof/v0.166/).
+- Native unpadded ROM 33,537,012 bytes; 17,420 bytes free. Next: lossless cartridge recovery and next source-supported route. All World 2 level/boss recordings supplied. Project remains WIP.
+
 ## v0.82 — Source water registration and guard animation (work in progress)
 
 - The lower 12 native water rows now use a 328-pixel near-world atlas, so source dock shadows follow full-speed near scenery rather than the old half-speed repeated strip. Four independent actual source phases retain the exact original first 240 indexed pixels and recover the newly visible hut region from stationary-camera source F542/F546/F550/F552. All seven held-out source poses improve (mean RGB MAE about 6.03 → 3.14). No fake motion is added to static source props.
