@@ -1744,3 +1744,32 @@ with zipfile.ZipFile(BytesIO(v166qa)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.166 source-fitted parallax and exact final native proof.')
+
+# v0.167 source galleon route; exact direct-addressed near span storage.
+v167parts=['v0.167-route-delta.part-0000']
+v167delta=b''.join((base/'checkpoint'/name).read_bytes() for name in v167parts)
+assert len(v167delta)==906139 and hashlib.sha256(v167delta).hexdigest()=='6861825638603f4f91c0e74c113e19527790452f1fce828cf06bda2a6714d3d6'
+with zipfile.ZipFile(BytesIO(v167delta)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.167 source galleon route and original near span packing.')
+
+# v0.167 current independent controller proof hashes.
+v167qa=(base/'checkpoint'/'v0.167-route-proof.zip').read_bytes()
+assert len(v167qa)==4332 and hashlib.sha256(v167qa).hexdigest()=='be42d64a8aed5d1a92412dc10fa163baaa97c798cd289708c560c3207c97c952'
+with zipfile.ZipFile(BytesIO(v167qa)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+
+# v0.167 preserve original Boss non-inlined code and IWRAM BSS layout.
+v167fix=(base/'checkpoint'/'v0.167-route-bossfix.zip').read_bytes()
+assert len(v167fix)==31192 and hashlib.sha256(v167fix).hexdigest()=='2d8b0e27b2c0402a1573c47c957ef456db95a441e94d441fc534ebb83ef741b1'
+with zipfile.ZipFile(BytesIO(v167fix)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)

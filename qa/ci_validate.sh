@@ -377,5 +377,7 @@ python3 qa/audit_crosslevel_companion_v164_source.py
 python3 qa/audit_crosslevel_companion_v164_history.py
 bash qa/run_v164_companion.sh
 python3 qa/audit_pirate_v166_assets.py
-python3 qa/test_pirate_v166_opening.py
+python3 qa/test_pirate_v166_history.py
+python3 qa/audit_pirate_v167_assets.py
+python3 qa/test_pirate_v167_route.py
 echo "PASS: current native GBA reconstruction and save regressions"

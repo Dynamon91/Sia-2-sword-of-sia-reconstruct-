@@ -4,6 +4,13 @@ Independent reconstruction of the unreleased original for native Game Boy Advanc
 
 
 
+## v0.167 — Source galleon route (WIP)
+
+- Native actual route through the second vessel, first and second gems, galleon gap/raft, ladder ascent and reverse descent, and red and black pirate fights. Four real defeats, actual additional damage and cold checkpoint persistence. Earlier save journals remain unchanged.
+- 36,207 registered near-galleon source pixels and 6,308 independently registered mid-layer wreck pixels. Source palette preserves all 164 previously referenced slots, uses 92 formerly unused slots, and independently witnesses the island, guard, strike and prone cels. Separate source-fitted horizontal/vertical parallax.
+- Direct parity-safe indexed spans with 49,560 bytes recovered by deduplicating existing base near-span addressed storage; no change to the original terrain-renderer path. Source music unchanged. Earlier far-row packing attempts did not meet native timing and were not shipped.
+- Unpadded 33,551,576 bytes; 2,856 bytes headroom. [25 actual recaptured native image hashes and controller proof](proof/v0.167/). Native ROM SHA-256 93ca9f402c3297a83c6cbd8aa92ce6cf38c2381a414c82fd83db87a047bf7006. The stage remains incomplete.
+
 ## v0.166 — World 2 Pirate Ships native opening (WIP)
 
 - The genuine earned World 1 boss journal unlocks the observed rotating Whirlpool/Pirate Ships selectors and original loading/entry dialogue. No unseen reward-to-map transition is fabricated.

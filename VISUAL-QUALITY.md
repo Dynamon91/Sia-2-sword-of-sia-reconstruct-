@@ -103,3 +103,7 @@ Source-registered camera, independent creature and skull actors, corrected overl
 
 ### v0.165 — Source-confirmed Marine Village sailing wreck and tower scenery
 - Independently moving original blue ship and verified duplicated middle-layer scenery/sky remnants corrected. Actual source tower, lower cyan and separate ambiguous left silhouette preserved. Exact native captures and source witness evidence: [v0.165 proof](proof/v0.165/). No speculative redraw or unrelated gameplay/audio/companion changes. World 2 footage still required.
+
+## v0.167 galleon source audit
+
+The first World 2 galleon/raft, independently moving island and wreck, ladder and additional pirate cels use individually registered source exposures. Visible source pixels and 164 existing palette entries remain exact. The native proof includes actual control, enemy strikes, health, prone poses, cold checkpoint and ladder reversal. Permanently obscured portions are not presented as an original asset dump. Further source cleanup and later route construction remain WIP.

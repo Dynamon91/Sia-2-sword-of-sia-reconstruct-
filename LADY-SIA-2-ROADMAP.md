@@ -1,11 +1,12 @@
 # Lady Sia 2: Sword of Sia — reconstruction roadmap
 
-## Current scope — World 2, The Pirate Ships opening (v0.166 WIP)
+## Current scope — World 2, The Pirate Ships galleon route (v0.167 WIP)
 
 - World 1 through v0.165 is verified, including all four supplied stages, Village Chief, the original pursuit, cross-level companion and Marine scenery. [v0.164 proof](proof/v0.164/) · [v0.165 proof](proof/v0.165/) · [Actions #321](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/53208956918).
 - All World 2 levels 1–4 and its boss have been supplied and validated as recordings. The first source shows the Whirlpool selector and Pirate Ships map, loading, entry dialogue and gameplay. It does not show the previous Chief-to-map transition; access is through the existing earned clear.
-- v0.166 supports two native vessels, the first pirate, independent source-fitted sky parallax, real movement/attack/damage, first gem, cold checkpoint and genuine Continue with earlier saves unchanged. [Current native proof](proof/v0.166/). A source-only three-second audio excerpt is provisional, not the full soundtrack.
-- Next: recover cartridge space losslessly, then extend the actual Pirate Ships route, source rigging and later enemies/results; follow the supplied World 2 footage in order. Physical hardware and complete-game testing remain pending.
+- v0.166 supports two native vessels, the first pirate, independent source-fitted sky parallax, real movement/attack/damage, first gem, cold checkpoint and genuine Continue with earlier saves unchanged. [Opening native proof](proof/v0.166/). A source-only three-second audio excerpt is provisional, not the full soundtrack.
+- v0.167 extends real controller gameplay across two vessels and the raft, four pirate fights, two collected gems, source galleon and wreck, climbable ladder and upper deck, native cold checkpoint and reverse descent. Exact prior source palette slots remain unchanged, and 49,560 bytes were recovered via parity-safe existing near span addresses. [Galleon native proof](proof/v0.167/).
+- Next: recover further cartridge space losslessly, then extend across the bowsprit/jump, future rowboats and rafts, barrels, beach, source rigging and later enemies/results; follow the supplied World 2 footage in order. Physical hardware and complete-game testing remain pending.
 
 ## Historical World 1 milestones (v0.136–v0.165)
 
