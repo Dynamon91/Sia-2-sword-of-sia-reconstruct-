@@ -383,8 +383,11 @@ python3 qa/test_pirate_v167_history.py
 python3 qa/audit_pirate_v169_history_assets.py
 python3 qa/test_pirate_v169_history.py
 python3 qa/audit_pirate_v169_native.py
-python3 qa/audit_pirate_v170_assets.py
+python3 qa/audit_pirate_v170_history_assets.py
 python3 qa/test_pirate_v170_prior_current.py
 python3 qa/audit_pirate_v170_native.py
-python3 qa/test_pirate_v170_long_raft.py
+python3 qa/test_pirate_v170_history.py
+python3 qa/audit_pirate_v171_assets.py
+python3 qa/test_pirate_v171_fifth_hull.py
+python3 qa/audit_pirate_v171_native.py
 echo "PASS: current native GBA reconstruction and save regressions"

@@ -1810,3 +1810,14 @@ with zipfile.ZipFile(BytesIO(v170)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.170 source long raft, fourth hull and original sky extension.')
+
+# v0.171 source fifth hull and five actual transient blue energy HUD cels.
+v171parts=['v0.171-fifth-hull-delta.part-0000']
+v171=b''.join((base/'checkpoint'/name).read_bytes() for name in v171parts)
+assert len(v171)==242140 and hashlib.sha256(v171).hexdigest()=='3e41ee4b6c105c8876ca472291b521957b5f88f9b307b5f9ad5b8f67dbbb6a51'
+with zipfile.ZipFile(BytesIO(v171)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.171 source fifth hull, original blue energy HUD and exact sky extension.')

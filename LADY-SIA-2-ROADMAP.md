@@ -1,6 +1,6 @@
 # Lady Sia 2: Sword of Sia — reconstruction roadmap
 
-## Current scope — World 2, The Pirate Ships galleon route (v0.170 WIP)
+## Current scope — World 2, The Pirate Ships fifth hull (v0.171 WIP)
 
 - World 1 through v0.165 is verified, including all four supplied stages, Village Chief, the original pursuit, cross-level companion and Marine scenery. [v0.164 proof](proof/v0.164/) · [v0.165 proof](proof/v0.165/) · [Actions #321](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/53208956918).
 - All World 2 levels 1–4 and its boss have been supplied and validated as recordings. The first source shows the Whirlpool selector and Pirate Ships map, loading, entry dialogue and gameplay. It does not show the previous Chief-to-map transition; access is through the existing earned clear.
@@ -588,3 +588,8 @@ See LEVEL-2-ROADMAP.md. Real source-derived near/far parallax, four jumps, first
 
 ### v0.170 long rope raft milestone
 - Native continuous fourth hull reached from source drifting raft, static long raft, actual lid contact and black pirate four-hit encounter, fourth green gem, separate source blue pickup, cold fixed checkpoint plus optional reverse jump. Next: subsequent source boats, moving source platforms and original route, with actual source pickup behavior. Unpadded 33,077,744 bytes; 476,688 bytes remain.
+
+### v0.171 — Fifth source hull and blue energy gauge
+- Source-blue pickup activates the observed transient five-phase screen-fixed HUD with unobscured transparency; state remains separate from green gems, source cue mapped, later magic use not invented.
+- Fifth hull original repeated art and additional green gem with actual controller movement, fixed cold checkpoint, reverse and forward return. Source footage shows four green gems; the optional earlier gem is earned on the QA route, for five. Exact previous states and source-masked native proofs pass. [Actual native proof](proof/v0.171/).
+- Next: fifth hull to source beach and true checkpoint flash, continuous beach combat and skull pickup, then later rafts and galleon rigging. Overall WIP.
