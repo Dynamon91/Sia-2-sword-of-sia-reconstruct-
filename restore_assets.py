@@ -1798,3 +1798,15 @@ with zipfile.ZipFile(BytesIO(v169)) as z:
         assert (base/member.filename).resolve().is_relative_to(base),member.filename
     extract_checkpoint(z)
 print('Verified and restored v0.169 source crossing, 10 native hook/pull cells, and expanded sky.')
+
+# v0.170 source long raft, actual lid/contact black pirate, fourth hull,
+# fixed save and original source pickups; no audio changes.
+v170parts=['v0.170-long-raft-delta.part-0000']
+v170=b''.join((base/'checkpoint'/name).read_bytes() for name in v170parts)
+assert len(v170)==571924 and hashlib.sha256(v170).hexdigest()=='4091a37e33ea17c783e51fa3989e30bde936565591643a10b45821672b12c9c8'
+with zipfile.ZipFile(BytesIO(v170)) as z:
+    assert z.testzip() is None
+    for member in z.infolist():
+        assert (base/member.filename).resolve().is_relative_to(base),member.filename
+    extract_checkpoint(z)
+print('Verified and restored v0.170 source long raft, fourth hull and original sky extension.')

@@ -1,6 +1,6 @@
 # Lady Sia 2: Sword of Sia — reconstruction roadmap
 
-## Current scope — World 2, The Pirate Ships galleon route (v0.169 WIP)
+## Current scope — World 2, The Pirate Ships galleon route (v0.170 WIP)
 
 - World 1 through v0.165 is verified, including all four supplied stages, Village Chief, the original pursuit, cross-level companion and Marine scenery. [v0.164 proof](proof/v0.164/) · [v0.165 proof](proof/v0.165/) · [Actions #321](https://github.com/Dynamon91/Sia-2-sword-of-sia-reconstruct-/actions/runs/53208956918).
 - All World 2 levels 1–4 and its boss have been supplied and validated as recordings. The first source shows the Whirlpool selector and Pirate Ships map, loading, entry dialogue and gameplay. It does not show the previous Chief-to-map transition; access is through the existing earned clear.
@@ -585,3 +585,6 @@ See LEVEL-2-ROADMAP.md. Real source-derived near/far parallax, four jumps, first
 
 ### v0.169 continuous crossing milestone
 - Source third sailboat, one-handed sword hook and pull sequence, next gem and drifting raft in the same scrolling map. Both deliberate fall tests return to the last fixed checkpoint, cold saves retain prior gems, health, defeats and progression. The hidden left edge of the first raft uses matching source raft art; no invented room. Next: long barrel raft and subsequent original route. Unpadded 33,030,308 bytes; 524,124 bytes remain.
+
+### v0.170 long rope raft milestone
+- Native continuous fourth hull reached from source drifting raft, static long raft, actual lid contact and black pirate four-hit encounter, fourth green gem, separate source blue pickup, cold fixed checkpoint plus optional reverse jump. Next: subsequent source boats, moving source platforms and original route, with actual source pickup behavior. Unpadded 33,077,744 bytes; 476,688 bytes remain.
