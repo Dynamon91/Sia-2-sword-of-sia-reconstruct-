@@ -4,6 +4,12 @@ Independent reconstruction of the unreleased original for native Game Boy Advanc
 
 
 
+## v0.169 — Continuous sword-hook crossing and third boat (WIP)
+- Source frames F1435–1480 establish the distinct third sailing vessel, small raft, rocks, three actual one-handed sword-hook hang cels and seven source pull cels. Controller input performs the real ledge catch and climb in the continuous scroll; deliberately missing the hook causes a fall and returns to the fixed upper galleon checkpoint. A reverse jump from the third boat reaches the first raft, and the forward source route resumes.
+- Actual third gem collection, drifting-raft landing/carry, deliberate fall and return to the fixed third boat, with four defeats and all collected gems retained. Moving raft never becomes a save point. Cold restart preserves journal and all earlier-stage SRAM; no room changes, fabricated routes or unseen boss handoffs.
+- Expanded 576×96 sky tracks one-quarter camera in both axes rather than clamping the opening panorama. 34,919 exact source pixels, 7,245 retained old visible pixels and 13,132 explicitly fitted covered pixels from same-layer source neighbors. Thirty source island patches verify an 80-pixel prior parallax placement error. Earlier 25 true native gameplay states are identical; source-layer changes verified by exact RGB projection, zero unrelated differences.
+- Native source crossing art, ten hook and pull cels and exact palette/witness audits pass. 46 current actual mGBA screenshots. Unpadded 33,030,308 bytes; 524,124 bytes headroom. ROM SHA-256 28f9f85cc68a0ba5bfe68c7d5abe094413e086774880201c827012086534c996. [Actual native proof](proof/v0.169/). Work in progress.
+
 ## v0.168 — Lossless intro dictionary, no gameplay changes (WIP)
 - Recover 619,964 visual bytes for later source-supported World 2 areas. The actual native decoder expands 3,226 records with 2,626,781 exact destination writes; 916 historical BIOS LZ blocks retained. All 6,426 actual video callback hashes and complete PCM callback byte stream match the original prior verified build. No changes to source music, gameplay, artwork, timing or save format.
 - Unpadded 32,931,612 bytes; 622,820 bytes headroom. Full local historical native validation and 25 exact current galleon images pass. [Reproducible verification](proof/v0.168/). ROM SHA-256 1a2185ff54f46c6a9c1316662c35bb0d611d69161f4a8413797fb1293a8ebbca.
